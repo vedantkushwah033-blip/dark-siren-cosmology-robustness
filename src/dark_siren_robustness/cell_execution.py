@@ -150,7 +150,7 @@ def fsync_tree(directory: Path) -> None:
 _ALLOWED_FAULT_EXCEPTIONS = {
     "ArithmeticError": ArithmeticError, "ValueError": ValueError,
     "RuntimeError": RuntimeError, "MemoryError": MemoryError,
-    "FloatingPointError": FloatingPointError,
+    "FloatingPointError": FloatingPointError, "OSError": OSError,
 }
 
 

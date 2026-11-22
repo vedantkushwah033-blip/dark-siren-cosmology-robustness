@@ -103,6 +103,9 @@ def _atomic_create_json(path: str | Path, value) -> None:
         raise
 
 
+atomic_create_json = _atomic_create_json  # public: create a JSON file once, never replacing it
+
+
 def initialize_checkpoint(path: str | Path, planned_rows: Iterable[Mapping]) -> dict:
     """Atomically persist immutable plan + complete NOT_RUN ledger; never overwrite."""
     target = Path(path)
@@ -223,6 +226,34 @@ def record_cell_outcome(path: str | Path, key: tuple, **outcome) -> dict:
     return record_cell_outcomes(path, [{"key": key, "outcome": outcome}])
 
 
+def supersede_failed_cell(path: str | Path, key: tuple, outcome: Mapping, *, evidence: Mapping) -> dict:
+    """Atomically replace a FAILED outcome by an independently audited one, keeping its history.
+
+    This is the only transition out of a terminal state. It requires a PASS audit,
+    never rewrites ``started_at`` and appends the superseded record to the row's
+    ``history`` so the earlier failure remains visible to every later audit.
+    """
+    outcome = dict(outcome)
+    if outcome.get("status") not in {"SUCCESS", "NON_EVALUABLE"} or outcome.get("audit_status") != "PASS":
+        raise ValueError("a FAILED cell can only be superseded by an audited SUCCESS or NON_EVALUABLE outcome")
+    with _checkpoint_lock(path):
+        checkpoint = read_checkpoint(path)
+        matches = [i for i, row in enumerate(checkpoint["cell_ledger"]) if _cell_key(row) == tuple(key)]
+        if len(matches) != 1:
+            raise KeyError(f"planned cell key must match exactly once: {key}")
+        current = checkpoint["cell_ledger"][matches[0]]
+        if current["status"] != "FAILED":
+            raise ValueError("only a FAILED cell can be superseded")
+        record = {field: current.get(field) for field in (
+            "status", "reason_code", "reason_detail", "audit_status", "started_at", "completed_at")}
+        record["superseded_at"] = outcome.get("completed_at")
+        record["evidence"] = dict(evidence)
+        replacement = set_cell_outcome(current, **{**outcome, "started_at": current["started_at"]})
+        replacement["history"] = list(current.get("history", [])) + [record]
+        checkpoint["cell_ledger"][matches[0]] = replacement
+        return _write_updated(path, checkpoint)
+
+
 class RunLockError(RuntimeError):
     """Another live runner already owns this output directory."""
 
@@ -272,7 +303,7 @@ def exclusive_run_lock(path: str | Path):
 ATTEMPT_GENESIS = "0" * 64
 ATTEMPT_EVENTS = frozenset({
     "attempt_started", "attempt_failed", "retry_scheduled", "attempt_succeeded",
-    "committed", "adopted", "quarantined", "run_recovered",
+    "committed", "adopted", "quarantined", "run_recovered", "recovered_after_failure",
 })
 
 
