@@ -223,6 +223,126 @@ def record_cell_outcome(path: str | Path, key: tuple, **outcome) -> dict:
     return record_cell_outcomes(path, [{"key": key, "outcome": outcome}])
 
 
+class RunLockError(RuntimeError):
+    """Another live runner already owns this output directory."""
+
+
+@contextmanager
+def exclusive_run_lock(path: str | Path):
+    """Hold a non-blocking exclusive lock for the whole lifetime of one runner.
+
+    Only the lock holder may recover interrupted cells, so a second runner
+    started on the same output directory fails immediately instead of marking a
+    live runner's active cells as interrupted. The OS releases the lock if the
+    holder dies, so a crashed runner never blocks recovery.
+    """
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a+b") as stream:
+        if os.name == "nt":
+            import msvcrt
+
+            stream.seek(0, os.SEEK_END)
+            if stream.tell() == 0:
+                stream.write(b"0")
+                stream.flush()
+            stream.seek(0)
+            try:
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError as exc:
+                raise RunLockError(f"another runner owns {target.parent}") from exc
+            try:
+                yield
+            finally:
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            try:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as exc:
+                raise RunLockError(f"another runner owns {target.parent}") from exc
+            try:
+                yield
+            finally:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
+
+ATTEMPT_GENESIS = "0" * 64
+ATTEMPT_EVENTS = frozenset({
+    "attempt_started", "attempt_failed", "retry_scheduled", "attempt_succeeded",
+    "committed", "adopted", "quarantined", "run_recovered",
+})
+
+
+def _attempt_entry_hash(entry: Mapping) -> str:
+    return _canonical_hash({k: v for k, v in entry.items() if k != "entry_sha256"})
+
+
+def _read_attempt_lines(path: Path, *, repair: bool) -> list[str]:
+    if not path.exists():
+        return []
+    data = path.read_bytes()
+    if data and not data.endswith(b"\n"):
+        # A torn final write (crash mid-append). Only the writer, holding the
+        # log lock, may repair it by truncating to the last complete line.
+        keep = data.rfind(b"\n") + 1
+        if repair:
+            with path.open("r+b") as stream:
+                stream.truncate(keep)
+                stream.flush()
+                os.fsync(stream.fileno())
+        data = data[:keep]
+    return [line for line in data.decode("utf-8").split("\n") if line]
+
+
+def verify_attempt_chain(entries: list[dict]) -> None:
+    """Raise ValueError unless sequence numbers, hashes and links are intact."""
+    previous = ATTEMPT_GENESIS
+    for index, entry in enumerate(entries):
+        if entry.get("seq") != index:
+            raise ValueError(f"attempt log sequence break at entry {index}")
+        if entry.get("prev_sha256") != previous:
+            raise ValueError(f"attempt log hash-chain break at entry {index}")
+        if entry.get("entry_sha256") != _attempt_entry_hash(entry):
+            raise ValueError(f"attempt log entry hash mismatch at entry {index}")
+        if entry.get("event") not in ATTEMPT_EVENTS:
+            raise ValueError(f"unknown attempt event at entry {index}")
+        previous = entry["entry_sha256"]
+
+
+def read_attempt_log(path: str | Path) -> list[dict]:
+    """Read and verify the append-only attempt log (a torn tail is ignored)."""
+    entries = [json.loads(line) for line in _read_attempt_lines(Path(path), repair=False)]
+    verify_attempt_chain(entries)
+    return entries
+
+
+def append_attempt_event(path: str | Path, *, cell_id: str, event: str, attempt: int,
+                         timestamp: str, **detail) -> dict:
+    """Append one hash-chained event durably; safe across threads and processes."""
+    if event not in ATTEMPT_EVENTS:
+        raise ValueError(f"unknown attempt event: {event}")
+    log_path = Path(path)
+    with _checkpoint_lock(log_path):
+        lines = _read_attempt_lines(log_path, repair=True)
+        last = json.loads(lines[-1]) if lines else None
+        entry = {
+            "seq": 0 if last is None else int(last["seq"]) + 1,
+            "prev_sha256": ATTEMPT_GENESIS if last is None else last["entry_sha256"],
+            "cell_id": cell_id, "event": event, "attempt": int(attempt),
+            "timestamp": timestamp, "detail": detail,
+        }
+        entry["entry_sha256"] = _attempt_entry_hash(entry)
+        line = json.dumps(entry, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
+        with log_path.open("ab") as stream:
+            stream.write(line.encode("utf-8"))
+            stream.flush()
+            os.fsync(stream.fileno())
+        return entry
+
+
 def finalize_interrupted_cells(path: str | Path, reason_detail: str = "") -> dict:
     """Mark every still-unfinished planned cell as interrupted, preserving started_at."""
     with _checkpoint_lock(path):
