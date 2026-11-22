@@ -86,16 +86,19 @@ def compute_nodewise_diagnostics(
     node_ess = 1.0 / np.sum(normalized * normalized, axis=0)
     n_top = max(1, int(math.ceil(0.05 * z.size)))
     node_top5 = np.sort(normalized, axis=0)[-n_top:, :].sum(axis=0)
+    # weighted_quantile normalizes once itself. Pre-normalizing here as well
+    # perturbs cumulative masses by rounding noise, which flips the selected
+    # node whenever a cumulative mass sits exactly on the requested quantile.
     qweights = posterior_weights / posterior_weights.sum()
 
     return {
         "minimum_node_kish_ess": float(np.min(node_ess)),
-        "posterior_weighted_q05_node_kish_ess": weighted_quantile(node_ess, qweights, 0.05),
-        "posterior_weighted_q50_node_kish_ess": weighted_quantile(node_ess, qweights, 0.50),
-        "posterior_weighted_q90_node_kish_ess": weighted_quantile(node_ess, qweights, 0.90),
+        "posterior_weighted_q05_node_kish_ess": weighted_quantile(node_ess, posterior_weights, 0.05),
+        "posterior_weighted_q50_node_kish_ess": weighted_quantile(node_ess, posterior_weights, 0.50),
+        "posterior_weighted_q90_node_kish_ess": weighted_quantile(node_ess, posterior_weights, 0.90),
         "maximum_node_top_5_percent_mass": float(np.max(node_top5)),
-        "posterior_weighted_q50_node_top_5_percent_mass": weighted_quantile(node_top5, qweights, 0.50),
-        "posterior_weighted_q90_node_top_5_percent_mass": weighted_quantile(node_top5, qweights, 0.90),
+        "posterior_weighted_q50_node_top_5_percent_mass": weighted_quantile(node_top5, posterior_weights, 0.50),
+        "posterior_weighted_q90_node_top_5_percent_mass": weighted_quantile(node_top5, posterior_weights, 0.90),
         "quadrature_ess": float(1.0 / np.sum(qweights * qweights)),
     }
 
