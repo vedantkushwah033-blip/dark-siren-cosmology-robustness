@@ -39,7 +39,13 @@ def _kde(grid,sample,prob,h,merger):
  w=w/w.max();neff=w.sum()**2/(w@w)
  aug=np.r_[sample,2*grid[0]-sample,2*grid[-1]-sample]
  aw=np.tile(w/3,3)
- factor=h*neff**(-.2)
+ # The documented kernel SD is h*neff**(-1/5)*SD(original weighted sample), but
+ # gaussian_kde scales the covariance of the *reflected* sample. Rescale the
+ # factor by the ratio of the two reliability-weighted SDs (np.cov, an
+ # independent route from the production closed form).
+ var_original=float(np.cov(sample,aweights=w))
+ var_augmented=float(np.cov(aug,aweights=aw))
+ factor=h*neff**(-.2)*np.sqrt(var_original/var_augmented)
  raw=gaussian_kde(aug,weights=aw,bw_method=lambda k:factor)(grid)*merger
  return raw/trapezoid(raw,grid)
 def audit_fixed_catalogue_artifact(path):
