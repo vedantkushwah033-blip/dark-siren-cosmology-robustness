@@ -72,3 +72,24 @@ Deadline: 1 December 2026, 11:59 PM Pacific, which is 2 December 2026, 1:29 PM I
 7. Acknowledgement/receipt showing submission to a peer-reviewed venue within the eligibility window, if one exists.
 8. Confirmation of AIG membership.
 9. Truthful advisor/coauthor letter.
+
+## Addendum — uploaded numerical output re-analysis (30 November 2026)
+
+The full 496-row uploaded table was re-read. The earlier audit had mistakenly treated `or_fpc` as a ratio. The corrected interpretation is that `emp`, `or_fpc`, and `or_nofpc` are variance-scale columns; `or_nofpc/or_fpc` follows (M/(M-n)) to displayed precision. Design-matched empirical/oracle comparisons give:
+
+| Design | n | Relative excess range across displayed settings |
+|---|---:|---:|
+| T1 fixed frame | 100 | 15.7%–55.3% |
+| T1 fixed frame | 300 | 3.0%–12.1% |
+| T1 fixed frame | 500 | 1.6%–7.0% |
+| T2 regenerated frame | 100 | 16.8%–54.4% |
+| T2 regenerated frame | 300 | 0.6%–15.8% |
+| T2 regenerated frame | 500 | 2.9%–10.0% |
+
+T1 uses `emp/or_fpc`; T2 uses `emp/or_nofpc`. The output has 30 T1 frame-level rows per setting and one T2 aggregate row with `n_ok=3000`. T2 Monte Carlo uncertainty cannot be recovered from the aggregate table. The generating script and exact definitions of all columns are still needed. Therefore the scientific readiness remains conditional, not final.
+
+New archived artifacts:
+- `data/fpc_uploaded_output_2026-11-30.tsv`
+- `data/fpc_uploaded_output_corrected_summary_2026-11-30.csv`
+- `scripts/summarize_fpc_uploaded_output.py`
+- `docs/fpc_uploaded_output_corrected_analysis_2026-11-30.md`
