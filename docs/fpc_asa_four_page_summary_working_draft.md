@@ -91,3 +91,20 @@ The study is synthetic. It does not establish validity for real LVK/GWTC observa
 - [ ] Audit all citations and remove identifying links/self-identification.
 - [ ] Check competition format: no more than four pages of text, 11-point font, single-spaced, 1-inch margins; up to four additional pages for figures, tables, and references.
 - [ ] Generate PDF from the final verified source and inspect page count and rendering.
+
+## Preliminary numerical results added from archived table
+
+The uploaded numerical table has 496 rows across 32 setting groups. Using design-matched oracle variances, the empirical/oracle relative excess ranges are:
+
+| Design | n=100 | n=300 | n=500 |
+|---|---:|---:|---:|
+| T1 fixed frame | 15.7%–55.3% | 3.0%–12.1% | 1.6%–7.0% |
+| T2 regenerated frame | 16.8%–54.4% | 0.6%–15.8% | 2.9%–10.0% |
+
+For T1, compare empirical variance with `or_fpc`; for T2, compare with `or_nofpc`. These ranges summarize the available model and (z_c) settings. They are preliminary: the producing script, exact column definitions, and T2 replicate-level output are not yet available. The final paper must replace this summary with fully verified results and Monte Carlo uncertainty.
+
+## Provisional abstract text
+
+Finite-population corrections are often associated with sampling without replacement, but their relevance depends on the population defining the estimand and on whether inference is conditional on a realized frame or marginal over frame generation. We study this distinction in a synthetic logistic-regression setting motivated by galaxy-catalogue inclusion modelling for dark-siren cosmology. The numerical design contrasts repeated simple random sampling without replacement from a fixed finite frame (T1) with experiments in which the frame is regenerated across replications (T2). For T1, the design-matched oracle variance includes the finite-population multiplier; for T2, the comparison uses the no-finite-population-correction oracle appropriate to the regenerated-frame target. In the archived numerical table, empirical-to-oracle variance excess for T1 ranges from 15.7% to 55.3% at validation size 100, 3.0% to 12.1% at size 300, and 1.6% to 7.0% at size 500. The corresponding T2 ranges are 16.8%–54.4%, 0.6%–15.8%, and 2.9%–10.0%. These results are descriptive and remain subject to verification against the generating code and replicate-level output. The study distinguishes conditional design-based uncertainty from unconditional superpopulation uncertainty and emphasizes that the finite-population correction is not an automatic adjustment for every without-replacement sample. Conclusions are restricted to the specified synthetic designs.
+
+This is provisional text, not a replacement for the accepted RAM&A abstract or a final ASA competition submission.
