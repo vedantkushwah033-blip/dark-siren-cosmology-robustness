@@ -14,7 +14,7 @@
 | Blinded 30-page paper | Not built | Blinding rules documented in readiness note | Need full manuscript source and exact submitted version; ASA eligibility first needs confirmation |
 | Four-page summary | 🟡 Working framework plus preliminary results | Structure saved; numerical ranges from uploaded table now available | Need full manuscript, verified methods, references, and final page layout; cannot certify as final 4-page submission |
 | RAM&A requirements brief | Completed from official pages | CMT vs registration form distinction, fee table, missing full-paper deadline noted | Check live CMT record and written committee instructions for Paper 301 |
-| Rebuild abstract and poster | 🟡 Content planning possible; original rebuild blocked | A fresh provisional abstract and poster content blueprint can be prepared from the current summary | Need original abstract/poster and frozen final results before rebuilding or replacing accepted materials |
+| Rebuild abstract and poster | 🟡 Provisional content drafted; original rebuild blocked | Saved a provisional FPC abstract and a detailed poster content/layout blueprint | Need original abstract/poster and frozen final results before rebuilding or replacing accepted materials |
 | Final readiness assessment | Drafted | Scientific and ASA eligibility status separated | Need exact student-status, peer-reviewed submission, AIG membership, advisor letter evidence |
 
 ## Repository and provenance caveat
