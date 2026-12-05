@@ -58,6 +58,7 @@ def main() -> None:
             "mean_error0": np.isclose(mean[0] - float(s["beta0_frame_target"]), float(s["beta0_mean_error"]), rtol=1e-10, atol=1e-12),
             "mean_error1": np.isclose(mean[1] - float(s["beta1_frame_target"]), float(s["beta1_mean_error"]), rtol=1e-10, atol=1e-12),
         }
+        checks = {key: bool(value) for key, value in checks.items()}
         if not all(checks.values()):
             raise SystemExit(f"n={n}: independent reconstruction failed: {checks}")
         audit["groups"].append({"n": n, "attempted": len(group), "successful": len(successful),
