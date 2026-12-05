@@ -683,3 +683,151 @@ The replay matched all **72,000/72,000 raw attempts** across 36 design groups. I
 - maximum certified remainder/bound ratio 0.06886.
 
 The run's saved JSON is `research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/full_rng_replay_and_refit_audit.json`. This provides a stronger reproducibility check than re-reading stored per-sample summaries: the random finite frames, sample memberships, interval bounds, and MLE estimates were independently regenerated and matched.
+
+
+## 24. A finite-frame SRSWOR probability bound for the interval-sharp certificate
+
+Sections 20–23 give a deterministic sample-wise sufficient condition. This section derives a non-asymptotic lower bound on the probability that the condition certifies, conditional on a fixed realized finite frame. The bound is deliberately stated in terms of the realized frame's information-whitened maximum covariate norm; in rare-event frames this quantity can be large and the lower bound can be weak.
+
+### 24.1 Setup
+
+Fix a finite frame (F_M), dimension (d), and finite unique frame logistic MLE (hat\beta_F). Assume (A_M\succ0), and define the full-frame information-whitened covariates
+[
+z_i=A_M^{-1/2}x_i,qquad
+K_F=\max_{1\le i\le M}\|z_i\|_2<\infty.
+]
+Write (q_i=p_i(\hat\beta_F)\{1-p_i(\hat\beta_F)\}), and define finite-frame vectors/matrices
+[
+s_i=z_i\{R_i-p_i(\hat\beta_F)\},qquad
+G_i=q_i z_i z_i^\top.
+]
+By the finite-frame score equation and information definition,
+[
+\frac1M\sum_{i=1}^M s_i=0,
+\qquad
+\frac1M\sum_{i=1}^M G_i=I_d.
+]
+For a size-(n) SRSWOR validation sample (S), set
+[
+\bar s_S=\frac1n\sum_{i\in S}s_i,
+\qquad
+G_S=\frac1n\sum_{i\in S}G_i,
+\qquad
+\Delta_S=\|G_S-I_d\|_{op}.
+]
+If (Delta_S\le\delta<1), then (G_S\succ0) and
+[
+\lambda_{\min}(G_S)\ge1-\delta.
+]
+Since (H_{S,F}=A_M^{1/2}G_SA_M^{1/2}), the sample-Hessian-whitened quantities of Section 20 obey
+[
+\|v_S\|_2^2=\bar s_S^\top G_S^{-1}\bar s_S
+\le\frac{\|\bar s_S\|_2^2}{1-\delta},
+]
+and, for each sampled unit,
+[
+\|W_i\|_2^2=z_i^\top G_S^{-1}z_i
+\le\frac{K_F^2}{1-\delta}.
+]
+
+### 24.2 Explicit sufficient event
+
+Let (c_* = \sqrt3/18) be the exact global supremum of (|q'(\eta)|). The interval-local coefficient always satisfies (c_i(r)\le c_*). Hence
+[
+L_S(r)\le c_*\frac1n\sum_{i\in S}\|W_i\|_2^3
+\le\frac{c_*K_F^3}{(1-\delta)^{3/2}}.
+]
+Set
+[
+t_\delta=\frac{(1-\delta)^2}{8.2c_*K_F^3}.
+	ag{24.1}
+]
+On the joint event
+[
+\boxed{
+\Delta_S\le\delta
+\quad\text{and}\quad
+\|\bar s_S\|_2\le t_\delta,
+}
+\tag{24.2}
+]
+we have
+[
+4.1\|v_S\|_2 L_S(r)
+\le
+\frac{4.1c_*K_F^3t_\delta}{(1-\delta)^2}
+=\frac12.
+]
+Thus (24.2) guarantees that the interval-sharp certificate in Section 20 passes. By that proposition, the ordinary unpenalized sample logistic MLE exists uniquely and its sample-information-norm remainder is bounded by the interval-sharp expression.
+
+### 24.3 SRSWOR concentration bound
+
+Let
+[
+\rho_{M,n}=1-\frac{n-1}{M},\qquad 1\le n<M.
+]
+The Hoeffding–Serfling bound for a scalar finite population (X_1,\dots,X_M) with range length (B) gives
+[
+\Pr_d\left(
+\left|\bar X_S-\bar X_M\right|\ge u\mid F_M
+\right)
+\le 2\exp\left(-\frac{2nu^2}{B^2\rho_{M,n}}\right).
+\tag{24.3}
+]
+This follows from the moment-generating-function form of Serfling's inequality; see Bardenet and Maillard (2015), Proposition 2.2 and the discussion immediately following it.
+
+For each score coordinate (s_{ij}), (|s_{ij}|\le K_F), so its finite-frame range length is at most (2K_F). A coordinate union bound therefore yields
+[
+\Pr_d\left(\|\bar s_S\|_2>t_\delta\mid F_M\right)
+\le
+2d\exp\left(
+-\frac{n t_\delta^2}{2dK_F^2\rho_{M,n}}
+\right).
+\tag{24.4}
+]
+For each Hessian entry (G_{i,jk}=q_i z_{ij}z_{ik}), its absolute value is at most (K_F^2/4), so its finite-frame range length is at most (K_F^2/2). Since
+(|B|_{op}\le d\max_{jk}|B_{jk}|) for a symmetric (d\times d) matrix, an entrywise union bound gives
+[
+\Pr_d(\Delta_S>\delta\mid F_M)
+\le
+2d^2\exp\left(
+-\frac{8n\delta^2}{d^2K_F^4\rho_{M,n}}
+\right).
+\tag{24.5}
+]
+
+Combining (24.2), (24.4), and (24.5) by a union bound gives the following result.
+
+### 24.4 Proposition: conditional lower bound on certificate pass probability
+
+For a fixed frame satisfying the setup in Section 24.1, any (0<\delta<1), and any (1\le n<M), the interval-sharp certificate pass probability under SRSWOR satisfies
+[
+\boxed{
+\begin{aligned}
+\Pr_d(\text{interval-sharp certificate passes}\mid F_M)
+\ge 1
+&-2d^2\exp\left(
+-\frac{8n\delta^2}{d^2K_F^4\rho_{M,n}}
+\right)\\
+&-2d\exp\left(
+-\frac{n(1-\delta)^4}
+{2dK_F^2(8.2c_*K_F^3)^2\rho_{M,n}}
+\right).
+\end{aligned}
+}
+\tag{24.6}
+]
+The right-hand side may be negative, in which case the bound is replaced by the trivial lower bound zero. When (n=M), the validation sample is the full frame, (ar s_S=0), (G_S=I_d), and the interval-sharp certificate passes deterministically.
+
+**Proof.** The two failure events in (24.2) are bounded by (24.4) and (24.5), respectively. On their complement, Section 24.2 proves the deterministic certificate condition. The union bound proves (24.6). (square)
+
+### 24.5 Scope and limitations
+
+1. The result is conditional on the realized frame. It is a design probability statement for the fixed-size SRSWOR validation draw, not an unconditional regenerated-frame statement.
+2. It uses a bounded information-whitened covariate assumption, quantified by (K_F). For a fixed finite frame this maximum is finite whenever (A_M\succ0), but it may be very large in sparse/rare-event frames.
+3. The bound is explicit and valid but can be numerically vacuous when (K_F) is large. It should be reported as a conservative guarantee, not confused with the observed Monte Carlo pass fraction.
+4. The interval-specific certificate can be materially sharper than the global (c_*K_F^3) bound. The latter is used only to produce a closed-form lower probability bound.
+5. The concentration step uses a scalar SRSWOR Hoeffding–Serfling inequality and entrywise union bounds. No IID validation approximation is used.
+6. No novelty claim is made for Hoeffding–Serfling concentration. The possible Paper 2 contribution is the way a fixed-frame logistic-score/Hessian concentration event is linked to the interval-sharp nonlinear-MLE existence/remainder certificate.
+
+**Reference.** Rémi Bardenet and Odalric-Ambrym Maillard (2015), “Concentration inequalities for sampling without replacement,” *Bernoulli* 21(3), 1361–1385, DOI 10.3150/14-BEJ605. In particular, Proposition 2.2 gives the Hoeffding–Serfling moment-generating-function inequality used above.
