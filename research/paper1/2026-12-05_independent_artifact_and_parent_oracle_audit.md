@@ -645,3 +645,17 @@ Saved derived files:
 - `2026-12-05_original_seed_paired_width_contrasts.csv`
 
 Successful pairing workflow: run `47491713633`, artifact `15920304567` (66,574 bytes; SHA-256 `d56f10d4fdac0beed0723f671bb56ddb5f52e2b6d26c8b2abbc4806612f0fb10`).
+
+
+## 22. Interval-width decomposition of the paired coverage changes
+
+The updated paired analysis also compares the 68%, 90%, and 95% posterior interval widths against the same-event parent oracle.
+
+Key examples:
+- γ=-1, validation n=500: estimated-IPW intervals are narrower by 1.339 (68%), 2.050 (90%), and 2.166 (95%) km s⁻¹ Mpc⁻¹; all three parent-bootstrap intervals exclude zero.
+- γ=0, validation n=100: estimated-IPW 90% and 95% intervals are actually wider by 0.766 and 1.473 km s⁻¹ Mpc⁻¹, yet their coverage is still lower than the oracle by 0.04 and 0.05. The width increases are statistically resolved.
+- γ=+1, validation n=100: 90% and 95% intervals are wider by 1.466 and 2.125 km s⁻¹ Mpc⁻¹, while coverage is slightly lower.
+
+Therefore, the coverage deficits cannot be attributed solely to systematically narrow intervals. Depending on misspecification direction and validation size, IPW can shift the posterior, change its width, or do both. The posterior location and shape must be assessed together.
+
+The complete width contrasts and parent-bootstrap intervals are saved in `2026-12-05_original_seed_ipw_oracle_group_summary.csv` and `2026-12-05_original_seed_paired_width_contrasts.csv`.
