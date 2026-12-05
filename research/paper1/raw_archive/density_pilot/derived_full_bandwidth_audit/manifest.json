@@ -1,4 +1,6 @@
 {
+  "density_iae_by_floor.csv": "d051275adc4c3a2804be918e3a3a8ccb198280ed399f1e7e406a405e349f60d8",
   "paired_contrasts.csv": "3db1b50ab2e81cbf3d0d5c7d6a3451527d5b0b4d7e05e93e8f98785e350dc734",
-  "summary.json": "728d0996474ba6d681b3f8cf1308b396981b23db58d4b5b764b6ba1b53bc4b4b"
+  "summary.json": "40959cd40aaec3245f397212cd21a806e5a9bc7053430cdd5f904e61812ce184",
+  "weight_diagnostic_summary.csv": "c27d537e520bd2a64b32809c5b6dae3eee7197c71fb3f1b53c47e1fb9da01b00"
 }

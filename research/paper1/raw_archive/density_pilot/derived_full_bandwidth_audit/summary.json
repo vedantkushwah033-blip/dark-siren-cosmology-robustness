@@ -160,6 +160,7 @@
     }
   },
   "ci_method": "paired t interval with n=20 and df=19",
+  "density_iae_summary_rows": 15,
   "inputs": {
     "0.00": {
       "manifest_entries_verified": 484,
@@ -201,5 +202,6 @@
     ]
   },
   "paired_contrast_cells": 180,
-  "status": "REPRODUCED_FROM_RAW_ZIP_ARTIFACTS"
+  "status": "REPRODUCED_FROM_RAW_ZIP_ARTIFACTS",
+  "weight_diagnostic_rows": 180
 }
