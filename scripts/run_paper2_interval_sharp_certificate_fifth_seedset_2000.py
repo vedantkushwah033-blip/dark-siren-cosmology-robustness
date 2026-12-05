@@ -296,6 +296,10 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     "sample_whitened_score_norm": sample_whitened_score_norm,
                     "sample_whitened_lipschitz_L_old": sample_whitened_lipschitz_L_old,
                     "sample_whitened_lipschitz_L": sample_whitened_lipschitz_L,
+                    "interval_local_radius": interval_local_radius,
+                    "interval_local_lipschitz_L": interval_local_lipschitz_L,
+                    "interval_local_c_mean": interval_local_c_mean,
+                    "interval_local_critical_hit_count": interval_local_critical_hit_count,
                     "interval_local_certificate_lhs": interval_local_certificate_lhs,
                     "interval_local_certificate_pass": int(interval_local_certificate_pass),
                     "sample_whitened_remainder_norm": remainder_norm,
@@ -355,7 +359,7 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     "mc_batch_count": len(batch_covs),
                     "interval_local_certificate_pass_count": certificate_pass_count,
                     "interval_local_certificate_pass_rate": certificate_pass_count / replicates,
-                    "sample_whitened_certificate_sensitivity_among_successes": (
+                    "interval_local_certificate_sensitivity_among_successes": (
                         len(certified_remainder_ratios) / len(estimates)
                     ),
                     "interval_local_certified_mathematical_nonexistence_count": certified_math_nonexistence,
@@ -393,6 +397,8 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
         "previous_loose_derivative_bound": 0.25,
         "sharp_to_previous_lipschitz_ratio": (math.sqrt(3.0) / 18.0) / 0.25,
         "existence_certificate": "Interval-sharp sample-Hessian certificate: r=4.1||v_S||, c_i(r)=sup_{|t-eta_i|<=r||W_i||}|q'(t)|, L_S(r)=mean[c_i(r)||W_i||^3]; certify if r L_S(r)<=1/2. c_i(r) is computed exactly from interval endpoints and the two critical logits +/-log((3+sqrt(3))/(3-sqrt(3))). Requires H_SF positive definite. Failure is inconclusive.",
+        "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit."
+
         "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
         "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
         "python": platform.python_version(), "numpy": np.__version__,
