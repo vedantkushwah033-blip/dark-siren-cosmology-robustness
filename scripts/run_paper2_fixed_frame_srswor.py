@@ -85,11 +85,11 @@ def sha256(path: Path) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--replicates", type=int, default=1000)
+    parser.add_argument("--replicates", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=20261205)
     parser.add_argument("--M", type=int, default=1500)
     parser.add_argument("--output-dir", type=Path,
-                        default=Path("research/paper2/experiments/fixed_frame_srswor_2026-12-05"))
+                        default=Path("research/paper2/experiments/fixed_frame_srswor_2026-12-05_rep10000"))
     args = parser.parse_args()
     if args.M < 100 or args.replicates < 100:
         raise SystemExit("Require M >= 100 and at least 100 replicates.")
@@ -153,6 +153,15 @@ def main() -> None:
             if len(estimates) >= 2:
                 arr = np.asarray(estimates)
                 cov_emp = np.cov(arr, rowvar=False, ddof=1)
+                # Batch-based Monte Carlo standard errors for covariance entries
+                # and the trace ratio; batches partition successful replicate fits.
+                n_batches = min(20, max(2, len(arr) // 50))
+                batch_covs = np.asarray([
+                    np.cov(chunk, rowvar=False, ddof=1)
+                    for chunk in np.array_split(arr, n_batches) if len(chunk) >= 2
+                ])
+                batch_trace_ratios = np.trace(batch_covs, axis1=1, axis2=2) / np.trace(cov_lin)
+                batch_se = lambda values: float(np.std(values, ddof=1) / math.sqrt(len(values)))
                 mean_error = arr.mean(axis=0) - beta_F
                 trace_ratio = float(np.trace(cov_emp) / np.trace(cov_lin))
                 cov_ratio = cov_emp / cov_lin
@@ -169,6 +178,12 @@ def main() -> None:
                     "lin_cov_00": cov_lin[0, 0], "lin_cov_01": cov_lin[0, 1],
                     "lin_cov_11": cov_lin[1, 1],
                     "empirical_to_linearized_trace_ratio": trace_ratio,
+                    "mc_batch_count": int(len(batch_covs)),
+                    "trace_ratio_batch_mean": float(np.mean(batch_trace_ratios)),
+                    "trace_ratio_batch_mc_se": batch_se(batch_trace_ratios),
+                    "emp_cov_00_mc_se": batch_se(batch_covs[:, 0, 0]),
+                    "emp_cov_01_mc_se": batch_se(batch_covs[:, 0, 1]),
+                    "emp_cov_11_mc_se": batch_se(batch_covs[:, 1, 1]),
                     "emp_to_lin_cov_00_ratio": cov_ratio[0, 0],
                     "emp_to_lin_cov_11_ratio": cov_ratio[1, 1],
                     "linearized_cov_determinant": float(np.linalg.det(cov_lin)),
