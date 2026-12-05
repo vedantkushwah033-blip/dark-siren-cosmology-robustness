@@ -747,3 +747,8 @@ Reproducible outputs are under `raw_archive/density_pilot/derived_full_bandwidth
 - `weight_diagnostic_summary.csv`
 - `density_iae_by_floor.csv`
 - `summary.json`
+
+
+## 27. Verification of the paired catalogue-floor data-generating mechanism
+
+The raw truth files confirm that all three density-pilot floors share exactly the same parent redshifts and validation-frame realizations in all 20 replicate IDs. The true inclusion probabilities obey (pi_f(z)=f+(1-f)pi_0(z)) to a maximum absolute discrepancy of (3.33\times10^{-16}), and retention indicators are monotone across floors for every parent object. Thus the floor comparison is paired and the nonzero-floor conditions introduce a controlled affine transformation of the base logistic inclusion curve. This transformed curve is not itself an ordinary logistic curve, which explains the intended functional-form mismatch in the standard logistic fitter. Full detail is documented in the updated three-floor pilot readout.
