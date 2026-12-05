@@ -80,3 +80,15 @@ The first GitHub Actions event-count sensitivity run is `47488442308`, artifact 
 - `2026-12-05_selected_event_pit_summary.json` records the 16,000-event PIT audit.
 - `2026-12-05_event_count_bias_scaling_exploratory.json` and `2026-12-05_event_count_bias_parent_means.csv` record an explicitly exploratory bias-versus-event-count analysis.
 - `2026-12-05_event_count_16_pooled_1200_summary.json` records the pooled first and second 16-event streams. A third independent 16-event stream is currently running.
+
+## Permanent GitHub raw archive
+
+The full raw oracle and event-count artifact from workflow run `47490719784` (artifact `15920259030`) is permanently committed under:
+`research/paper1/raw_archive/workflow_run_47490719784/`
+
+This archive contains all raw parent populations, detected-event observations, replicate-level posterior summaries, the selected-event PIT values, and reproducible pooled four-event and three-stream 16-event summaries.
+
+The paired original IPW-oracle comparison from workflow run `47492103132` (artifact `15920439827`) is permanently committed under:
+`research/paper1/raw_archive/workflow_run_47492103132/`
+
+The original 475.7 MB IPW campaign artifact (run `44411667480`, artifact `14485703115`) remains available as a GitHub Actions artifact; it is not copied into Git history due to its size.
