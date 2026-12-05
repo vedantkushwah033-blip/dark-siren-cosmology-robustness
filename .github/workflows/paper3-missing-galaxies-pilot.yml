@@ -1,0 +1,65 @@
+name: Paper 3 Bayesian missing-galaxy pilot
+
+on:
+  push:
+    branches:
+      - research/paper3-bayesian-missing-galaxies-20261205
+    paths:
+      - .github/workflows/paper3-missing-galaxies-pilot.yml
+      - scripts/run_paper3_missing_galaxies_pilot.py
+      - tests/test_paper3_missing_galaxies.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper3-missing-galaxies-pilot
+  cancel-in-progress: false
+
+jobs:
+  synthetic-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Paper 3 research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper3-bayesian-missing-galaxies-20261205
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install numerical dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=2.0" "pandas>=2.0" "scipy>=1.10" "pytest>=7.4"
+
+      - name: Run focused Paper 3 tests
+        run: python -m pytest -q tests/test_paper3_missing_galaxies.py
+
+      - name: Run 500-replicate synthetic pilot
+        run: |
+          python scripts/run_paper3_missing_galaxies_pilot.py \
+            --replicates 500 \
+            --seed 20261205 \
+            --output artifacts/paper3_pilot_20261205
+
+      - name: Persist all pilot outputs on this research branch
+        env:
+          BRANCH_NAME: research/paper3-bayesian-missing-galaxies-20261205
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/paper3_pilot_20261205/paper3_pilot_replicates.csv
+          git add artifacts/paper3_pilot_20261205/paper3_pilot_summary.json
+          git add artifacts/paper3_pilot_20261205/paper3_pilot_manifest.json
+          git add artifacts/paper3_pilot_20261205/paper3_grid_refinement_check.json
+          git add artifacts/paper3_pilot_20261205/paper3_example_posterior.json
+          git add artifacts/paper3_pilot_20261205/paper3_raw_galaxies_reps_*.csv.gz.b64
+          git add artifacts/paper3_pilot_20261205/paper3_raw_gw_events.csv.gz.b64
+          git commit -m "Archive Paper 3 500-replicate pilot data" || echo "No artifact changes to commit"
+          git push origin "HEAD:$BRANCH_NAME"
