@@ -100,3 +100,15 @@ This project remains synthetic, low-redshift, Euclidean dark-siren methodology. 
 ### Third 16-event replication completed
 
 A third independent 16-event stream completed in workflow run `47490719784`. Across three streams (1,800 event sets, 100 parent clusters), 68% coverage is 0.659 (cluster 95% interval 0.634–0.684), 90% coverage is 0.881 (0.866–0.896), and 95% coverage is 0.941 (0.928–0.952). The 90% interval shortfall is modest but consistent across the three streams; it remains a specific synthetic benchmark result.
+
+## Major paired IPW-versus-oracle result completed
+
+The original 600-cell IPW campaign was successfully paired with the exact same-event full-parent oracle (workflow run `47491713633`). All 600 cells passed parent/event pairing checks; 599 were successful and one was non-evaluable.
+
+- At correctly specified γ=0, estimated-IPW median-bias differences from the oracle are unresolved at both validation sizes.
+- Under γ=-1, estimated-IPW median bias is lower than oracle by about 4.8–4.9 km s⁻¹ Mpc⁻¹.
+- Under γ=+1, estimated-IPW median bias is higher than oracle by about 3.3–4.1 km s⁻¹ Mpc⁻¹.
+- Several 90% and 95% interval-coverage contrasts are negative relative to the oracle, particularly under misspecification and validation n=500.
+- Increasing validation size improves ESS and weight concentration, but does not remove the directional misspecification effects.
+
+See Section 21 of the full audit and the paired contrast CSVs for uncertainty intervals and limitations.
