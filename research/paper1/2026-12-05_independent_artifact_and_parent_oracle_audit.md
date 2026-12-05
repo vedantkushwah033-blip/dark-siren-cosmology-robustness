@@ -659,3 +659,28 @@ Key examples:
 Therefore, the coverage deficits cannot be attributed solely to systematically narrow intervals. Depending on misspecification direction and validation size, IPW can shift the posterior, change its width, or do both. The posterior location and shape must be assessed together.
 
 The complete width contrasts and parent-bootstrap intervals are saved in `2026-12-05_original_seed_ipw_oracle_group_summary.csv` and `2026-12-05_original_seed_paired_width_contrasts.csv`.
+
+
+## 23. Do weight diagnostics predict downstream H0 bias?
+
+Using the paired 600-cell artifact, I computed within-stratum Spearman correlations between catalogue minimum Kish ESS and the absolute estimated-IPW-minus-oracle median-bias difference. Bootstrap intervals use 2,000 resamples of the 99 or 100 replicate units.
+
+| γ | Validation n | ESS vs absolute bias difference: Spearman ρ | Bootstrap 95% interval |
+|---:|---:|---:|---:|
+| -1 | 100 | +0.615 | [+0.477, +0.724] |
+| -1 | 500 | +0.694 | [+0.554, +0.798] |
+| 0 | 100 | +0.073 | [-0.128, +0.271] |
+| 0 | 500 | +0.084 | [-0.126, +0.283] |
+| +1 | 100 | -0.357 | [-0.508, -0.180] |
+| +1 | 500 | -0.579 | [-0.699, -0.427] |
+
+The association changes direction with the sign of the inclusion-model curvature misspecification:
+- Under γ=-1, higher minimum ESS is associated with a larger absolute median-bias difference.
+- Under γ=+1, higher minimum ESS is associated with a smaller absolute median-bias difference.
+- Under the correctly specified γ=0 condition, the association is weak and unresolved.
+
+Maximum normalized weight shows the opposite rank association, as expected from its relationship with ESS. Correlations with interval noncoverage are less stable across strata.
+
+**Paper 1 implication:** ESS and maximum normalized weight are useful descriptions of weight concentration, but they are not universal stand-alone predictors of downstream H0 error under model misspecification. A diagnostic rule needs to account for the inclusion-model form and should be validated on held-out conditions. These are exploratory within-sample associations, not causal effects or validated thresholds; multiple comparisons were not adjusted.
+
+Saved data: `2026-12-05_weight_diagnostic_correlations.csv`. Reproducibility script: `scripts/audit_paper1_weight_diagnostic_predictive_value.py`.
