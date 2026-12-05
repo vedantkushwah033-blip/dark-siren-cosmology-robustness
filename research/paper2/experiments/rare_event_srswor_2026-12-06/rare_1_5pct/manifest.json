@@ -1,0 +1,37 @@
+{
+  "M": 1500,
+  "attempted_fits_total": 30000,
+  "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; first-order approximation for nonlinear sample MLE",
+  "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+  "experiment": "paper2_rare_event_fixed_frame_srswor",
+  "frame_event_count": 24,
+  "frame_event_fraction": 0.016,
+  "frame_target_fit_status": "success",
+  "frame_target_iterations": 8,
+  "frame_target_mle": [
+    -4.52493183807453,
+    0.9494782250936695
+  ],
+  "frame_target_score_norm": 2.550286605940281e-12,
+  "generator_coefficients": [
+    -4.5,
+    0.9
+  ],
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "raw_csv": "replicate_estimates.csv",
+  "raw_csv_sha256": "75fd405c0e07d497b5be2b0d0ddc229e82972ad1a62f37490785fca1c88b2cfe",
+  "replicates_per_size": 10000,
+  "sample_sizes": [
+    100,
+    300,
+    600
+  ],
+  "scenario": "rare_1_5pct",
+  "seed": 20261207,
+  "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+  "status": "new_exploratory_design_not_original_project_reproduction",
+  "success_only_warning": "MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+  "summary_csv": "design_summary.csv",
+  "summary_csv_sha256": "e3074f555ec16baa78c2cddc547facf9ec393f2c7f59282812a0418a9508a9b6"
+}
