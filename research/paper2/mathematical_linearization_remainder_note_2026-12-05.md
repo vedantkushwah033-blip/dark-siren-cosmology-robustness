@@ -831,3 +831,24 @@ The right-hand side may be negative, in which case the bound is replaced by the 
 6. No novelty claim is made for Hoeffding–Serfling concentration. The possible Paper 2 contribution is the way a fixed-frame logistic-score/Hessian concentration event is linked to the interval-sharp nonlinear-MLE existence/remainder certificate.
 
 **Reference.** Rémi Bardenet and Odalric-Ambrym Maillard (2015), “Concentration inequalities for sampling without replacement,” *Bernoulli* 21(3), 1361–1385, DOI 10.3150/14-BEJ605. In particular, Proposition 2.2 gives the Hoeffding–Serfling moment-generating-function inequality used above.
+
+
+## 25. Empirical evaluation of the Hoeffding–Serfling lower bound
+
+The coordinatewise Hoeffding–Serfling probability bound from Section 24 was evaluated on the six interval-sharp frames, using a predeclared 999-point grid (delta=0.001,0.002,ldots,0.999) for every frame/validation-size cell. The analysis regenerated the finite frames from their manifest seeds and stored the complete (35{,}964)-row ((	ext{frame},n,delta)) grid, the 36 best-by-cell rows, and the six frame envelopes.
+
+The result was numerically vacuous:
+- all 36 clipped lower probability bounds were zero;
+- the maximum (unclipped) best lower bound across cells was (-9.4579);
+- the information-whitened maximum covariate norm (K_F) ranged from 18.8031 to 41.0951;
+- at the extreme grid value (delta=0.999), the score-vector union tail bound was 4, while the Hessian-entry union tail bounds were approximately 6.45–8.0.
+
+This does **not** mean the interval-sharp certificate has zero probability. The observed Monte Carlo pass rate on these frames was 4.9569%. It means the coordinatewise range-only concentration envelope in Section 24 is far too weak to certify a positive lower bound for the current finite frames. The theorem remains a valid but practically uninformative guarantee under this norm/range control.
+
+The output files are:
+- `serfling_certificate_bound_delta_grid.csv`;
+- `serfling_certificate_bound_best_by_frame_n.csv`;
+- `serfling_certificate_frame_envelopes.csv`;
+- `serfling_certificate_probability_bound.json`.
+
+The formula audit independently reconstructed all 35,964 grid entries and checksums. The next theoretical alternative is a variance-sensitive Bernstein–Serfling inequality, which can exploit the realized finite-frame variances of score and Hessian entries rather than only their ranges. Bardenet and Maillard (2015), Theorem 3.5, derive such a bound for sampling without replacement (DOI 10.3150/14-BEJ605). This theorem must be carefully adapted entrywise with a valid union allocation; it should not be treated as automatically yielding a useful result.
