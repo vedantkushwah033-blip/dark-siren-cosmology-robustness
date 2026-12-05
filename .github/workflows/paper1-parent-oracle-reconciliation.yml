@@ -44,9 +44,12 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: source_artifact
 
+      - name: Package downloaded source directory for the standalone audit script
+        run: python -c "import shutil; shutil.make_archive('source_artifact_archive', 'zip', 'source_artifact')"
+
       - name: Verify source and reconstruct same-event parent oracle
         run: |
-          python scripts/audit_paper1_same_event_parent_oracle.py source_artifact --output-dir results/same_event_parent_oracle --grid-points 281
+          python scripts/audit_paper1_same_event_parent_oracle.py source_artifact_archive.zip --output-dir results/same_event_parent_oracle --grid-points 281
 
       - name: Run 2,000-replicate fixed-parent reconciliation experiment
         run: |
