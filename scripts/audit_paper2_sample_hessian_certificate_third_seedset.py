@@ -116,7 +116,7 @@ def audit_scenario(d:Path)->dict:
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--root",type=Path,default=Path("research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_third_seedset"))
+    p.add_argument("--root",type=Path,default=Path("research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_third_seedset_rep10000"))
     args=p.parse_args()
     reports=[audit_scenario(d) for d in sorted(x for x in args.root.iterdir() if x.is_dir())]
     index={"checks_passed":all(x["checks_passed"] for x in reports),
