@@ -684,3 +684,16 @@ Maximum normalized weight shows the opposite rank association, as expected from 
 **Paper 1 implication:** ESS and maximum normalized weight are useful descriptions of weight concentration, but they are not universal stand-alone predictors of downstream H0 error under model misspecification. A diagnostic rule needs to account for the inclusion-model form and should be validated on held-out conditions. These are exploratory within-sample associations, not causal effects or validated thresholds; multiple comparisons were not adjusted.
 
 Saved data: `2026-12-05_weight_diagnostic_correlations.csv`. Reproducibility script: `scripts/audit_paper1_weight_diagnostic_predictive_value.py`.
+
+
+## 24. Reproducible weight-diagnostic analysis archived
+
+The exploratory weight-diagnostic analysis was rerun from the archived paired cell-level artifact using `scripts/audit_paper1_weight_diagnostic_predictive_value.py` in workflow run `47492887071`.
+
+- 48 within-stratum diagnostic/outcome associations.
+- 2,000 bootstrap resamples per association.
+- Output status: `EXPLORATORY_DESCRIPTIVE`.
+- Source paired-cell CSV SHA-256: `7358053a270ef103cb2764a3c039e07febb04ca85c5f1b2464b4f3ab01353c2b`.
+- Recomputed output is permanently committed under `raw_archive/workflow_run_47492103132/derived_weight_diagnostics/`.
+
+The recomputed CSV matches the manually prepared summary up to numeric serialization precision.
