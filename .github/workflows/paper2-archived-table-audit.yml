@@ -1,0 +1,38 @@
+name: Paper 2 archived-table audit
+
+on:
+  push:
+    branches:
+      - research/paper2-finite-validation-uncertainty-20261205
+    paths:
+      - "scripts/audit_paper2_archived_fpc_table.py"
+      - "data/fpc_uploaded_output_2026-11-30.tsv"
+      - ".github/workflows/paper2-archived-table-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archived-table-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out Paper 2 branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper2-finite-validation-uncertainty-20261205
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run independent arithmetic audit
+        run: |
+          python scripts/audit_paper2_archived_fpc_table.py
+      - name: Upload audit output
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper2-archived-table-audit
+          path: research/paper2/archived_table_group_audit_2026-12-05.csv
+          if-no-files-found: error
+          retention-days: 90
