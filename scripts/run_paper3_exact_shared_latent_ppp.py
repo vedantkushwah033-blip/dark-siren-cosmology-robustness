@@ -200,10 +200,27 @@ def mc_check(data,seed=99117,draws=50000,h0=70,alpha=ALPHA_TRUE,beta=BETA_TRUE):
 def run(replicates,seed,output,mc_draws=50000):
     output.mkdir(parents=True,exist_ok=True)
     t0=time.time(); rows=[]; first=None; check=None
-    for r in range(replicates):
-        d=simulate(seed+10007*r)
-        fit=posterior_for_dataset(d)
-        if r==0:
+    galaxy_path=output/"paper3_exact_latent_galaxies.csv.gz"
+    event_path=output/"paper3_exact_latent_events.csv.gz"
+    with gzip.open(galaxy_path,"wt",newline="",encoding="utf-8") as gf, \\
+         gzip.open(event_path,"wt",newline="",encoding="utf-8") as ef:
+        gw=csv.writer(gf); ew=csv.writer(ef)
+        gw.writerow(["replicate","seed","galaxy_id","redshift","catalogued","host_event_count"])
+        ew.writerow(["replicate","seed","event_id","host_galaxy_id","host_catalogued",
+                     "host_redshift","true_distance_mpc","observed_distance_mpc",
+                     "distance_sigma_mpc","true_H0"])
+        for r in range(replicates):
+            d=simulate(seed+10007*r)
+            host_counts=np.bincount(d["host_idx"],minlength=d["n_parent"])
+            for gid,z in enumerate(d["z_parent"]):
+                gw.writerow([r,d["seed"],gid,f"{z:.9f}",int(d["observed"][gid]),
+                             int(host_counts[gid])])
+            for eid,gid in enumerate(d["host_idx"]):
+                ew.writerow([r,d["seed"],eid,int(gid),int(d["observed"][gid]),
+                    f"{d['z_host'][eid]:.9f}",f"{d['d_true'][eid]:.8f}",
+                    f"{d['d_obs'][eid]:.8f}",f"{d['sigma'][eid]:.8f}",H0_TRUE])
+            fit=posterior_for_dataset(d)
+            if r==0:
             first={"seed":d["seed"],"fit":fit,
                    "host_indices":d["host_idx"].tolist(),
                    "observed_redshifts":d["z_obs"].tolist(),
