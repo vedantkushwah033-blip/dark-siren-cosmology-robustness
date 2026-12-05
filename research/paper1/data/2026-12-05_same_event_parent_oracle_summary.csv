@@ -1,0 +1,2 @@
+replicates,grid_points,h0_min,h0_max,mean_median_bias,rmse,coverage68,coverage68_wilson_low,coverage68_wilson_high,coverage90,coverage95,median_grid_shift_281_to_561_max
+100,561,20,300,7.048072,19.326776,0.54,0.442649,0.634392,0.83,0.91,0.007967
