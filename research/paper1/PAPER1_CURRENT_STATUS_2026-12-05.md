@@ -96,3 +96,7 @@ This project remains synthetic, low-redshift, Euclidean dark-siren methodology. 
 - Selected-event PIT audit on 16,000 distances across two independent four-event streams: mean PIT 0.4996, variance 0.08328, with parent-cluster intervals containing Uniform(0,1) targets. This supports internal generator/selected-likelihood consistency.
 - Exploratory event-count bias scaling: mean posterior-median bias falls from +6.23 at 4 events to +0.53 at 32 events. A descriptive log-log slope is -1.15, but this is not an established asymptotic law.
 - A second 16-event stream raised 68% coverage from 0.62 in the first stream to 0.697; pooled 68% coverage is 0.658 (cluster interval includes 0.68). Pooled 90% coverage remains below nominal and a third stream is running.
+
+### Third 16-event replication completed
+
+A third independent 16-event stream completed in workflow run `47490719784`. Across three streams (1,800 event sets, 100 parent clusters), 68% coverage is 0.659 (cluster 95% interval 0.634–0.684), 90% coverage is 0.881 (0.866–0.896), and 95% coverage is 0.941 (0.928–0.952). The 90% interval shortfall is modest but consistent across the three streams; it remains a specific synthetic benchmark result.
