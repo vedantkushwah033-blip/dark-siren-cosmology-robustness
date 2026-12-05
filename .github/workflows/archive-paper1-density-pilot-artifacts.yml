@@ -1,0 +1,70 @@
+name: archive-paper1-density-pilot-artifacts
+
+on:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - .github/workflows/archive-paper1-density-pilot-artifacts.yml
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  archive-density-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original density-pilot artifact ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p research/paper1/raw_archive/density_pilot
+          curl -fL -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/14122697946/zip" \
+            -o research/paper1/raw_archive/density_pilot/floor_000.zip
+          curl -fL -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/14122916425/zip" \
+            -o research/paper1/raw_archive/density_pilot/floor_010.zip
+          curl -fL -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/14122767902/zip" \
+            -o research/paper1/raw_archive/density_pilot/floor_025.zip
+      - name: Verify exact artifact digests and ZIP integrity
+        run: |
+          cd research/paper1/raw_archive/density_pilot
+          echo "42ae86be7900f5fb3a1a738115f85b46713db1b7cb43fd1337ca2223d3731e02  floor_000.zip" | sha256sum -c -
+          echo "bd52f2b8a0acbf81a2380ae2b67c686c8210910393d75fcc9606dbecb398e814  floor_010.zip" | sha256sum -c -
+          echo "5718cd1dc572265975e2ab9b03e866641d95c9ed38e88af4f35d653052e2c64f  floor_025.zip" | sha256sum -c -
+          unzip -t floor_000.zip
+          unzip -t floor_010.zip
+          unzip -t floor_025.zip
+      - name: Add density-pilot archive index
+        run: |
+          cat > research/paper1/raw_archive/density_pilot/ARCHIVE_INFO.md <<'EOF'
+          # Paper 1 three-floor host-density pilot — raw artifact archive
+
+          Source workflow run: 43617052487
+          Source commit: d94fdd62e514c81c20444196e166d2ebbb341a40
+          Source branch: research/absolute-width-distribution-pilot-20261114
+
+          | Catalogue floor | Artifact ID | ZIP file | SHA-256 |
+          |---:|---:|---|---|
+          | 0.00 | 14122697946 | floor_000.zip | 42ae86be7900f5fb3a1a738115f85b46713db1b7cb43fd1337ca2223d3731e02 |
+          | 0.10 | 14122916425 | floor_010.zip | bd52f2b8a0acbf81a2380ae2b67c686c8210910393d75fcc9606dbecb398e814 |
+          | 0.25 | 14122767902 | floor_025.zip | 5718cd1dc572265975e2ab9b03e866641d95c9ed38e88af4f35d653052e2c64f |
+
+          Each artifact contains 20 replicate child directories, raw observable/truth files, density metrics, realized bandwidths, root and child manifests. Original root manifests report 244 files each; all root and child file hashes were independently verified before archival.
+          EOF
+      - name: Commit binary raw artifacts to Paper 1 branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper1/raw_archive/density_pilot/
+          git commit -m "Archive complete Paper 1 density-pilot raw artifacts [skip ci]"
+          git push origin HEAD:refs/heads/research/paper1-independent-artifact-audit-20261205
