@@ -1,0 +1,47 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 1350,
+      "one_step_covariance": [
+        [
+          0.007434000857229356,
+          -0.003845362285361344
+        ],
+        [
+          -0.003845362285361344,
+          0.004800452967005059
+        ]
+      ],
+      "one_step_mean_error": [
+        0.00027574313851097543,
+        0.0006523269161973211
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    }
+  ],
+  "raw_rows": 10000,
+  "raw_sha256": "df53fc953093bba75e6291a7303bf974a4fe925078f0777131b34e152b3d8397",
+  "scenario": "rare_1_5pct_seed3",
+  "summary_sha256": "e3cdbbab3adf68ce9c213c7cad3c7dd0cffd072cbec61a93834cf9bbc4f3088c"
+}
