@@ -473,3 +473,29 @@ I checked the original 100-replicate orchestration script and generator implemen
 - The replay uses the same n_parent=1,200, n_detected=4, H0 truth=70, σ=140 Mpc, and 250 Mpc detection threshold.
 
 This supports the claim that the 54/100 result is an exact replay of the original event streams, not merely a new simulation with similar settings.
+
+
+## 16. Independent replication of the 16-event coverage anomaly
+
+A second independent 16-event stream completed in workflow run `47489692856`, artifact `15919374364`.
+
+| 16-event stream | Event sets | Mean median bias | RMSE | 68% coverage | 90% coverage | 95% coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| First stream (seed base 12,020,000) | 600 | +1.239 | 6.076 | 0.620 | 0.865 | 0.933 |
+| Second stream (seed base 13,020,000) | 600 | +1.285 | 5.651 | 0.697 | 0.883 | 0.942 |
+| **Pooled** | **1,200** | **+1.262** | **5.867** | **0.658** | **0.874** | **0.938** |
+
+Pooled parent-cluster bootstrap intervals:
+- 68% coverage: [0.6292, 0.6867] — includes nominal 0.68.
+- 90% coverage: [0.8550, 0.8925] — below nominal 0.90.
+- 95% coverage: [0.9225, 0.9517] — includes nominal 0.95.
+- Mean median bias: [0.9335, 1.5886] km s⁻¹ Mpc⁻¹.
+
+The first stream's 68% coverage of 0.62 did not replicate; the second stream was 0.697. The pooled 68% coverage is close to nominal, with a cluster interval that includes 0.68. However, 90% interval coverage is below nominal in both streams and remains below 0.90 in the pooled cluster interval. This is a more stable calibration concern than the first-stream 68% anomaly, but it remains specific to this 16-event synthetic condition.
+
+A third independent 16-event stream (seed base 14,020,000) has been added to the workflow to test whether the 90% interval shortfall persists. Do not generalize this result beyond the current toy benchmark until that replication and broader event-count checks finish.
+
+Saved:
+- `2026-12-05_event_count_16_seed13020000_summary.json`
+- `2026-12-05_event_count_16_pooled_1200_summary.json`
+- `2026-12-05_event_count_16_pooled_1200_parent_summary.csv`
