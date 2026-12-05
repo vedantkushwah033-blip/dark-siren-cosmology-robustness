@@ -6,6 +6,7 @@ on:
       - research/paper1-independent-artifact-audit-20261205
     paths:
       - scripts/run_paper1_same_parent_oracle_replication.py
+      - scripts/replay_paper1_original_parent_oracle.py
       - .github/workflows/paper1-same-parent-oracle-replication.yml
   workflow_dispatch:
 
@@ -23,23 +24,44 @@ jobs:
           python-version: "3.12"
       - name: Install scientific dependencies
         run: python -m pip install numpy pandas scipy
-      - name: Compile replication runner
-        run: python -m py_compile scripts/run_paper1_same_parent_oracle_replication.py
-      - name: Run 2,000 same-parent full-parent oracle realizations
+      - name: Compile Paper 1 runners
+        run: |
+          python -m py_compile scripts/run_paper1_same_parent_oracle_replication.py
+          python -m py_compile scripts/replay_paper1_original_parent_oracle.py
+      - name: Exact replay of original 100 parent and event streams
+        run: |
+          python scripts/replay_paper1_original_parent_oracle.py \
+            --output-dir artifacts/paper1_exact_original_100_replay \
+            --replicates 100 --master-seed 2026111927 \
+            --n-parent 1200 --n-detected 4 --h0-true 70 \
+            --sigma-mpc 140 --threshold-mpc 250 \
+            --grid-min 20 --grid-max 300 --grid-points 281 \
+            --refined-grid-points 561
+      - name: Run first 2,000-event same-parent replication
         run: |
           python scripts/run_paper1_same_parent_oracle_replication.py \
-            --output-dir artifacts/paper1_same_parent_oracle_replication \
+            --output-dir artifacts/paper1_same_parent_seed8810000 \
             --parents 100 --parent-size 1200 --events-per-parent 20 \
             --events-per-set 4 --master-seed 2026111927 \
             --event-seed-base 8810000 --h0-true 70 \
             --sigma-mpc 140 --threshold-mpc 250 \
             --grid-points 281 --grid-min 20 --grid-max 300 \
             --bootstrap-reps 20000
-      - name: Upload raw data and checksums
+      - name: Run second independent 2,000-event same-parent replication
+        run: |
+          python scripts/run_paper1_same_parent_oracle_replication.py \
+            --output-dir artifacts/paper1_same_parent_seed9910000 \
+            --parents 100 --parent-size 1200 --events-per-parent 20 \
+            --events-per-set 4 --master-seed 2026111927 \
+            --event-seed-base 9910000 --h0-true 70 \
+            --sigma-mpc 140 --threshold-mpc 250 \
+            --grid-points 281 --grid-min 20 --grid-max 300 \
+            --bootstrap-reps 20000
+      - name: Upload exact replay and both raw follow-ups
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: paper1-same-parent-oracle-replication
-          path: artifacts/paper1_same_parent_oracle_replication/
+          path: artifacts/
           if-no-files-found: error
           retention-days: 90
