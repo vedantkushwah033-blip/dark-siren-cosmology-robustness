@@ -16,3 +16,4 @@ workflow_run_id,workflow_name,purpose,status,artifact_ids,raw_or_derived_data,no
 47490289867,paper1-ipw-paired-calibration,Fresh independent 100-replicate 600-cell IPW campaign,IN_PROGRESS,,"Master seed 2026120505; paired analysis pending"
 47490402251,paper1-ipw-paired-calibration,Duplicate queued campaign from pre-tolerance workflow version,QUEUED,,"Intended to be cancelled after run 47490289867 completes; post-hoc pairing will use latest script"
 47493995354,recompute-paper1-density-pilot-full-bandwidth,Add ESS and weight-concentration summaries to density pilot,COMPLETED,,Verified weight concentration and density IAE summaries committed to raw archive
+47494370392,paper1-density-pilot-100rep-independent,Independent 100-replicate three-floor host-density reconstruction campaign,IN_PROGRESS,,New master seed 2026120501; 100 replicates per floor; full raw artifacts planned
