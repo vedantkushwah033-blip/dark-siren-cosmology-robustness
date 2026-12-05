@@ -1,33 +1,81 @@
 {
- "status":"RECONSTRUCTED",
- "experiment":"two independent 2,000-event streams on the same 100 analysis-parent populations; 40 new detected-event sets per parent",
- "parent_seed_master":2026111927,
- "parent_seed_stream":0,
- "parent_populations":100,
- "parent_size":1200,
- "event_sets_per_parent":40,
- "total_event_sets":4000,
- "events_per_set":4,
- "event_seed_bases":[8810000,9910000],
- "H0_true":70.0,
- "H0_grid_points":281,
- "H0_grid":[20.0,300.0],
- "sigma_mpc":140.0,
- "detection_threshold_mpc":250.0,
- "mean_median_bias":6.848849751953115,
- "rmse":20.40764252496872,
- "mean_width68":24.066561489285274,
- "coverage68":0.64475,
- "coverage90":0.881,
- "coverage95":0.932,
- "parent_cluster_bootstrap_replicates":20000,
- "bias_parent_cluster_bootstrap_95":[6.299113888993913,6.8419025100325115,7.416027337247872],
- "coverage68_parent_cluster_bootstrap_95":[0.63025,0.64475,0.65925],
- "coverage90_parent_cluster_bootstrap_95":[0.87075,0.881,0.891],
- "coverage95_parent_cluster_bootstrap_95":[0.924,0.932,0.94],
- "parent_coverage68_sd":0.0746452045724075,
- "single_event_per_parent_predictive_probability_coverage68_le_54":0.018155,
- "single_event_per_parent_predictive_simulations":200000,
- "single_event_per_parent_predictive_quantiles":[52,55,57,65,72,74,76],
- "interpretation":"The 4,000-event follow-up estimates 64.475% 68%-interval coverage, with parent-cluster bootstrap interval 63.025%-65.925%, below nominal 68%. The exact original 54/100 realization remains an unusually low one-event-per-parent outcome; under the pooled empirical parent-specific rates, 54 or fewer occurs in about 1.82% of 200,000 predictive repetitions. The 10-parent archived baseline 67.2% is compatible with broader parent-population variability but is less representative than this 100-parent design."
+  "status": "GITHUB_ACTIONS_REPRODUCED",
+  "workflow_run_id": 47487272674,
+  "workflow_run_number": 2,
+  "workflow_job": "same-parent-oracle",
+  "artifact_id": 15919121026,
+  "artifact_name": "paper1-same-parent-oracle-replication",
+  "artifact_digest": "sha256:d01a4e7d8b6f01853b74522ed497783a6c905bc961baea3a631f1ac74c6e555f",
+  "artifact_expires": "2027-03-05T06:07:20Z",
+  "exact_original_replay": {
+    "replicates": 100,
+    "mean_median_bias": 7.047514064259645,
+    "coverage68": 0.54,
+    "coverage90": 0.83,
+    "coverage95": 0.91,
+    "max_abs_median_grid_shift_281_to_561": 0.0079665735447918
+  },
+  "new_followup": {
+    "parents": 100,
+    "parent_size": 1200,
+    "event_sets_per_parent_per_stream": 20,
+    "streams": 2,
+    "total_event_sets": 4000,
+    "events_per_set": 4,
+    "parent_seed_master": 2026111927,
+    "parent_seed_stream": 0,
+    "event_seed_bases": [
+      8810000,
+      9910000
+    ],
+    "h0_true": 70,
+    "h0_grid": [
+      20,
+      300
+    ],
+    "h0_grid_points": 281,
+    "sigma_mpc": 140,
+    "threshold_mpc": 250,
+    "mean_median_bias": 6.230614771771039,
+    "rmse": 18.720522840527597,
+    "mean_width68": 23.8153132311975,
+    "coverage68": 0.668,
+    "coverage90": 0.89175,
+    "coverage95": 0.942,
+    "parent_cluster_bootstrap_replicates": 20000,
+    "bias_parent_cluster_bootstrap_95": [
+      5.633087402393523,
+      6.2252018494087995,
+      6.848032307094037
+    ],
+    "coverage68_parent_cluster_bootstrap_95": [
+      0.652,
+      0.66825,
+      0.684
+    ],
+    "coverage90_parent_cluster_bootstrap_95": [
+      0.882,
+      0.89175,
+      0.90125
+    ],
+    "coverage95_parent_cluster_bootstrap_95": [
+      0.93475,
+      0.942,
+      0.94925
+    ]
+  },
+  "original_54_of_100_predictive_tail": {
+    "probability_54_or_fewer": 0.004475,
+    "predictive_simulations": 200000,
+    "predictive_quantiles_0_5_2_5_5_50_95_97_5_99_5": [
+      55,
+      58,
+      59,
+      67,
+      74,
+      76,
+      78
+    ]
+  },
+  "interpretation": "The reproducible 4,000-event follow-up gives 66.8% 68% coverage with parent-cluster bootstrap interval [65.2%,68.4%], including nominal 68%. This does not establish undercoverage. The exact original 54/100 event realization is a low-tail outcome (~0.45% under empirical parent-specific rates), but it is not impossible. The earlier notebook-only 4,000-event aggregate was invalidated because its first 2,000-event stream reused event RNG seeds across parent replicates (stride 10 with 20 events per parent); use this GitHub Actions output as authoritative."
 }
