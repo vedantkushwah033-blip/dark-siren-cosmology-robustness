@@ -697,3 +697,19 @@ The exploratory weight-diagnostic analysis was rerun from the archived paired ce
 - Recomputed output is permanently committed under `raw_archive/workflow_run_47492103132/derived_weight_diagnostics/`.
 
 The recomputed CSV matches the manually prepared summary up to numeric serialization precision.
+
+
+## 25. Complementary host-density reconstruction evidence from the three-floor pilot
+
+The earlier three-floor density pilot is part of Paper 1 because it directly measures galaxy-host density reconstruction error. I independently verified all three original artifacts (floor 0.00, 0.10, 0.25), each with 244 root-manifest files plus child manifests and zero hash mismatches. The complete ZIPs are now permanently archived under `raw_archive/density_pilot/`.
+
+Across 180 paired contrasts (3 floors × 3 validation sizes × 5 fixed bandwidths × 4 arm contrasts), the key result is that the MAP estimated-IPW versus catalogue-only IAE contrast has a stable sign across all five bandwidths at validation n=1,000:
+- Floor 0.00: estimated IPW improves IAE (D−A from −0.323 to −0.273).
+- Floor 0.10: estimated IPW improves IAE modestly (D−A from −0.082 to −0.053).
+- Floor 0.25: estimated IPW worsens IAE (D−A from +0.057 to +0.060).
+
+The MAP estimated-IPW versus known-probability-IPW contrast (D−C) is unresolved at floor 0.00, but positive and statistically resolved across all five bandwidths at floors 0.10 and 0.25. This indicates that, in this pilot, the estimated inclusion model introduces a reconstruction penalty under the two more misspecified floor conditions, even with validation size 1,000.
+
+This density-only pilot is a distinct synthetic configuration from the later H0 calibration campaigns. Do not combine their numerical metrics as if they were one experiment. Together, however, they support the Paper 1 hypothesis that inclusion-model misspecification can affect both host-density reconstruction and downstream H0 inference.
+
+Full results are saved in `2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv` and `2026-12-05_density_pilot_full_bandwidth_summary.json`. The original readout is updated in `docs/corrected_three_floor_density_pilot_readout_2026-11-14.md`.
