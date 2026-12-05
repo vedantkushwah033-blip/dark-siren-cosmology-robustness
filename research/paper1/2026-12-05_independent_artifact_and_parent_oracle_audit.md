@@ -553,4 +553,4 @@ Both independent streams were similarly close to uniform. The naive pooled KS p-
 
 This supports the internal consistency of the finite-parent detected-event generator and selected likelihood in the synthetic benchmark. It does not establish calibration of the estimated-IPW arms or validate real-data astrophysical assumptions.
 
-Saved summary: `research/paper1/data/2026-12-05_selected_event_pit_summary.json`. Reproducibility script: `scripts/audit_paper1_selected_event_pit.py`.
+Saved summaries: `research/paper1/data/2026-12-05_selected_event_pit_summary.json` and `research/paper1/data/2026-12-05_selected_event_pit_parent_summary.csv`. Reproducibility script: `scripts/audit_paper1_selected_event_pit.py`.
