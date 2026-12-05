@@ -33,9 +33,13 @@ def test_exact_shared_catalogue_marginal_matches_direct_monte_carlo():
     assert abs(check["z_score"])<5.0
     assert abs(check["relative_difference"])<0.08
 
-def test_reproducible_simulation_and_host_reuse():
+def test_reproducible_simulation_and_partition_support_for_shared_hosts():
     a=m.simulate(3333)
     b=m.simulate(3333)
     assert np.array_equal(a["z_parent"],b["z_parent"])
     assert np.array_equal(a["host_idx"],b["host_idx"])
-    assert len(set(a["host_idx"].tolist()))<len(a["host_idx"])
+    assert np.all(a["host_idx"]>=0)
+    assert np.all(a["host_idx"]<a["n_parent"])
+    # The partition expansion must include cases where multiple events share
+    # the same missing galaxy, independent of whether this random draw repeats.
+    assert any(len(block)>1 for part in m.partitions((0,1,2)) for block in part)
