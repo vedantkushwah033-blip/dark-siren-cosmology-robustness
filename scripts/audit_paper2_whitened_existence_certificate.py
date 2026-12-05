@@ -35,7 +35,7 @@ def audit_scenario(d:Path)->dict:
         if summ is None or len(g)!=int(meta["replicates_per_size"]):
             raise SystemExit(f"{d.name}, n={n}: group/attempt count mismatch")
         statuses={}; pass_count=0; cert_nonexist=0; cert_numeric=0
-        ratios=[]; success_count=0; failures=len(g)
+        ratios=[]; success_count=0; failures=0
         for row in g:
             status=row["status"]
             statuses[status]=statuses.get(status,0)+1
@@ -69,7 +69,7 @@ def audit_scenario(d:Path)->dict:
                         raise SystemExit(f"{d.name}, n={n}: certified remainder bound violated")
                     ratios.append(observed/max(bound,1e-300))
             else:
-                failures-=1
+                failures+=1
         recorded_statuses=json.loads(summ["failure_status_counts"])
         if statuses!=recorded_statuses:
             raise SystemExit(f"{d.name}, n={n}: status count mismatch")
