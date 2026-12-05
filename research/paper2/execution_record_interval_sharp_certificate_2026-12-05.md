@@ -89,3 +89,19 @@ The GitHub directory contains six scenario subdirectories, each with:
 The top-level `experiment_index.json` and `independent_interval_sharp_certificate_audit_index.json` are saved alongside them. All 72,000 raw attempts and the completed audit are committed to the Paper 2 research branch.
 
 This is a newly specified synthetic finite-frame experiment, not a reproduction of the unavailable original project simulation. The work remains strictly Paper 2.
+
+
+### Frame-to-frame sensitivity
+
+The certificate pass rates differed materially across the six realized frames:
+
+| Frame | Realized frame events | MLE failures / 12,000 | Certificate passes / 12,000 |
+|---|---:|---:|---:|
+| rare seed 20261230 | 19 (1.267%) | 571 | 287 (2.392%) |
+| rare seed 20261231 | 20 (1.333%) | 518 | 393 (3.275%) |
+| rare seed 20261232 | 25 (1.667%) | 417 | 422 (3.517%) |
+| rare seed 20261233 | 16 (1.067%) | 728 | 121 (1.008%) |
+| rare seed 20261234 | 26 (1.733%) | 421 | 405 (3.375%) |
+| reference seed 20261235 | 101 (6.733%) | 3 | 1,941 (16.175%) |
+
+The reference frame contributed 1,941 of the 3,569 passes (54.4%). The five rare frames contributed 1,628 passes (45.6%) across 60,000 attempts. This is a clear finite-frame dependence: the pooled pass rate is a descriptive weighted average, not a universal certificate probability.
