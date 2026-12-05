@@ -1,0 +1,13 @@
+{
+ "status":"RECONSTRUCTED",
+ "replicates":100,
+ "prior_supports_compared":[[20,300],[5,500]],
+ "grid_points_each":281,
+ "mean_median_shift_20_300_minus_5_500":0.003267748,
+ "sd_median_shift":0.007061,
+ "max_abs_median_shift":0.034467,
+ "coverage68_20_300":0.54,
+ "coverage68_5_500":0.55,
+ "mean_bias_5_500":7.044246,
+ "interpretation":"Widening the H0 prior from [20,300] to [5,500] changes exact-replay 100 median estimates by at most 0.0345 km/s/Mpc and changes 68% coverage from 0.54 to 0.55. Prior-boundary truncation is not the main explanation for four-event oracle undercoverage in this check."
+}
