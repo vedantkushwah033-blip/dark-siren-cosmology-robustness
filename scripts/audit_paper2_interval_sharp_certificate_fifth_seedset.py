@@ -65,6 +65,8 @@ def audit_scenario(d:Path)->dict:
                 Llocal=float(row["interval_local_lipschitz_L"])
                 Lglobal=float(row["sample_whitened_lipschitz_L"])
                 cmean=float(row["interval_local_c_mean"])
+                cweighted=float(row["interval_local_weighted_c_mean"])
+                w3mean=float(row["interval_local_w3_mean"])
                 peak_count=int(row["interval_local_critical_hit_count"])
                 if not (0<=peak_count<=n):
                     raise SystemExit(f"{d.name}, n={n}: critical-hit count out of range")
@@ -72,8 +74,12 @@ def audit_scenario(d:Path)->dict:
                     raise SystemExit(f"{d.name}, n={n}: interval derivative supremum exceeds global sharp bound")
                 if Llocal>Lglobal+1e-10*(1+Lglobal):
                     raise SystemExit(f"{d.name}, n={n}: local Lipschitz bound exceeds global sharp bound")
-                if not np.isclose(Llocal,float(np.mean([Llocal])),rtol=1e-10,atol=1e-12):
-                    raise SystemExit("unreachable numerical consistency guard")
+                if not (0<=cweighted<=C_STAR+1e-12):
+                    raise SystemExit(f"{d.name}, n={n}: weighted interval derivative mean out of bounds")
+                if not np.isclose(Llocal,cweighted*w3mean,rtol=1e-9,atol=1e-12):
+                    raise SystemExit(f"{d.name}, n={n}: weighted interval Lipschitz arithmetic mismatch")
+                if cmean>C_STAR+1e-12:
+                    raise SystemExit(f"{d.name}, n={n}: unweighted interval derivative mean exceeds global bound")
                 lhs=r*Llocal
                 expected_pass=int(math.isfinite(lhs) and lhs<=0.5)
                 bound=4.0*Llocal*a*a
