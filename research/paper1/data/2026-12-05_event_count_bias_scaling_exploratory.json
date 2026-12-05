@@ -1,0 +1,16 @@
+{
+ "status":"EXPLORATORY_DESCRIPTIVE",
+ "event_counts":[4,8,16,32],
+ "mean_median_bias_by_event_count":{"4":6.23061477177129,"8":2.2565874530978,"16":1.2623421820189042,"32":0.5260978825264025},
+ "log_log_slope":-1.153595377249877,
+ "bootstrap_reps":20000,
+ "parent_cluster_bootstrap_seed":20261288,
+ "positive_bootstrap_replicates":19980,
+ "excluded_nonpositive_mean_replicates":20,
+ "conditional_positive_bootstrap_slope_ci95":[-1.5870113136949973,-0.9235883440339527],
+ "linear_bias_vs_inverse_event_count_slope":26.032296790619,
+ "linear_bias_vs_inverse_event_count_intercept":-0.4817492077970633,
+ "linear_slope_ci95":[22.910095680600982,29.187208834307164],
+ "linear_intercept_ci95":[-0.8257254457846543,-0.13408847335739366],
+ "caveat":"Post-hoc descriptive fit across only four event-count conditions with unequal Monte Carlo counts. The 8- and 32-event conditions each have one stream; the 16-event condition pools two streams. Do not treat this as a validated asymptotic law."
+}
