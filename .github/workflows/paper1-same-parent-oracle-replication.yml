@@ -1,0 +1,45 @@
+name: paper1-same-parent-oracle-replication
+
+on:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - scripts/run_paper1_same_parent_oracle_replication.py
+      - .github/workflows/paper1-same-parent-oracle-replication.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  same-parent-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scientific dependencies
+        run: python -m pip install numpy pandas scipy
+      - name: Compile replication runner
+        run: python -m py_compile scripts/run_paper1_same_parent_oracle_replication.py
+      - name: Run 2,000 same-parent full-parent oracle realizations
+        run: |
+          python scripts/run_paper1_same_parent_oracle_replication.py \
+            --output-dir artifacts/paper1_same_parent_oracle_replication \
+            --parents 100 --parent-size 1200 --events-per-parent 20 \
+            --events-per-set 4 --master-seed 2026111927 \
+            --event-seed-base 8810000 --h0-true 70 \
+            --sigma-mpc 140 --threshold-mpc 250 \
+            --grid-points 281 --grid-min 20 --grid-max 300 \
+            --bootstrap-reps 20000
+      - name: Upload raw data and checksums
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-same-parent-oracle-replication
+          path: artifacts/paper1_same_parent_oracle_replication/
+          if-no-files-found: error
+          retention-days: 90
