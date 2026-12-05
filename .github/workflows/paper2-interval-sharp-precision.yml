@@ -1,0 +1,61 @@
+name: Paper 2 interval-sharp Monte Carlo precision tables
+
+on:
+  push:
+    branches:
+      - research/paper2-finite-validation-uncertainty-20261205
+    paths:
+      - "scripts/analyze_paper2_interval_sharp_precision.py"
+      - ".github/workflows/paper2-interval-sharp-precision.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper2-interval-sharp-precision
+  cancel-in-progress: false
+
+jobs:
+  precision-tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Paper 2 research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper2-finite-validation-uncertainty-20261205
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calculate frame-specific and descriptive pooled Wilson intervals
+        run: python scripts/analyze_paper2_interval_sharp_precision.py
+      - name: Commit Monte Carlo precision tables with retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/interval_sharp_mc_precision_by_frame.csv
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/interval_sharp_mc_precision_by_n.csv
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/interval_sharp_mc_precision.json
+          git commit -m "Add Paper 2 interval-sharp Monte Carlo precision tables" || {
+            echo "No new precision outputs."
+          }
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin research/paper2-finite-validation-uncertainty-20261205
+            git rebase origin/research/paper2-finite-validation-uncertainty-20261205 || {
+              git rebase --abort || true
+              sleep $((attempt * 2))
+              continue
+            }
+            if git push origin HEAD:research/paper2-finite-validation-uncertainty-20261205; then
+              echo "Pushed precision output on attempt $attempt."
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Could not push precision tables after six attempts."
+          exit 1
