@@ -655,3 +655,17 @@ Among the 3,569 certified draws:
 This is substantially more informative than the prior global sample-Hessian bound, while retaining the deterministic sufficient-condition structure. However, it is still a first six-frame simulation in one low-dimensional logistic design. The condition is not necessary, and the pass rates cannot be interpreted as universal probabilities. The experiment record is `research/paper2/execution_record_interval_sharp_certificate_2026-12-05.md`.
 
 A deeper audit is separately running to regenerate every frame and SRSWOR sample from the manifest seeds, verify every membership SHA-256, recompute each interval supremum and local Lipschitz constant, and refit all validation-sample MLEs. The stronger audit has not yet been counted as complete.
+
+
+## 22. Fresh fourth-frame-set validation of the exact global derivative constant
+
+A separately seeded experiment applied the Section 18 exact constant (\sqrt3/18) directly in the sample-Hessian certificate, with no post-hoc reclassification. Six new frames (five rare and one reference), 36 design groups, and 360,000 SRSWOR draws were simulated. The independent audit passed.
+
+The exact sharp certificate passed **1,130/360,000** attempts (0.3139% of draws; 0.3248% of successful sample MLEs). By (n=100,300,600,1000,1200,1350), it certified 4, 23, 38, 125, 276, and 664 draws respectively. The reference frame accounted for 1,010 passes; the five rare frames accounted for 120.
+
+Across the 1,130 certified draws:
+- zero mathematical non-existence or numerical line-search failures were certified;
+- zero remainder-bound violations occurred;
+- the maximum observed remainder/bound ratio was 0.01832.
+
+This is independent validation of the exact-global-constant implementation on new realized frames, not a proof of certificate necessity or a general existence probability. The condition still has low sensitivity among successful MLE fits and is not a practical fit-existence classifier. Results are in `research/paper2/execution_record_sharp_global_certificate_fourth_seedset_2026-12-05.md`.
