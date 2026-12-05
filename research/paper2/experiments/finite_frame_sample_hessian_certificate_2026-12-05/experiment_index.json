@@ -1,0 +1,331 @@
+{
+  "experiment": "paper2_rare_event_fixed_frame_srswor",
+  "scenarios": [
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Sample-Hessian-whitened sufficient condition: 4.1 L_S ||v_S|| <= 1/2, where H_SF is the sample Hessian at beta_F, W_i=H_SF^(-1/2)x_i, v_S=H_SF^(-1/2) mean_S[u_i], and L_S=(4n)^-1 sum_S ||W_i||^3. Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sample_hessian_whitened_existence_certificate",
+      "frame_event_count": 93,
+      "frame_event_fraction": 0.062,
+      "frame_information_A": [
+        [
+          0.053004503792293385,
+          0.043493598920929834
+        ],
+        [
+          0.043493598920929834,
+          0.07695049177414377
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -3.225454820066266,
+        1.1579241776130464
+      ],
+      "frame_target_score_norm": 3.380617123564344e-13,
+      "generator_coefficients": [
+        -3.0,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "477d4175758f2218ca7b3ffeab74d923d7a81f57dfdf9b65bb0b204ebb7374f2",
+      "remainder_bound": "On certificate pass, sample-information norm remainder <= 4 L_S ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_6pct",
+      "seed": 20261206,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "63431e65f3a42c0883a442911ade991e4a2dd562ed5aacb386ebdddb92da165e"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Sample-Hessian-whitened sufficient condition: 4.1 L_S ||v_S|| <= 1/2, where H_SF is the sample Hessian at beta_F, W_i=H_SF^(-1/2)x_i, v_S=H_SF^(-1/2) mean_S[u_i], and L_S=(4n)^-1 sum_S ||W_i||^3. Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sample_hessian_whitened_existence_certificate",
+      "frame_event_count": 24,
+      "frame_event_fraction": 0.016,
+      "frame_information_A": [
+        [
+          0.015405149299567836,
+          0.012972174091443944
+        ],
+        [
+          0.012972174091443944,
+          0.025547759634793367
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 8,
+      "frame_target_mle": [
+        -4.52493183807453,
+        0.9494782250936695
+      ],
+      "frame_target_score_norm": 2.5504340458585122e-12,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "2a034302ba0bb7738ce61e28c468e4ab7a2a256800f562f6867549e53b3ffe9d",
+      "remainder_bound": "On certificate pass, sample-information norm remainder <= 4 L_S ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct",
+      "seed": 20261207,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "715f9a2164ccebac79f6ee0854a1fcd142f017ded56cb0a580cf20c6251d0ba2"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Sample-Hessian-whitened sufficient condition: 4.1 L_S ||v_S|| <= 1/2, where H_SF is the sample Hessian at beta_F, W_i=H_SF^(-1/2)x_i, v_S=H_SF^(-1/2) mean_S[u_i], and L_S=(4n)^-1 sum_S ||W_i||^3. Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sample_hessian_whitened_existence_certificate",
+      "frame_event_count": 28,
+      "frame_event_fraction": 0.018666666666666668,
+      "frame_information_A": [
+        [
+          0.018275812961479124,
+          0.0065421504072915556
+        ],
+        [
+          0.0065421504072915556,
+          0.02054128198766418
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -4.028648776214963,
+        0.3464770435618654
+      ],
+      "frame_target_score_norm": 5.377660681594933e-09,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "c60856857274b08601349d14853d7eb5817c09de62625c6f2c10ab6e6b9121b6",
+      "remainder_bound": "On certificate pass, sample-information norm remainder <= 4 L_S ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed2",
+      "seed": 20261208,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "4273b99517674c69df66cf2cb3c818b5147cb5c2ca1f46104a8bfcd883336414"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Sample-Hessian-whitened sufficient condition: 4.1 L_S ||v_S|| <= 1/2, where H_SF is the sample Hessian at beta_F, W_i=H_SF^(-1/2)x_i, v_S=H_SF^(-1/2) mean_S[u_i], and L_S=(4n)^-1 sum_S ||W_i||^3. Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sample_hessian_whitened_existence_certificate",
+      "frame_event_count": 26,
+      "frame_event_fraction": 0.017333333333333333,
+      "frame_information_A": [
+        [
+          0.016728038931985524,
+          0.013370380333831733
+        ],
+        [
+          0.013370380333831733,
+          0.02676839039894815
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 8,
+      "frame_target_mle": [
+        -4.386830853305693,
+        0.8777357208627377
+      ],
+      "frame_target_score_norm": 3.8189715402879493e-13,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "c397af53c72629ce3eb21deec7866e212eda1cb35d4b9435f2aa5a19d55d52fd",
+      "remainder_bound": "On certificate pass, sample-information norm remainder <= 4 L_S ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed3",
+      "seed": 20261209,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "0da6a251c1ee8fed70e956da504550f2a4741726da42f1f9fa496776ef052404"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Sample-Hessian-whitened sufficient condition: 4.1 L_S ||v_S|| <= 1/2, where H_SF is the sample Hessian at beta_F, W_i=H_SF^(-1/2)x_i, v_S=H_SF^(-1/2) mean_S[u_i], and L_S=(4n)^-1 sum_S ||W_i||^3. Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sample_hessian_whitened_existence_certificate",
+      "frame_event_count": 29,
+      "frame_event_fraction": 0.019333333333333334,
+      "frame_information_A": [
+        [
+          0.01856107655522054,
+          0.01622411842972199
+        ],
+        [
+          0.01622411842972199,
+          0.031369886369311616
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 8,
+      "frame_target_mle": [
+        -4.347818354398222,
+        0.9172821522564519
+      ],
+      "frame_target_score_norm": 1.623226137107976e-13,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "3ddfbf020f8d0899de0e039e90cbed58fc15ebfdd55475270d92771bddd77e58",
+      "remainder_bound": "On certificate pass, sample-information norm remainder <= 4 L_S ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed4",
+      "seed": 20261210,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "49adb5e09c119d4028b0fa8c02b54e8360dbb2d8cecddfa5d654c45d1dcc9778"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Sample-Hessian-whitened sufficient condition: 4.1 L_S ||v_S|| <= 1/2, where H_SF is the sample Hessian at beta_F, W_i=H_SF^(-1/2)x_i, v_S=H_SF^(-1/2) mean_S[u_i], and L_S=(4n)^-1 sum_S ||W_i||^3. Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sample_hessian_whitened_existence_certificate",
+      "frame_event_count": 31,
+      "frame_event_fraction": 0.020666666666666667,
+      "frame_information_A": [
+        [
+          0.020138998121269326,
+          0.009604469049512537
+        ],
+        [
+          0.009604469049512536,
+          0.023246367847885124
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -3.9836931977112076,
+        0.48905964821207987
+      ],
+      "frame_target_score_norm": 8.563757122774645e-09,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "458cb9ee09ccecae6a105a8e0a7cac8dbf5ec61ada29e8f281cf3c6c8c779520",
+      "remainder_bound": "On certificate pass, sample-information norm remainder <= 4 L_S ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed5",
+      "seed": 20261211,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "508798cbe419863e5f31ab57c6a8ce148ea5e25092bed6928aca88c42d845467"
+    }
+  ],
+  "status": "new_exploratory_design_not_original_project_reproduction",
+  "total_attempted_fits": 72000
+}
