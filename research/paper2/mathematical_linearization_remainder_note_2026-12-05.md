@@ -129,3 +129,56 @@ The empirical covariance of the nonlinear MLE is therefore calculated among succ
 6. State whether the final result is conditional on MLE existence, and account for that conditioning in simulations and applications.
 
 No novel theorem is claimed in this note. It is a proof-development map.
+
+
+## 8. Covariance perturbation once a second-moment remainder bound is available
+
+Write the linear term as (L_S=A_M^{-1}\bar u_S) and the nonlinear estimator difference as
+[
+\hat\beta_S-\hat\beta_F=L_S+r_S.
+]
+On a probability space where both variables are defined for every design draw,
+[
+\operatorname{Cov}_d(L_S+r_S)-\operatorname{Cov}_d(L_S)
+=\operatorname{Cov}_d(r_S)
++\operatorname{Cov}_d(L_S,r_S)
++\operatorname{Cov}_d(r_S,L_S).
+]
+Using the operator norm and Cauchy–Schwarz,
+[
+\left\|\operatorname{Cov}_d(L_S+r_S)-\operatorname{Cov}_d(L_S)\right\|_{op}
+\le E_d\|r_S-E_dr_S\|^2
++2\sqrt{\operatorname{tr}\{\operatorname{Var}_d(L_S)\}
+          E_d\|r_S-E_dr_S\|^2}.
+]
+A sufficient, slightly looser bound replaces the centered remainder second moment by (E_d\|r_S\|^2). Thus, a proved (L^2) remainder rate directly controls the covariance approximation in operator norm.
+
+This argument requires both the nonlinear estimator and (r_S) to be defined over the design distribution. If some validation samples have no finite logistic MLE, an unconditional covariance of the ordinary sample MLE does not exist without an explicit extension/alternative estimator.
+
+## 9. Why success-only covariance is not a direct test of the unconditional linearization
+
+Let (E_S) be the event that the sample MLE exists and the numerical estimator is accepted as converged. If results are conditioned on (E_S), then the sampling distribution of the score mean is also conditioned on (E_S). In general,
+[
+\operatorname{Var}_d(\bar u_S\mid F_M,E_S)
+\ne \frac{1-n/M}{n}S_{u,M}.
+]
+Therefore, dividing the empirical covariance of successful nonlinear MLE fits by the unconditional (V_{lin}) mixes two effects:
+1. the nonlinear-MLE versus one-step remainder on the successful draws;
+2. selection of the design distribution induced by conditioning on MLE existence/numerical success.
+
+A cleaner diagnostic from the same raw ledger is to calculate both:
+- all-draw one-step covariance against the unconditional exact SRSWOR covariance; and
+- success-only nonlinear-MLE covariance against success-only one-step covariance on exactly the same validation draws.
+
+The latter paired comparison isolates the nonlinear-versus-linearized discrepancy within the accepted-fit subset more directly. It still does not estimate unconditional MLE variance, and numerical convergence failures should be kept distinct from mathematical non-existence through separation.
+
+## 10. Required next analysis from archived ledgers
+
+For each frame and (n), derive from the saved raw rows:
+- (\widehat{\operatorname{Cov}}(\tilde\beta_S\mid F_M)) across all draws;
+- (\widehat{\operatorname{Cov}}(\tilde\beta_S\mid F_M,E_S)) on successful-fit draws;
+- (\widehat{\operatorname{Cov}}(\hat\beta_S\mid F_M,E_S));
+- the paired trace and matrix contrast between the two success-only covariance matrices;
+- separate rates for all-zero samples, complete separation, and numerical convergence failures.
+
+No new nonlinear estimator or imputation rule should be introduced for failed fits without a separately specified estimand and methodology.
