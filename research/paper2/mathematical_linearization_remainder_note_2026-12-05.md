@@ -307,3 +307,12 @@ Hence a finite unique MLE exists inside the ball. The integrated Hessian then ha
 The certificate remains sufficient, not necessary. Its empirical sensitivity (fraction of actual finite-MLE samples certified) is a diagnostic; its false-positive count must be zero for the implementation and proof to be consistent.
 
 This sample-specific version is preferable for the next simulation audit. Preserve (b_S), (Delta_S), (L_S), certificate status, actual MLE status, and observed remainder for every replicate.
+
+
+## 13. Empirical certificate stress-test: valid but vacuous in the tested designs
+
+The sample-specific sufficient condition (12.1) was evaluated on 48,000 SRSWOR draws across six realized frames and four validation sizes (100, 300, 600, 1000). It passed **zero** draws. The smallest observed normalized left-hand side divided by its allowed threshold was 1.5513; the median of the 24 group medians was 434.69. No certified draw means the remainder inequality was not empirically exercised on any sample, although the independent audit reconstructed all flags, raw counts, and checksum records successfully.
+
+The normalized sample-curvature term dominated the normalized Hessian-deviation term. Across groups, the median of group medians was approximately 432.82 for the curvature contribution versus 0.649 for the Hessian-deviation contribution. The scalar (lambda_{min}(A_M)) treatment is therefore too conservative for these rare-event and covariate geometries.
+
+**Research decision:** retain the deterministic derivation as a conditional sufficient proposition, but do not propose it as a practical existence diagnostic or a main empirical contribution. A more useful theorem would need an information-geometric/matrix argument that preserves score direction and curvature structure. This alternative must be derived before another simulation is used to evaluate it; do not choose a criterion by tuning against the observed outputs.
