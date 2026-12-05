@@ -132,3 +132,5 @@ The three-floor density pilot artifacts were independently downloaded and all ro
 The three original density-pilot ZIP artifacts (floors 0.00, 0.10, 0.25; about 200 MB combined) have now been permanently committed under `research/paper1/raw_archive/density_pilot/`. Their original SHA-256 digests and ZIP integrity checks passed in GitHub Actions workflow run `47493280794`.
 
 The archived density-pilot reanalysis now also reports ESS, ESS fraction, maximum normalized weight, top-1% and top-5% mass at all three validation sizes. Floor 0.25 has roughly 1,430 mean ESS at n=1,000 versus 536 at floor 0, yet its MAP-IPW IAE is worse than catalogue-only. This is direct evidence in the pilot that better weight concentration does not guarantee better host reconstruction.
+
+The density-pilot floor conditions were verified as a paired data-generating design: all 20 parent and validation-frame realizations are identical across floors, the inclusion-probability transformation π_f=f+(1-f)π_0 holds to 3.33e-16, and retention is monotone across floors. This isolates the controlled functional-form mismatch from changes in the underlying parent population.
