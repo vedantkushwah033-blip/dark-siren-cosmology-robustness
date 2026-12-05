@@ -141,7 +141,7 @@ def main():
     if len(dirs)!=6:raise SystemExit(f"Expected 6 frame folders, found {len(dirs)}")
     reports=[audit_scenario(d) for d in dirs]
     groups=sum(len(r["groups"]) for r in reports);rows=sum(r["rows"] for r in reports)
-    if groups!=36 or rows!=72000:raise SystemExit(f"Expected 36 groups/72k rows, got {groups}/{rows}")
+    if groups!=36 or rows!=360000:raise SystemExit(f"Expected 36 groups/360k rows, got {groups}/{rows}")
     index={"checks_passed":True,"scenarios":len(reports),"groups":groups,"raw_rows":rows,"reports":reports}
     (a.root/"independent_interval_sharp_certificate_audit_index.json").write_text(
         json.dumps(index,indent=2,sort_keys=True)+"\n",encoding="utf-8")
