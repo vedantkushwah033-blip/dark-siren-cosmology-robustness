@@ -1,0 +1,57 @@
+name: Paper 2 information-whitened MLE certificate experiment
+
+on:
+  push:
+    branches:
+      - research/paper2-finite-validation-uncertainty-20261205
+    paths:
+      - "scripts/run_paper2_whitened_existence_certificate.py"
+      - "scripts/audit_paper2_whitened_existence_certificate.py"
+      - ".github/workflows/paper2-whitened-existence-certificate.yml"
+  workflow_dispatch:
+    inputs:
+      replicates:
+        description: "SRSWOR draws per frame and validation size"
+        required: false
+        default: "2000"
+
+concurrency:
+  group: paper2-whitened-existence-certificate
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  whitened-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out Paper 2 research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper2-finite-validation-uncertainty-20261205
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy
+        run: python -m pip install --disable-pip-version-check numpy
+      - name: Run six-frame information-whitened certificate experiment
+        run: |
+          python scripts/run_paper2_whitened_existence_certificate.py \
+            --replicates "${{ inputs.replicates || '2000' }}"
+      - name: Independently audit every certificate and remainder
+        run: python scripts/audit_paper2_whitened_existence_certificate.py
+      - name: Commit raw data, summaries, manifests, and independent audits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper2/experiments/finite_frame_whitened_certificate_2026-12-05/
+          git commit -m "Add Paper 2 information-whitened certificate experiment" || {
+            echo "No new output files."
+          }
+          git pull --rebase origin research/paper2-finite-validation-uncertainty-20261205
+          git push origin HEAD:research/paper2-finite-validation-uncertainty-20261205
