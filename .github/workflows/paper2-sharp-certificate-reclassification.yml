@@ -1,0 +1,47 @@
+name: Paper 2 sharp logistic-Hessian certificate reclassification
+
+on:
+  push:
+    branches:
+      - research/paper2-finite-validation-uncertainty-20261205
+    paths:
+      - "scripts/reclassify_paper2_sharp_certificate.py"
+      - ".github/workflows/paper2-sharp-certificate-reclassification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper2-sharp-certificate-reclassification
+  cancel-in-progress: false
+
+jobs:
+  analytic-tightening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Paper 2 research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper2-finite-validation-uncertainty-20261205
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Analytically sharpen and reclassify archived 360k draws
+        run: python scripts/reclassify_paper2_sharp_certificate.py
+      - name: Commit reclassification tables
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_second_seedset_rep10000/sharp_certificate_reclassification.json
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_second_seedset_rep10000/sharp_certificate_reclassification_by_frame.csv
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_second_seedset_rep10000/sharp_certificate_reclassification_by_n.csv
+          git commit -m "Add analytically sharpened Paper 2 certificate reclassification" || {
+            echo "No new reclassification output."
+          }
+          git pull --rebase origin research/paper2-finite-validation-uncertainty-20261205
+          git push origin HEAD:research/paper2-finite-validation-uncertainty-20261205
