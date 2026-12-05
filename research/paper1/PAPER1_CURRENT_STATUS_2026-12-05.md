@@ -124,3 +124,7 @@ Within the paired IPW campaign, minimum catalogue ESS correlates positively with
 The raw oracle/event-count artifact and the paired IPW-oracle comparison are now permanently committed under `research/paper1/raw_archive/`. The archive includes parent populations, event observations, replicate-level results, per-directory manifests, selected-event PIT values, and reproducible pooled summaries. The original 475.7 MB IPW campaign artifact remains available on GitHub Actions (90-day retention) because it is too large to commit as ordinary Git files.
 
 The weight-diagnostic association analysis has also been rerun by GitHub Actions (workflow run `47492887071`) and permanently archived alongside the paired IPW-oracle cell-level results.
+
+## Full-bandwidth host-density pilot reanalysis completed
+
+The three-floor density pilot artifacts were independently downloaded and all root/child manifests verified. I recomputed 180 paired IAE contrasts across three validation sizes and five fixed bandwidths. At n=1,000, MAP estimated IPW improves on catalogue-only at floors 0.00 and 0.10 but worsens at floor 0.25, consistently across all five bandwidths. The gap between estimated-IPW and known-probability IPW is unresolved at floor 0.00 but positive across all bandwidths at floors 0.10 and 0.25. This strengthens the evidence that inclusion-model misspecification can damage host-density reconstruction even when weight concentration improves.
