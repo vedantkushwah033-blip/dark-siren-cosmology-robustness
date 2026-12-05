@@ -49,3 +49,8 @@ The workflow commits all three outputs to this branch. The outputs are therefore
 ## Paper-boundary check
 
 This experiment is Paper 2 only: finite-population validation sampling and coefficient uncertainty. It does not develop galaxy-host reconstruction (Paper 1) or Bayesian hidden-population modelling (Paper 3).
+
+
+## Expanded 10,000-replicate run
+
+A follow-up run with 10,000 validation draws per sample size (30,000 attempted fits total) is recorded in [`../execution_record_fixed_frame_srswor_10000_2026-12-05.md`](../execution_record_fixed_frame_srswor_10000_2026-12-05.md). The expanded run adds 20-batch Monte Carlo standard-error diagnostics and stores outputs in `fixed_frame_srswor_2026-12-05_rep10000/`. The original 1,000-replicate output directory remains preserved separately.
