@@ -170,3 +170,70 @@ At γ=0, the estimated-IPW versus oracle median-bias contrasts include zero at b
 | Paper novelty / publication readiness | NOT ASSESSED IN THIS audit |
 
 **Decision:** Continue Paper 1, but do not make a calibration or estimator-superiority claim. The next experiment should reconcile the full-parent oracle baseline before expanding the campaign.
+
+
+## 7. Reconciliation: exact replay and 2,000-event same-parent follow-up
+
+The earlier 54% same-event oracle coverage was not an artifact of an approximate event sampler. I reconstructed the original 100 parent and GW event streams exactly from the fixed-truth pilot's seed mapping and generator sequence:
+
+- Analysis seed for replicate r: `SeedSequence([2026111927, r, 0])`.
+- Parent redshift generation: same 20,001-point latent-intensity CDF sampler.
+- Catalogue-retention random draw: consumed before GW event generation, exactly as in the original generator.
+- GW events: same host-weight sampling, Gaussian distance draws, one-sided threshold, and first-four-detected acceptance rule.
+- Oracle likelihood: discrete finite-parent mixture, selection-normalized, evaluated on the original 281-point H0 grid.
+
+The exact replay reproduced:
+- 100/100 replicate rows.
+- Mean posterior-median bias: +7.047514 km s⁻¹ Mpc⁻¹ (previous independent reconstruction: +7.048072; difference is numerical/rounding scale).
+- 68% coverage: 54/100 = 0.540.
+- 90% coverage: 0.830.
+- 95% coverage: 0.910.
+- Maximum absolute median shift between 281- and 561-point grids: 0.007967 km s⁻¹ Mpc⁻¹.
+
+This confirms the original low-coverage outcome is reproducible from the exact original random streams and is not explained by a mistaken parent/event pairing in the prior reconstruction.
+
+### New 2,000-event follow-up on the same 100 parent populations
+
+I then held the same 100 analysis-parent RNG seeds fixed and generated 20 new independent detected-event sets per parent (2,000 event sets total). These are **new event draws**, not a replay of the original event realizations. The same finite-parent selected likelihood, 4 events per set, H0 prior [20, 300], 281-point grid, σ=140 Mpc, and 250 Mpc threshold were used.
+
+| Metric | New same-parent follow-up |
+|---|---:|
+| Parent populations | 100 |
+| Event sets per parent | 20 |
+| Total event sets | 2,000 |
+| Mean posterior-median bias | +6.5240 km s⁻¹ Mpc⁻¹ |
+| RMSE | 20.6437 km s⁻¹ Mpc⁻¹ |
+| Mean 68% interval width | 23.9390 km s⁻¹ Mpc⁻¹ |
+| 68% coverage | 0.6545 |
+| 90% coverage | 0.8790 |
+| 95% coverage | 0.9320 |
+
+Parent-cluster bootstrap intervals (20,000 resamples of the 100 parent clusters) are:
+- Mean median bias: [5.7479, 7.2833] km s⁻¹ Mpc⁻¹.
+- 68% coverage: [0.6350, 0.6745].
+- 90% coverage: [0.8645, 0.8935].
+- 95% coverage: [0.9200, 0.9435].
+
+The 68% coverage interval includes the separate archived 10-parent baseline's 0.672. The new same-parent follow-up therefore supports a coverage level around 65–67%, not 54%, under this repeated-sampling design.
+
+### How unusual was the original 54/100 result?
+
+Using the empirical per-parent 68% coverage rates from the 2,000-event follow-up, I simulated 200,000 one-event-per-parent coverage totals. The lower-tail probability of obtaining 54 or fewer covered intervals was 0.010185 (about 1.02%). This is an unusually low realization, but it is not impossible under the estimated parent-specific coverage distribution.
+
+**Updated interpretation:** the apparent 54% versus 67.2% discrepancy is plausibly explained by Monte Carlo variation from having only one event realization per parent in the original 100-replicate check. This is now a supported explanation, not a proven causal decomposition. The 100-replicate result remains valid and should not be discarded; it is a noisy diagnostic realization. The larger same-parent follow-up gives a more stable estimate.
+
+### Reproducibility files committed
+
+- `scripts/replay_paper1_original_parent_oracle.py` — exact original stream replay plus 281/561 grid check.
+- `scripts/run_paper1_same_parent_oracle_replication.py` — new 2,000-event same-parent follow-up.
+- `research/paper1/data/2026-12-05_exact_replay_original_100_parent_oracle.csv` — exact 100-row replay output.
+- `research/paper1/data/2026-12-05_same_parent_oracle_replicates.csv.gz.base64` — compressed 2,000-row raw follow-up output.
+- `research/paper1/data/2026-12-05_same_parent_oracle_parent_summary.csv` — 100 parent-level summaries.
+- `research/paper1/data/2026-12-05_same_parent_oracle_replication_summary.json` — aggregate metrics and cluster-bootstrap intervals.
+- `research/paper1/data/README_same_parent_oracle_replication.md` — raw-data decoding instructions and checksum.
+
+### Updated decision
+
+The immediate baseline-reconciliation blocker is **substantially resolved**. The parent-oracle selected likelihood is now independently reproduced on the exact original event streams, and the 2,000-event same-parent follow-up explains why the 100-event realization was unusually low.
+
+However, the full-parent oracle still shows positive median bias of approximately +6.5 km s⁻¹ Mpc⁻¹ and 68% coverage below nominal. Paper 1 must now investigate the source of this baseline bias and undercoverage before claiming that catalogue inclusion correction is calibrated. The next priority is a controlled decomposition of the finite-parent oracle likelihood, event-generation conditioning, prior-boundary effects, and host-rate weighting. This remains Paper 1 work.
