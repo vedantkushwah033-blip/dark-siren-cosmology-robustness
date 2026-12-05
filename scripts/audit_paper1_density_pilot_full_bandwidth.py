@@ -60,9 +60,20 @@ def main():
     p.add_argument("--output-dir",type=Path,required=True)
     a=p.parse_args()
     inputs={"0.00":a.floor_000,"0.10":a.floor_010,"0.25":a.floor_025}
-    rows=[]; provenance={}
+    rows=[]; provenance={}; weight_frames=[]; density_frames=[]
     for floor,path in inputs.items():
         zf,df,verification,metrics_path=load_metrics(path)
+        density_frames.append(df.assign(floor=floor))
+        for weight_path in [n for n in zf.namelist() if n.endswith("/results/weight_diagnostics.csv")]:
+            parts=Path(weight_path).parts
+            rep_part=next((x for x in parts if x.startswith("replicate_")),None)
+            if rep_part is None:
+                raise AssertionError(f"cannot parse replicate from {weight_path}")
+            rep=int(rep_part.split("_")[1])
+            w=pd.read_csv(zf.open(weight_path))
+            w=w[w.arm=="D_map_plugin_ipw"].copy()
+            w["floor"]=floor; w["replicate"]=rep
+            weight_frames.append(w)
         provenance[floor]={"zip_path":str(path),"zip_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
             "metrics_path":metrics_path,"rows":len(df),**verification}
         for nv in (100,300,1000):
@@ -85,8 +96,22 @@ def main():
     result=pd.DataFrame(rows)
     out=a.output_dir.resolve(); out.mkdir(parents=True,exist_ok=True)
     result.to_csv(out/"paired_contrasts.csv",index=False,float_format="%.12g")
+    weights=pd.concat(weight_frames,ignore_index=True)
+    weight_summary=weights.groupby(["floor","validation_size"]).agg(
+        n=("replicate","nunique"),mean_kish_ess=("kish_ess","mean"),
+        sd_kish_ess=("kish_ess","std"),mean_kish_ess_fraction=("kish_ess_fraction","mean"),
+        mean_maximum_normalized_weight=("maximum_normalized_weight","mean"),
+        mean_top_1_percent_mass=("top_1_percent_mass","mean"),
+        mean_top_5_percent_mass=("top_5_percent_mass","mean")
+    ).reset_index()
+    weight_summary.to_csv(out/"weight_diagnostic_summary.csv",index=False,float_format="%.12g")
+    density_all=pd.concat(density_frames,ignore_index=True)
+    density_iae=density_all[(density_all.validation_size==1000)&density_all.arm.isin(ARMS)].groupby(
+        ["floor","arm"]).iae.agg(mean_iae="mean",sd_iae="std",n_rows="size").reset_index()
+    density_iae.to_csv(out/"density_iae_by_floor.csv",index=False,float_format="%.12g")
     summary={"status":"REPRODUCED_FROM_RAW_ZIP_ARTIFACTS","paired_contrast_cells":len(result),
-        "inputs":provenance,"ci_method":"paired t interval with n=20 and df=19"}
+        "inputs":provenance,"ci_method":"paired t interval with n=20 and df=19",
+        "weight_diagnostic_rows":len(weights),"density_iae_summary_rows":len(density_iae)}
     for contrast in ("D-A","D-C"):
         g=result[result.contrast==contrast].copy()
         g["significant"]=(g.ci_low>0)|(g.ci_high<0)
