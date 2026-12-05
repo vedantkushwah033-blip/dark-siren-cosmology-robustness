@@ -1,0 +1,67 @@
+{
+  "bootstrap_seed": 20261299,
+  "decile_counts": [
+    1620,
+    1613,
+    1553,
+    1560,
+    1650,
+    1553,
+    1640,
+    1644,
+    1586,
+    1581
+  ],
+  "events": 16000,
+  "inputs": [
+    {
+      "event_file_sha256": "6c84b8bebbf92897c05aa2711b11a92b6b1a0078575eaadc966a0f80eb0815f4",
+      "event_rows": 8000,
+      "parent_file_sha256": "c4179625ae35aa477a6a0abbefd4438496d77443e1bcdbd90411cc79934b9f12",
+      "parent_rows": 120000,
+      "stream": "paper1_same_parent_seed8810000"
+    },
+    {
+      "event_file_sha256": "75aad09e0a23b9ab63cc6be7f9e391dab0d715b75de5a50c03328a11e81c53a5",
+      "event_rows": 8000,
+      "parent_file_sha256": "c4179625ae35aa477a6a0abbefd4438496d77443e1bcdbd90411cc79934b9f12",
+      "parent_rows": 120000,
+      "stream": "paper1_same_parent_seed9910000"
+    }
+  ],
+  "ks_pvalue_naive_descriptive": 0.7888278685507013,
+  "ks_statistic_descriptive": 0.005144553962712628,
+  "mean_pit": 0.4995616272940225,
+  "mean_pit_ci95": [
+    0.4956178554372205,
+    0.5035323465787745
+  ],
+  "parent_cluster_bootstrap_reps": 20000,
+  "parents": 100,
+  "status": "RECONSTRUCTED",
+  "stream_summaries": [
+    {
+      "events": 8000,
+      "ks_pvalue_naive_descriptive": 0.40015733377549867,
+      "ks_statistic_descriptive": 0.009981736704660182,
+      "mean_pit": 0.49768028586129676,
+      "stream": "paper1_same_parent_seed8810000",
+      "variance_pit": 0.08318695969663056
+    },
+    {
+      "events": 8000,
+      "ks_pvalue_naive_descriptive": 0.8996813288362122,
+      "ks_statistic_descriptive": 0.00636833317663521,
+      "mean_pit": 0.5014429687267482,
+      "stream": "paper1_same_parent_seed9910000",
+      "variance_pit": 0.08337109568257385
+    }
+  ],
+  "streams": 2,
+  "variance_pit": 0.08327736209185825,
+  "variance_pit_ci95": [
+    0.08224517914466119,
+    0.0843090280462993
+  ],
+  "warning": "Naive pooled KS p-values ignore within-parent dependence; parent-cluster bootstrap intervals are the primary uncertainty summary."
+}

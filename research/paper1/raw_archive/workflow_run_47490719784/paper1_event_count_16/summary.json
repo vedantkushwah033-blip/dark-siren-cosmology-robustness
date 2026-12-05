@@ -1,0 +1,45 @@
+{
+  "bias_parent_cluster_bootstrap_95": [
+    0.8065703760826587,
+    1.2350979851194333,
+    1.6909643370062764
+  ],
+  "bootstrap_reps": 20000,
+  "coverage68": 0.62,
+  "coverage68_parent_cluster_bootstrap_95": [
+    0.5816666666666667,
+    0.62,
+    0.6583333333333333
+  ],
+  "coverage90": 0.865,
+  "coverage90_parent_cluster_bootstrap_95": [
+    0.8366666666666667,
+    0.865,
+    0.8916666666666667
+  ],
+  "coverage95": 0.9333333333333333,
+  "coverage95_parent_cluster_bootstrap_95": [
+    0.9116666666666666,
+    0.9333333333333333,
+    0.9533333333333334
+  ],
+  "design": "same parent RNG seeds as original fixed-truth campaign; new independent event draws",
+  "event_sets_per_parent": 6,
+  "events_per_set": 16,
+  "grid_max": 300.0,
+  "grid_min": 20.0,
+  "grid_points": 281,
+  "h0_true": 70.0,
+  "interpretation": "Fixed-truth repeated-sampling diagnostic, not SBC. The event streams are newly generated, not a replay of the original campaign event samples.",
+  "mean_median_bias": 1.2392041752002643,
+  "mean_width68": 10.353980190970306,
+  "parent_populations": 100,
+  "parent_seed_master": 2026111927,
+  "parent_seed_stream": 0,
+  "parent_size": 1200,
+  "rmse": 6.076253176020878,
+  "sigma_mpc": 140.0,
+  "status": "DIAGNOSTIC_COMPLETE",
+  "threshold_mpc": 250.0,
+  "total_event_sets": 600
+}

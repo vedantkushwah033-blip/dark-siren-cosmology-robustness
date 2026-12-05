@@ -1,0 +1,19 @@
+{
+  "analysis_seed_mismatches": 0,
+  "bootstrap_reps": 20000,
+  "event_csv_precision_absolute_tolerance": 1e-06,
+  "event_distance_mismatches": 0,
+  "master_seed": 2026111927,
+  "max_event_absolute_difference": 4.994801656721393e-07,
+  "max_parent_absolute_difference": 4.999967107011116e-11,
+  "oracle_replicates": 100,
+  "paired_cells_verified": 600,
+  "parent_csv_precision_absolute_tolerance": 5e-10,
+  "parent_redshift_mismatches": 0,
+  "planned_cells": 600,
+  "status": "PASS",
+  "status_counts": {
+    "NON_EVALUABLE": 1,
+    "SUCCESS": 599
+  }
+}

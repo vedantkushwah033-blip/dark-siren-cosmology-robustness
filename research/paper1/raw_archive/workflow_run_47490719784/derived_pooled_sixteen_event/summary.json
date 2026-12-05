@@ -1,0 +1,51 @@
+{
+  "bootstrap_seed": 20261205,
+  "coverage68": 0.6594444444444445,
+  "coverage68_cluster_ci95": [
+    0.6344444444444445,
+    0.6838888888888889
+  ],
+  "coverage90": 0.8811111111111111,
+  "coverage90_cluster_ci95": [
+    0.8655555555555555,
+    0.8966666666666666
+  ],
+  "coverage95": 0.9405555555555556,
+  "coverage95_cluster_ci95": [
+    0.9283333333333333,
+    0.9522222222222222
+  ],
+  "event_count": 16,
+  "inputs": [
+    {
+      "parents": 100,
+      "path": "/tmp/paper1_raw/paper1_event_count_16/replicates.csv",
+      "rows": 600,
+      "sha256": "1e3aabe93204361b35af516b486fc023af3588c97b20bc0185fb40b6a38a834f"
+    },
+    {
+      "parents": 100,
+      "path": "/tmp/paper1_raw/paper1_event_count_16_seed13020000/replicates.csv",
+      "rows": 600,
+      "sha256": "6ecf21abf7288783943c3cfdd6fbd9b8f465e64c58ee2c7befae35f36e97f735"
+    },
+    {
+      "parents": 100,
+      "path": "/tmp/paper1_raw/paper1_event_count_16_seed14020000/replicates.csv",
+      "rows": 600,
+      "sha256": "8601655ae390c83ebb1d290e762ba238fe84d81db040582af2069524b5e2a8b5"
+    }
+  ],
+  "mean_median_bias": 1.2795436133932208,
+  "mean_median_bias_cluster_ci95": [
+    1.0239739091014761,
+    1.539091888338553
+  ],
+  "mean_width68": 10.310255307792222,
+  "parent_cluster_bootstrap_replicates": 20000,
+  "parents": 100,
+  "replicates": 1800,
+  "rmse": 5.795886860613356,
+  "status": "REPRODUCIBLE_POOLED_SUMMARY",
+  "streams": 3
+}

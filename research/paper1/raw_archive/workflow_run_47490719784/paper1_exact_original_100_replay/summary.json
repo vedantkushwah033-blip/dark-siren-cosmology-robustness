@@ -1,0 +1,21 @@
+{
+  "coverage68": 0.54,
+  "coverage90": 0.83,
+  "coverage95": 0.91,
+  "grid_points": 281,
+  "h0_true": 70.0,
+  "interpretation": "Regenerates the exact parent and detected-event random streams from the original 100-replicate pilot seed mapping; oracle posterior uses the full finite parent and declared selected likelihood.",
+  "master_seed": 2026111927,
+  "max_absolute_median_grid_shift": 0.0079665735447918,
+  "mean_absolute_median_grid_shift": 0.0012900820640150102,
+  "mean_median_bias": 7.047514064259645,
+  "n_detected": 4,
+  "n_parent": 1200,
+  "refined_grid_points": 561,
+  "replicates": 100,
+  "rmse": 19.326979905715987,
+  "seed_stream": 0,
+  "sigma_mpc": 140.0,
+  "status": "EXACT_REPLAY_COMPLETE",
+  "threshold_mpc": 250.0
+}
