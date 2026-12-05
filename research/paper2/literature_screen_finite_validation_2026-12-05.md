@@ -90,3 +90,39 @@ The literature screen now rules out several overly broad formulations:
 - "first recognition that sparse logistic samples can have non-finite MLEs" — contradicted by established separation literature.
 
 The remaining candidate is narrower and still unproven: a finite-frame, SRSWOR-specific characterization of (i) an exact one-step design covariance, (ii) the nonlinear logistic sample-MLE's existence probability and success-conditioning effects, and (iii) a quantified inverse-Hessian/Taylor remainder under explicit finite-frame regularity assumptions. A systematic search specifically for this exact combination remains necessary.
+
+
+## 7. Additional targeted web-verified literature (5 December 2026)
+
+### Survey-logistic estimation and design-based precision (SAS/STAT documentation)
+The SAS/STAT survey-data inference guide distinguishes finite-population quantities and sample-based pseudo-maximum-likelihood estimation, and explicitly states that design-based precision differs in general from model-based precision. It documents design-based survey logistic regression in the SURVEYLOGISTIC procedure.
+
+- SAS/STAT, “Inference Principles for Survey Data”: https://support.sas.com/documentation/cdl/en/statug/66103/HTML/default/statug_intromod_sect021.htm
+- SAS/STAT, “Existence of Maximum Likelihood Estimates” for SURVEYLOGISTIC: https://support.sas.com/documentation/cdl/en/statug/63033/HTML/default/statug_surveylogistic_a0000000352.htm
+
+The SURVEYLOGISTIC existence page explicitly distinguishes complete separation, quasi-complete separation, and overlap, and notes that complete/quasi-complete separation may yield infinite estimates. This confirms that fit-existence monitoring and separation classification are established issues, not by themselves a novelty claim. The implemented Paper 2 separation diagnostic is narrower: it is exact only for an intercept plus one continuous scalar covariate and checks disjoint outcome-class ranges; it is not a multivariable general-purpose algorithm.
+
+### Dey et al. (2025) — systematic review of logistic regression in complex surveys
+Devjit Dey et al., “The proper application of logistic regression model in complex survey data: a systematic review,” *BMC Medical Research Methodology*, 25, 15 (22 January 2025). DOI: 10.1186/s12874-024-02454-5. Open access: https://pmc.ncbi.nlm.nih.gov/articles/PMC11752662/
+
+The review describes weighted/pseudo-maximum-likelihood logistic regression, survey weights, stratification and clustering, and standard-error adjustment through Taylor linearization or resampling. It provides a broad methodological overview rather than the same conditional finite-frame SRSWOR inclusion-model problem.
+
+**Consequence:** generic statements that logistic regression in complex surveys requires sampling-design-aware variance estimation are well established.
+
+### Šinkovec, Geroldinger, and Heinze (2019) — separation under sparse logistic samples
+Hana Šinkovec, Angelika Geroldinger, and Georg Heinze, “Bring More Data!—A Good Advice? Removing Separation in Logistic Regression by Increasing Sample Size,” *International Journal of Environmental Research and Public Health*, 16(23), 4658 (22 November 2019). DOI: 10.3390/ijerph16234658. https://www.mdpi.com/1660-4601/16/23/4658
+
+This simulation study addresses finite-sample MLE non-existence under separation, especially with unbalanced outcomes and small samples. It compares increasing sample size until separation disappears with Firth correction, finding the latter more cost-efficient in most studied scenarios. It is not an SRSWOR finite-frame design paper, but is direct prior art for rare-event separation and the importance of not silently treating fit failure as ordinary non-convergence.
+
+### Wang, Zhu, and Ma (2018) — logistic subsampling
+HaiYing Wang, Rong Zhu, and Ping Ma, “Optimal Subsampling for Large Sample Logistic Regression,” *Journal of the American Statistical Association*, 113(522), 829–844 (2018). DOI: 10.1080/01621459.2017.1292914. Open article: https://pmc.ncbi.nlm.nih.gov/articles/PMC6075720/
+
+The paper develops consistency/asymptotic normality and optimal probability designs for subsampling logistic-regression data in massive-data settings. Its subsampling framework is adjacent rather than identical to conditional fixed-size SRSWOR from a realized finite validation frame; the exact sampling design must be checked in the full paper before claiming any direct equivalence.
+
+### Reaffirmed novelty boundaries
+
+The new sources further rule out broad positioning around (i) general survey-design-aware logistic regression, (ii) generic Taylor linearization or replication-based standard errors, and (iii) existence/separation problems in rare-event logistic MLE.
+
+The candidate contribution remains sharply limited to a conditional, realized-finite-frame, fixed-size SRSWOR validation design: the exact one-step covariance identity, matched-draw nonlinear-MLE/one-step comparisons, and a rigorous characterization of finite-MLE existence and nonlinear remainder. The deterministic scalar-eigenvalue certificate tested on 48,000 draws passed zero times and is empirically vacuous in the tested designs; this is a negative finding that motivates an information-geometric proof route, not a validated practical classifier.
+
+This remains a targeted literature update and does not certify novelty.
