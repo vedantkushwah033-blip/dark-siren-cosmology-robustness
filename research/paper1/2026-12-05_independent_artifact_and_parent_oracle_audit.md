@@ -354,3 +354,25 @@ The exact replay still reproduces the original 54/100 68% coverage result. Using
 ### Next work
 
 The expanded workflow now adds 8-, 16-, and 32-detected-event sensitivity runs, each with non-overlapping per-parent RNG streams, in addition to the exact replay and two 4-event follow-ups. This tests whether low event counts explain the positive median bias and any coverage variation. Treat those runs as unverified until the new workflow finishes successfully.
+
+
+## 10. Exact-replay estimator and prior-support diagnostics
+
+I used the exact original 100 parent/event streams to calculate three posterior point summaries on the same 281-point grid: posterior mean, posterior median, and grid MAP.
+
+| Point summary | Mean bias over 100 replicates |
+|---|---:|
+| Posterior mean | +6.8960 km s⁻¹ Mpc⁻¹ |
+| Posterior median | +7.0475 km s⁻¹ Mpc⁻¹ |
+| Grid MAP | +7.2300 km s⁻¹ Mpc⁻¹ |
+
+All three point summaries show a similar positive shift. Therefore, the positive median bias is not merely a consequence of choosing the posterior median from a skewed posterior. The MAP is grid-dependent at the 1 km s⁻¹ Mpc⁻¹ resolution of this calculation, so it is a diagnostic rather than a high-precision estimator.
+
+I also widened the H0 prior from [20, 300] to [5, 500] km s⁻¹ Mpc⁻¹ for the exact 100 original event sets. The maximum absolute median shift was 0.0345 km s⁻¹ Mpc⁻¹, and 68% coverage changed from 0.54 to 0.55. This check indicates that the prior upper boundary is not the main source of the observed positive shift.
+
+Saved:
+- `research/paper1/data/2026-12-05_exact_replay_point_estimator_comparison.csv`
+- `research/paper1/data/2026-12-05_exact_replay_point_estimator_summary.json`
+- `research/paper1/data/2026-12-05_prior_support_sensitivity_summary.json`
+
+The point-estimator results are exact-replay diagnostics from 100 replicates; do not interpret their Monte Carlo precision as equivalent to the 4,000-event follow-up.
