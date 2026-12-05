@@ -513,3 +513,18 @@ The latest complete same-parent workflow is run `47489692856` (run number 8). It
 - Expiry: 2027-03-05.
 
 I downloaded the artifact and verified all seven experiment manifests, including the independent 16-event stream: **zero missing files and zero hash mismatches**.
+
+
+## 18. Exploratory scaling of positive median bias with event count
+
+Using the parent-level means from the authoritative four-event streams and the first 8-, 16-, and 32-event streams, I fit a descriptive log–log relationship between event count J and mean posterior-median bias.
+
+- Mean biases: J=4: +6.231; J=8: +2.257; J=16: +1.262 (two streams pooled); J=32: +0.526 km s⁻¹ Mpc⁻¹.
+- Descriptive log–log slope: -1.154.
+- Parent-cluster bootstrap (20,000 resamples) conditional on positive bootstrap means: 95% interval [-1.587, -0.924]; 19,980 of 20,000 bootstrap draws had positive means in all four conditions.
+
+This suggests the positive finite-event median bias decreases approximately like an inverse power of the number of detected events in this benchmark. It is **exploratory only**: there are four event-count conditions, unequal numbers of event sets per parent, and only one stream for 8 and 32 events. Do not present the slope as an established asymptotic law. Independent 8- and 32-event streams would be needed before making a stronger statement.
+
+Saved:
+- `2026-12-05_event_count_bias_scaling_exploratory.json`
+- `2026-12-05_event_count_bias_parent_means.csv`
