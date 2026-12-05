@@ -90,3 +90,9 @@ The scripts now export parent populations, event observations, replicate-level p
 ## Scope boundary
 
 This project remains synthetic, low-redshift, Euclidean dark-siren methodology. It is not a real LVK/GWTC analysis and does not report an observational H0 measurement. Work on Paper 2 (finite-population uncertainty quantification) and Paper 3 (Bayesian missing-population hierarchy) is outside this branch's scope.
+
+## Additional validation completed
+
+- Selected-event PIT audit on 16,000 distances across two independent four-event streams: mean PIT 0.4996, variance 0.08328, with parent-cluster intervals containing Uniform(0,1) targets. This supports internal generator/selected-likelihood consistency.
+- Exploratory event-count bias scaling: mean posterior-median bias falls from +6.23 at 4 events to +0.53 at 32 events. A descriptive log-log slope is -1.15, but this is not an established asymptotic law.
+- A second 16-event stream raised 68% coverage from 0.62 in the first stream to 0.697; pooled 68% coverage is 0.658 (cluster interval includes 0.68). Pooled 90% coverage remains below nominal and a third stream is running.
