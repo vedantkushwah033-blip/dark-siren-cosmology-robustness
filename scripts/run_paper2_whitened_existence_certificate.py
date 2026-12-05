@@ -214,10 +214,9 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                 else:
                     estimates.append(bhat)
                     b0, b1 = float(bhat[0]), float(bhat[1])
-                    remainder_norm = float(np.linalg.norm(bhat - beta_one_step))
+                    theta_hat = A_sqrt @ (bhat - beta_F)
+                    remainder_norm = float(np.linalg.norm(theta_hat - v_bar))
                     if whitened_certificate_pass:
-                        theta_hat = A_sqrt @ (bhat - beta_F)
-                        remainder_norm = float(np.linalg.norm(theta_hat - v_bar))
                         certified_remainder_ratios.append(
                             remainder_norm / max(whitened_remainder_bound, 1e-300)
                         )
@@ -319,12 +318,16 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
         "frame_event_count": int(y.sum()), "frame_event_fraction": float(y.mean()),
         "frame_target_mle": beta_F.tolist(), "frame_target_fit_status": status_F,
         "frame_target_iterations": it_F, "frame_target_score_norm": score_F,
+        "frame_information_A": A.tolist(),
+        "frame_information_A_sqrt": A_sqrt.tolist(),
+        "frame_information_A_inv_sqrt": A_inv_sqrt.tolist(),
         "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
         "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
         "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
         "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
         "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
         "existence_certificate": "Information-whitened sufficient condition: Delta_W + 4.1 L_W ||v_S|| <= 1/2, where z_i=A_F^{-1/2}x_i, v_S=mean_S[z_i(R_i-p_i(beta_F))], Delta_W=||mean_S[p_i(1-p_i) z_i z_i']-I||_op, and L_W=(4n)^-1 sum_S ||z_i||^3. This is a sufficient deterministic finite-MLE existence/localization certificate; failure is inconclusive.",
+        "remainder_norm_scale": "||A_F^(1/2)(beta_hat_S-beta_F) - v_S||_2",
         "remainder_bound": "On certificate pass, in information norm ||A_F^(1/2) r_beta|| <= 2 Delta_W ||v_S|| + 4 L_W ||v_S||^2.",
         "python": platform.python_version(), "numpy": np.__version__,
         "raw_csv": raw_path.name, "raw_csv_sha256": sha256(raw_path),
