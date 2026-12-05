@@ -278,9 +278,7 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     "mc_batch_count": len(batch_covs),
                     "certificate_pass_count": certificate_pass_count,
                     "certificate_pass_rate": certificate_pass_count / replicates,
-                    "certificate_sensitivity_among_successes": (
-                        sum(1 for row in estimates if row is not None) * 0.0
-                    ),
+                    "certificate_sensitivity_among_successes": (len(certified_remainder_ratios) / len(estimates)),
                     "certified_mathematical_nonexistence_count": certified_math_nonexistence,
                     "certified_numerical_failure_count": certified_numeric_failures,
                     "max_certified_remainder_to_bound_ratio": (
