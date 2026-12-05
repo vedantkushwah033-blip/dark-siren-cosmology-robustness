@@ -97,6 +97,10 @@ def main():
         "warning":"Naive pooled KS p-values ignore within-parent dependence; parent-cluster bootstrap intervals are the primary uncertainty summary."}
     pit.to_csv(out/"pit_values.csv",index=False,float_format="%.12g")
     parent_df.to_csv(out/"parent_pit_summary.csv",index=False,float_format="%.12g")
+    parent_pooled=pit.groupby("parent_replicate").pit.agg(
+        n_events="count",mean_pit="mean",variance_pit="var"
+    ).reset_index()
+    parent_pooled.to_csv(out/"parent_pit_summary_pooled.csv",index=False,float_format="%.12g")
     (out/"summary.json").write_text(json.dumps(pooled,indent=2,sort_keys=True)+"\n")
     manifest={str(x.relative_to(out)):hashlib.sha256(x.read_bytes()).hexdigest()
         for x in sorted(out.rglob("*")) if x.is_file() and x.name!="manifest.json"}
