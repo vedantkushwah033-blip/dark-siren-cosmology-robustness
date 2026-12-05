@@ -129,3 +129,20 @@ The results remain exploratory: only 20 paired replicates per cell, a synthetic 
 Full paired results: `research/paper1/data/2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv`  
 Summary: `research/paper1/data/2026-12-05_density_pilot_full_bandwidth_summary.json`  
 Raw artifacts: `research/paper1/raw_archive/density_pilot/`
+
+
+## Paired floor construction verified from the raw truth files
+
+The three floor conditions are paired on the same parent and validation-frame populations. For every one of the 20 replicate IDs:
+- Parent object IDs and redshifts are exactly identical across floors 0.00, 0.10, and 0.25.
+- Validation-frame redshifts and the selected-for-validation flags are exactly identical across floors.
+- The true inclusion probabilities obey
+  [
+  pi_f(z)=f+(1-f)pi_0(z),
+  ]
+  with maximum absolute numerical discrepancy (3.33\times10^{-16}) across all parent and validation-frame rows.
+- The retained-catalogue indicators are monotone across floors for every parent object in all 20 replicates.
+
+This confirms that the floor comparison is a paired design with common parent and validation-frame realizations. The nonzero floor transforms the base logistic inclusion curve by an affine shift; that transformed curve is not itself an ordinary logistic curve. The standard logistic inclusion fitter therefore faces a controlled functional-form mismatch at floors 0.10 and 0.25, while floor 0.00 is the reference condition.
+
+This construction makes the density-pilot comparison especially useful for separating weight-concentration improvements from inclusion-model shape error.
