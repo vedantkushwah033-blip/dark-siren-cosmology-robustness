@@ -37,3 +37,10 @@ These are synthetic benchmark findings only, not real LVK/GWTC measurements or o
 - `raw_archive/workflow_run_47492103132/` — original 600-cell paired IPW-oracle cell results, summaries, and archived weight-diagnostic correlations.
 
 The original 475.7 MB IPW source artifact remains in GitHub Actions run `44411667480` (artifact `14485703115`); derived paired outputs are permanently archived in this repository.
+
+## Host-density reconstruction pilot
+
+- [Three-floor density pilot readout](../../docs/corrected_three_floor_density_pilot_readout_2026-11-14.md)
+- Full fixed-bandwidth paired contrasts: `data/2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv`
+- Summary of bandwidth-robust findings: `data/2026-12-05_density_pilot_full_bandwidth_summary.json`
+- Raw ZIP artifacts: `raw_archive/density_pilot/floor_000.zip`, `floor_010.zip`, and `floor_025.zip` (archive workflow in progress).
