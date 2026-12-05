@@ -1,0 +1,92 @@
+# Paper 1 — Current Research Status
+
+**Date:** 2026-12-05  
+**Working title:** Robust Galaxy-Host Reconstruction for Dark-Siren Cosmology under Catalogue Incompleteness  
+**Scope:** Paper 1 only. No independent Paper 2 or Paper 3 work is being performed.
+
+## Research question
+
+How reliably can galaxy-host distributions be reconstructed for dark-siren cosmology when galaxy catalogues are incomplete and catalogue inclusion probabilities must be estimated from finite validation samples?
+
+## Working branch
+
+`research/paper1-independent-artifact-audit-20261205`
+
+The default/main branch has not been modified. All new scripts, reports, summaries, and workflows are on this research branch.
+
+## Completed computational work
+
+### A. Full-parent oracle baseline
+
+- Exact replay of the original 100 parent/event streams.
+- Two independent follow-up streams of 2,000 detected-event sets each, for 4,000 total four-event realizations.
+- Parent-cluster bootstrap with 20,000 resamples.
+- Exact H0 prior-support sensitivity on equal 561-point grids.
+- Posterior mean/median/MAP comparison for the original exact 100-event replay.
+- Generator–likelihood consistency audit.
+
+Authoritative 4,000-event result:
+- Mean posterior-median bias: +6.2306 km s⁻¹ Mpc⁻¹.
+- RMSE: 18.7205 km s⁻¹ Mpc⁻¹.
+- 68% coverage: 0.668 (parent-cluster 95% interval 0.652–0.684).
+- 90% coverage: 0.89175 (cluster interval 0.882–0.90125).
+- 95% coverage: 0.942 (cluster interval 0.93475–0.94925).
+
+Interpretation: 68% and 90% coverage are close to nominal; 95% coverage has a small shortfall. Positive median bias persists, but declines with larger event counts.
+
+### B. Event-count sensitivity
+
+First reproducible sensitivity run:
+- 8 events/set: 600 sets, 68% coverage 0.702, mean median bias +2.257.
+- 16 events/set, first stream: 600 sets, 68% coverage 0.620, mean median bias +1.239.
+- 32 events/set: 400 sets, 68% coverage 0.708, mean median bias +0.526.
+
+Independent second 16-event stream:
+- 600 sets, 68% coverage 0.697, mean median bias +1.285.
+- Pooled 16-event sample: 1,200 sets, 68% coverage 0.658 (parent-cluster 95% interval 0.629–0.687), 90% coverage 0.874 (interval 0.855–0.893), 95% coverage 0.938 (interval 0.923–0.952).
+
+A third independent 16-event stream is running to assess the 90% interval shortfall.
+
+### C. Five-arm likelihood code audit
+
+- Per-event selection normalization is applied inside the event product.
+- Arm E integrates the shared inclusion coefficient after forming the complete multi-event likelihood.
+- The code does not use the incorrect product of event-wise marginal likelihoods.
+- Host-rate weights are applied once.
+- A dedicated regression test was added to verify shared-coefficient integration.
+
+### D. Focused regression tests
+
+Latest completed same-parent workflow:
+- 93 Paper 1 regression tests passed in 5.52 seconds.
+- All seven experiment manifests in the artifact were independently verified: zero missing files, zero hash mismatches.
+
+## Current running experiments
+
+1. **Third independent 16-event stream:** workflow run `47490719784`.
+2. **Fresh 100-replicate IPW campaign:** workflow run `47490289867`, using seed `2026120505`, 600 cells across gamma {-1,0,+1} and validation sizes {100,500}.
+3. A second paired-IPW workflow run is queued after a CSV-precision tolerance correction. The first run's exact-array pairing check is too strict for a 10-significant-digit oracle CSV export; the corrected check uses a tight absolute tolerance of 5e-10. The underlying parent/event streams are expected to match.
+
+The paired-IPW workflow verifies all 600 cells against the same-event full-parent oracle before reporting IPW-versus-oracle contrasts.
+
+## Data integrity correction
+
+An earlier notebook-only 4,000-event aggregate was invalid because its first 2,000-event stream reused event RNG seeds across parent replicates (stride 10 with 20 event sets per parent). It is retained only as an audit trail and must not be used for inference.
+
+The authoritative 4,000-event result comes from GitHub Actions run `47487272674`, artifact `15919121026`. The later complete raw-output artifact is run `47489692856`, artifact `15919374364`.
+
+## Next scientific priorities
+
+1. Finish the third 16-event replication and update pooled calibration estimates.
+2. Complete the fresh 600-cell IPW campaign and verify exact parent/event pairing.
+3. Compare estimated IPW against the same-event full-parent oracle by curvature and validation size.
+4. Assess whether weight diagnostics predict host-reconstruction error and downstream H0 calibration.
+5. Only then expand to additional misspecification and validation conditions.
+
+## Raw-data preservation
+
+The scripts now export parent populations, event observations, replicate-level posterior summaries, parent-level summaries, and SHA-256 manifests. Full raw outputs are retained in GitHub Actions artifacts (90-day retention). A permanent repository archive of the completed artifact is the next storage task.
+
+## Scope boundary
+
+This project remains synthetic, low-redshift, Euclidean dark-siren methodology. It is not a real LVK/GWTC analysis and does not report an observational H0 measurement. Work on Paper 2 (finite-population uncertainty quantification) and Paper 3 (Bayesian missing-population hierarchy) is outside this branch's scope.
