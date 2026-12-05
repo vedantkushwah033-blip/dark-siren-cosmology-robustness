@@ -1,13 +1,14 @@
 {
- "status":"RECONSTRUCTED",
+ "status":"EXACT_REPLAY_RECONSTRUCTED",
  "replicates":100,
+ "grid_points_each":561,
  "prior_supports_compared":[[20,300],[5,500]],
- "grid_points_each":281,
- "mean_median_shift_20_300_minus_5_500":0.003267748,
- "sd_median_shift":0.007061,
- "max_abs_median_shift":0.034467,
+ "mean_median_shift_20_300_minus_5_500":0.002215209342792548,
+ "sd_median_shift":0.00413365719955103,
+ "max_abs_median_shift":0.018169983765673692,
  "coverage68_20_300":0.54,
- "coverage68_5_500":0.55,
- "mean_bias_5_500":7.044246,
- "interpretation":"Widening the H0 prior from [20,300] to [5,500] changes exact-replay 100 median estimates by at most 0.0345 km/s/Mpc and changes 68% coverage from 0.54 to 0.55. Prior-boundary truncation is not the main explanation for four-event oracle undercoverage in this check."
+ "coverage68_5_500":0.54,
+ "mean_bias_20_300":7.048071636776712,
+ "mean_bias_5_500":7.045856427433918,
+ "interpretation":"On equal 561-point grids, widening H0 prior support from [20,300] to [5,500] changes median estimates by at most 0.0182 km/s/Mpc and does not change the 68% coverage count (54/100). The prior upper boundary is not the main explanation for the exact replay's low coverage or positive median shift."
 }
