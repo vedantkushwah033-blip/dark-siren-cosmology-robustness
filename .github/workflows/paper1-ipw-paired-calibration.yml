@@ -1,0 +1,139 @@
+name: paper1-ipw-paired-calibration
+
+on:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - .github/workflows/paper1-ipw-paired-calibration.yml
+      - scripts/run_quadratic_logit_h0_calibration_pilot.py
+      - scripts/audit_quadratic_logit_h0_calibration_pilot.py
+      - scripts/replay_paper1_original_parent_oracle.py
+      - scripts/compare_paper1_ipw_to_same_event_oracle.py
+      - tests/test_quadratic_logit_h0_calibration_pilot_audit.py
+      - src/dark_siren_robustness/**
+  workflow_dispatch:
+
+concurrency:
+  group: paper1-ipw-paired-calibration-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  paired-ipw-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Compile Paper 1 runners and run orchestration regressions
+        run: |
+          python -m py_compile \
+            scripts/run_quadratic_logit_h0_calibration_pilot.py \
+            scripts/audit_quadratic_logit_h0_calibration_pilot.py \
+            scripts/replay_paper1_original_parent_oracle.py \
+            scripts/compare_paper1_ipw_to_same_event_oracle.py
+          python -m pytest -q tests/test_quadratic_logit_h0_calibration_pilot_audit.py
+      - name: Run fresh 100-replicate paired fixed-truth IPW campaign
+        run: |
+          python scripts/run_quadratic_logit_h0_calibration_pilot.py \
+            --replicates 100 \
+            --seed 2026120505 \
+            --gammas=-1,0,1 \
+            --validation-sizes 100,500 \
+            --n-validation-frame 500 \
+            --n-parent 1200 \
+            --n-detected 4 \
+            --h0-true 70 \
+            --h0-points 281 \
+            --prior-min 20 \
+            --prior-max 300 \
+            --orders 3,5,7,9 \
+            --density-tolerance 0.001 \
+            --quantile-tolerance 0.05 \
+            --consecutive-passes 2 \
+            --output-dir artifacts/paper1_ipw_100rep_seed2026120505
+      - name: Build same-event full-parent oracle for the identical 100 seeds
+        run: |
+          python scripts/replay_paper1_original_parent_oracle.py \
+            --output-dir artifacts/paper1_oracle_100rep_seed2026120505 \
+            --replicates 100 \
+            --master-seed 2026120505 \
+            --n-parent 1200 \
+            --n-detected 4 \
+            --h0-true 70 \
+            --sigma-mpc 140 \
+            --threshold-mpc 250 \
+            --grid-min 20 \
+            --grid-max 300 \
+            --grid-points 281 \
+            --refined-grid-points 561
+      - name: Verify all 600 IPW cells use the exact oracle parent and event streams
+        run: |
+          python scripts/compare_paper1_ipw_to_same_event_oracle.py \
+            --ipw-dir artifacts/paper1_ipw_100rep_seed2026120505 \
+            --oracle-dir artifacts/paper1_oracle_100rep_seed2026120505 \
+            --output-dir artifacts/paper1_ipw_oracle_paired_seed2026120505 \
+            --master-seed 2026120505 \
+            --bootstrap-reps 20000
+      - name: Independently audit every IPW cell and child artifact
+        if: always()
+        run: |
+          if [ -f artifacts/paper1_ipw_100rep_seed2026120505/replicate_ledger.csv ]; then
+            python scripts/audit_quadratic_logit_h0_calibration_pilot.py \
+              artifacts/paper1_ipw_100rep_seed2026120505 \
+              --output artifacts/paper1_ipw_100rep_seed2026120505/independent_orchestration_audit.json
+          fi
+      - name: Refresh all output manifests
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          for name in (
+              "paper1_ipw_100rep_seed2026120505",
+              "paper1_oracle_100rep_seed2026120505",
+              "paper1_ipw_oracle_paired_seed2026120505",
+          ):
+              root=Path("artifacts")/name
+              if root.exists():
+                  manifest={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
+                            for p in sorted(root.rglob("*")) if p.is_file() and p.name!="manifest.json"}
+                  (root/"manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True))
+          PY
+      - name: Assert complete 600-cell run and verified pairing
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          root=Path("artifacts/paper1_ipw_100rep_seed2026120505")
+          ledger=pd.read_csv(root/"replicate_ledger.csv")
+          audit=json.loads((root/"independent_orchestration_audit.json").read_text())
+          pairing=json.loads(Path("artifacts/paper1_ipw_oracle_paired_seed2026120505/pairing_validation.json").read_text())
+          assert len(ledger)==600, len(ledger)
+          assert audit["status"]=="PASS", audit
+          assert audit["planned_cells"]==600
+          assert audit["status_counts"].get("NOT_RUN",0)==0
+          assert pairing["status"]=="PASS", pairing
+          assert pairing["paired_cells_verified"]==600
+          assert pairing["parent_redshift_mismatches"]==0
+          assert pairing["event_distance_mismatches"]==0
+          print(json.dumps({"orchestration_audit":audit,"pairing_validation":pairing},indent=2))
+          print(ledger.status.value_counts().to_string())
+          PY
+      - name: Upload full paired Paper 1 experiment and raw evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-ipw-paired-calibration-seed2026120505
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 90
