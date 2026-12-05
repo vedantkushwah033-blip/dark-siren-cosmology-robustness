@@ -29,6 +29,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install NumPy
+        run: python -m pip install --disable-pip-version-check numpy
       - name: Analytically sharpen and reclassify archived 360k draws
         run: python scripts/reclassify_paper2_sharp_certificate.py
       - name: Commit reclassification tables
