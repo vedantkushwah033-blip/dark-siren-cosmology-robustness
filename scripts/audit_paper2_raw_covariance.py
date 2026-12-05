@@ -80,8 +80,15 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--root",type=Path,default=Path("research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_second_seedset_rep10000"))
     args=p.parse_args()
-    reports=[audit_scenario(d) for d in sorted(x for x in args.root.iterdir() if x.is_dir())]
+    scenario_dirs=sorted(x for x in args.root.iterdir() if x.is_dir())
+    if len(scenario_dirs)!=6:
+        raise SystemExit(f"Expected six completed scenario directories; found {len(scenario_dirs)} in {args.root}")
+    reports=[audit_scenario(d) for d in scenario_dirs]
     flat=[g for r in reports for g in r["groups"]]
+    if len(flat)!=36 or sum(len(r["groups"]) for r in reports)!=36:
+        raise SystemExit(f"Expected 36 frame-by-size groups; found {len(flat)}")
+    if sum(g["attempted"] for g in flat)!=360000:
+        raise SystemExit("Expected exactly 360,000 raw replicate attempts before passing audit")
     checks=all(all(x["checks"].values()) for x in flat)
     payload={
       "audit":"independent_reconstruction_from_raw_replicate_ledgers",
