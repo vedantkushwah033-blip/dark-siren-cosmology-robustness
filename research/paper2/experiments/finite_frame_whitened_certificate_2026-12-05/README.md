@@ -14,3 +14,10 @@ The pre-derived sufficient condition is (D_S+4.1L_S\|v_S\|\le1/2). On this event
 Frozen run: six frame seeds, M=1500, n=100,300,600,1000,1200,1350, 2,000 draws per cell. Total 72,000 attempts. The output records every draw, fit status, certificate decision, standardized remainder, and bound. An independent auditor reconstructs flags, counts, checksums, and certified remainder inequalities.
 
 This is a candidate sufficient condition derived before the experiment, not a post-hoc threshold. It remains an exploratory test; no theorem novelty or practical performance is assumed.
+
+
+## Completed result (2026-12-05)
+
+The successful run used 72,000 draws (six frames × six sample sizes × 2,000). The independent audit passed for all 36 groups. The information-whitened sufficient certificate passed 11 draws (0.0153% overall; 0.0157% of successful MLE fits), with zero certified mathematical or numerical failures and no observed remainder-bound violation. The maximum observed certified remainder/bound ratio was 0.1438.
+
+The condition was non-vacuous but had very low empirical sensitivity; it is not a useful practical classifier in these tested designs. See `research/paper2/execution_record_whitened_certificate_2026-12-05.md`.
