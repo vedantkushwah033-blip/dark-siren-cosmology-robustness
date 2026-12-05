@@ -6,6 +6,7 @@ on:
       - research/paper2-finite-validation-uncertainty-20261205
     paths:
       - "scripts/run_paper2_fixed_frame_srswor.py"
+      - "scripts/audit_paper2_fixed_frame_replicates.py"
       - ".github/workflows/paper2-fixed-frame-srswor.yml"
   workflow_dispatch:
     inputs:
@@ -45,6 +46,8 @@ jobs:
           python scripts/run_paper2_fixed_frame_srswor.py \
             --replicates "${{ inputs.replicates || '10000' }}" \
             --seed "${{ inputs.seed || '20261205' }}"
+      - name: Independently reconstruct raw replicate covariance summaries
+        run: python scripts/audit_paper2_fixed_frame_replicates.py
       - name: Persist raw data and summaries in GitHub branch
         env:
           GH_TOKEN: ${{ github.token }}
