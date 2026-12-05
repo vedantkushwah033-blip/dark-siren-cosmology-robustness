@@ -13,6 +13,7 @@ permissions:
   contents: read
 
 jobs:
+  # Pairing v2 validates H0 and design through the oracle summary.json.
   pair-original-campaign:
     runs-on: ubuntu-latest
     timeout-minutes: 90
