@@ -46,3 +46,5 @@ The original 475.7 MB IPW source artifact remains in GitHub Actions run `4441166
 - Full fixed-bandwidth paired contrasts: `data/2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv`
 - Summary of bandwidth-robust findings: `data/2026-12-05_density_pilot_full_bandwidth_summary.json`
 - Raw ZIP artifacts: `raw_archive/density_pilot/floor_000.zip`, `floor_010.zip`, and `floor_025.zip` (permanently archived in the Paper 1 research branch).
+
+The full-bandwidth density-pilot archive also includes reproducible `weight_diagnostic_summary.csv` and `density_iae_by_floor.csv` under `raw_archive/density_pilot/derived_full_bandwidth_audit/`.
