@@ -146,3 +146,14 @@ The three floor conditions are paired on the same parent and validation-frame po
 This confirms that the floor comparison is a paired design with common parent and validation-frame realizations. The nonzero floor transforms the base logistic inclusion curve by an affine shift; that transformed curve is not itself an ordinary logistic curve. The implementation confirms that `build_five_arm_weights` passes the floor only to the true-probability calculation for arm C, while the posterior fitter receives degree, prior, coordinate scaling, and quadrature order but no floor parameter. Thus the estimated-probability arms D/E use an ordinary degree-one logistic model, which is correctly specified at floor 0.00 but faces a controlled functional-form mismatch at floors 0.10 and 0.25.
 
 This construction makes the density-pilot comparison especially useful for separating weight-concentration improvements from inclusion-model shape error.
+
+
+The exact model contrast is:
+[
+pi_f(z)=f+(1-f)\operatorname{expit}\left(\frac{0.22-z}{0.05}\right)
+]
+for the true floor-logistic DGP, while the fitted posterior model is
+[
+\widehat\pi(z;\beta)=\operatorname{expit}\left\{\beta_0+\beta_1\frac{z-0.205}{0.195}\right\}.
+]
+At (f=0), the true curve is represented by the degree-one logistic model (with coefficient values (\beta_0=0.3), (\beta_1=-3.9) under the declared scaling). For (f>0), the affine floor transformation is not representable exactly by an ordinary logistic curve. The implementation therefore creates a known, controlled functional-form misspecification rather than an unspecified change in the data.
