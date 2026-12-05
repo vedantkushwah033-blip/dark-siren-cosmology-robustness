@@ -1,6 +1,7 @@
 name: Paper 1 parent-oracle reconciliation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - research/paper1-independent-artifact-audit-20261205
