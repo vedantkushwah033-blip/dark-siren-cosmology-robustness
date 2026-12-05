@@ -128,3 +128,5 @@ The weight-diagnostic association analysis has also been rerun by GitHub Actions
 ## Full-bandwidth host-density pilot reanalysis completed
 
 The three-floor density pilot artifacts were independently downloaded and all root/child manifests verified. I recomputed 180 paired IAE contrasts across three validation sizes and five fixed bandwidths. At n=1,000, MAP estimated IPW improves on catalogue-only at floors 0.00 and 0.10 but worsens at floor 0.25, consistently across all five bandwidths. The gap between estimated-IPW and known-probability IPW is unresolved at floor 0.00 but positive across all bandwidths at floors 0.10 and 0.25. This strengthens the evidence that inclusion-model misspecification can damage host-density reconstruction even when weight concentration improves.
+
+The three original density-pilot ZIP artifacts (floors 0.00, 0.10, 0.25; about 200 MB combined) have now been permanently committed under `research/paper1/raw_archive/density_pilot/`. Their original SHA-256 digests and ZIP integrity checks passed in GitHub Actions workflow run `47493280794`.
