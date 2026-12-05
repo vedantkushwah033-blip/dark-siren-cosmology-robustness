@@ -1,0 +1,15 @@
+{
+ "event_seed_base":9910000,
+ "event_sets":2000,
+ "parents":100,
+ "event_sets_per_parent":20,
+ "mean_bias":7.17366387089306,
+ "rmse":20.16877287132389,
+ "coverage68":0.635,
+ "coverage90":0.883,
+ "coverage95":0.932,
+ "bias_cluster_bootstrap_95":[6.334899272355732,7.169683183628559,8.074382940243444],
+ "coverage68_cluster_bootstrap_95":[0.612,0.635,0.658],
+ "coverage90_cluster_bootstrap_95":[0.8685,0.883,0.897],
+ "coverage95_cluster_bootstrap_95":[0.921,0.932,0.9425]
+}
