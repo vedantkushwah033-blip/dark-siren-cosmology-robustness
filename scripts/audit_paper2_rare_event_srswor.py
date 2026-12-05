@@ -82,7 +82,7 @@ def audit_scenario(d: Path) -> dict:
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--root", type=Path, default=Path("research/paper2/experiments/rare_event_srswor_2026-12-05_onestep"))
+    p.add_argument("--root", type=Path, default=Path("research/paper2/experiments/rare_event_srswor_2026-12-05_second_seed"))
     args=p.parse_args()
     scenarios=[audit_scenario(d) for d in sorted(x for x in args.root.iterdir() if x.is_dir())]
     index={"checks_passed": all(x["checks_passed"] for x in scenarios),
