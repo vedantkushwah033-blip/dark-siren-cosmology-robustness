@@ -1,0 +1,17 @@
+workflow_run_id,workflow_name,purpose,status,artifact_ids,raw_or_derived_data,notes
+43617052487,absolute-width-distribution-pilot,Three-floor host-density reconstruction pilot,COMPLETED_ARCHIVED,"14122697946;14122916425;14122767902",Full raw ZIPs permanently archived,20 replicates per floor; all root and child manifests independently verified
+44417807075,full-parent-baseline,Original 2000-event full-parent H0 oracle baseline,COMPLETED,14479644393,Summary independently recomputed,Mean median bias +6.42; 68% coverage 0.672
+44411667480,h0-100rep-calibration-precision,Original 600-cell estimated-IPW calibration campaign,COMPLETED_ACTIONS_ARTIFACT,14485703115,Full raw artifact retained on Actions; paired outputs archived,599 SUCCESS and 1 NON_EVALUABLE
+47487272674,paper1-same-parent-oracle-replication,4000-event full-parent oracle follow-up,COMPLETED,15919121026,Raw artifact retained on Actions; summary in branch,Parent-cluster bootstrap and grid sensitivity
+47488442308,paper1-same-parent-oracle-replication,First 8/16/32 event-count sensitivity streams,COMPLETED,15919742396,Raw outputs permanently archived in workflow_run_47490719784,Includes first 16-event stream
+47489692856,paper1-same-parent-oracle-replication,Second independent 16-event stream and exact 100-event replay,COMPLETED,15919374364,Raw outputs permanently archived in workflow_run_47490719784,Selected-event PIT uses two 4-event streams
+47490719784,paper1-same-parent-oracle-replication,Third 16-event stream and complete raw oracle/event-count artifact,COMPLETED_ARCHIVED,15920259030,Full raw output permanently archived,All eight experiment-directory manifests verified
+47491568164,paper1-pair-original-ipw-with-oracle,First post-hoc pairing attempt,FAILED_SCRIPT_ASSUMPTION,159202?,"Only provenance stub artifact",The oracle H0 truth was in summary.json rather than replicate CSV; corrected in subsequent run
+47491713633,paper1-pair-original-ipw-with-oracle,Corrected 600-cell same-event pairing,COMPLETED,15920304567,Paired cell-level results retained on Actions,600/600 pair checks passed; superseded by v3 with interval widths
+47492103132,paper1-pair-original-ipw-with-oracle,Paired IPW-oracle analysis with coverage and interval-width contrasts,COMPLETED_ARCHIVED,15920439827,Paired cell-level results and diagnostic outputs permanently archived,600/600 pairing checks; 599 SUCCESS and 1 NON_EVALUABLE
+47492325988,archive-paper1-raw-oracle-and-paired-results,Permanent raw oracle/event-count and paired comparison archive,COMPLETED,,"Raw oracle and paired outputs committed to research branch"
+47492887071,archive-paper1-weight-diagnostic-audit,Reproducible ESS/maximum-weight association audit,COMPLETED,,"Diagnostic CSV and summary committed"
+47493280794,archive-paper1-density-pilot-artifacts,Permanent archive of three density-pilot ZIPs,COMPLETED,,"All three original ZIP digests and ZIP integrity checks passed"
+47493717064,recompute-paper1-density-pilot-full-bandwidth,Recompute 180 paired IAE contrasts with paired t intervals,IN_PROGRESS,,"Reads permanently archived raw ZIPs and commits reproducible outputs"
+47490289867,paper1-ipw-paired-calibration,Fresh independent 100-replicate 600-cell IPW campaign,IN_PROGRESS,,"Master seed 2026120505; paired analysis pending"
+47490402251,paper1-ipw-paired-calibration,Duplicate queued campaign from pre-tolerance workflow version,QUEUED,,"Intended to be cancelled after run 47490289867 completes; post-hoc pairing will use latest script"
