@@ -1,0 +1,20 @@
+{
+ "status":"POOLED_TWO_INDEPENDENT_GITHUB_ACTIONS_STREAMS",
+ "workflow_run_ids":[47488442308,47489692856],
+ "artifact_ids":[15919742396,15919374364],
+ "parents":100,
+ "event_sets_per_parent":12,
+ "total_event_sets":1200,
+ "events_per_set":16,
+ "mean_median_bias":1.262342182018904,
+ "rmse":5.867455536425735,
+ "coverage68":0.6583333333333333,
+ "coverage68_parent_cluster_bootstrap_95":[0.6291666666666667,0.6866666666666666],
+ "coverage90":0.8741666666666666,
+ "coverage90_parent_cluster_bootstrap_95":[0.855,0.8925],
+ "coverage95":0.9375,
+ "coverage95_parent_cluster_bootstrap_95":[0.9225,0.9516666666666667],
+ "mean_width68":10.300296785918333,
+ "mean_bias_parent_cluster_bootstrap_95":[0.9335117430905577,1.5886090023858879],
+ "interpretation":"Pooling both independent event-seed streams reduces the first-stream 16-event coverage anomaly from 0.62 to 0.6583. The parent-cluster 95% interval for 68% coverage includes nominal 0.68; 90% coverage remains below nominal in this pooled sample and merits further study."
+}
