@@ -1,0 +1,126 @@
+name: archive-paper1-raw-oracle-and-paired-results
+
+on:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - .github/workflows/archive-paper1-raw-oracle-and-paired-results.yml
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  archive-paper1-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install archival analysis dependencies
+        run: python -m pip install numpy pandas scipy
+      - name: Download full raw same-parent oracle and event-count artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47490719784 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name paper1-same-parent-oracle-replication \
+            --dir /tmp/paper1_raw
+          test -s /tmp/paper1_raw/paper1_event_count_16_seed14020000/replicates.csv
+      - name: Download paired original IPW-oracle comparison artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47492103132 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name paper1-original-seed-ipw-oracle-paired \
+            --dir /tmp/paper1_pair
+          test -s /tmp/paper1_pair/paired_ipw_oracle_group_summary.csv
+      - name: Compile reproducibility scripts
+        run: |
+          python -m py_compile \
+            scripts/audit_paper1_selected_event_pit.py \
+            scripts/summarize_paper1_event_count_streams.py
+      - name: Recompute selected-event PIT diagnostics
+        run: |
+          python scripts/audit_paper1_selected_event_pit.py \
+            --streams \
+              /tmp/paper1_raw/paper1_same_parent_seed8810000 \
+              /tmp/paper1_raw/paper1_same_parent_seed9910000 \
+            --output-dir /tmp/paper1_pit
+      - name: Recompute pooled four-event and three-stream 16-event summaries
+        run: |
+          python scripts/summarize_paper1_event_count_streams.py \
+            --inputs \
+              /tmp/paper1_raw/paper1_same_parent_seed8810000/replicates.csv \
+              /tmp/paper1_raw/paper1_same_parent_seed9910000/replicates.csv \
+            --event-count 4 \
+            --output-dir /tmp/paper1_pooled4
+          python scripts/summarize_paper1_event_count_streams.py \
+            --inputs \
+              /tmp/paper1_raw/paper1_event_count_16/replicates.csv \
+              /tmp/paper1_raw/paper1_event_count_16_seed13020000/replicates.csv \
+              /tmp/paper1_raw/paper1_event_count_16_seed14020000/replicates.csv \
+            --event-count 16 \
+            --output-dir /tmp/paper1_pooled16
+      - name: Verify all source artifact manifests
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path("/tmp/paper1_raw")
+          checked=0
+          for manifest_path in root.rglob("manifest.json"):
+              manifest=json.loads(manifest_path.read_text())
+              base=manifest_path.parent
+              for name,digest in manifest.items():
+                  path=base/name
+                  assert path.is_file(), f"missing {path}"
+                  got=hashlib.sha256(path.read_bytes()).hexdigest()
+                  assert got==digest, f"hash mismatch {path}"
+                  checked+=1
+          assert checked>0
+          print(f"Verified {checked} source artifact files.")
+          PY
+      - name: Assemble permanent research archive
+        run: |
+          RAW="research/paper1/raw_archive/workflow_run_47490719784"
+          PAIR="research/paper1/raw_archive/workflow_run_47492103132"
+          mkdir -p "$RAW" "$PAIR"
+          cp -a /tmp/paper1_raw/. "$RAW/"
+          cp -a /tmp/paper1_pit "$RAW/derived_selected_event_pit"
+          cp -a /tmp/paper1_pooled4 "$RAW/derived_pooled_four_event"
+          cp -a /tmp/paper1_pooled16 "$RAW/derived_pooled_sixteen_event"
+          cp -a /tmp/paper1_pair/. "$PAIR/"
+          cat > "$RAW/ARCHIVE_INFO.md" <<'EOF'
+          # Paper 1 raw oracle and event-count archive
+
+          Source workflow run: 47490719784
+          Source artifact ID: 15920259030
+          Source artifact SHA-256: 02a75318573d91fc7d32cfc262e34e37718117b1cba632c12777665316404bbb
+
+          Contains full parent populations, event observations, replicate-level posterior summaries, parent summaries, and per-directory SHA-256 manifests for the exact replay, two independent four-event streams, 8-event stream, three independent 16-event streams, and 32-event stream.
+
+          Derived folders contain the selected-event PIT audit and pooled parent-cluster event-count summaries, recomputed from the raw artifact.
+          EOF
+          cat > "$PAIR/ARCHIVE_INFO.md" <<'EOF'
+          # Paper 1 paired IPW-oracle comparison archive
+
+          Source workflow run: 47492103132
+          Source artifact ID: 15920439827
+          Source artifact SHA-256: f11420125fd3b14ef5f49bafb801afeafcbdfceda80c93c2837b145c634f1bdf
+
+          Contains all 600 paired cell-level results, group summaries, verified analysis seeds, source artifact provenance, and pairing validation. The 600-cell source IPW artifact remains separately retained in GitHub Actions run 44411667480.
+          EOF
+      - name: Commit archive to the Paper 1 research branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper1/raw_archive/
+          git commit -m "Archive Paper 1 raw oracle and paired IPW evidence [skip ci]"
+          git push origin HEAD:refs/heads/research/paper1-independent-artifact-audit-20261205
