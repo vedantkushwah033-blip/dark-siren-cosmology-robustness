@@ -236,15 +236,6 @@ def run(replicates,seed,output,mc_draws=50000):
             rows.append(row)
             if (r+1)%10==0 or r+1==replicates:
                 print(f"completed {r+1}/{replicates}",flush=True)
-        row={"replicate":r,"seed":d["seed"],"n_parent":d["n_parent"],
-             "n_observed":len(d["z_obs"]),"n_missing":len(d["z_miss"])}
-        for arm in ("exact_shared_latent","independent_intensity_approx"):
-            s=fit[arm]
-            for key in ("median","lo68","hi68","lo95","hi95"):
-                row[f"{arm}_{key}"]=s[key]
-        rows.append(row)
-        if (r+1)%10==0 or r+1==replicates:
-            print(f"completed {r+1}/{replicates}",flush=True)
     df=pd.DataFrame(rows)
     df.to_csv(output/"paper3_exact_latent_replicates.csv",index=False)
     metrics={}
