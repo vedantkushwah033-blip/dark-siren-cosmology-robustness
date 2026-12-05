@@ -126,3 +126,39 @@ The new sources further rule out broad positioning around (i) general survey-des
 The candidate contribution remains sharply limited to a conditional, realized-finite-frame, fixed-size SRSWOR validation design: the exact one-step covariance identity, matched-draw nonlinear-MLE/one-step comparisons, and a rigorous characterization of finite-MLE existence and nonlinear remainder. The deterministic scalar-eigenvalue certificate tested on 48,000 draws passed zero times and is empirically vacuous in the tested designs; this is a negative finding that motivates an information-geometric proof route, not a validated practical classifier.
 
 This remains a targeted literature update and does not certify novelty.
+
+
+## 8. Additional primary-source screening
+
+### Morel (1989) — early logistic regression under complex survey designs
+Jorge G. Morel, “Logistic Regression Under Complex Survey Designs,” *Survey Methodology*, 15(2), 203–223 (December 1989). Official Statistics Canada PDF: https://www150.statcan.gc.ca/n1/pub/12-001-x/1989002/article/14567-eng.pdf.
+
+The abstract explicitly presents consistent estimation of generalized logistic-function parameters and their asymptotic covariance under complex survey designs, including a Taylor-series covariance method and a small-sample correction. It compares this approach with maximum likelihood that ignores the survey design.
+
+**Consequence:** survey-design-aware logistic regression and Taylor-based covariance estimation have a long history. Paper 2 cannot claim these broad ideas as new.
+
+### Graubard and Korn (2011) — conditional logistic regression with survey data
+Barry I. Graubard and Edward L. Korn, “Conditional Logistic Regression With Survey Data,” *Statistics in Biopharmaceutical Research*, 3(2), 398–408 (2011; online 2012). DOI: 10.1198/sbr.2010.10002.
+
+This work considers clustered observations and complex survey selection with differential inclusion probabilities. It discusses weighted estimation, bias when within-cluster sample sizes are small, a weighted pseudo-pairwise likelihood alternative, and design-based variance estimators.
+
+**Difference from Paper 2:** their conditional likelihood removes cluster effects and uses joint inclusion probabilities for pairs. It is not the unconditional logistic inclusion-probability coefficient target defined on a realized finite validation frame under fixed-size SRSWOR. Still, it is relevant prior art for likelihood-based logistic inference in probability samples.
+
+### Optimal surrogate-assisted sampling for outcome validation (2025)
+“Optimal Surrogate-Assisted Sampling for Cost-Efficient Validation of Electronic Health Record Outcomes,” *Statistics in Medicine*, DOI: 10.1002/sim.70095. Open full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC12097881/.
+
+The paper studies outcome validation in logistic regression and formulates a general validation subsampling algorithm. The full-text methods state that the validation sample is drawn **with replacement** and estimates are fit using inverse sampling-probability weights. This differs from the present fixed-size SRSWOR finite-frame validation design, but it is modern direct adjacent work on the role of validation sampling in logistic regression.
+
+**Consequence:** Paper 2 needs to describe the fixed-size without-replacement design explicitly and should not imply novelty for validation sampling plus logistic regression in general.
+
+## 9. Refined scope statement
+
+The increasingly well-established prior art now includes:
+- complex-survey logistic regression and Taylor covariance (Morel 1989; Demnati & Rao 2004, 2010);
+- sampling-plan effects in logistic models (McCullagh 2008);
+- survey conditional-logistic likelihood and design-based variance (Graubard & Korn 2011);
+- unconditional estimating-equation variance (Berger 2025);
+- modern surrogate-assisted logistic outcome validation, using with-replacement sampling (2025);
+- sparse-data separation and finite-MLE existence issues.
+
+A defensible research question must therefore be narrowly framed around the **conditional finite-frame estimand and fixed-size SRSWOR design**, not around generic survey logistic regression or the generic use of FPCs. The empirical program's most distinctive evidence so far is the matched-draw comparison of the nonlinear sample MLE to the exact one-step estimator, together with explicit MLE existence/failure accounting across finite frames and validation fractions. The theoretical contribution remains pending a non-vacuous, rigorous finite-MLE remainder argument; the scalar certificate was empirically vacuous, and the information-whitened certificate experiment is not yet adjudicated.
