@@ -499,3 +499,17 @@ Saved:
 - `2026-12-05_event_count_16_seed13020000_summary.json`
 - `2026-12-05_event_count_16_pooled_1200_summary.json`
 - `2026-12-05_event_count_16_pooled_1200_parent_summary.csv`
+
+
+## 17. Latest Paper 1 regression and artifact status
+
+The latest complete same-parent workflow is run `47489692856` (run number 8). It includes the shared-beta regression test added in Section 13.
+
+- Focused Paper 1 regression suite: **93 passed in 5.52 seconds**.
+- Exact replay and all event-count experiments completed.
+- Artifact ID: `15919374364`.
+- Artifact size: 12,535,388 bytes.
+- Artifact digest: `sha256:cdca420758a41428f7b0d792f1fe9ef71d8198a94ce06024bc02cbef56732b5c`.
+- Expiry: 2027-03-05.
+
+I downloaded the artifact and verified all seven experiment manifests, including the independent 16-event stream: **zero missing files and zero hash mismatches**.
