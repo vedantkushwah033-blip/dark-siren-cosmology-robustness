@@ -26,3 +26,7 @@ The workflow [47490851460](https://github.com/vedantkushwah033-blip/dark-siren-c
 Pass counts by n=100/300/600/1000/1200/1350 were 9/75/146/466/974/1,899. The reference frame had a 16.175% pass rate, versus 1.008%–3.517% across the five rare frames. This is a descriptive finite-frame result, not a universal pass probability.
 
 A separate full RNG replay and MLE-refit audit has been registered to verify all validation memberships and reproduce every interval bound and MLE from the archived seeds. Its result is not yet available.
+
+## Precision diagnostics
+
+`interval_sharp_pass_precision_by_frame.csv` reports Wilson score 95% intervals within each realized frame and validation size. `interval_sharp_pass_precision_by_stratum.csv` reports rare-frame, reference-frame and all-frame descriptive aggregates, plus the mean, SD, minimum and maximum of frame-specific pass rates. The pooled Wilson intervals quantify Monte Carlo uncertainty conditional on the sampled frames; they are not a common frame-generation probability interval.
