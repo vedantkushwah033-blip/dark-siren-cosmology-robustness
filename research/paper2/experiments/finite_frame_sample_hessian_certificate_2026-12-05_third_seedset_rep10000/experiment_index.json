@@ -53,7 +53,7 @@
       "status": "new_exploratory_design_not_original_project_reproduction",
       "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
       "summary_csv": "design_summary.csv",
-      "summary_csv_sha256": "462330d3a3ad71aeb0c5518dfd96bcc40549ec12c33a664f47b98dbdbac44e7f"
+      "summary_csv_sha256": "a3e89f6796da9c02baa89df3aa86f87dcd0d19b1e029c5b9cd9333a762b36a2d"
     },
     {
       "M": 1500,
@@ -107,7 +107,7 @@
       "status": "new_exploratory_design_not_original_project_reproduction",
       "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
       "summary_csv": "design_summary.csv",
-      "summary_csv_sha256": "4f044972e49cd6d2c5bdacc9d6ffce27c6c1906ed5d7a3908e8318f2a1a823f5"
+      "summary_csv_sha256": "022828faa75b392cbd755fcae7764e31d2f69777f6e615bf466e4c8bc3f182ca"
     },
     {
       "M": 1500,
@@ -161,7 +161,7 @@
       "status": "new_exploratory_design_not_original_project_reproduction",
       "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
       "summary_csv": "design_summary.csv",
-      "summary_csv_sha256": "f08cf39ca7ca124ba81ce650799394df600a433287f3d8a5a41a064ce6b33843"
+      "summary_csv_sha256": "b4cdde85e332ccc2fbc69870ff0d7d458e7b73b4dbcf87d5125fa6ad6f58f1a4"
     },
     {
       "M": 1500,
@@ -215,7 +215,7 @@
       "status": "new_exploratory_design_not_original_project_reproduction",
       "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
       "summary_csv": "design_summary.csv",
-      "summary_csv_sha256": "e0feb052cab0770d04d112a01890c410b9aa6222928a8f97f4f611f87f63428b"
+      "summary_csv_sha256": "3bd75392427bb6bd673c3918d8952441cfc68c1d22a917eb7d9f2b5008ca5ef1"
     },
     {
       "M": 1500,
@@ -269,7 +269,7 @@
       "status": "new_exploratory_design_not_original_project_reproduction",
       "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
       "summary_csv": "design_summary.csv",
-      "summary_csv_sha256": "421550d78b5594142e121cf737daa87c7007c855b7a1d35177e7d6fc7fba508e"
+      "summary_csv_sha256": "c1528238f12ff084f7e09928d3351c7b31f8816554625e8f67749331da8d82ab"
     },
     {
       "M": 1500,
@@ -323,7 +323,7 @@
       "status": "new_exploratory_design_not_original_project_reproduction",
       "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
       "summary_csv": "design_summary.csv",
-      "summary_csv_sha256": "2721641f994c4db39f34f8f4ae323c4afea9dd2c0d1b381851b9cde89f3bac8a"
+      "summary_csv_sha256": "807d42db1bb6591d9c1edf70d293aff1c70e25ae5509701669bda5988f9915c8"
     }
   ],
   "status": "new_exploratory_design_not_original_project_reproduction",

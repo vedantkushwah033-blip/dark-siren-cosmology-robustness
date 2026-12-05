@@ -50,5 +50,5 @@
   "status": "new_exploratory_design_not_original_project_reproduction",
   "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
   "summary_csv": "design_summary.csv",
-  "summary_csv_sha256": "2721641f994c4db39f34f8f4ae323c4afea9dd2c0d1b381851b9cde89f3bac8a"
+  "summary_csv_sha256": "807d42db1bb6591d9c1edf70d293aff1c70e25ae5509701669bda5988f9915c8"
 }
