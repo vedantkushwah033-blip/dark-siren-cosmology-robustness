@@ -459,3 +459,16 @@ A finite minimizer therefore lies in the interior and is a score root. Strict co
 - The remainder is measured relative to the validation-sample Newton step (H_{S,F}^{-1}\bar u_S), not relative to the full-frame one-step estimator (A_M^{-1}\bar u_S). These must not be conflated.
 - The condition may still be conservative because (L_S) is a global Lipschitz bound. The simulation should report pass rate, actual MLE status, false certification count, and observed remainder/bound ratios.
 - It must be derived and frozen before running the corresponding experiment; do not tune the 4.1 constant after inspecting outcomes.
+
+
+## 16. Empirical assessment of the sample-Hessian-whitened condition
+
+The Section 15 sufficient condition was tested on 72,000 SRSWOR validation draws across six realized frames and six validation sizes. It passed **12 draws** (0.0167% of attempts; 0.0171% of successful sample-MLE fits). The independent audit found:
+- zero certified mathematical non-existence cases;
+- zero certified numerical failures;
+- zero observed remainder-bound violations;
+- maximum certified observed-remainder/bound ratio 0.005251.
+
+The 12 passes occurred in five frame/design cells: one draw in the first rare frame at n=100; three in the fourth rare frame at n=1350; and two, three, and three in the 6.2% reference frame at n=1000, 1200, and 1350 respectively.
+
+This sample-Hessian coordinate choice is non-vacuous but still extremely conservative. Its empirical sensitivity is only about 0.017% among successful fits; the very small certified set is insufficient to claim broad empirical validation of the bound. The condition should be retained as a proof-derived sufficient condition, not represented as a practically useful MLE-existence diagnostic. The detailed results are recorded in `research/paper2/execution_record_sample_hessian_certificate_2026-12-05.md`.
