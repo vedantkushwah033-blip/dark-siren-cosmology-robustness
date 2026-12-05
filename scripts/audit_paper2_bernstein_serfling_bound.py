@@ -95,7 +95,7 @@ def main():
     row=grid_keys[(m["scenario"],n,float(alpha))]
     checks=[close(sb,row["score_radius"]),close(hb,row["hessian_frobenius_radius"]),
             close(threshold,row["sufficient_score_threshold"]),
-            int(holds)==int(row["condition_holds"])]
+            bool(holds)==(str(row["condition_holds"]).strip().lower() in ("true","1"))]
     if not all(checks):raise SystemExit(f"{d.name}, n={n}, alpha={alpha}: grid formula mismatch")
     observed=int(sums[n]["interval_local_certificate_pass_count"])
     if int(row["observed_certificate_passes"])!=observed:
