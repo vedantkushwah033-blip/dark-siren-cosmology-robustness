@@ -58,3 +58,13 @@ The authoritative GitHub Actions artifact contains:
 The reproducible pooled result is 66.8% 68% coverage (parent-cluster bootstrap 95% interval 65.2%–68.4%), not the invalid notebook-only 64.475% result. Do not use the latter.
 
 The event-count sensitivity files for 8, 16 and 32 events per set were generated with non-overlapping event RNG seeds, but remain exploratory until reproduced by the expanded GitHub Actions workflow.
+
+## Full raw synthetic inputs and observations
+
+The current versions of both reproducibility runners also write:
+- `parent_population.csv`: every parent galaxy redshift and base host weight for each parent replicate.
+- `event_observations.csv`: every detected event distance, event index, and (for new follow-ups) latent host index/redshift.
+- `replicates.csv`: posterior summaries and interval-coverage indicators.
+- `parent_summary.csv`, `summary.json`, and `manifest.json`.
+
+The expanded workflow uploads these files for the exact original replay, both four-event follow-ups, and the 8-, 16-, and 32-event sensitivity experiments. These complete raw outputs are retained in GitHub Actions artifacts; the source scripts and derived aggregate summaries are committed on the research branch.
