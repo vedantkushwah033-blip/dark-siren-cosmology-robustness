@@ -112,3 +112,5 @@ The original 600-cell IPW campaign was successfully paired with the exact same-e
 - Increasing validation size improves ESS and weight concentration, but does not remove the directional misspecification effects.
 
 See Section 21 of the full audit and the paired contrast CSVs for uncertainty intervals and limitations.
+
+The paired interval-width analysis shows the coverage changes are not caused only by narrower intervals: under γ=0 and +1 with validation n=100, estimated-IPW 90%/95% intervals are wider on average but still cover less often than the parent oracle. This points to posterior location/shape changes as well as weight instability.
