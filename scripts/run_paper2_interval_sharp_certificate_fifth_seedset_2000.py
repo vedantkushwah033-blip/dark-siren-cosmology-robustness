@@ -397,8 +397,7 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
         "previous_loose_derivative_bound": 0.25,
         "sharp_to_previous_lipschitz_ratio": (math.sqrt(3.0) / 18.0) / 0.25,
         "existence_certificate": "Interval-sharp sample-Hessian certificate: r=4.1||v_S||, c_i(r)=sup_{|t-eta_i|<=r||W_i||}|q'(t)|, L_S(r)=mean[c_i(r)||W_i||^3]; certify if r L_S(r)<=1/2. c_i(r) is computed exactly from interval endpoints and the two critical logits +/-log((3+sqrt(3))/(3-sqrt(3))). Requires H_SF positive definite. Failure is inconclusive.",
-        "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit."
-
+        "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit.",
         "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
         "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
         "python": platform.python_version(), "numpy": np.__version__,
