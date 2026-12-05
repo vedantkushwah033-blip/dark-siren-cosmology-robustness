@@ -12,7 +12,7 @@ This directory is exclusively for Paper 1. Work on Paper 2 (finite-population va
 
 ## Main scientific question
 
-How reliably can galaxy-host distributions be reconstructed for dark-siren cosmology when galaxy catalogues are incomplete and catalogue inclusion probabilities must be estimated from finite validation samples?
+How do finite validation and misspecification of galaxy-catalogue inclusion probabilities affect reconstructed galaxy-host distributions and the calibration of selection-normalized multi-event dark-siren H0 inference?
 
 ## Main findings to date
 
