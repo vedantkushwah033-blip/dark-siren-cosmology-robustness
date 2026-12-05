@@ -1,0 +1,167 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 1843,
+      "n": 100,
+      "one_step_covariance": [
+        [
+          0.9350353800229501,
+          -0.48353035263370997
+        ],
+        [
+          -0.48353035263370997,
+          0.6126862394184106
+        ]
+      ],
+      "one_step_mean_error": [
+        -0.008438993810788276,
+        0.012136201469279073
+      ],
+      "status_counts": {
+        "all_zero": 1622,
+        "complete_separation": 211,
+        "line_search_failed": 10,
+        "success": 8157
+      },
+      "successful": 8157
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 31,
+      "n": 300,
+      "one_step_covariance": [
+        [
+          0.2722803815125271,
+          -0.14124631460374354
+        ],
+        [
+          -0.14124631460374354,
+          0.17761929021677136
+        ]
+      ],
+      "one_step_mean_error": [
+        0.007360299517700675,
+        -0.006138372619361898
+      ],
+      "status_counts": {
+        "all_zero": 28,
+        "complete_separation": 2,
+        "line_search_failed": 1,
+        "success": 9969
+      },
+      "successful": 9969
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 600,
+      "one_step_covariance": [
+        [
+          0.10006322058856904,
+          -0.05100508451486817
+        ],
+        [
+          -0.05100508451486817,
+          0.06459256223837857
+        ]
+      ],
+      "one_step_mean_error": [
+        0.004453853289318133,
+        -0.006117318411839268
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 1000,
+      "one_step_covariance": [
+        [
+          0.0342395576815799,
+          -0.017644771203561362
+        ],
+        [
+          -0.017644771203561362,
+          0.022066595859618433
+        ]
+      ],
+      "one_step_mean_error": [
+        -0.0034292161765590023,
+        0.0004834147423025126
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    }
+  ],
+  "raw_rows": 40000,
+  "raw_sha256": "f9b9784a143efdf5b0c69e3d597d8291fcea11bba9715c1648524b2367ad008d",
+  "scenario": "rare_1_5pct_seed3",
+  "summary_sha256": "e792d1a841fc370587339d939b3ad28ad0863fa4897aefb53928e7f27323810c"
+}

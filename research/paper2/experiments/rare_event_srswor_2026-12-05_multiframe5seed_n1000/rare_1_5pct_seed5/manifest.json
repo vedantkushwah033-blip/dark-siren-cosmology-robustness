@@ -1,0 +1,39 @@
+{
+  "M": 1500,
+  "attempted_fits_total": 40000,
+  "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; first-order approximation for nonlinear sample MLE",
+  "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+  "experiment": "paper2_rare_event_fixed_frame_srswor",
+  "frame_event_count": 31,
+  "frame_event_fraction": 0.020666666666666667,
+  "frame_target_fit_status": "success",
+  "frame_target_iterations": 7,
+  "frame_target_mle": [
+    -3.9836931977112076,
+    0.48905964821207987
+  ],
+  "frame_target_score_norm": 8.56375574413557e-09,
+  "generator_coefficients": [
+    -4.5,
+    0.9
+  ],
+  "numpy": "2.5.5",
+  "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+  "python": "3.12.16",
+  "raw_csv": "replicate_estimates.csv",
+  "raw_csv_sha256": "1e44c8bc934cbc5360a89e93c031075601f64643ca267187d9eaf8c555017a5f",
+  "replicates_per_size": 10000,
+  "sample_sizes": [
+    100,
+    300,
+    600,
+    1000
+  ],
+  "scenario": "rare_1_5pct_seed5",
+  "seed": 20261211,
+  "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+  "status": "new_exploratory_design_not_original_project_reproduction",
+  "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+  "summary_csv": "design_summary.csv",
+  "summary_csv_sha256": "d35eb9026369f6b684c9cc85ff31a50b1d7fc33aa40b815dba755b81ca318726"
+}

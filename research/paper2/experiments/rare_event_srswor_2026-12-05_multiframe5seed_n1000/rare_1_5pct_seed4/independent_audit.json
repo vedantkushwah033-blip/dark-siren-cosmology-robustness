@@ -1,0 +1,166 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 1535,
+      "n": 100,
+      "one_step_covariance": [
+        [
+          1.1169998884714627,
+          -0.7169753299717495
+        ],
+        [
+          -0.7169753299717495,
+          0.816136780690827
+        ]
+      ],
+      "one_step_mean_error": [
+        -0.003323659733932338,
+        0.0021584703902424174
+      ],
+      "status_counts": {
+        "all_zero": 1290,
+        "complete_separation": 218,
+        "line_search_failed": 27,
+        "success": 8465
+      },
+      "successful": 8465
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 14,
+      "n": 300,
+      "one_step_covariance": [
+        [
+          0.3221040220902251,
+          -0.20673719015718298
+        ],
+        [
+          -0.20673719015718298,
+          0.23471033261928578
+        ]
+      ],
+      "one_step_mean_error": [
+        -0.004828771850807989,
+        0.0006473303529058727
+      ],
+      "status_counts": {
+        "all_zero": 13,
+        "complete_separation": 1,
+        "success": 9986
+      },
+      "successful": 9986
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 600,
+      "one_step_covariance": [
+        [
+          0.12096175646802287,
+          -0.07670274376221675
+        ],
+        [
+          -0.07670274376221675,
+          0.08736175236966356
+        ]
+      ],
+      "one_step_mean_error": [
+        -0.0008988534102121193,
+        -0.001260180597959737
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 1000,
+      "one_step_covariance": [
+        [
+          0.03971011483991307,
+          -0.024950639734107608
+        ],
+        [
+          -0.024950639734107608,
+          0.02840982603375472
+        ]
+      ],
+      "one_step_mean_error": [
+        4.8264369808315166e-05,
+        -0.0014618667073673652
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    }
+  ],
+  "raw_rows": 40000,
+  "raw_sha256": "4e08c03addc09f4f1e69efd2dc0b1881f4cb8f8ba46fbb3cd6a95377b7bd6c4e",
+  "scenario": "rare_1_5pct_seed4",
+  "summary_sha256": "809786d5ea4affd61d770059e701c43ed3ecdd290f2909911d3eca03271d7a6b"
+}

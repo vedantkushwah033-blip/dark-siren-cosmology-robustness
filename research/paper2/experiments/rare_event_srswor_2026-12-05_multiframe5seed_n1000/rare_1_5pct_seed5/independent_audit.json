@@ -1,0 +1,165 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 1285,
+      "n": 100,
+      "one_step_covariance": [
+        [
+          0.5958138397469265,
+          -0.27645075620634535
+        ],
+        [
+          -0.27645075620634535,
+          0.560342472106117
+        ]
+      ],
+      "one_step_mean_error": [
+        -0.0031231126570334666,
+        0.0006815454518206421
+      ],
+      "status_counts": {
+        "all_zero": 1154,
+        "complete_separation": 124,
+        "line_search_failed": 7,
+        "success": 8715
+      },
+      "successful": 8715
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 7,
+      "n": 300,
+      "one_step_covariance": [
+        [
+          0.1756127459388692,
+          -0.08216560813570174
+        ],
+        [
+          -0.08216560813570174,
+          0.1646304732076712
+        ]
+      ],
+      "one_step_mean_error": [
+        0.0035643564493819113,
+        0.001976884955495417
+      ],
+      "status_counts": {
+        "all_zero": 7,
+        "success": 9993
+      },
+      "successful": 9993
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 600,
+      "one_step_covariance": [
+        [
+          0.06439319321164731,
+          -0.029415411886467752
+        ],
+        [
+          -0.029415411886467752,
+          0.06078548139514561
+        ]
+      ],
+      "one_step_mean_error": [
+        0.0009308427630374538,
+        -0.0019969835877523545
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 1000,
+      "one_step_covariance": [
+        [
+          0.020921511811162613,
+          -0.009768153131236648
+        ],
+        [
+          -0.009768153131236648,
+          0.02026622671522624
+        ]
+      ],
+      "one_step_mean_error": [
+        0.0001785430048188985,
+        0.0008204819937557839
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    }
+  ],
+  "raw_rows": 40000,
+  "raw_sha256": "1e44c8bc934cbc5360a89e93c031075601f64643ca267187d9eaf8c555017a5f",
+  "scenario": "rare_1_5pct_seed5",
+  "summary_sha256": "d35eb9026369f6b684c9cc85ff31a50b1d7fc33aa40b815dba755b81ca318726"
+}

@@ -1,0 +1,166 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 2148,
+      "n": 100,
+      "one_step_covariance": [
+        [
+          1.0564272482067394,
+          -0.5396837697533196
+        ],
+        [
+          -0.5396837697533196,
+          0.6639166132626212
+        ]
+      ],
+      "one_step_mean_error": [
+        0.0022767200564350887,
+        0.004658461392638924
+      ],
+      "status_counts": {
+        "all_zero": 1889,
+        "complete_separation": 254,
+        "line_search_failed": 5,
+        "success": 7852
+      },
+      "successful": 7852
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 42,
+      "n": 300,
+      "one_step_covariance": [
+        [
+          0.2956808853430738,
+          -0.1529262473552655
+        ],
+        [
+          -0.1529262473552655,
+          0.18671946710815873
+        ]
+      ],
+      "one_step_mean_error": [
+        -0.0039329370109406625,
+        0.004215459815175238
+      ],
+      "status_counts": {
+        "all_zero": 34,
+        "complete_separation": 8,
+        "success": 9958
+      },
+      "successful": 9958
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 600,
+      "one_step_covariance": [
+        [
+          0.10975561249944761,
+          -0.05609214834331304
+        ],
+        [
+          -0.05609214834331304,
+          0.06962170394080117
+        ]
+      ],
+      "one_step_mean_error": [
+        -0.0008414900967146366,
+        0.005609713275481321
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "attempt_count": true,
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "mean0": true,
+        "mean1": true,
+        "one_step_cov00": true,
+        "one_step_cov01": true,
+        "one_step_cov11": true,
+        "one_step_mean0": true,
+        "one_step_mean1": true,
+        "status_count_reconstruction": true,
+        "success_failure_totals": true
+      },
+      "failed": 0,
+      "n": 1000,
+      "one_step_covariance": [
+        [
+          0.03781466234473846,
+          -0.01956183446402412
+        ],
+        [
+          -0.01956183446402412,
+          0.02364468136240393
+        ]
+      ],
+      "one_step_mean_error": [
+        0.0006589200547262308,
+        0.0011469585733845378
+      ],
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    }
+  ],
+  "raw_rows": 40000,
+  "raw_sha256": "509137074288aec5fdb65552e17880706732f5314044730161aabfa8fdb4b43d",
+  "scenario": "rare_1_5pct",
+  "summary_sha256": "1d340ce7f2ab9ac753279da9e188ad4db48403f47c3b205b365bb046ef0278a2"
+}
