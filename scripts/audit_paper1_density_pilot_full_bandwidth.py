@@ -58,6 +58,7 @@ def main():
     p.add_argument("--floor-010",type=Path,required=True)
     p.add_argument("--floor-025",type=Path,required=True)
     p.add_argument("--output-dir",type=Path,required=True)
+    p.add_argument("--expected-replicates",type=int,default=20)
     a=p.parse_args()
     inputs={"0.00":a.floor_000,"0.10":a.floor_010,"0.25":a.floor_025}
     rows=[]; provenance={}; weight_frames=[]; density_frames=[]
@@ -82,8 +83,8 @@ def main():
                        np.isclose(df.absolute_bandwidth_sd,bandwidth)&
                        df.arm.isin(ARMS)]
                 pivot=sub.pivot(index="replicate",columns="arm",values="iae")
-                if len(pivot)!=20 or pivot[ARMS].isna().any().any():
-                    raise AssertionError(f"unbalanced paired cell: floor={floor}, n={nv}, h={bandwidth}")
+                if len(pivot)!=a.expected_replicates or pivot[ARMS].isna().any().any():
+                    raise AssertionError(f"unbalanced paired cell: floor={floor}, n={nv}, h={bandwidth}; expected {a.expected_replicates}, got {len(pivot)}")
                 for label,x,y in PAIRS:
                     delta=(pivot[x]-pivot[y]).to_numpy(float)
                     n=len(delta); mean=float(delta.mean())
@@ -110,7 +111,8 @@ def main():
         ["floor","arm"]).iae.agg(mean_iae="mean",sd_iae="std",n_rows="size").reset_index()
     density_iae.to_csv(out/"density_iae_by_floor.csv",index=False,float_format="%.12g")
     summary={"status":"REPRODUCED_FROM_RAW_ZIP_ARTIFACTS","paired_contrast_cells":len(result),
-        "inputs":provenance,"ci_method":"paired t interval with n=20 and df=19",
+        "replicates_per_cell":a.expected_replicates,
+        "inputs":provenance,"ci_method":f"paired t interval with n={a.expected_replicates} and df={a.expected_replicates-1}",
         "weight_diagnostic_rows":len(weights),"density_iae_summary_rows":len(density_iae)}
     for contrast in ("D-A","D-C"):
         g=result[result.contrast==contrast].copy()
