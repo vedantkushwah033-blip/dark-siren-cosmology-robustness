@@ -1,0 +1,39 @@
+# Paper 1 — Robust Galaxy-Host Reconstruction for Dark-Siren Cosmology under Catalogue Incompleteness
+
+This directory is exclusively for Paper 1. Work on Paper 2 (finite-population validation uncertainty) and Paper 3 (Bayesian missing-population hierarchy) is outside this research branch.
+
+## Start here
+
+- [Current research status](PAPER1_CURRENT_STATUS_2026-12-05.md)
+- [Full independent artifact and calibration audit](2026-12-05_independent_artifact_and_parent_oracle_audit.md)
+- [Data and reproducibility index](data/README_same_parent_oracle_replication.md)
+
+## Main scientific question
+
+How reliably can galaxy-host distributions be reconstructed for dark-siren cosmology when galaxy catalogues are incomplete and catalogue inclusion probabilities must be estimated from finite validation samples?
+
+## Main findings to date
+
+1. The synthetic finite-parent selected-event generator passes a selected-event PIT check on 16,000 distances across two independent streams.
+2. Full-parent oracle calibration is close to nominal in the 4,000-event follow-up, with a positive median bias that decreases as the number of detected events increases.
+3. Across three independent 16-event streams (1,800 event sets), 68% and 95% interval coverage are close to nominal; 90% coverage is modestly low (0.881, parent-cluster 95% interval 0.866–0.897).
+4. In the original 600-cell IPW campaign paired to the exact same-event oracle, median-bias differences are unresolved under correctly specified γ=0 but shift significantly in opposite directions under γ=-1 and γ=+1.
+5. Weight diagnostics are not universal predictors: the association between minimum ESS and absolute H0 median-bias difference reverses with the sign of inclusion-model misspecification.
+
+These are synthetic benchmark findings only, not real LVK/GWTC measurements or observational H0 estimates.
+
+## Reproducibility scripts
+
+- `scripts/replay_paper1_original_parent_oracle.py` — exact original parent/event replay.
+- `scripts/run_paper1_same_parent_oracle_replication.py` — independent full-parent event-count simulations.
+- `scripts/audit_paper1_selected_event_pit.py` — selected-event PIT validation.
+- `scripts/summarize_paper1_event_count_streams.py` — pooled event-count summaries with parent-cluster bootstrap.
+- `scripts/compare_paper1_ipw_to_same_event_oracle.py` — paired estimated-IPW versus parent-oracle analysis.
+- `scripts/audit_paper1_weight_diagnostic_predictive_value.py` — exploratory weight-diagnostic associations.
+
+## Permanent raw archive
+
+- `raw_archive/workflow_run_47490719784/` — full raw oracle and event-count outputs, PIT data, and pooled summaries.
+- `raw_archive/workflow_run_47492103132/` — original 600-cell paired IPW-oracle cell results and summaries.
+
+The original 475.7 MB IPW source artifact remains in GitHub Actions run `44411667480` (artifact `14485703115`); derived paired outputs are permanently archived in this repository.
