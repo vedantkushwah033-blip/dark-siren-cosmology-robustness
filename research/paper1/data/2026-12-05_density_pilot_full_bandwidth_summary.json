@@ -1,0 +1,30 @@
+{
+ "status":"INDEPENDENTLY_RECOMPUTED_FROM_RAW_ARTIFACTS",
+ "source_workflow_run_id":43617052487,
+ "source_artifact_ids":{"floor_000":14122697946,"floor_010":14122916425,"floor_025":14122767902},
+ "replicates_per_cell":20,
+ "validation_sizes":[100,300,1000],
+ "bandwidths_sd":[0.012,0.016,0.024,0.032,0.04],
+ "paired_contrast_cells":180,
+ "D_minus_A_significance_counts":{
+  "floor_000":{"n100":"5/5 negative","n300":"5/5 negative","n1000":"5/5 negative"},
+  "floor_010":{"n100":"0/5 statistically resolved; means near zero","n300":"3/5 negative","n1000":"5/5 negative"},
+  "floor_025":{"n100":"5/5 positive","n300":"5/5 positive","n1000":"5/5 positive"}
+ },
+ "D_minus_C_significance_counts":{
+  "floor_000":{"n100":"0/5","n300":"0/5","n1000":"0/5"},
+  "floor_010":{"n100":"5/5 positive","n300":"5/5 positive","n1000":"5/5 positive"},
+  "floor_025":{"n100":"5/5 positive","n300":"5/5 positive","n1000":"5/5 positive"}
+ },
+ "n1000_d_minus_a_mean_ranges":{
+  "floor_000":[-0.3232972936,-0.2728206334],
+  "floor_010":[-0.08191527016,-0.05338870832],
+  "floor_025":[0.05672043313,0.0604539546]
+ },
+ "n1000_d_minus_c_mean_ranges":{
+  "floor_000":[0.003287344951,0.004078595537],
+  "floor_010":[0.09058205024,0.1103254667],
+  "floor_025":[0.07711481123,0.09266495931]
+ },
+ "interpretation":"The sign of the MAP estimated-IPW versus catalogue-only density-error contrast is robust across all five fixed bandwidths at validation n=1000: estimated IPW improves IAE at floors 0 and 0.10, but worsens it at floor 0.25. The estimated-IPW versus known-probability-IPW gap is unresolved at floor 0, but positive and statistically resolved across all bandwidths at floors 0.10 and 0.25. This supports a misspecification-dependent host-reconstruction effect; it is a small 20-replicate synthetic pilot, not a general theorem."
+}
