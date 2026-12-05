@@ -439,3 +439,25 @@ I re-inspected the Paper 1 implementation on this research branch.
 The existing implementation therefore has the intended shared-coefficient and per-event selection-normalization structure. This is a code-level structural audit, not proof that every scientific modelling assumption is correct.
 
 I added `test_arm_e_integrates_one_shared_inclusion_node_after_joint_event_product` to `tests/test_five_arm_kde_likelihood.py`. It independently reconstructs each node/event likelihood, checks the production marginal against integration after the joint event product, and asserts that this differs from the incorrect event-wise marginalization. The updated test is scheduled in the next Paper 1 workflow run; its result is not yet known.
+
+
+## 14. Finite-parent oracle generator–likelihood consistency
+
+I compared the new oracle runner's event generator with its finite-parent selected likelihood.
+
+For parent galaxy i with base host weight b_i, redshift z_i, and distance mean μ_i(H0)=cz_i/H0, the detection probability is
+[
+s_i(H_0)=Phi!left(rac{mu_i(H_0)-d_{m th}}{sigma}ight).
+]
+The generator samples detected hosts with probability proportional to b_i s_i(H0), then samples the measured distance from the Gaussian distribution truncated below at d_th. The likelihood for one detected event is
+[
+p(dmid H_0,D_{m GW}=1)
+=
+rac{sum_i b_i,mathcal N(d;mu_i(H_0),sigma^2)}
+{sum_i b_i,s_i(H_0)}.
+]
+The four-event likelihood is the product of these four selected-event densities.
+
+The generator's host selection and truncated-distance sampling therefore match the declared finite-parent conditional likelihood. The exact replay uses the original rejection sampler to preserve the historical random stream; the follow-up uses direct conditional sampling, which is distributionally equivalent and more efficient.
+
+This audit supports internal generator–likelihood consistency for the synthetic oracle benchmark. It does not validate the broader astrophysical assumptions or establish a real-data likelihood.
