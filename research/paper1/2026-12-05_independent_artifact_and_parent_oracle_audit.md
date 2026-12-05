@@ -713,3 +713,37 @@ The MAP estimated-IPW versus known-probability-IPW contrast (D−C) is unresolve
 This density-only pilot is a distinct synthetic configuration from the later H0 calibration campaigns. Do not combine their numerical metrics as if they were one experiment. Together, however, they support the Paper 1 hypothesis that inclusion-model misspecification can affect both host-density reconstruction and downstream H0 inference.
 
 Full results are saved in `2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv` and `2026-12-05_density_pilot_full_bandwidth_summary.json`. The original readout is updated in `docs/corrected_three_floor_density_pilot_readout_2026-11-14.md`.
+
+
+## 26. Full validation-size weight-concentration versus density-error comparison
+
+The reproducible density-pilot workflow also extracted MAP-arm weight diagnostics for all 20 replicates at validation sizes 100, 300, and 1,000.
+
+| Floor | Validation n | Mean Kish ESS | ESS fraction | Mean maximum normalized weight | Mean top-5% weight mass |
+|---:|---:|---:|---:|---:|---:|
+| 0.00 | 100 | 559 | 0.254 | 0.01464 | 0.351 |
+| 0.00 | 300 | 554 | 0.252 | 0.01325 | 0.340 |
+| 0.00 | 1,000 | 536 | 0.245 | 0.01282 | 0.338 |
+| 0.10 | 100 | 786 | 0.331 | 0.00664 | 0.325 |
+| 0.10 | 300 | 800 | 0.337 | 0.00599 | 0.308 |
+| 0.10 | 1,000 | 813 | 0.343 | 0.00569 | 0.298 |
+| 0.25 | 100 | 1,399 | 0.530 | 0.00272 | 0.224 |
+| 0.25 | 300 | 1,476 | 0.560 | 0.00241 | 0.207 |
+| 0.25 | 1,000 | 1,430 | 0.542 | 0.00250 | 0.213 |
+
+At validation size 1,000, mean IAE averaged across all five fixed bandwidths is:
+
+| Floor | Catalogue-only A | Parent oracle B | Known-probability IPW C | MAP estimated IPW D |
+|---:|---:|---:|---:|---:|
+| 0.00 | 0.5270 | 0.1993 | 0.2161 | 0.2199 |
+| 0.10 | 0.3784 | 0.1993 | 0.2020 | 0.3057 |
+| 0.25 | 0.2250 | 0.1993 | 0.1969 | 0.2845 |
+
+This directly demonstrates that lower weight concentration does not guarantee better host-density reconstruction. Moving from floor 0.00 to 0.25 more than doubles mean ESS and substantially reduces the maximum normalized weight and top-5% mass, yet MAP estimated-IPW IAE rises from 0.220 to 0.284 and becomes worse than catalogue-only IAE (0.225). The known-probability IPW remains close to the parent oracle.
+
+The result reinforces a central Paper 1 distinction: weight stability is not the same as inclusion-model correctness. Weight diagnostics must be paired with probability-model diagnostics and direct held-out host-density error.
+
+Reproducible outputs are under `raw_archive/density_pilot/derived_full_bandwidth_audit/`:
+- `weight_diagnostic_summary.csv`
+- `density_iae_by_floor.csv`
+- `summary.json`
