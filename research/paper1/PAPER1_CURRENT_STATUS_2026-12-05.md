@@ -138,3 +138,7 @@ The density-pilot floor conditions were verified as a paired data-generating des
 ## New long-running experiment launched
 
 A fresh 100-replicate host-density reconstruction campaign has started (GitHub Actions run `47494370392`), with 100 replicates at each catalogue floor 0.00, 0.10, and 0.25, using a new master seed `2026120501`. It expands the earlier 20-replicate pilot and will test whether the full-bandwidth density-error and ESS patterns persist with substantially more Monte Carlo replication.
+
+## Current synthesis (provisional)
+
+Across the separate density and H0 synthetic benchmarks, the emerging Paper 1 result is that inverse-probability correction has oracle potential, but estimated inclusion probabilities can introduce substantial reconstruction and inference error when their functional form is misspecified. The direction of the error depends on the misspecification; improved ESS or less concentrated weights do not guarantee better host reconstruction or H0 calibration. The 100-replicate density and H0 campaigns now running are intended to test whether these pilot findings persist with higher Monte Carlo precision.
