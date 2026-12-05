@@ -72,3 +72,11 @@ The expanded workflow uploads these files for the exact original replay, both fo
 ## Event-count sensitivity
 
 The first GitHub Actions event-count sensitivity run is `47488442308`, artifact `15919742396`. It contains the exact original replay, both four-event follow-ups, and 8-, 16-, and 32-event-per-set experiments. The summary table committed at `2026-12-05_event_count_sensitivity_summary.csv` includes parent-cluster bootstrap intervals. The 16-event coverage result (0.62) is being independently replicated with a second event-seed stream before interpretation.
+
+## Derived reproducible diagnostics
+
+- `scripts/audit_paper1_selected_event_pit.py` computes the marginal selected-event PIT from parent populations and detected distances, with parent-cluster bootstrap intervals.
+- `scripts/summarize_paper1_event_count_streams.py` pools independent event-count streams and computes parent-cluster uncertainty.
+- `2026-12-05_selected_event_pit_summary.json` records the 16,000-event PIT audit.
+- `2026-12-05_event_count_bias_scaling_exploratory.json` and `2026-12-05_event_count_bias_parent_means.csv` record an explicitly exploratory bias-versus-event-count analysis.
+- `2026-12-05_event_count_16_pooled_1200_summary.json` records the pooled first and second 16-event streams. A third independent 16-event stream is currently running.
