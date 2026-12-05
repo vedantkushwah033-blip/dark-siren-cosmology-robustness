@@ -57,6 +57,36 @@ jobs:
             --sigma-mpc 140 --threshold-mpc 250 \
             --grid-points 281 --grid-min 20 --grid-max 300 \
             --bootstrap-reps 20000
+      - name: Run 8-event-per-event-set sensitivity
+        run: |
+          python scripts/run_paper1_same_parent_oracle_replication.py \
+            --output-dir artifacts/paper1_event_count_8 \
+            --parents 100 --parent-size 1200 --events-per-parent 6 \
+            --events-per-set 8 --master-seed 2026111927 \
+            --event-seed-base 12010000 --h0-true 70 \
+            --sigma-mpc 140 --threshold-mpc 250 \
+            --grid-points 281 --grid-min 20 --grid-max 300 \
+            --bootstrap-reps 20000
+      - name: Run 16-event-per-event-set sensitivity
+        run: |
+          python scripts/run_paper1_same_parent_oracle_replication.py \
+            --output-dir artifacts/paper1_event_count_16 \
+            --parents 100 --parent-size 1200 --events-per-parent 6 \
+            --events-per-set 16 --master-seed 2026111927 \
+            --event-seed-base 12020000 --h0-true 70 \
+            --sigma-mpc 140 --threshold-mpc 250 \
+            --grid-points 281 --grid-min 20 --grid-max 300 \
+            --bootstrap-reps 20000
+      - name: Run 32-event-per-event-set sensitivity
+        run: |
+          python scripts/run_paper1_same_parent_oracle_replication.py \
+            --output-dir artifacts/paper1_event_count_32 \
+            --parents 100 --parent-size 1200 --events-per-parent 4 \
+            --events-per-set 32 --master-seed 2026111927 \
+            --event-seed-base 12030000 --h0-true 70 \
+            --sigma-mpc 140 --threshold-mpc 250 \
+            --grid-points 281 --grid-min 20 --grid-max 300 \
+            --bootstrap-reps 20000
       - name: Upload exact replay and both raw follow-ups
         if: always()
         uses: actions/upload-artifact@v4
