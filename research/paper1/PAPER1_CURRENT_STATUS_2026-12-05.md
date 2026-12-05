@@ -134,3 +134,7 @@ The three original density-pilot ZIP artifacts (floors 0.00, 0.10, 0.25; about 2
 The archived density-pilot reanalysis now also reports ESS, ESS fraction, maximum normalized weight, top-1% and top-5% mass at all three validation sizes. Floor 0.25 has roughly 1,430 mean ESS at n=1,000 versus 536 at floor 0, yet its MAP-IPW IAE is worse than catalogue-only. This is direct evidence in the pilot that better weight concentration does not guarantee better host reconstruction.
 
 The density-pilot floor conditions were verified as a paired data-generating design: all 20 parent and validation-frame realizations are identical across floors, the inclusion-probability transformation π_f=f+(1-f)π_0 holds to 3.33e-16, and retention is monotone across floors. This isolates the controlled functional-form mismatch from changes in the underlying parent population.
+
+## New long-running experiment launched
+
+A fresh 100-replicate host-density reconstruction campaign has started (GitHub Actions run `47494370392`), with 100 replicates at each catalogue floor 0.00, 0.10, and 0.25, using a new master seed `2026120501`. It expands the earlier 20-replicate pilot and will test whether the full-bandwidth density-error and ESS patterns persist with substantially more Monte Carlo replication.
