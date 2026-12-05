@@ -46,6 +46,9 @@ def audit_scenario(d: Path) -> dict:
         checks = {"attempt_count": len(group) == int(meta["replicates_per_size"]),
                   "status_count_reconstruction": counts == recorded,
                   "success_failure_totals": len(success) + (len(group)-len(success)) == len(group)}
+        one_arr = np.asarray([[float(r["beta0_one_step"]), float(r["beta1_one_step"])] for r in group])
+        one_cov = np.cov(one_arr, rowvar=False, ddof=1)
+        one_mean = one_arr.mean(axis=0)
         if len(success) >= 2:
             arr = np.asarray([[float(r["beta0_hat"]), float(r["beta1_hat"])] for r in success])
             cov = np.cov(arr, rowvar=False, ddof=1)
@@ -57,10 +60,19 @@ def audit_scenario(d: Path) -> dict:
                 "mean0": bool(np.isclose(mean[0] - float(summ["beta0_frame_target"]), float(summ["beta0_mean_error_success_only"]), rtol=1e-10, atol=1e-12)),
                 "mean1": bool(np.isclose(mean[1] - float(summ["beta1_frame_target"]), float(summ["beta1_mean_error_success_only"]), rtol=1e-10, atol=1e-12)),
             })
+            checks.update({
+                "one_step_cov00": bool(np.isclose(one_cov[0,0], float(summ["one_step_emp_cov_00_all_draws"]), rtol=1e-10, atol=1e-12)),
+                "one_step_cov01": bool(np.isclose(one_cov[0,1], float(summ["one_step_emp_cov_01_all_draws"]), rtol=1e-10, atol=1e-12)),
+                "one_step_cov11": bool(np.isclose(one_cov[1,1], float(summ["one_step_emp_cov_11_all_draws"]), rtol=1e-10, atol=1e-12)),
+                "one_step_mean0": bool(np.isclose(one_mean[0] - float(summ["beta0_frame_target"]), float(summ["one_step_mean_error0_all_draws"]), rtol=1e-10, atol=1e-12)),
+                "one_step_mean1": bool(np.isclose(one_mean[1] - float(summ["beta1_frame_target"]), float(summ["one_step_mean_error1_all_draws"]), rtol=1e-10, atol=1e-12)),
+            })
         if not all(checks.values()):
             raise SystemExit(f"{d}: failed reconstruction at n={n}: {checks}")
         out["groups"].append({"n": n, "attempted": len(group), "successful": len(success),
                               "failed": len(group)-len(success), "status_counts": counts,
+                              "one_step_covariance": one_cov.tolist(),
+                              "one_step_mean_error": (one_mean - np.array([float(summ["beta0_frame_target"]), float(summ["beta1_frame_target"])] )).tolist(),
                               "checks": checks})
     out["raw_sha256"] = digest(raw)
     out["summary_sha256"] = digest(summary)
@@ -70,7 +82,7 @@ def audit_scenario(d: Path) -> dict:
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--root", type=Path, default=Path("research/paper2/experiments/rare_event_srswor_2026-12-06"))
+    p.add_argument("--root", type=Path, default=Path("research/paper2/experiments/rare_event_srswor_2026-12-05_onestep"))
     args=p.parse_args()
     scenarios=[audit_scenario(d) for d in sorted(x for x in args.root.iterdir() if x.is_dir())]
     index={"checks_passed": all(x["checks_passed"] for x in scenarios),
