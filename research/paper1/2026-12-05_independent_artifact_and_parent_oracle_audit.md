@@ -368,12 +368,13 @@ I used the exact original 100 parent/event streams to calculate three posterior 
 
 All three point summaries show a similar positive shift. Therefore, the positive median bias is not merely a consequence of choosing the posterior median from a skewed posterior. The MAP is grid-dependent at the 1 km s⁻¹ Mpc⁻¹ resolution of this calculation, so it is a diagnostic rather than a high-precision estimator.
 
-I also widened the H0 prior from [20, 300] to [5, 500] km s⁻¹ Mpc⁻¹ for the exact 100 original event sets. The maximum absolute median shift was 0.0345 km s⁻¹ Mpc⁻¹, and 68% coverage changed from 0.54 to 0.55. This check indicates that the prior upper boundary is not the main source of the observed positive shift.
+I also widened the H0 prior from [20, 300] to [5, 500] km s⁻¹ Mpc⁻¹ for the exact 100 original event sets, comparing equal 561-point grids. The maximum absolute median shift was 0.0182 km s⁻¹ Mpc⁻¹, and 68% coverage remained 0.54 under both supports. This check indicates that the prior upper boundary is not the main source of the observed positive shift.
 
 Saved:
 - `research/paper1/data/2026-12-05_exact_replay_point_estimator_comparison.csv`
 - `research/paper1/data/2026-12-05_exact_replay_point_estimator_summary.json`
 - `research/paper1/data/2026-12-05_prior_support_sensitivity_summary.json`
+- `research/paper1/data/2026-12-05_prior_support_sensitivity_exact100.csv`
 
 The point-estimator results are exact-replay diagnostics from 100 replicates; do not interpret their Monte Carlo precision as equivalent to the 4,000-event follow-up.
 
