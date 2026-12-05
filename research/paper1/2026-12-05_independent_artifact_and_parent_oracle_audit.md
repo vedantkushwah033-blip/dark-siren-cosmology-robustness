@@ -237,3 +237,59 @@ Using the empirical per-parent 68% coverage rates from the 2,000-event follow-up
 The immediate baseline-reconciliation blocker is **substantially resolved**. The parent-oracle selected likelihood is now independently reproduced on the exact original event streams, and the 2,000-event same-parent follow-up explains why the 100-event realization was unusually low.
 
 However, the full-parent oracle still shows positive median bias of approximately +6.5 km s⁻¹ Mpc⁻¹ and 68% coverage below nominal. Paper 1 must now investigate the source of this baseline bias and undercoverage before claiming that catalogue inclusion correction is calibrated. The next priority is a controlled decomposition of the finite-parent oracle likelihood, event-generation conditioning, prior-boundary effects, and host-rate weighting. This remains Paper 1 work.
+
+
+## 8. Extended follow-up: 4,000 new event realizations across the same 100 parents
+
+To reduce Monte Carlo uncertainty further, I ran a second independent 2,000-event stream on the same 100 parent populations. Each parent now has 40 newly generated event realizations across two independent event-seed ranges (8,000,000-series and 9,000,000-series; specifically bases 8,810,000 and 9,910,000).
+
+The pooled 4,000-event results are:
+
+| Metric | Pooled result |
+|---|---:|
+| Parent populations | 100 |
+| Event sets per parent | 40 |
+| Total event sets | 4,000 |
+| Mean posterior-median bias | +6.84885 km s⁻¹ Mpc⁻¹ |
+| RMSE | 20.40764 km s⁻¹ Mpc⁻¹ |
+| Mean 68% interval width | 24.06656 km s⁻¹ Mpc⁻¹ |
+| 68% coverage | **0.64475** |
+| 90% coverage | 0.88100 |
+| 95% coverage | 0.93200 |
+
+Parent-cluster bootstrap intervals (20,000 resamples of the 100 parent populations):
+- Mean median bias: [6.29911, 7.41603] km s⁻¹ Mpc⁻¹.
+- 68% coverage: **[0.63025, 0.65925]**.
+- 90% coverage: [0.87075, 0.89100].
+- 95% coverage: [0.92400, 0.94000].
+
+The 68% parent-cluster interval is below the nominal 0.68 target. This is evidence of undercoverage in the full-parent oracle toy likelihood, not merely a noisy 100-event anomaly. The 10-parent archived baseline's parent-cluster bootstrap interval was [0.648, 0.6965]; it overlaps the new 100-parent interval only over approximately [0.648, 0.659], and its 10 parent clusters provide a much less stable estimate of parent-population variation.
+
+Using the pooled empirical parent-specific coverage rates, 200,000 one-event-per-parent predictive simulations gave a probability of 0.018155 (1.82%) for obtaining 54 or fewer covered intervals out of 100. Thus the original exact 54/100 result remains a low-tail outcome, but the more stable estimate is approximately 64.5%, not 68%.
+
+### Second-stream consistency
+
+The second independent 2,000-event stream alone gave:
+- Mean median bias: +7.17366 km s⁻¹ Mpc⁻¹.
+- RMSE: 20.16877 km s⁻¹ Mpc⁻¹.
+- 68% coverage: 0.635.
+- 90% coverage: 0.883.
+- 95% coverage: 0.932.
+
+The first and second streams therefore agree on the direction and approximate magnitude of the undercoverage.
+
+### Updated scientific conclusion
+
+The original 100-replicate oracle undercoverage is exactly reproducible, but its 54% coverage is an unusually low one-event-per-parent realization. More importantly, the 4,000-event follow-up shows that the underlying full-parent selected likelihood itself has approximately 64.5% 68%-interval coverage under this synthetic design, with a parent-cluster uncertainty interval below 68%.
+
+**Paper 1 must now treat full-parent oracle bias and undercoverage as a primary scientific result to explain, not as a nuisance to be ignored.** Catalogue IPW cannot be credited with fixing or causing this baseline defect until the oracle likelihood's repeated-sampling behaviour is understood.
+
+### Additional raw files and workflow
+
+- `research/paper1/data/2026-12-05_same_parent_oracle_replicates_seed9910000.csv.gz.base64` — second 2,000-row raw follow-up.
+- `research/paper1/data/2026-12-05_same_parent_oracle_seed9910000_summary.json` — second-stream summary.
+- `research/paper1/data/2026-12-05_same_parent_oracle_4000_summary.json` — pooled 4,000-event summary.
+- `research/paper1/data/2026-12-05_same_parent_oracle_4000_parent_summary.csv` — 100 parent-level summaries for all 4,000 event sets.
+- `.github/workflows/paper1-same-parent-oracle-replication.yml` — exact 100-stream replay plus both 2,000-event streams; artifact retention 90 days.
+
+The notebook execution completed the 4,000 posterior reconstructions and 20,000-resample parent-cluster bootstrap analyses. The committed command-line scripts and workflow preserve a reproducible rerun path; GitHub Actions execution of the newly added workflow has not yet been confirmed in this session.
