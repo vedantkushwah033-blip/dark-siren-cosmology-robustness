@@ -114,3 +114,7 @@ The original 600-cell IPW campaign was successfully paired with the exact same-e
 See Section 21 of the full audit and the paired contrast CSVs for uncertainty intervals and limitations.
 
 The paired interval-width analysis shows the coverage changes are not caused only by narrower intervals: under γ=0 and +1 with validation n=100, estimated-IPW 90%/95% intervals are wider on average but still cover less often than the parent oracle. This points to posterior location/shape changes as well as weight instability.
+
+## Weight-diagnostic result
+
+Within the paired IPW campaign, minimum catalogue ESS correlates positively with absolute H0 median-bias difference under γ=-1, negatively under γ=+1, and weakly under correctly specified γ=0. The direction reverses with misspecification sign, so ESS alone is not a universal predictor of downstream error. The correlation analysis is exploratory and has no validated diagnostic threshold yet.
