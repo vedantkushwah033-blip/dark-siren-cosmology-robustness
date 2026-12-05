@@ -72,10 +72,13 @@ def main():
     a=p.parse_args(); out=a.output_dir; out.mkdir(parents=True,exist_ok=True)
     coarse=np.linspace(a.grid_min,a.grid_max,a.grid_points)
     fine=np.linspace(a.grid_min,a.grid_max,a.refined_grid_points)
-    rows=[]; gridrows=[]
+    rows=[]; gridrows=[]; parent_rows=[]; event_rows=[]
     for rep in range(a.replicates):
         z,ds=generate_exact(seed_for(a.master_seed,rep,0),a.n_parent,a.n_detected,
             h0_true=a.h0_true,sigma=a.sigma_mpc,threshold=a.threshold_mpc)
+        base_weights=1+1.5*(z-.01)/(.40-.01)
+        parent_rows.extend({"parent_replicate":rep,"galaxy_index":i,"redshift":float(zz),"base_host_weight":float(base_weights[i])} for i,zz in enumerate(z))
+        event_rows.extend({"parent_replicate":rep,"event_index":i,"distance_mpc":float(d)} for i,d in enumerate(ds))
         q1=quantiles(z,ds,coarse,a.h0_true,a.sigma_mpc,a.threshold_mpc)
         q2=quantiles(z,ds,fine,a.h0_true,a.sigma_mpc,a.threshold_mpc)
         rows.append({"replicate":rep,"median_bias":float(q1[1]-a.h0_true),
@@ -90,6 +93,8 @@ def main():
                          "absolute_median_shift":float(abs(q1[1]-q2[1]))})
     df=pd.DataFrame(rows); df.to_csv(out/"exact_original_100_replicates.csv",index=False,float_format="%.10g")
     gd=pd.DataFrame(gridrows); gd.to_csv(out/"grid_refinement.csv",index=False,float_format="%.10g")
+    pd.DataFrame(parent_rows).to_csv(out/"parent_population.csv",index=False,float_format="%.10g")
+    pd.DataFrame(event_rows).to_csv(out/"event_observations.csv",index=False,float_format="%.10g")
     summary={"status":"EXACT_REPLAY_COMPLETE","replicates":len(df),
         "master_seed":a.master_seed,"seed_stream":0,"n_parent":a.n_parent,
         "n_detected":a.n_detected,"h0_true":a.h0_true,"sigma_mpc":a.sigma_mpc,
