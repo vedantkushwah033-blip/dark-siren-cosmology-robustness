@@ -1,23 +1,11 @@
 name: paper1-ipw-paired-calibration
 
 on:
-  push:
-    branches:
-      - research/paper1-independent-artifact-audit-20261205
-    paths:
-      - .github/workflows/paper1-ipw-paired-calibration.yml
-      - scripts/run_quadratic_logit_h0_calibration_pilot.py
-      - scripts/audit_quadratic_logit_h0_calibration_pilot.py
-      - scripts/replay_paper1_original_parent_oracle.py
-      - scripts/compare_paper1_ipw_to_same_event_oracle.py
-      - tests/test_quadratic_logit_h0_calibration_pilot_audit.py
-      - src/dark_siren_robustness/**
   workflow_dispatch:
 
-concurrency:
-  group: paper1-ipw-paired-calibration-${{ github.ref }}
-  cancel-in-progress: false
-
+# This expensive 600-cell workflow is intentionally manual-dispatch only.
+# Its first run was triggered when the workflow was introduced; subsequent
+# source changes must not accidentally launch another multi-hour campaign.
 permissions:
   contents: read
 
