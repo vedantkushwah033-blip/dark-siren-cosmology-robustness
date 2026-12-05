@@ -1,0 +1,10 @@
+{
+  "audit": "independent_reconstruction_from_raw_replicate_ledgers",
+  "checks_passed": true,
+  "design_groups": 0,
+  "raw_rows": 0,
+  "reports": [],
+  "scenarios": 0,
+  "total_failed": 0,
+  "total_successful": 0
+}
