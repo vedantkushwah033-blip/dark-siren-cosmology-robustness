@@ -395,3 +395,23 @@ The median bias and RMSE decrease as the number of detected events increases, an
 **Required check:** the 16-event result is being repeated with a second independent event-seed stream on the same 100 parent populations. If it reproduces, investigate interval undercoverage at intermediate event counts; if it does not, quantify the Monte Carlo/parent heterogeneity. Do not infer a general event-count law from the first sensitivity grid alone.
 
 The event-count runs are fixed-truth repeated-sampling diagnostics, not SBC. They test the full-parent oracle before adding catalogue inclusion correction. This remains within Paper 1 because it establishes the oracle reference against which IPW host reconstruction must be judged.
+
+
+## 12. Focused Paper 1 regression suite and full-raw artifact
+
+The expanded workflow with the current raw-output runners completed successfully:
+
+- Workflow run: `47488870242`
+- Job: `same-parent-oracle`
+- Job conclusion: **success**
+- Focused Paper 1 regression tests: **92 passed in 5.29 seconds**.
+- Both runners compiled successfully.
+- Exact original replay, two four-event 2,000-set streams, and 8-, 16-, and 32-event sensitivity runs all completed successfully.
+- Artifact ID: `15920175448`
+- Artifact size: 10,729,362 bytes.
+- Artifact digest: `sha256:25bc971544bdcebad01a2086124fcdea3d94eba0a23999193defc61c078dfbc9`.
+- Artifact expiry: 2027-03-05.
+
+The artifact contains 36 files, including full `parent_population.csv`, `event_observations.csv`, `replicates.csv`, `parent_summary.csv`, `summary.json`, and `manifest.json` for each experiment directory. I downloaded the artifact and independently verified all six per-experiment manifests: **zero missing files and zero hash mismatches**.
+
+This is a focused Paper 1 regression suite, not the entire repository test suite. It covers catalogue density, generative selection, selection normalization, five-arm comparison/likelihood, KDE grid and quadrature convergence, full-parent H0 baseline, known-inclusion oracle sensitivity, and fixed-truth coverage audits.
