@@ -48,6 +48,14 @@ def main() -> None:
         raise AssertionError("oracle replay must contain exactly 100 unique replicates")
     if set(ledger.status)-{"SUCCESS","NON_EVALUABLE","FAILED","NOT_RUN"}:
         raise AssertionError("unknown IPW cell status")
+    if set(np.round(ledger.gamma.astype(float),8))!={-1.0,0.0,1.0}:
+        raise AssertionError("IPW ledger does not contain exactly gamma {-1,0,1}")
+    if set(ledger.n_validation.astype(int))!={100,500}:
+        raise AssertionError("IPW ledger does not contain validation sizes {100,500}")
+    if ledger.h0_true.nunique()!=1 or not np.isclose(float(ledger.h0_true.iloc[0]),70.0):
+        raise AssertionError("IPW ledger H0 truth is not fixed at 70")
+    if "h0_true" not in odf or odf.h0_true.nunique()!=1 or not np.isclose(float(odf.h0_true.iloc[0]),70.0):
+        raise AssertionError("oracle replay H0 truth is not fixed at 70")
     if (ledger.status=="NOT_RUN").any() or (ledger.status=="RUNNING").any():
         raise AssertionError("IPW campaign has incomplete cells")
     oracle_by_rep=odf.set_index("replicate")
@@ -57,6 +65,10 @@ def main() -> None:
                   for k,g in events.groupby("parent_replicate")}
     if len(parent_groups)!=100 or len(event_groups)!=100:
         raise AssertionError("oracle raw parent/event tables must contain 100 groups")
+    if any(len(z)!=1200 for z in parent_groups.values()):
+        raise AssertionError("oracle parent tables must contain 1,200 galaxies each")
+    if any(len(d)!=4 for d in event_groups.values()):
+        raise AssertionError("oracle event tables must contain four detected events each")
     # Verify exact parent and event pairing for every gamma/validation cell.
     mismatches=[]
     seed_rows=[]
