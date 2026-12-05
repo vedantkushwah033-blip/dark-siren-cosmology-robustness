@@ -43,4 +43,4 @@ The original 475.7 MB IPW source artifact remains in GitHub Actions run `4441166
 - [Three-floor density pilot readout](../../docs/corrected_three_floor_density_pilot_readout_2026-11-14.md)
 - Full fixed-bandwidth paired contrasts: `data/2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv`
 - Summary of bandwidth-robust findings: `data/2026-12-05_density_pilot_full_bandwidth_summary.json`
-- Raw ZIP artifacts: `raw_archive/density_pilot/floor_000.zip`, `floor_010.zip`, and `floor_025.zip` (archive workflow in progress).
+- Raw ZIP artifacts: `raw_archive/density_pilot/floor_000.zip`, `floor_010.zip`, and `floor_025.zip` (permanently archived in the Paper 1 research branch).
