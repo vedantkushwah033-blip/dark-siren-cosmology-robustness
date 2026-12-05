@@ -29,6 +29,7 @@ These are synthetic benchmark findings only, not real LVK/GWTC measurements or o
 - `scripts/replay_paper1_original_parent_oracle.py` — exact original parent/event replay.
 - `scripts/run_paper1_same_parent_oracle_replication.py` — independent full-parent event-count simulations.
 - `scripts/audit_paper1_selected_event_pit.py` — selected-event PIT validation.
+- `scripts/audit_paper1_density_pilot_full_bandwidth.py` — full-bandwidth density-pilot contrasts and ESS summaries.
 - `scripts/summarize_paper1_event_count_streams.py` — pooled event-count summaries with parent-cluster bootstrap.
 - `scripts/compare_paper1_ipw_to_same_event_oracle.py` — paired estimated-IPW versus parent-oracle analysis.
 - `scripts/audit_paper1_weight_diagnostic_predictive_value.py` — exploratory weight-diagnostic associations.
