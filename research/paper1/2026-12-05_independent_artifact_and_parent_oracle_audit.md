@@ -570,14 +570,14 @@ Pooling all three independent streams gives 1,800 event sets across the same 100
 | Interval level | Empirical coverage | Parent-cluster bootstrap 95% interval | Nominal |
 |---:|---:|---:|---:|
 | 68% | 0.6594 | [0.6344, 0.6839] | 0.68 |
-| 90% | 0.8811 | [0.8656, 0.8961] | 0.90 |
+| 90% | 0.8811 | [0.8656, 0.8967] | 0.90 |
 | 95% | 0.9406 | [0.9283, 0.9522] | 0.95 |
 
-Pooled mean median bias is +1.280 km s⁻¹ Mpc⁻¹ (parent-cluster 95% interval [1.022, 1.539]); RMSE is 5.796.
+Pooled mean median bias is +1.280 km s⁻¹ Mpc⁻¹ (parent-cluster 95% interval [1.024, 1.539]); RMSE is 5.796.
 
 The 90% interval shortfall is consistent across the three streams (0.865, 0.883, 0.895) and the pooled parent-cluster interval remains just below 0.90. The 68% and 95% coverage intervals include their nominal levels. This is a modest, event-count-specific calibration signal in the synthetic benchmark. It is not a universal claim; the non-monotonic results at 8, 16, and 32 events require further explanation.
 
-The third stream's artifact contains eight experiment directories. All eight aggregate manifests were independently verified: zero missing files and zero hash mismatches.
+The third stream's artifact contains eight experiment directories. All eight aggregate manifests were independently verified: zero missing files and zero hash mismatches. The permanent archive workflow independently recomputed the pooled three-stream summary with 20,000 parent-cluster bootstrap resamples; its results are saved under `raw_archive/workflow_run_47490719784/derived_pooled_sixteen_event/`.
 
 Saved:
 - `2026-12-05_event_count_16_seed14020000_summary.json`
