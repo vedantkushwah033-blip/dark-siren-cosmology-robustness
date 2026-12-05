@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate and independently reconstruct Paper 2 interval-sharp experiment.
+# 2026-12-05: re-run now that the committed raw ledger includes weighted local-L summaries.
 
 This audit replays each RNG stream from the scenario seed, recreates the
 finite frame and every SRSWOR validation set, verifies membership fingerprints,
