@@ -2,7 +2,7 @@
 
 **Execution date:** 2026-12-05  
 **Workflow:** Paper 2 fixed-frame SRSWOR experiment  
-**Successful durable run:** [GitHub Actions run 47485322941](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/47485173978)  
+**Successful durable run:** [GitHub Actions run 47485322941](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/47485322941)  
 **Branch:** `research/paper2-finite-validation-uncertainty-20261205`  
 **Status:** Completed; exploratory evidence only.
 
