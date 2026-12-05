@@ -1,0 +1,80 @@
+name: paper1-pair-original-ipw-with-oracle
+
+on:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - .github/workflows/paper1-pair-original-ipw-with-oracle.yml
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  pair-original-campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pairing dependencies
+        run: python -m pip install numpy pandas scipy
+      - name: Download original 100-replicate IPW artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 44411667480 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name h0-100rep-calibration-precision-py3.12 \
+            --dir /tmp/paper1_original_ipw
+          test -n "$(find /tmp/paper1_original_ipw -name replicate_ledger.csv -print -quit)"
+      - name: Download exact same-event oracle replay artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47489692856 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name paper1-same-parent-oracle-replication \
+            --dir /tmp/paper1_oracle
+          test -n "$(find /tmp/paper1_oracle -name exact_original_100_replicates.csv -print -quit)"
+      - name: Pair all 600 original IPW cells with same-event parent oracle
+        run: |
+          IPW_LEDGER="$(find /tmp/paper1_original_ipw -name replicate_ledger.csv -print -quit)"
+          IPW_DIR="$(dirname "$IPW_LEDGER")"
+          ORACLE_CSV="$(find /tmp/paper1_oracle -name exact_original_100_replicates.csv -print -quit)"
+          ORACLE_DIR="$(dirname "$ORACLE_CSV")"
+          echo "IPW_DIR=$IPW_DIR"
+          echo "ORACLE_DIR=$ORACLE_DIR"
+          python scripts/compare_paper1_ipw_to_same_event_oracle.py \
+            --ipw-dir "$IPW_DIR" \
+            --oracle-dir "$ORACLE_DIR" \
+            --output-dir artifacts/paper1_original_seed_ipw_oracle_paired \
+            --master-seed 2026111927 \
+            --bootstrap-reps 20000
+      - name: Record source artifact provenance
+        if: always()
+        run: |
+          mkdir -p artifacts/paper1_original_seed_ipw_oracle_paired
+          cat > artifacts/paper1_original_seed_ipw_oracle_paired/source_artifacts.json <<'JSON'
+          {
+            "ipw_workflow_run_id": 44411667480,
+            "ipw_artifact_id": 14485703115,
+            "ipw_artifact_sha256": "0d6141e8efda49aacba713f1be77548ae61002680461f8585c8d13cb96aad864",
+            "oracle_workflow_run_id": 47489692856,
+            "oracle_artifact_id": 15919374364,
+            "oracle_artifact_sha256": "cdca420758a41428f7b0d792f1fe9ef71d8198a94ce06024bc02cbef56732b5c",
+            "master_seed": 2026111927
+          }
+          JSON
+      - name: Upload paired comparison outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-original-seed-ipw-oracle-paired
+          path: artifacts/paper1_original_seed_ipw_oracle_paired/
+          if-no-files-found: warn
+          retention-days: 90
