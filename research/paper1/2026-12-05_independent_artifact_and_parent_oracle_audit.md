@@ -554,3 +554,32 @@ Both independent streams were similarly close to uniform. The naive pooled KS p-
 This supports the internal consistency of the finite-parent detected-event generator and selected likelihood in the synthetic benchmark. It does not establish calibration of the estimated-IPW arms or validate real-data astrophysical assumptions.
 
 Saved summaries: `research/paper1/data/2026-12-05_selected_event_pit_summary.json` and `research/paper1/data/2026-12-05_selected_event_pit_parent_summary.csv`. Reproducibility script: `scripts/audit_paper1_selected_event_pit.py`.
+
+
+## 20. Third 16-event stream and pooled three-stream result
+
+The third independent 16-event stream completed in workflow run `47490719784`, artifact `15920259030`. Its 600 event sets gave:
+- Mean median bias: +1.314 km s⁻¹ Mpc⁻¹.
+- RMSE: 5.650.
+- 68% coverage: 0.662.
+- 90% coverage: 0.895.
+- 95% coverage: 0.947.
+
+Pooling all three independent streams gives 1,800 event sets across the same 100 parent populations (18 event sets per parent):
+
+| Interval level | Empirical coverage | Parent-cluster bootstrap 95% interval | Nominal |
+|---:|---:|---:|---:|
+| 68% | 0.6594 | [0.6344, 0.6839] | 0.68 |
+| 90% | 0.8811 | [0.8656, 0.8961] | 0.90 |
+| 95% | 0.9406 | [0.9283, 0.9522] | 0.95 |
+
+Pooled mean median bias is +1.280 km s⁻¹ Mpc⁻¹ (parent-cluster 95% interval [1.022, 1.539]); RMSE is 5.796.
+
+The 90% interval shortfall is consistent across the three streams (0.865, 0.883, 0.895) and the pooled parent-cluster interval remains just below 0.90. The 68% and 95% coverage intervals include their nominal levels. This is a modest, event-count-specific calibration signal in the synthetic benchmark. It is not a universal claim; the non-monotonic results at 8, 16, and 32 events require further explanation.
+
+The third stream's artifact contains eight experiment directories. All eight aggregate manifests were independently verified: zero missing files and zero hash mismatches.
+
+Saved:
+- `2026-12-05_event_count_16_seed14020000_summary.json`
+- `2026-12-05_event_count_16_pooled_1800_summary.json`
+- `2026-12-05_event_count_16_pooled_1800_parent_summary.csv`
