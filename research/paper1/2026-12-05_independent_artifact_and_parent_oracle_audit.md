@@ -583,3 +583,65 @@ Saved:
 - `2026-12-05_event_count_16_seed14020000_summary.json`
 - `2026-12-05_event_count_16_pooled_1800_summary.json`
 - `2026-12-05_event_count_16_pooled_1800_parent_summary.csv`
+
+
+## 21. Original 600-cell estimated-IPW campaign paired with its exact same-event oracle
+
+A post-hoc GitHub Actions workflow downloaded the original 100-replicate IPW artifact (run `44411667480`) and the exact parent/event replay artifact (run `47489692856`), then paired all 600 gamma-by-validation cells with the full-parent oracle for the same 100 event realizations.
+
+Pairing validation:
+- Status: **PASS**.
+- 600/600 cells verified.
+- 599 SUCCESS, 1 NON_EVALUABLE, 0 FAILED.
+- Parent-redshift mismatches: 0; event-distance mismatches: 0; analysis-seed mismatches: 0.
+- Maximum parent-redshift serialization difference: (5.0\times10^{-11}).
+- Maximum event-distance serialization difference: (5.0\times10^{-7}) Mpc, within the declared CSV precision tolerance.
+
+### Paired posterior-median bias
+
+Difference = estimated-IPW median bias minus same-event parent-oracle median bias. Parent/event pairing is exact up to the recorded CSV precision tolerance.
+
+| γ | Validation n | IPW mean bias | Oracle mean bias | Paired difference | Parent-bootstrap 95% interval |
+|---:|---:|---:|---:|---:|---:|
+| -1 | 100 | +2.020 | +6.924 | -4.904 | [-5.735, -4.082] |
+| -1 | 500 | +2.255 | +7.048 | -4.793 | [-5.586, -4.037] |
+| 0 | 100 | +6.428 | +7.048 | -0.620 | [-1.430, +0.232] |
+| 0 | 500 | +6.768 | +7.048 | -0.280 | [-1.019, +0.468] |
+| +1 | 100 | +10.396 | +7.048 | +3.349 | [+2.443, +4.232] |
+| +1 | 500 | +11.114 | +7.048 | +4.066 | [+3.305, +4.811] |
+
+The correctly specified γ=0 reference has no statistically resolved median-bias difference from the parent oracle. Under γ=-1 and +1, the estimated-IPW posterior median shifts in opposite directions relative to the oracle, with bootstrap intervals excluding zero. This is direct evidence that the direction of logistic inclusion-model misspecification can materially alter downstream H0 bias in this synthetic design.
+
+### Paired interval-coverage differences
+
+Coverage difference = estimated-IPW coverage minus parent-oracle coverage. Bootstrap intervals resample the 99 or 100 paired replicate units.
+
+| γ | Validation n | 68% difference (95% CI) | 90% difference (95% CI) | 95% difference (95% CI) |
+|---:|---:|---:|---:|---:|
+| -1 | 100 | 0.000 [-0.091, +0.091] | -0.111 [-0.192, -0.030] | -0.111 [-0.192, -0.030] |
+| -1 | 500 | -0.030 [-0.120, +0.060] | -0.090 [-0.180, -0.010] | -0.130 [-0.210, -0.060] |
+| 0 | 100 | -0.030 [-0.100, +0.040] | -0.040 [-0.110, +0.030] | -0.050 [-0.110, +0.010] |
+| 0 | 500 | -0.030 [-0.110, +0.050] | -0.060 [-0.130, 0.000] | -0.060 [-0.120, -0.010] |
+| +1 | 100 | +0.020 [-0.060, +0.100] | -0.010 [-0.090, +0.060] | -0.030 [-0.080, +0.010] |
+| +1 | 500 | 0.000 [-0.080, +0.080] | -0.110 [-0.190, -0.030] | -0.030 [-0.070, 0.000] |
+
+The 68% coverage differences are unresolved in all six groups. At 90% and 95%, several groups show lower coverage under estimated IPW than under the same-event parent oracle. The largest paired deficits occur under γ=-1 and validation n=500, and at γ=+1, validation n=500 for 90% intervals.
+
+### Interval-width contrasts
+
+The width results show that coverage changes are not explained by a single uniform narrowing mechanism. For example, under γ=+1 and n=100, the estimated-IPW 90% and 95% intervals are wider than the oracle intervals on average, yet coverage remains slightly lower. Under γ=-1 and n=500, all three interval levels are narrower, with clear paired width reductions. Posterior location shifts and shape changes therefore matter alongside interval width.
+
+### Interpretation and limitation
+
+This is the strongest paired evidence so far for Paper 1:
+- Correctly specified γ=0: estimated-IPW median bias is statistically indistinguishable from the same-event parent oracle, although some interval-coverage deficits remain.
+- Misspecified γ=-1 and +1: median bias moves significantly in opposite directions.
+- Increasing validation size raises ESS and reduces maximum normalized weights, but does not remove the misspecification-related bias or all higher-level coverage deficits.
+
+The 100-event sample itself has low oracle coverage (54% at the 68% level, 83% at 90%, 91% at 95%), unlike the larger 4,000-event oracle follow-up. Therefore, absolute coverage rates in this paired campaign should not be generalized. The paired differences are the more defensible comparison because every IPW arm uses the same parent and GW event realizations as its oracle.
+
+Saved derived files:
+- `2026-12-05_original_seed_paired_coverage_contrasts.csv`
+- `2026-12-05_original_seed_paired_width_contrasts.csv`
+
+Successful pairing workflow: run `47491713633`, artifact `15920304567` (66,574 bytes; SHA-256 `d56f10d4fdac0beed0723f671bb56ddb5f52e2b6d26c8b2abbc4806612f0fb10`).
