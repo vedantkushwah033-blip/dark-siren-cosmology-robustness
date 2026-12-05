@@ -316,3 +316,76 @@ The sample-specific sufficient condition (12.1) was evaluated on 48,000 SRSWOR d
 The normalized sample-curvature term dominated the normalized Hessian-deviation term. Across groups, the median of group medians was approximately 432.82 for the curvature contribution versus 0.649 for the Hessian-deviation contribution. The scalar (lambda_{min}(A_M)) treatment is therefore too conservative for these rare-event and covariate geometries.
 
 **Research decision:** retain the deterministic derivation as a conditional sufficient proposition, but do not propose it as a practical existence diagnostic or a main empirical contribution. A more useful theorem would need an information-geometric/matrix argument that preserves score direction and curvature structure. This alternative must be derived before another simulation is used to evaluate it; do not choose a criterion by tuning against the observed outputs.
+
+
+## 14. Information-whitened sufficient existence and remainder certificate
+
+The scalar certificate in Sections 11–13 collapsed the information geometry into (\lambda_{\min}(A_M)) and passed zero of 48,000 draws. A reparameterization gives a sufficient condition that preserves the score direction and standardizes frame information. This is algebraically equivalent to changing coordinates, not a new sampling theorem; its empirical usefulness must be evaluated independently.
+
+Let (A_M\succ0), set
+[
+Z_i=A_M^{-1/2}x_i,\qquad
+\theta=A_M^{1/2}(\beta-\hat\beta_F),
+]
+and define the transformed sample score and Hessian
+[
+g_S(\theta)=A_M^{-1/2}U_S(\hat\beta_F+A_M^{-1/2}\theta),
+]
+[
+J_S(\theta)=A_M^{-1/2}H_S(\hat\beta_F+A_M^{-1/2}\theta)A_M^{-1/2}.
+]
+At the origin,
+[
+v_S=g_S(0)=\frac1n\sum_{i\in S}Z_i\{R_i-p_i(\hat\beta_F)\},
+]
+and the full-frame information is the identity:
+[
+\frac1M\sum_{i=1}^M p_i(\hat\beta_F)
+\{1-p_i(\hat\beta_F)\}Z_iZ_i^\top=I.
+]
+Define
+[
+a_S=\|v_S\|_2,quad
+D_S=\|J_S(0)-I\|_{op},quad
+L_S=\frac1{4n}\sum_{i\in S}\|Z_i\|_2^3.
+]
+The same logistic derivative bound (|q'(t)|\le1/4) implies the global sample-Hessian Lipschitz inequality
+[
+\|J_S(\theta)-J_S(\theta')\|_{op}
+\le L_S\|\theta-\theta'\|_2.
+]
+
+**Proposition (information-whitened sufficient condition).** If (a_S>0) and
+[
+\boxed{D_S+4.1L_Sa_S\le\frac12,}
+\tag{14.1}
+]
+then the ordinary, unpenalized validation-sample logistic likelihood has a finite unique maximizer. In whitened coordinates it obeys
+[
+\|\hat\theta_S\|_2\le2a_S
+]
+and its first-order remainder, relative to the one-step term (v_S), satisfies
+[
+\boxed{
+\|\hat\theta_S-v_S\|_2
+\le2D_Sa_S+4L_Sa_S^2.
+}
+\tag{14.2}
+]
+If (a_S=0), the sample score at (hat\beta_F) is already zero; if (D_S\le1/2), then (J_S(0)\succeq I/2), giving a finite unique sample MLE at (hat\beta_F) and zero remainder.
+
+**Proof sketch.** On the ball (|\theta|le r=4.1a_S), (14.1) and the Lipschitz bound give (J_S(\theta)\succeq I/2). For any boundary vector with norm (r), the negative log-likelihood difference from the origin is at least
+[
+-a_Sr+\frac14r^2
+=0.1025a_S^2>0.
+]
+Thus a finite minimizer lies in the interior of the compact ball and solves the score equation. The positive-definite Hessian in the ball and convexity of logistic negative log-likelihood imply uniqueness. The integrated Hessian along the segment to the minimizer is at least (I/2), so the score identity gives (\|\hat\theta_S\|\le2a_S). Its deviation from (I) is at most (D_S+2L_Sa_S). Using the inverse perturbation identity and multiplying by (v_S) yields (14.2). (square)
+
+### 14.1 Interpretation
+
+- The condition is sufficient, not necessary. Failure to pass does not establish that the MLE does not exist.
+- It is expressed in the information metric induced by the realized finite frame and therefore avoids the worst-case (\lambda_{\min}(A_M)^{-1}) rescaling of the earlier certificate.
+- The exact one-step covariance result is unchanged. The proposition concerns only the finite-sample nonlinear MLE and its remainder.
+- It is not a probability guarantee; its pass rate and remainder coverage need to be tested on frozen finite-frame designs.
+- Any certified sample must have a finite MLE and satisfy the bound. A false certificate or remainder violation blocks the proposition's implementation.
+- The empirical experiment must be interpreted as a test of a pre-derived sufficient condition, not as a threshold tuned to the simulation outputs.
