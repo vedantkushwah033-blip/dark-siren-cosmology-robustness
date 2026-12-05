@@ -334,7 +334,7 @@ Pooled 20,000-resample parent-cluster bootstrap intervals:
 - Mean median bias: [5.63309, 6.84803] km s⁻¹ Mpc⁻¹.
 - 68% coverage: **[0.6520, 0.6840]**.
 - 90% coverage: [0.8820, 0.90125].
-- 95% coverage: [0.93475, 0.94925].
+- 95% coverage: [0.9345, 0.94925].
 
 The 68% parent-cluster interval includes nominal 0.68, and the 90% interval also includes nominal 0.90. The 95% coverage estimate is 0.942 with parent-cluster interval [0.93475, 0.94925], a small shortfall whose upper bound is just below 0.95. Thus the current evidence does **not** establish material 68% or 90% undercoverage, but it raises a borderline signal of mild 95% undercoverage that should be checked with a larger or independently seeded campaign. The positive median-bias tendency around +6.2 km s⁻¹ Mpc⁻¹ remains a Paper 1 issue to explain.
 
@@ -385,7 +385,7 @@ The first reproducible event-count sensitivity workflow completed successfully (
 
 | Detected events per set | Event sets | Mean median bias | RMSE | 68% coverage | Parent-cluster 95% interval | Mean 68% width |
 |---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4,000 | +6.231 | 18.721 | 0.668 | [0.652, 0.684] | 23.815 |
+| 4 | 4,000 | +6.231 | 18.721 | 0.668 | [0.652, 0.68375] | 23.815 |
 | 8 | 600 | +2.257 | 8.775 | 0.702 | [0.665, 0.737] | 15.076 |
 | 16 | 600 | +1.239 | 6.076 | 0.620 | [0.582, 0.658] | 10.354 |
 | 32 | 400 | +0.526 | 3.632 | 0.708 | [0.660, 0.753] | 7.156 |
