@@ -1,21 +1,42 @@
 {
- "status":"POOLED_THREE_INDEPENDENT_GITHUB_ACTIONS_STREAMS",
- "workflow_run_ids":[47488442308,47489692856,47490719784],
- "artifact_ids":[15919742396,15919374364,15920259030],
- "parents":100,
- "event_sets_per_parent":18,
- "total_event_sets":1800,
- "events_per_set":16,
- "mean_median_bias":1.2795436133932208,
- "rmse":5.795886860613356,
- "coverage68":0.6594444444444445,
- "coverage68_parent_cluster_bootstrap_95":[0.6344444444444445,0.6838888888888889],
- "coverage90":0.8811111111111111,
- "coverage90_parent_cluster_bootstrap_95":[0.8655555555555555,0.8961111111111111],
- "coverage95":0.9405555555555556,
- "coverage95_parent_cluster_bootstrap_95":[0.9283333333333333,0.9522222222222222],
- "mean_width68":10.310255307792222,
- "mean_bias_parent_cluster_bootstrap_95":[1.0221875568838348,1.5393990039218957],
- "bootstrap_replicates":100000,
- "interpretation":"Across three independent streams, 68% and 95% coverage intervals include nominal levels. The 90% interval coverage remains modestly below nominal: pooled 0.881, with parent-cluster 95% interval [0.866,0.896]. This is a Paper 1-specific synthetic signal requiring further study, not a universal statement."
+  "status": "POOLED_THREE_INDEPENDENT_GITHUB_ACTIONS_STREAMS",
+  "workflow_run_ids": [
+    47488442308,
+    47489692856,
+    47490719784
+  ],
+  "artifact_ids": [
+    15919742396,
+    15919374364,
+    15920259030
+  ],
+  "parents": 100,
+  "event_sets_per_parent": 18,
+  "total_event_sets": 1800,
+  "events_per_set": 16,
+  "mean_median_bias": 1.2795436133932208,
+  "rmse": 5.795886860613356,
+  "coverage68": 0.6594444444444445,
+  "coverage68_parent_cluster_bootstrap_95": [
+    0.6344444444444445,
+    0.6838888888888889
+  ],
+  "coverage90": 0.8811111111111111,
+  "coverage90_parent_cluster_bootstrap_95": [
+    0.8655555555555555,
+    0.8966666666666666
+  ],
+  "coverage95": 0.9405555555555556,
+  "coverage95_parent_cluster_bootstrap_95": [
+    0.9283333333333333,
+    0.9522222222222222
+  ],
+  "mean_width68": 10.310255307792222,
+  "mean_bias_parent_cluster_bootstrap_95": [
+    1.0239739091014761,
+    1.539091888338553
+  ],
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 20261205,
+  "interpretation": "Across three independent streams, 68% and 95% coverage intervals include nominal levels. The 90% interval coverage remains modestly below nominal: pooled 0.881, with parent-cluster 95% interval [0.866,0.897]. This is a Paper 1-specific synthetic signal requiring further study, not a universal statement."
 }
