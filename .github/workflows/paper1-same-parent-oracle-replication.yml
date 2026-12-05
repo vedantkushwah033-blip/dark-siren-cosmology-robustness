@@ -7,6 +7,7 @@ on:
     paths:
       - scripts/run_paper1_same_parent_oracle_replication.py
       - scripts/replay_paper1_original_parent_oracle.py
+      - tests/test_five_arm_kde_likelihood.py
       - .github/workflows/paper1-same-parent-oracle-replication.yml
   workflow_dispatch:
 
