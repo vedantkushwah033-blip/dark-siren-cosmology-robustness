@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  # Pairing v2 validates H0 and design through the oracle summary.json.
+  # Pairing v3 also reports paired interval-width and 90/95 coverage contrasts.
   pair-original-campaign:
     runs-on: ubuntu-latest
     timeout-minutes: 90
