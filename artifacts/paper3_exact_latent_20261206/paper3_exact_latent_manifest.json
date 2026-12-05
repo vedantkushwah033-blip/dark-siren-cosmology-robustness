@@ -5,6 +5,6 @@
   "scipy": "1.18.1",
   "script_sha256": "39cbd068d65d2f3f5c5d2f359471d0164564e3aededf2835304f8cc7cc04afe7",
   "replicate_csv_sha256": "ac568f356ac141d49840a5c18794cdc41935c3dad8911fec7aecc0ffcb035bae",
-  "summary_sha256": "d1f852df059da0b5a371502132cec9930d25b312dec96ac0409177b7a8d04687",
-  "runtime_seconds": 285.44688749313354
+  "summary_sha256": "8a3be43e5f13d5a89083b056d44bf325d70662a1a6fe64946385d4313136ae3d",
+  "runtime_seconds": 187.02003026008606
 }

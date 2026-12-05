@@ -35,7 +35,7 @@
     "z_score": -0.7053728103694701,
     "relative_difference": -0.0002767735162846101
   },
-  "runtime_seconds": 285.44531774520874,
+  "runtime_seconds": 187.01867532730103,
   "limitations": [
     "Synthetic redshift-only model, not real GW data.",
     "Uniform host probability over the parent galaxy population.",
