@@ -41,13 +41,13 @@ jobs:
       - name: Run exact-likelihood tests, including independent Monte Carlo identity check
         run: python -m pytest -q tests/test_paper3_exact_shared_latent_ppp.py
 
-      - name: Run 200 repeated synthetic datasets with shared-latent marginalization
+      - name: Run 300 repeated synthetic datasets with shared-latent marginalization
         run: |
           python scripts/run_paper3_exact_shared_latent_ppp.py \
-            --replicates 200 \
-            --seed 20261207 \
-            --mc-draws 100000 \
-            --output artifacts/paper3_exact_latent_20261207
+            --replicates 300 \
+            --seed 20261208 \
+            --mc-draws 200000 \
+            --output artifacts/paper3_exact_latent_20261208
 
       - name: Upload complete raw Paper 3 dataset as a durable GitHub Actions artifact
         uses: actions/upload-artifact@v4
