@@ -120,14 +120,23 @@ def main() -> None:
         (out/"pairing_mismatches.json").write_text(json.dumps(mismatches,indent=2))
         raise AssertionError(f"{len(mismatches)} parent/event pairing mismatches; see pairing_mismatches.json")
     pd.DataFrame(seed_rows).to_csv(out/"verified_analysis_seeds.csv",index=False)
-    oracle_cols=odf[["replicate","median_bias","covered68","covered90","covered95"]].copy()
+    oracle_cols=odf[["replicate","median_bias","covered68","covered90","covered95",
+                     "width68","q05_281","q95_281","q025_281","q975_281"]].copy()
     oracle_cols=oracle_cols.rename(columns={
         "median_bias":"oracle_median_bias","covered68":"oracle_covered68",
-        "covered90":"oracle_covered90","covered95":"oracle_covered95"})
+        "covered90":"oracle_covered90","covered95":"oracle_covered95",
+        "width68":"oracle_width68","q05_281":"oracle_q05","q95_281":"oracle_q95",
+        "q025_281":"oracle_q025","q975_281":"oracle_q975"})
     paired=ledger.merge(oracle_cols,on="replicate",how="left",validate="many_to_one")
     paired["bias_difference_ipw_minus_oracle"]=paired.median_bias-paired.oracle_median_bias
     for level in ("68","90","95"):
         paired[f"coverage_difference_{level}"]=paired[f"covered{level}"]-paired[f"oracle_covered{level}"]
+    paired["ipw_width90"]=paired.h0_q95-paired.h0_q05
+    paired["ipw_width95"]=paired.h0_q975-paired.h0_q025
+    paired["oracle_width90"]=paired.oracle_q95-paired.oracle_q05
+    paired["oracle_width95"]=paired.oracle_q975-paired.oracle_q025
+    for level in ("68","90","95"):
+        paired[f"width_difference_{level}"]=paired[f"width{level}" if level=="68" else f"ipw_width{level}"]-paired[f"oracle_width{level}"]
     paired.to_csv(out/"paired_ipw_oracle_cell_results.csv",index=False,float_format="%.12g")
     rows=[]
     for (gamma,nval),g in paired.groupby(["gamma","n_validation"],sort=True):
@@ -163,6 +172,18 @@ def main() -> None:
               "median_min_catalogue_ess":float(ok.min_catalogue_kish_ess.median()),
               "median_max_normalized_weight":float(ok.max_normalized_weight.median()),
             })
+            for level in ("68","90","95"):
+                cov_ci=bootstrap_ci(ok[f"coverage_difference_{level}"].to_numpy(float),
+                                     reps=a.bootstrap_reps,seed=20261210+int(gamma*100)+int(nval)+int(level))
+                width_ci=bootstrap_ci(ok[f"width_difference_{level}"].to_numpy(float),
+                                      reps=a.bootstrap_reps,seed=20261220+int(gamma*100)+int(nval)+int(level))
+                row[f"coverage{level}_difference_bootstrap95_low"]=cov_ci[0]
+                row[f"coverage{level}_difference_bootstrap95_high"]=cov_ci[1]
+                row[f"ipw_mean_width{level}"]=float(ok[f"width{level}" if level=="68" else f"ipw_width{level}"].mean())
+                row[f"oracle_mean_width{level}"]=float(ok[f"oracle_width{level}"].mean())
+                row[f"width{level}_difference"]=float(ok[f"width_difference_{level}"].mean())
+                row[f"width{level}_difference_bootstrap95_low"]=width_ci[0]
+                row[f"width{level}_difference_bootstrap95_high"]=width_ci[1]
         rows.append(row)
     summary=pd.DataFrame(rows)
     summary.to_csv(out/"paired_ipw_oracle_group_summary.csv",index=False,float_format="%.12g")
