@@ -1,0 +1,11 @@
+{
+ "status":"EXACT_REPLAY_RECONSTRUCTED",
+ "replicates":100,
+ "mean_posterior_mean_bias":6.896028533986605,
+ "mean_posterior_median_bias":7.047514064259645,
+ "mean_posterior_mode_bias":7.23,
+ "posterior_mean_bias_sd":18.42816745893355,
+ "posterior_median_bias_sd":18.086902951410714,
+ "posterior_mode_bias_sd":17.583196179272637,
+ "interpretation":"Mean, median, and MAP all show a similar positive shift in the exact 100-event replay. The positive shift is not solely a posterior-median skew artifact."
+}
