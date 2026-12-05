@@ -38,6 +38,7 @@ def main() -> None:
     out.mkdir(parents=True,exist_ok=True)
     ledger=pd.read_csv(ipw/"replicate_ledger.csv")
     odf=pd.read_csv(oracle/"exact_original_100_replicates.csv")
+    oracle_summary=json.loads((oracle/"summary.json").read_text())
     parent=pd.read_csv(oracle/"parent_population.csv")
     events=pd.read_csv(oracle/"event_observations.csv")
     if len(ledger)!=600:
@@ -54,8 +55,14 @@ def main() -> None:
         raise AssertionError("IPW ledger does not contain validation sizes {100,500}")
     if ledger.h0_true.nunique()!=1 or not np.isclose(float(ledger.h0_true.iloc[0]),70.0):
         raise AssertionError("IPW ledger H0 truth is not fixed at 70")
-    if "h0_true" not in odf or odf.h0_true.nunique()!=1 or not np.isclose(float(odf.h0_true.iloc[0]),70.0):
+    if oracle_summary.get("status")!="EXACT_REPLAY_COMPLETE":
+        raise AssertionError("oracle replay summary is not marked complete")
+    if not np.isclose(float(oracle_summary.get("h0_true",float("nan"))),70.0):
         raise AssertionError("oracle replay H0 truth is not fixed at 70")
+    if int(oracle_summary.get("master_seed",-1))!=a.master_seed:
+        raise AssertionError("oracle replay master seed does not match requested seed")
+    if int(oracle_summary.get("n_parent",-1))!=1200 or int(oracle_summary.get("n_detected",-1))!=4:
+        raise AssertionError("oracle replay parent/event design does not match the IPW campaign")
     if (ledger.status=="NOT_RUN").any() or (ledger.status=="RUNNING").any():
         raise AssertionError("IPW campaign has incomplete cells")
     oracle_by_rep=odf.set_index("replicate")
