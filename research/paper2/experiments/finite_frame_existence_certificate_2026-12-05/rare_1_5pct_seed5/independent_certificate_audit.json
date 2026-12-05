@@ -1,0 +1,73 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 271,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 100,
+      "status_counts": {
+        "all_zero": 244,
+        "complete_separation": 25,
+        "line_search_failed": 2,
+        "success": 1729
+      },
+      "success": 1729
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 5,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 300,
+      "status_counts": {
+        "all_zero": 5,
+        "success": 1995
+      },
+      "success": 1995
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 0,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 600,
+      "status_counts": {
+        "success": 2000
+      },
+      "success": 2000
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 0,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 1000,
+      "status_counts": {
+        "success": 2000
+      },
+      "success": 2000
+    }
+  ],
+  "raw_sha256": "d07eefc36397ddc17603cf97dd4e3606815ee4b0d56a9dd7167835f9b5e260b4",
+  "rows": 8000,
+  "scenario": "rare_1_5pct_seed5",
+  "summary_sha256": "f274abc67eb6f79e88b49cd8d579b6b15d21bf4640cb8d66f09acfa2c86393cb"
+}

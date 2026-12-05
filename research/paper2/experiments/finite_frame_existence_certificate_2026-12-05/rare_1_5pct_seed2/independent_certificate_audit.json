@@ -1,0 +1,74 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 329,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 100,
+      "status_counts": {
+        "all_zero": 288,
+        "complete_separation": 40,
+        "line_search_failed": 1,
+        "success": 1671
+      },
+      "success": 1671
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 4,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 300,
+      "status_counts": {
+        "all_zero": 2,
+        "complete_separation": 2,
+        "success": 1996
+      },
+      "success": 1996
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 0,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 600,
+      "status_counts": {
+        "success": 2000
+      },
+      "success": 2000
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 0,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 1000,
+      "status_counts": {
+        "success": 2000
+      },
+      "success": 2000
+    }
+  ],
+  "raw_sha256": "bab78b331e85fab68220a22394d18d305a35695fa7b00c17e5bc1199798655f3",
+  "rows": 8000,
+  "scenario": "rare_1_5pct_seed2",
+  "summary_sha256": "277fd65c9aa74f272ff41eace643d84fd22cdc10a559bae8bf20bc00e458868f"
+}

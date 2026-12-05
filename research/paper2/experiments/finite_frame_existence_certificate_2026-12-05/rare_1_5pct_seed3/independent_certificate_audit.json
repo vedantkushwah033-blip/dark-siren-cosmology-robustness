@@ -1,0 +1,73 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 363,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 100,
+      "status_counts": {
+        "all_zero": 319,
+        "complete_separation": 43,
+        "line_search_failed": 1,
+        "success": 1637
+      },
+      "success": 1637
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 3,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 300,
+      "status_counts": {
+        "all_zero": 3,
+        "success": 1997
+      },
+      "success": 1997
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 0,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 600,
+      "status_counts": {
+        "success": 2000
+      },
+      "success": 2000
+    },
+    {
+      "attempted": 2000,
+      "certificate_pass_count": 0,
+      "certificate_pass_rate": 0.0,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "certified_success_count": 0,
+      "failures": 0,
+      "max_certified_remainder_to_bound_ratio": null,
+      "n": 1000,
+      "status_counts": {
+        "success": 2000
+      },
+      "success": 2000
+    }
+  ],
+  "raw_sha256": "821358a32ab3f4a4e89784d9c7f7f762d2ee6168ddb3c76f6e8fcd08cb2e2836",
+  "rows": 8000,
+  "scenario": "rare_1_5pct_seed3",
+  "summary_sha256": "6d5b024ea2d305d1a81117d1cd4ddcb394a097a79da8c92bcf020f948adfe93b"
+}
