@@ -1,0 +1,451 @@
+{
+  "experiment": "paper2_rare_event_fixed_frame_srswor",
+  "scenarios": [
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Information-whitened sufficient condition: Delta_W + 4.1 L_W ||v_S|| <= 1/2, where z_i=A_F^{-1/2}x_i, v_S=mean_S[z_i(R_i-p_i(beta_F))], Delta_W=||mean_S[p_i(1-p_i) z_i z_i']-I||_op, and L_W=(4n)^-1 sum_S ||z_i||^3. This is a sufficient deterministic finite-MLE existence/localization certificate; failure is inconclusive.",
+      "experiment": "paper2_rare_event_fixed_frame_srswor",
+      "frame_event_count": 93,
+      "frame_event_fraction": 0.062,
+      "frame_information_A": [
+        [
+          0.05300450379229344,
+          0.043493598920929896
+        ],
+        [
+          0.043493598920929896,
+          0.07695049177414369
+        ]
+      ],
+      "frame_information_A_inv_sqrt": [
+        [
+          5.595947843927343,
+          -1.9673086689598296
+        ],
+        [
+          -1.9673086689598296,
+          4.512819500624575
+        ]
+      ],
+      "frame_information_A_sqrt": [
+        [
+          0.21104510451351585,
+          0.09200254155822331
+        ],
+        [
+          0.09200254155822334,
+          0.26169834565959926
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -3.225454820066266,
+        1.1579241776130464
+      ],
+      "frame_target_score_norm": 3.3831565659532345e-13,
+      "generator_coefficients": [
+        -3.0,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "8f6f8876cf36d980eb6e956445b45316a901aae15002278f905936d164084adb",
+      "remainder_bound": "On certificate pass, in information norm ||A_F^(1/2) r_beta|| <= 2 Delta_W ||v_S|| + 4 L_W ||v_S||^2.",
+      "remainder_norm_scale": "||A_F^(1/2)(beta_hat_S-beta_F) - v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_6pct",
+      "seed": 20261206,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "c3b9c51ca04738fc5b783050615724fef5d0530ae11501949b263007339bc3be"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Information-whitened sufficient condition: Delta_W + 4.1 L_W ||v_S|| <= 1/2, where z_i=A_F^{-1/2}x_i, v_S=mean_S[z_i(R_i-p_i(beta_F))], Delta_W=||mean_S[p_i(1-p_i) z_i z_i']-I||_op, and L_W=(4n)^-1 sum_S ||z_i||^3. This is a sufficient deterministic finite-MLE existence/localization certificate; failure is inconclusive.",
+      "experiment": "paper2_rare_event_fixed_frame_srswor",
+      "frame_event_count": 24,
+      "frame_event_fraction": 0.016,
+      "frame_information_A": [
+        [
+          0.015405149299567846,
+          0.012972174091443932
+        ],
+        [
+          0.012972174091443932,
+          0.025547759634793346
+        ]
+      ],
+      "frame_information_A_inv_sqrt": [
+        [
+          10.142741446486008,
+          -3.244127077021204
+        ],
+        [
+          -3.244127077021204,
+          7.606241659462444
+        ]
+      ],
+      "frame_information_A_sqrt": [
+        [
+          0.11416706507214551,
+          0.04869322901985793
+        ],
+        [
+          0.04869322901985794,
+          0.15223905242221197
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 8,
+      "frame_target_mle": [
+        -4.52493183807453,
+        0.9494782250936695
+      ],
+      "frame_target_score_norm": 2.550286605940281e-12,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "88847bbc9199499b35b07db4727a25539e91eb9887dedaa414253c8f1648673c",
+      "remainder_bound": "On certificate pass, in information norm ||A_F^(1/2) r_beta|| <= 2 Delta_W ||v_S|| + 4 L_W ||v_S||^2.",
+      "remainder_norm_scale": "||A_F^(1/2)(beta_hat_S-beta_F) - v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct",
+      "seed": 20261207,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "79c9af34d57d7ef3396a389846f96339dc81f29f19070a52f3c1bbb88d3c4ce3"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Information-whitened sufficient condition: Delta_W + 4.1 L_W ||v_S|| <= 1/2, where z_i=A_F^{-1/2}x_i, v_S=mean_S[z_i(R_i-p_i(beta_F))], Delta_W=||mean_S[p_i(1-p_i) z_i z_i']-I||_op, and L_W=(4n)^-1 sum_S ||z_i||^3. This is a sufficient deterministic finite-MLE existence/localization certificate; failure is inconclusive.",
+      "experiment": "paper2_rare_event_fixed_frame_srswor",
+      "frame_event_count": 28,
+      "frame_event_fraction": 0.018666666666666668,
+      "frame_information_A": [
+        [
+          0.018275812961479104,
+          0.006542150407291561
+        ],
+        [
+          0.006542150407291561,
+          0.02054128198766421
+        ]
+      ],
+      "frame_information_A_inv_sqrt": [
+        [
+          7.749129416478575,
+          -1.307309779906477
+        ],
+        [
+          -1.3073097799064768,
+          7.296423558370198
+        ]
+      ],
+      "frame_information_A_sqrt": [
+        [
+          0.13306902262078674,
+          0.02384215133388017
+        ],
+        [
+          0.02384215133388017,
+          0.14132527660484717
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -4.028648776214963,
+        0.3464770435618654
+      ],
+      "frame_target_score_norm": 5.377659822607987e-09,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "9202f7a5c7fcb52302b9556e7445713bbbb1b1c6d568a8a1ebcb18487146dc86",
+      "remainder_bound": "On certificate pass, in information norm ||A_F^(1/2) r_beta|| <= 2 Delta_W ||v_S|| + 4 L_W ||v_S||^2.",
+      "remainder_norm_scale": "||A_F^(1/2)(beta_hat_S-beta_F) - v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed2",
+      "seed": 20261208,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "a5280a349be3c46d6166c0769aaa10d6442e74a4db6aabf41d27b71440921156"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Information-whitened sufficient condition: Delta_W + 4.1 L_W ||v_S|| <= 1/2, where z_i=A_F^{-1/2}x_i, v_S=mean_S[z_i(R_i-p_i(beta_F))], Delta_W=||mean_S[p_i(1-p_i) z_i z_i']-I||_op, and L_W=(4n)^-1 sum_S ||z_i||^3. This is a sufficient deterministic finite-MLE existence/localization certificate; failure is inconclusive.",
+      "experiment": "paper2_rare_event_fixed_frame_srswor",
+      "frame_event_count": 26,
+      "frame_event_fraction": 0.017333333333333333,
+      "frame_information_A": [
+        [
+          0.016728038931985528,
+          0.013370380333831745
+        ],
+        [
+          0.013370380333831745,
+          0.026768390398948155
+        ]
+      ],
+      "frame_information_A_inv_sqrt": [
+        [
+          9.528672844075022,
+          -2.951163476773642
+        ],
+        [
+          -2.951163476773642,
+          7.3125265712352965
+        ]
+      ],
+      "frame_information_A_sqrt": [
+        [
+          0.1199378321940634,
+          0.048404083924543255
+        ],
+        [
+          0.04840408392454326,
+          0.1562863879497314
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 8,
+      "frame_target_mle": [
+        -4.386830853305693,
+        0.8777357208627377
+      ],
+      "frame_target_score_norm": 3.8150002903810274e-13,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "e888a2d21a513c827388988853fd4c1371cd08831a53698fec3845a827741c2c",
+      "remainder_bound": "On certificate pass, in information norm ||A_F^(1/2) r_beta|| <= 2 Delta_W ||v_S|| + 4 L_W ||v_S||^2.",
+      "remainder_norm_scale": "||A_F^(1/2)(beta_hat_S-beta_F) - v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed3",
+      "seed": 20261209,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "3f365c0d6d8573fcaf58add762738c721497ba28ad5d873baa96143e9f5590ad"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Information-whitened sufficient condition: Delta_W + 4.1 L_W ||v_S|| <= 1/2, where z_i=A_F^{-1/2}x_i, v_S=mean_S[z_i(R_i-p_i(beta_F))], Delta_W=||mean_S[p_i(1-p_i) z_i z_i']-I||_op, and L_W=(4n)^-1 sum_S ||z_i||^3. This is a sufficient deterministic finite-MLE existence/localization certificate; failure is inconclusive.",
+      "experiment": "paper2_rare_event_fixed_frame_srswor",
+      "frame_event_count": 29,
+      "frame_event_fraction": 0.019333333333333334,
+      "frame_information_A": [
+        [
+          0.018561076555220553,
+          0.016224118429721986
+        ],
+        [
+          0.016224118429721986,
+          0.03136988636931159
+        ]
+      ],
+      "frame_information_A_inv_sqrt": [
+        [
+          9.417774766102285,
+          -3.1036049626268603
+        ],
+        [
+          -3.10360496262686,
+          6.967503839114373
+        ]
+      ],
+      "frame_information_A_sqrt": [
+        [
+          0.12445078394071778,
+          0.05543535813685462
+        ],
+        [
+          0.05543535813685463,
+          0.16821654923802906
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 8,
+      "frame_target_mle": [
+        -4.347818354398222,
+        0.9172821522564518
+      ],
+      "frame_target_score_norm": 1.586434511891447e-13,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "fe25ca236e8be13c259f64f2ed2823fedd8cce248ab9ffbbedbdc75a2e948e1b",
+      "remainder_bound": "On certificate pass, in information norm ||A_F^(1/2) r_beta|| <= 2 Delta_W ||v_S|| + 4 L_W ||v_S||^2.",
+      "remainder_norm_scale": "||A_F^(1/2)(beta_hat_S-beta_F) - v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed4",
+      "seed": 20261210,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "ca98b33814c067e113f6f7f620b15db5e613d9458ce84adc92097d65814721f2"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 12000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Information-whitened sufficient condition: Delta_W + 4.1 L_W ||v_S|| <= 1/2, where z_i=A_F^{-1/2}x_i, v_S=mean_S[z_i(R_i-p_i(beta_F))], Delta_W=||mean_S[p_i(1-p_i) z_i z_i']-I||_op, and L_W=(4n)^-1 sum_S ||z_i||^3. This is a sufficient deterministic finite-MLE existence/localization certificate; failure is inconclusive.",
+      "experiment": "paper2_rare_event_fixed_frame_srswor",
+      "frame_event_count": 31,
+      "frame_event_fraction": 0.020666666666666667,
+      "frame_information_A": [
+        [
+          0.020138998121269323,
+          0.009604469049512527
+        ],
+        [
+          0.00960446904951253,
+          0.023246367847885124
+        ]
+      ],
+      "frame_information_A_inv_sqrt": [
+        [
+          7.671579378735363,
+          -1.7281981599733776
+        ],
+        [
+          -1.7281981599733773,
+          7.112448976397614
+        ]
+      ],
+      "frame_information_A_sqrt": [
+        [
+          0.13789949695663112,
+          0.03350711656316301
+        ],
+        [
+          0.033507116563163,
+          0.14874017946576412
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -3.9836931977112076,
+        0.48905964821207987
+      ],
+      "frame_target_score_norm": 8.56375574413557e-09,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "be0aef840844aa044e26d900ea2ab951499b9f96eccdf51a3bb1f24d8792ac65",
+      "remainder_bound": "On certificate pass, in information norm ||A_F^(1/2) r_beta|| <= 2 Delta_W ||v_S|| + 4 L_W ||v_S||^2.",
+      "remainder_norm_scale": "||A_F^(1/2)(beta_hat_S-beta_F) - v_S||_2",
+      "replicates_per_size": 2000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed5",
+      "seed": 20261211,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "f628309b63d0b8c7bcac301d1d7066dbeb65f822bf0f55cbe2517459e5321363"
+    }
+  ],
+  "status": "new_exploratory_design_not_original_project_reproduction",
+  "total_attempted_fits": 72000
+}
