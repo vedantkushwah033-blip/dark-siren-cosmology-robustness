@@ -472,3 +472,20 @@ The Section 15 sufficient condition was tested on 72,000 SRSWOR validation draws
 The 12 passes occurred in five frame/design cells: one draw in the first rare frame at n=100; three in the fourth rare frame at n=1350; and two, three, and three in the 6.2% reference frame at n=1000, 1200, and 1350 respectively.
 
 This sample-Hessian coordinate choice is non-vacuous but still extremely conservative. Its empirical sensitivity is only about 0.017% among successful fits; the very small certified set is insufficient to claim broad empirical validation of the bound. The condition should be retained as a proof-derived sufficient condition, not represented as a practically useful MLE-existence diagnostic. The detailed results are recorded in `research/paper2/execution_record_sample_hessian_certificate_2026-12-05.md`.
+
+
+## 17. Independent second-frame evaluation of the sample-Hessian certificate
+
+A second, independently generated six-frame set was evaluated with the same frozen condition and constant. It produced 21 passes among 72,000 attempts (0.0292% of draws; 0.0301% of successful fits), versus 12/72,000 in the first frame set. Across both independent sets, the condition certified 33/144,000 attempts (0.0229% overall; 0.0235% of the 140,115 successful fits).
+
+Across the combined 144,000 attempted fits:
+- no certificate pass coincided with all-zero/all-one outcomes or complete separation;
+- no certificate pass coincided with a numerical line-search failure;
+- no observed certified remainder exceeded its bound;
+- the largest observed remainder/bound ratio across both sets was 0.006015.
+
+The second data set records sample membership fingerprints and Hessian/score components so that the auditor reconstructs the sample-Hessian eigenvalues, inverse-square-root score, certificate decision, and actual information-norm remainder, rather than relying only on stored scalar flags.
+
+The result is reproducible but still low sensitivity: 33 passes in 144,000 draws is far too sparse to present this condition as a practical classifier or to claim general empirical verification of the proposition. The frame-to-frame variability in pass rates also means one six-frame set alone should not drive theoretical choices. Both experiment records are stored in the Paper 2 branch:
+- `research/paper2/execution_record_sample_hessian_certificate_2026-12-05.md`;
+- `research/paper2/execution_record_sample_hessian_certificate_second_seedset_2026-12-05.md`.
