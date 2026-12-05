@@ -1,0 +1,48 @@
+name: recompute-paper1-density-pilot-full-bandwidth
+
+on:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - .github/workflows/recompute-paper1-density-pilot-full-bandwidth.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recompute-density-contrasts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install analysis dependencies
+        run: python -m pip install numpy pandas scipy
+      - name: Compile and recompute all 180 paired density contrasts
+        run: |
+          python -m py_compile scripts/audit_paper1_density_pilot_full_bandwidth.py
+          python scripts/audit_paper1_density_pilot_full_bandwidth.py \
+            --floor-000 research/paper1/raw_archive/density_pilot/floor_000.zip \
+            --floor-010 research/paper1/raw_archive/density_pilot/floor_010.zip \
+            --floor-025 research/paper1/raw_archive/density_pilot/floor_025.zip \
+            --output-dir /tmp/paper1_density_full_bandwidth
+      - name: Commit reproducible t-interval results
+        run: |
+          DEST="research/paper1/raw_archive/density_pilot/derived_full_bandwidth_audit"
+          mkdir -p "$DEST"
+          cp -a /tmp/paper1_density_full_bandwidth/. "$DEST/"
+          cp /tmp/paper1_density_full_bandwidth/paired_contrasts.csv \
+             research/paper1/data/2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv
+          cp /tmp/paper1_density_full_bandwidth/summary.json \
+             research/paper1/data/2026-12-05_density_pilot_full_bandwidth_summary.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST" \
+            research/paper1/data/2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv \
+            research/paper1/data/2026-12-05_density_pilot_full_bandwidth_summary.json
+          git commit -m "Archive reproducible Paper 1 density-pilot t-interval audit [skip ci]"
+          git push origin HEAD:refs/heads/research/paper1-independent-artifact-audit-20261205
