@@ -1,0 +1,24 @@
+{
+ "status":"INDEPENDENTLY_RECONSTRUCTED",
+ "workflow_run_id":47489692856,
+ "artifact_id":15919374364,
+ "streams":["paper1_same_parent_seed8810000","paper1_same_parent_seed9910000"],
+ "parent_clusters":100,
+ "events":16000,
+ "h0_true":70,
+ "sigma_mpc":140,
+ "threshold_mpc":250,
+ "mean_pit":0.4995616272940225,
+ "variance_pit":0.08327736209185825,
+ "ks_statistic_descriptive":0.005144553962712628,
+ "ks_pvalue_naive_descriptive":0.7888278685507013,
+ "decile_counts":[1620,1613,1553,1560,1650,1553,1640,1644,1586,1581],
+ "parent_cluster_bootstrap_reps":20000,
+ "mean_pit_cluster_ci95":[0.4956178554372205,0.5035323465787745],
+ "variance_pit_cluster_ci95":[0.08224517914466119,0.0843090280462993],
+ "stream_summaries":[
+  {"stream":"paper1_same_parent_seed8810000","events":8000,"mean_pit":0.49768028586129676,"variance_pit":0.08318695969663056,"ks_statistic_descriptive":0.009981736704660182,"ks_pvalue_naive_descriptive":0.40015733377549867,"mean_pit_cluster_ci95":[0.49204296727229707,0.5033279703165682],"variance_pit_cluster_ci95":[0.0818509459853052,0.08451403620429575]},
+  {"stream":"paper1_same_parent_seed9910000","events":8000,"mean_pit":0.5014429687267482,"variance_pit":0.08337109568257385,"ks_statistic_descriptive":0.00636833317663521,"ks_pvalue_naive_descriptive":0.8996813288362122,"mean_pit_cluster_ci95":[0.49536524754402916,0.5076659614906701],"variance_pit_cluster_ci95":[0.08177816152252936,0.08495187168734293]}
+ ],
+ "interpretation":"The selected-event PIT values are close to Uniform(0,1): pooled mean 0.4996, variance 0.08328, and balanced decile counts. Parent-cluster intervals include the uniform mean 0.5 and variance 1/12. This supports internal generator/likelihood consistency for the synthetic full-parent selected-event benchmark. Naive KS p-values are descriptive only because events share parent clusters."
+}
