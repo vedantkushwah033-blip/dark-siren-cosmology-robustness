@@ -48,7 +48,7 @@ def main():
             raise AssertionError(f"{stream}: expected 100 parent groups")
         for rep in range(100):
             pg=parent[parent.parent_replicate==rep].sort_values("galaxy_index")
-            eg=events[events.parent_replicate==rep].sort_values("event_index")
+            eg=events[events.parent_replicate==rep].sort_values(["event_replicate","event_index"])
             z=pg.redshift.to_numpy(float)
             b=pg.base_host_weight.to_numpy(float)
             d=eg.distance_mpc.to_numpy(float)
@@ -59,13 +59,15 @@ def main():
             denom=float(np.sum(b*pdet))
             lower=ndtr((a.threshold_mpc-mu)/a.sigma_mpc)
             pit=[]
-            for event_index,distance in enumerate(d):
+            for event_row in eg.itertuples(index=False):
+                distance=float(event_row.distance_mpc)
                 u=float(np.sum(b*(ndtr((distance-mu)/a.sigma_mpc)-lower))/denom)
                 u=min(1.0,max(0.0,u))
                 pit.append(u)
                 rows.append({"stream":stream,"parent_replicate":rep,
-                    "event_replicate":int(eg.iloc[event_index].get("event_replicate",-1)),
-                    "event_index":event_index,"distance_mpc":float(distance),"pit":u})
+                    "event_replicate":int(getattr(event_row,"event_replicate",-1)),
+                    "event_index":int(event_row.event_index),
+                    "distance_mpc":distance,"pit":u})
             parent_rows.append({"stream":stream,"parent_replicate":rep,
                 "n_events":len(pit),"mean_pit":float(np.mean(pit)),
                 "variance_pit":float(np.var(pit,ddof=1)) if len(pit)>1 else float("nan")})
