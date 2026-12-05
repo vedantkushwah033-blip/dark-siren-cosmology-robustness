@@ -107,7 +107,7 @@ Aggregate Arm E summaries have no single weight vector and therefore no Kish ESS
 
 I downloaded all three original GitHub Actions artifacts (catalogue floors 0.00, 0.10, 0.25), verified the ZIP integrity, and independently recomputed the root and child SHA-256 manifests. Each artifact's root manifest covers 244 files; all root and child manifest entries matched.
 
-I then recomputed paired replicate-level IAE contrasts for all 3 validation sizes (100, 300, 1,000), all 5 fixed bandwidths (0.012, 0.016, 0.024, 0.032, 0.040), and four contrasts (D−A, D−C, C−B, E−D): 180 paired contrast cells in total.
+I then recomputed paired replicate-level IAE contrasts with paired t intervals (df=19) for all 3 validation sizes (100, 300, 1,000), all 5 fixed bandwidths (0.012, 0.016, 0.024, 0.032, 0.040), and four contrasts (D−A, D−C, C−B, E−D): 180 paired contrast cells in total.
 
 ### Bandwidth-robust findings
 
@@ -118,7 +118,7 @@ At validation size 1,000, the D−A contrast (MAP estimated-IPW IAE minus catalo
 
 The D−C contrast (MAP estimated-IPW IAE minus known-probability-IPW IAE) is statistically unresolved across the five widths at floor 0.00, but is positive and resolved in all five widths at floors 0.10 and 0.25. At validation size 1,000, D−C ranges from +0.091 to +0.110 at floor 0.10 and +0.077 to +0.093 at floor 0.25.
 
-At floor 0.10, the D−A contrast becomes progressively more negative with validation size: 0/5 bandwidths resolved at n=100, 3/5 at n=300, and 5/5 at n=1,000. At floor 0.25, D−A is positive and resolved across all five widths at all three validation sizes.
+At floor 0.10, the D−A contrast becomes progressively more negative with validation size: 0/5 bandwidths resolved at n=100, 2/5 at n=300, and 5/5 at n=1,000. At floor 0.25, D−A is positive and resolved across all five widths at all three validation sizes.
 
 ### Interpretation
 
