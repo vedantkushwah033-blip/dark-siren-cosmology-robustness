@@ -33,7 +33,7 @@ def parent_sample(seed:int,n_parent:int,z_min:float,z_max:float)->np.ndarray:
     return z
 
 def draw_detected(rng:np.random.Generator,z:np.ndarray,events:int,h0:float,
-                  sigma:float,threshold:float,z_min:float,z_max:float)->np.ndarray:
+                  sigma:float,threshold:float,z_min:float,z_max:float)->tuple[np.ndarray,np.ndarray]:
     base=1+1.5*(z-z_min)/(z_max-z_min)
     mu=C_KM_S*z/h0
     pdet=ndtr((mu-threshold)/sigma)
@@ -42,7 +42,7 @@ def draw_detected(rng:np.random.Generator,z:np.ndarray,events:int,h0:float,
     selected_mu=mu[ids]
     lower=ndtr((threshold-selected_mu)/sigma)
     u=lower+rng.random(events)*(1-lower)
-    return selected_mu+sigma*ndtri(u)
+    return selected_mu+sigma*ndtri(u),ids
 
 def posterior_quantiles(z:np.ndarray,distances:np.ndarray,grid:np.ndarray,
                         h0:float,sigma:float,threshold:float,
@@ -93,13 +93,19 @@ def main():
         p.error("invalid replication dimensions")
     out=a.output_dir; out.mkdir(parents=True,exist_ok=True)
     grid=np.linspace(a.grid_min,a.grid_max,a.grid_points)
-    rows=[]
+    rows=[]; event_rows=[]; parent_rows=[]
     for rep in range(a.parents):
         z=parent_sample(seed_for(a.master_seed,rep,0),a.parent_size,a.z_min,a.z_max)
+        base_weights=1+1.5*(z-a.z_min)/(a.z_max-a.z_min)
+        parent_rows.extend({"parent_replicate":rep,"galaxy_index":i,"redshift":float(zz),"base_host_weight":float(base_weights[i])} for i,zz in enumerate(z))
         rng=np.random.default_rng(a.event_seed_base+rep*a.events_per_parent)
         for j in range(a.events_per_parent):
-            ds=draw_detected(rng,z,a.events_per_set,a.h0_true,a.sigma_mpc,
+            ds,host_ids=draw_detected(rng,z,a.events_per_set,a.h0_true,a.sigma_mpc,
                              a.threshold_mpc,a.z_min,a.z_max)
+            for event_index,(distance,host_id) in enumerate(zip(ds,host_ids)):
+                event_rows.append({"parent_replicate":rep,"event_replicate":j,"event_index":event_index,
+                    "distance_mpc":float(distance),"latent_host_index":int(host_id),
+                    "latent_host_redshift":float(z[host_id])})
             q=posterior_quantiles(z,ds,grid,a.h0_true,a.sigma_mpc,
                                   a.threshold_mpc,a.z_min,a.z_max)
             rows.append({"parent_replicate":rep,"event_replicate":j,
@@ -112,6 +118,8 @@ def main():
                 "q05":float(q[3]),"q95":float(q[4]),"q025":float(q[5]),"q975":float(q[6])})
     df=pd.DataFrame(rows).sort_values(["parent_replicate","event_replicate"])
     df.to_csv(out/"replicates.csv",index=False,float_format="%.10g")
+    pd.DataFrame(parent_rows).to_csv(out/"parent_population.csv",index=False,float_format="%.10g")
+    pd.DataFrame(event_rows).to_csv(out/"event_observations.csv",index=False,float_format="%.10g")
     parent=df.groupby("parent_replicate").agg(
         n=("median_bias","size"),mean_median_bias=("median_bias","mean"),
         rmse=("median_bias",lambda x:float(np.sqrt(np.mean(np.asarray(x)**2)))),
