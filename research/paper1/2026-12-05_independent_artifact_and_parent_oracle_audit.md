@@ -415,3 +415,27 @@ The expanded workflow with the current raw-output runners completed successfully
 The artifact contains 36 files, including full `parent_population.csv`, `event_observations.csv`, `replicates.csv`, `parent_summary.csv`, `summary.json`, and `manifest.json` for each experiment directory. I downloaded the artifact and independently verified all six per-experiment manifests: **zero missing files and zero hash mismatches**.
 
 This is a focused Paper 1 regression suite, not the entire repository test suite. It covers catalogue density, generative selection, selection normalization, five-arm comparison/likelihood, KDE grid and quadrature convergence, full-parent H0 baseline, known-inclusion oracle sensitivity, and fixed-truth coverage audits.
+
+
+## 13. Code-level audit of the five-arm selected likelihood
+
+I re-inspected the Paper 1 implementation on this research branch.
+
+1. For each host-density arm and each GW event, the code computes the KDE-integrated event-distance numerator and the corresponding detection efficiency:
+   [
+   ell_{j}(H_0;p)=logint p(d_jmid z,H_0)p(z),dz
+   -logint P(D_{m GW}=1mid z,H_0)p(z),dz.
+   ]
+   The joint log likelihood is the sum of these event-level selected log likelihoods.
+2. The selection normalization is therefore applied once per event, inside the event product, not once to the whole catalogue.
+3. For Arm E, every validation-posterior coefficient node produces its own inverse-probability host density and its own complete multi-event log likelihood. The code then computes
+   [
+   logsum_k q_kexpleft{sum_jell_j(H_0;p_{eta_k})ight},
+   ]
+   integrating the shared inclusion coefficient after the product over events. It does **not** use the incorrect product of event-wise marginal likelihoods.
+4. The host-rate factor is applied once in the KDE construction, with an explicit code comment warning against double application.
+5. The fitted inclusion model sees only validation redshifts and retention labels; true catalogue inclusion probabilities are passed only to the known-probability diagnostic arm.
+
+The existing implementation therefore has the intended shared-coefficient and per-event selection-normalization structure. This is a code-level structural audit, not proof that every scientific modelling assumption is correct.
+
+I added `test_arm_e_integrates_one_shared_inclusion_node_after_joint_event_product` to `tests/test_five_arm_kde_likelihood.py`. It independently reconstructs each node/event likelihood, checks the production marginal against integration after the joint event product, and asserts that this differs from the incorrect event-wise marginalization. The updated test is scheduled in the next Paper 1 workflow run; its result is not yet known.
