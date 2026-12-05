@@ -182,3 +182,87 @@ For each frame and (n), derive from the saved raw rows:
 - separate rates for all-zero samples, complete separation, and numerical convergence failures.
 
 No new nonlinear estimator or imputation rule should be introduced for failed fits without a separately specified estimand and methodology.
+
+
+## 11. A deterministic local-existence and remainder proposition (new proof candidate)
+
+The earlier note gave an inverse-perturbation bound conditional on an integrated-Hessian event. The following argument makes that event verifiable from two sample-level quantities. It is a deterministic finite-sample statement for a fixed frame; it does not rely on IID sampling or on an asymptotic approximation.
+
+Let (B=\max_{1\le i\le M}\|x_i\|_2<\infty), let (lambda_0=\lambda_{\min}(A_M)>0), and for a realized SRSWOR validation sample (S), define
+\[
+b_S=\|\bar u_S\|_2,\qquad
+\Delta_S=\|H_S(\hat\beta_F)-A_M\|_{op}.
+\]
+For logistic regression, the sample Hessian satisfies the global Lipschitz bound
+\[
+\|H_S(\beta)-H_S(\beta')\|_{op}
+\le L\|\beta-\beta'\|_2,
+\qquad L=B^3/4.
+\]
+Indeed, (q(t)=\operatorname{expit}(t)\{1-\operatorname{expit}(t)\}) has 
+\(|q'(t)|=|p(1-p)(1-2p)|\le1/4\), and each Hessian summand is (q(x_i^\top\beta)x_ix_i^\top\).
+
+**Proposition (local existence and deterministic remainder control).** If (b_S=0), then (hat\beta_F) is already a root of the sample score and the sample and frame MLEs coincide (provided the finite-frame score definition above is used). If (b_S>0) and
+\[
+\boxed{
+\Delta_S+\frac{5B^3}{4\lambda_0}b_S
+\le\frac{\lambda_0}{2},
+}
+\tag{11.1}
+\]
+then the unpenalized sample logistic likelihood has a finite unique maximizer (hat\beta_S),
+\[
+\|\hat\beta_S-\hat\beta_F\|_2\le\frac{2b_S}{\lambda_0},
+\]
+and the linearization remainder satisfies
+\[
+\boxed{
+\|r_S\|_2
+\le \frac{2\Delta_S b_S}{\lambda_0^2}
++\frac{B^3b_S^2}{\lambda_0^3}.
+}
+\tag{11.2}
+\]
+
+**Proof.** Put (f_S(\beta)=-n^{-1}\ell_S(\beta)), so (\nabla f_S(\hat\beta_F)=-\bar u_S) and (\nabla^2f_S(\beta)=H_S(\beta)). Set (r=5b_S/\lambda_0). For any (\beta) in the closed radius-(r) ball around (\hat\beta_F), the Lipschitz property and (11.1) give
+\[
+\|H_S(\beta)-A_M\|_{op}
+\le\Delta_S+Lr\le\lambda_0/2,
+\]
+so (H_S(\beta)\succeq(\lambda_0/2)I) throughout that ball. Taylor's integral formula therefore gives, for any (|h|_2=r),
+\[
+f_S(\hat\beta_F+h)-f_S(\hat\beta_F)
+\ge -b_Sr+\frac{\lambda_0}{4}r^2
+=\frac{5}{4}\frac{b_S^2}{\lambda_0}>0.
+\]
+The continuous convex function (f_S) attains its minimum on the closed ball, and the strict boundary inequality forces that minimum into the interior. It is a finite score root. Strict positive definiteness of the Hessian within the ball makes this minimizer unique there; convexity rules out a second global minimizer outside the ball (the segment between two minimizers would contradict strict convexity near the first). Hence it is the unique finite sample MLE.
+
+Let (\bar H_S) be the integrated sample Hessian along the segment from (\hat\beta_F) to (\hat\beta_S). The score identity gives (\hat\beta_S-\hat\beta_F=\bar H_S^{-1}\bar u_S). Since the segment lies in the radius-(r) ball, (\bar H_S\succeq(\lambda_0/2)I), whence
+\[
+\|\hat\beta_S-\hat\beta_F\|_2\le2b_S/\lambda_0.
+\]
+A sharper bound on the integrated-Hessian perturbation follows by applying Lipschitz continuity only along the realized segment:
+\[
+\|\bar H_S-A_M\|_{op}
+\le\Delta_S+L\|\hat\beta_S-\hat\beta_F\|_2
+\le\Delta_S+\frac{B^3b_S}{2\lambda_0}.
+\]
+Finally, the inverse identity and the eigenvalue bounds imply
+\[
+\|\bar H_S^{-1}-A_M^{-1}\|_{op}
+\le\frac{2}{\lambda_0^2}\|\bar H_S-A_M\|_{op}.
+\]
+Multiplying by (b_S) gives (11.2). \(\square\)
+
+### 11.1 Scope and caveats
+
+- The proposition is conditional on the finite frame and on the displayed, sample-checkable event (11.1). It supplies a sufficient condition, not a necessary characterization of MLE existence.
+- A failure of (11.1) is inconclusive: the sample MLE may still exist and be well behaved.
+- (B), (\lambda_0), (b_S), and (\Delta_S) are observable from the realized finite frame and validation sample (using the finite-frame target). The event can therefore be tabulated in simulation without inferring a new estimand.
+- This is not yet a probabilistic guarantee. To turn it into one, derive SRSWOR tail bounds for (b_S) and (\Delta_S), then bound the probability that (11.1) fails across specified frame regimes.
+- The bound is conservative because it uses a global covariate-norm Lipschitz constant. A tighter local or empirical Hessian-Lipschitz constant could improve the condition, but would require a separate proof.
+- The exact one-step covariance identity remains separate from this nonlinear-MLE existence/remainder proposition.
+
+### 11.2 Simulation protocol implied by the proposition
+
+For every validation replicate, compute and preserve (b_S), (\Delta_S), the indicator of (11.1), the observed nonlinear-MLE status, and—when the MLE exists—the vector remainder (r_S). Report the certificate's sensitivity and specificity against the actual status, not only its success rate. A certified sample must be a subset of samples with a finite MLE if the proof is implemented correctly; any counterexample indicates a coding or proof error and blocks the claim.
