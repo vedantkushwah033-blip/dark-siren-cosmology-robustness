@@ -137,11 +137,13 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
 
     with raw_path.open("w", newline="", encoding="utf-8") as f:
         fields = ["scenario", "seed", "M", "n", "replicate", "sample_event_count",
-                  "status", "iterations", "score_norm", "beta0_hat", "beta1_hat"]
+                  "status", "iterations", "score_norm", "beta0_hat", "beta1_hat",
+                  "beta0_one_step", "beta1_one_step"]
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         for n in sizes:
             estimates: list[np.ndarray] = []
+            one_step_estimates: list[np.ndarray] = []
             status_counts: dict[str, int] = {}
             event_counts: list[int] = []
             for rep in range(replicates):
@@ -150,6 +152,9 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                 zs, ys = z[idx], y[idx]
                 event_count = int(ys.sum())
                 event_counts.append(event_count)
+                # Defined for every draw, even when the nonlinear MLE does not exist.
+                beta_one_step = beta_F + A_inv @ np.mean(u[idx], axis=0)
+                one_step_estimates.append(beta_one_step)
                 separation_status = detect_one_covariate_separation(zs, ys)
                 if separation_status:
                     bhat, status, iterations, score_norm = None, separation_status, 0, float("nan")
@@ -169,6 +174,8 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     "iterations": iterations,
                     "score_norm": "" if not math.isfinite(score_norm) else f"{score_norm:.12g}",
                     "beta0_hat": b0, "beta1_hat": b1,
+                    "beta0_one_step": float(beta_one_step[0]),
+                    "beta1_one_step": float(beta_one_step[1]),
                 })
             f.flush()
 
@@ -176,6 +183,17 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
             if len(estimates) >= 2:
                 arr = np.asarray(estimates)
                 cov_emp = np.cov(arr, rowvar=False, ddof=1)
+                one_arr = np.asarray(one_step_estimates)
+                cov_one = np.cov(one_arr, rowvar=False, ddof=1)
+                one_batches = min(20, max(2, len(one_arr) // 50))
+                one_batch_covs = np.asarray([
+                    np.cov(chunk, rowvar=False, ddof=1)
+                    for chunk in np.array_split(one_arr, one_batches)
+                ])
+                one_batch_ratios = np.trace(one_batch_covs, axis1=1, axis2=2) / np.trace(cov_lin)
+                one_batch_se = float(np.std(one_batch_ratios, ddof=1) / math.sqrt(len(one_batch_ratios)))
+                one_trace_ratio = float(np.trace(cov_one) / np.trace(cov_lin))
+                one_mean_error = one_arr.mean(axis=0) - beta_F
                 n_batches = min(20, max(2, len(arr) // 50))
                 chunks = [chunk for chunk in np.array_split(arr, n_batches) if len(chunk) >= 2]
                 batch_covs = np.asarray([np.cov(chunk, rowvar=False, ddof=1) for chunk in chunks])
@@ -203,6 +221,13 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     "lin_cov_11": float(cov_lin[1, 1]),
                     "empirical_to_linearized_trace_ratio_success_only": trace_ratio,
                     "trace_ratio_batch_mc_se_success_only": batch_se(batch_ratios),
+                    "one_step_mean_error0_all_draws": float(one_mean_error[0]),
+                    "one_step_mean_error1_all_draws": float(one_mean_error[1]),
+                    "one_step_emp_cov_00_all_draws": float(cov_one[0, 0]),
+                    "one_step_emp_cov_01_all_draws": float(cov_one[0, 1]),
+                    "one_step_emp_cov_11_all_draws": float(cov_one[1, 1]),
+                    "one_step_empirical_to_exact_linearized_trace_ratio": one_trace_ratio,
+                    "one_step_trace_ratio_batch_mc_se": one_batch_se,
                     "mc_batch_count": len(batch_covs),
                     "emp_to_lin_cov_00_ratio_success_only": float(cov_ratios[0, 0]),
                     "emp_to_lin_cov_11_ratio_success_only": float(cov_ratios[1, 1]),
@@ -225,7 +250,8 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
         "frame_target_mle": beta_F.tolist(), "frame_target_fit_status": status_F,
         "frame_target_iterations": it_F, "frame_target_score_norm": score_F,
         "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
-        "success_only_warning": "MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+        "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+        "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity."
         "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
         "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; first-order approximation for nonlinear sample MLE",
         "python": platform.python_version(), "numpy": np.__version__,
@@ -245,7 +271,7 @@ def main() -> None:
     parser.add_argument("--replicates", type=int, default=10000)
     parser.add_argument("--M", type=int, default=1500)
     parser.add_argument("--output-root", type=Path,
-                        default=Path("research/paper2/experiments/rare_event_srswor_2026-12-06"))
+                        default=Path("research/paper2/experiments/rare_event_srswor_2026-12-05_onestep"))
     args = parser.parse_args()
     if args.M < 100 or args.replicates < 100 or args.replicates > 100000:
         raise SystemExit("Require M >= 100 and 100 <= replicates <= 100000.")
