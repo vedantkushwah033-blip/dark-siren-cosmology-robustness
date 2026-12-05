@@ -1,0 +1,107 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 10000,
+      "certificate_pass_rate": 0.0004,
+      "certificate_passes": 4,
+      "certificate_sensitivity_among_successes": 0.0004010025062656642,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "failed": 25,
+      "max_certified_remainder_to_bound_ratio": 0.015829575836617298,
+      "n": 100,
+      "singular_sample_hessian": 0,
+      "status_counts": {
+        "all_zero": 11,
+        "complete_separation": 14,
+        "success": 9975
+      },
+      "successful": 9975
+    },
+    {
+      "attempted": 10000,
+      "certificate_pass_rate": 0.0022,
+      "certificate_passes": 22,
+      "certificate_sensitivity_among_successes": 0.0022,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "failed": 0,
+      "max_certified_remainder_to_bound_ratio": 0.01766545284816064,
+      "n": 300,
+      "singular_sample_hessian": 0,
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "certificate_pass_rate": 0.0031,
+      "certificate_passes": 31,
+      "certificate_sensitivity_among_successes": 0.0031,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "failed": 0,
+      "max_certified_remainder_to_bound_ratio": 0.01831780742360959,
+      "n": 600,
+      "singular_sample_hessian": 0,
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "certificate_pass_rate": 0.0115,
+      "certificate_passes": 115,
+      "certificate_sensitivity_among_successes": 0.0115,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "failed": 0,
+      "max_certified_remainder_to_bound_ratio": 0.01800232717934678,
+      "n": 1000,
+      "singular_sample_hessian": 0,
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "certificate_pass_rate": 0.0257,
+      "certificate_passes": 257,
+      "certificate_sensitivity_among_successes": 0.0257,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "failed": 0,
+      "max_certified_remainder_to_bound_ratio": 0.01820702702646709,
+      "n": 1200,
+      "singular_sample_hessian": 0,
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "certificate_pass_rate": 0.0581,
+      "certificate_passes": 581,
+      "certificate_sensitivity_among_successes": 0.0581,
+      "certified_mathematical_nonexistence": 0,
+      "certified_numerical_failures": 0,
+      "failed": 0,
+      "max_certified_remainder_to_bound_ratio": 0.01821371342559368,
+      "n": 1350,
+      "singular_sample_hessian": 0,
+      "status_counts": {
+        "success": 10000
+      },
+      "successful": 10000
+    }
+  ],
+  "raw_sha256": "d0b3d69ed16a36a08cfe834aba6ad5c79ea27e8727eb8ad71b4b16f1e638773a",
+  "rows": 60000,
+  "scenario": "reference_seed4",
+  "summary_sha256": "461ef1039988951b83fcabddd052075f760d298ff6a124f988d29cbb22c45440"
+}
