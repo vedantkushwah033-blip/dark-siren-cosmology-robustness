@@ -40,3 +40,21 @@ All analyses are synthetic and belong exclusively to Paper 1. The new 2,000-even
 - `2026-12-05_same_parent_oracle_4000_summary.json` stores pooled results from both 2,000-event streams.
 - `2026-12-05_same_parent_oracle_4000_parent_summary.csv` stores the 100 parent-cluster summaries for all 4,000 event sets.
 - The GitHub Actions workflow is configured to rerun the exact 100-stream replay and both 2,000-event streams and upload all raw artifacts (90-day artifact retention).
+
+## Data-quality correction — 2026-12-05
+
+**Use GitHub Actions run 47487272674 / artifact 15919121026 as the authoritative 4,000-event follow-up.**
+
+An earlier notebook-only first 2,000-event stream used event seeds `8810000 + parent_replicate*10 + event_replicate` for 20 events per parent. Because the parent stride was 10 but the within-parent index ran 0–19, event RNG seeds collided across different parent populations. The associated notebook-only first-stream raw file and its earlier pooled 4,000-event aggregate are retained as an audit trail but are **invalid for primary inference**. The file `2026-12-05_same_parent_oracle_replication_summary.json` has been updated to mark that run invalid.
+
+The earlier notebook-only second stream used unique per-event seeds and is an exploratory independent run, but it is superseded by the reproducible GitHub Actions stream with one sequential RNG stream per parent.
+
+The authoritative GitHub Actions artifact contains:
+- exact original 100-event-stream replay;
+- 2,000 event sets with stream seed base 8,810,000;
+- 2,000 event sets with stream seed base 9,910,000;
+- replicate-level CSVs, parent summaries, aggregate summaries and SHA-256 manifests.
+
+The reproducible pooled result is 66.8% 68% coverage (parent-cluster bootstrap 95% interval 65.2%–68.4%), not the invalid notebook-only 64.475% result. Do not use the latter.
+
+The event-count sensitivity files for 8, 16 and 32 events per set were generated with non-overlapping event RNG seeds, but remain exploratory until reproduced by the expanded GitHub Actions workflow.
