@@ -1,0 +1,81 @@
+name: Paper 2 interval-sharp sixth independent frame set (360k)
+
+on:
+  push:
+    branches:
+      - research/paper2-finite-validation-uncertainty-20261205
+    paths:
+      - "scripts/run_paper2_interval_sharp_certificate_sixth_seedset_10000.py"
+      - "scripts/audit_paper2_interval_sharp_certificate_sixth_seedset.py"
+      - "scripts/audit_paper2_interval_sharp_full_replay_sixth_seedset.py"
+      - ".github/workflows/paper2-interval-sharp-sixth-seedset.yml"
+  workflow_dispatch:
+    inputs:
+      replicates:
+        description: "SRSWOR draws per frame and validation size"
+        required: false
+        default: "10000"
+
+concurrency:
+  group: paper2-interval-sharp-sixth-seedset
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sixth-interval-sharp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out Paper 2 research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper2-finite-validation-uncertainty-20261205
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy
+        run: python -m pip install --disable-pip-version-check numpy
+      - name: Run six fresh finite frames, 10000 SRSWOR draws per design cell
+        run: |
+          python scripts/run_paper2_interval_sharp_certificate_sixth_seedset_10000.py \
+            --replicates "${{ inputs.replicates || '10000' }}"
+      - name: Independently audit all 360000 raw rows and interval-sharp bounds
+        run: python scripts/audit_paper2_interval_sharp_certificate_sixth_seedset.py
+      - name: Replay all RNG streams, verify sample IDs, and refit all 360000 nonlinear MLEs
+        run: python scripts/audit_paper2_interval_sharp_full_replay_sixth_seedset.py
+      - name: Upload complete raw data and audit as GitHub artifact backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper2-sixth-interval-sharp-360k-raw-and-replay-audit
+          path: research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_sixth_seedset_interval_sharp_10000/
+          retention-days: 90
+      - name: Commit all raw records, manifests, summaries and audits with retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_sixth_seedset_interval_sharp_10000/
+          git commit -m "Add sixth independent Paper 2 interval-sharp 360k simulation" || {
+            echo "No new experiment output files to commit."
+          }
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin research/paper2-finite-validation-uncertainty-20261205
+            git rebase origin/research/paper2-finite-validation-uncertainty-20261205 || {
+              git rebase --abort || true
+              sleep $((attempt * 2))
+              continue
+            }
+            if git push origin HEAD:research/paper2-finite-validation-uncertainty-20261205; then
+              echo "Committed sixth Paper 2 interval-sharp experiment on attempt $attempt."
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Push failed after six attempts; GitHub artifact backup remains available."
+          exit 1
