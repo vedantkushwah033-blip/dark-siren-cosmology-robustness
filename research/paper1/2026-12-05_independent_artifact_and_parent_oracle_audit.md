@@ -336,7 +336,7 @@ Pooled 20,000-resample parent-cluster bootstrap intervals:
 - 90% coverage: [0.8820, 0.90125].
 - 95% coverage: [0.93475, 0.94925].
 
-The 68% interval includes nominal 0.68. Therefore, this reproducible follow-up does **not** establish statistically significant undercoverage of the four-event full-parent oracle. It does show a positive median-bias tendency around +6.2 km s⁻¹ Mpc⁻¹, which remains a Paper 1 issue to explain.
+The 68% parent-cluster interval includes nominal 0.68, and the 90% interval also includes nominal 0.90. The 95% coverage estimate is 0.942 with parent-cluster interval [0.93475, 0.94925], a small shortfall whose upper bound is just below 0.95. Thus the current evidence does **not** establish material 68% or 90% undercoverage, but it raises a borderline signal of mild 95% undercoverage that should be checked with a larger or independently seeded campaign. The positive median-bias tendency around +6.2 km s⁻¹ Mpc⁻¹ remains a Paper 1 issue to explain.
 
 ### Reassessment of the original 54/100 result
 
