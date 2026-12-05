@@ -577,3 +577,64 @@ The exact derivative supremum from Section 18 was applied to the already committ
 By validation size the new certificate passed 5, 11, 39, 132, 219, and 457 draws respectively at (n=100,300,600,1000,1200,1350). There were zero certified mathematical non-existence cases, zero certified numerical failures, and zero observed remainder-bound violations; the maximum certified remainder/bound ratio was 0.01634.
 
 This materially improves the earlier condition's pass rate but does not make it a high-sensitivity classifier: fewer than 0.25% of successful MLE fits were certified overall. This is a deterministic post-hoc reclassification, not a new independent sample. The raw files, exact rescaling, Wilson Monte Carlo intervals, and checks are recorded in `research/paper2/execution_record_sharp_logistic_derivative_reclassification_2026-12-05.md`. A separately seeded fourth-frame-set experiment is registered using the frozen sharp constant for independent validation.
+
+
+## 20. Sample-specific interval-sharp Hessian Lipschitz certificate
+
+The exact global constant (\sqrt3/18) in Section 18 is still a worst-case bound over all logits. A further rigorous tightening is available by taking the exact maximum of (|q'|) only over the logits reachable inside the proposed localization ball.
+
+Work in the sample-Hessian-whitened coordinates of Section 15. For each sampled unit let
+[
+\eta_i=x_i^\top\hat\beta_F,qquad
+W_i=H_{S,F}^{-1/2}x_i.
+]
+For a candidate radius (r>0), the linear predictor of unit (i) can move by at most (r\|W_i\|_2) anywhere in the closed ball (|\theta|_2\le r). Define the exact interval supremum
+[
+c_i(r)=
+\sup_{|t-\eta_i|\le r\|W_i\|_2}
+\left|q'(t)\right|,
+\qquad q(t)=\operatorname{expit}(t)\{1-\operatorname{expit}(t)\},
+]
+and
+[
+L_S(r)=\frac1n\sum_{i\in S}c_i(r)\|W_i\|_2^3.
+	ag{20.1}
+]
+The scalar (c_i(r)) is computable exactly up to floating-point evaluation: the only interior critical points of (|q'(t)|) are
+[
+t=\pm t_*,\qquad
+t_*=\log\left(\frac{3+\sqrt3}{3-\sqrt3}\right),
+]
+where the global maximum is (\sqrt3/18). Thus (c_i(r)) is the maximum of the absolute derivative at the two interval endpoints and (\sqrt3/18) whenever the interval contains either critical point.
+
+**Proposition (interval-sharp sufficient condition).** Suppose (H_{S,F}\succ0), (a_S=\|v_S\|_2>0), and set (r=4.1a_S). If
+[
+\boxed{rL_S(r)\le\frac12,}
+	ag{20.2}
+]
+then the ordinary unpenalized sample logistic likelihood has a finite unique maximizer, its whitened displacement satisfies (\|\hat\theta_S\|_2\le2a_S), and the sample-information-norm Newton remainder obeys
+[
+\boxed{
+\|\hat\theta_S-v_S\|_2\le4L_S(r)a_S^2.
+}
+	ag{20.3}
+]
+For (a_S=0), the finite sample score is already zero at (\hat\beta_F); if (H_{S,F}\succ0), the unique MLE is (\hat\beta_F) and the remainder is zero.
+
+**Proof.** By construction of (c_i(r)), for all (\|\theta\|,\|\theta'\|\le r), the mean-value representation of each logistic Hessian term gives
+[
+\|J_S(\theta)-J_S(\theta')\|_{op}
+\le L_S(r)\|\theta-\theta'\|_2.
+]
+Since (J_S(0)=I), condition (20.2) implies (J_S(\theta)\succeq I/2) on the radius-(r) ball. On its boundary, the negative log likelihood increment is bounded below by
+[
+-a_Sr+\frac14r^2
+=0.1025a_S^2>0.
+]
+Therefore the convex logistic negative log likelihood attains a finite minimum in the interior; strict convexity on the ball and global convexity imply uniqueness. Along the segment to the minimizer, the integrated Hessian has minimum eigenvalue at least (1/2), giving displacement at most (2a_S). Its difference from the identity has operator norm at most (2L_S(r)a_S); the inverse perturbation identity then yields (20.3). (square)
+
+### 20.1 Relation to previous certificates
+
+Because (c_i(r)\le\sqrt3/18\le1/4), the interval-sharp (L_S(r)) is no larger than either previous global Lipschitz bound. This is a pointwise analytic tightening, not a fitted or tuned constant. The price is that the bound is sample- and radius-dependent, and its computation requires retaining the sample's (\eta_i) and (\|W_i\|) values.
+
+The condition must be evaluated with the radius fixed at (r=4.1a_S); one must not optimize the radius or a multiplicative threshold after inspecting simulation success/failure. A fresh pre-specified simulation should store the interval endpoints, (c_i(r)) values (or auditable sufficient summaries), (L_S(r)), certificate decision, observed fit status, and nonlinear remainder.
