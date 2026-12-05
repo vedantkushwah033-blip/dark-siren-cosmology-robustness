@@ -156,3 +156,46 @@ def test_kde_likelihood_applies_external_host_rate_to_inclusion_only_arm_weights
     ])
     np.testing.assert_allclose(result.arm_e_node_density, expected_e)
     assert np.all(np.isfinite(result.arm_e_marginal_log_likelihood))
+
+
+def test_arm_e_integrates_one_shared_inclusion_node_after_joint_event_product():
+    """Arm E must integrate beta after multiplying all event likelihoods."""
+    from scipy.stats import norm
+    from dark_siren_robustness.dataset_likelihood import C_KM_S
+
+    arms, events = _fixture()
+    z = np.linspace(0.01, 0.40, 501)
+    h0 = np.linspace(55, 85, 41)
+    result = matched_five_arm_kde_selected_log_likelihood(
+        h0, arms, events, detection_threshold_mpc=250,
+        redshift_grid=z, merger_weight=np.ones_like(z), scott_multiplier=0.7,
+    )
+
+    node_event_loglike = np.empty((result.arm_e_node_density.shape[0], len(events), h0.size))
+    means = C_KM_S * z[None, :] / h0[:, None]
+    for node, density in enumerate(result.arm_e_node_density):
+        for event_index, event in enumerate(events):
+            sigma = float(event["gw_sigma"])
+            distance = float(event["gw_distance"])
+            numerator = trapezoid(
+                norm.pdf(distance, loc=means, scale=sigma) * density[None, :],
+                z, axis=1,
+            )
+            efficiency = trapezoid(
+                norm.sf((250.0 - means) / sigma) * density[None, :],
+                z, axis=1,
+            )
+            node_event_loglike[node, event_index] = np.log(numerator) - np.log(efficiency)
+
+    log_q = np.log(arms.arm_e_quadrature_weights)
+    shared_beta_result = logsumexp(node_event_loglike.sum(axis=1) + log_q[:, None], axis=0)
+    eventwise_marginalization = np.sum(
+        logsumexp(node_event_loglike + log_q[:, None, None], axis=0),
+        axis=0,
+    )
+
+    np.testing.assert_allclose(
+        result.arm_e_marginal_log_likelihood, shared_beta_result,
+        rtol=1e-10, atol=1e-10,
+    )
+    assert np.max(np.abs(shared_beta_result - eventwise_marginalization)) > 1e-6
