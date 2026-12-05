@@ -12,7 +12,7 @@
     -0.554489926299164,
     0.9943499937885136
   ],
-  "frame_target_score_norm": 3.631804077084583e-14,
+  "frame_target_score_norm": 3.810119789236248e-14,
   "generator_coefficients": [
     -0.6,
     0.9
@@ -21,7 +21,7 @@
   "numpy": "2.5.5",
   "python": "3.12.16",
   "raw_csv": "replicate_estimates.csv",
-  "raw_csv_sha256": "435d48b04082d9e093df315cedf71965444263d384204bb6313777088a195b9b",
+  "raw_csv_sha256": "f1e8cc35bcde45c80f3dca279be7f9e18a119828aec86e6cadd810df5e692ff6",
   "replicates_per_size": 10000,
   "sample_sizes": [
     100,
@@ -31,5 +31,5 @@
   "seed": 20261205,
   "status": "new_exploratory_design_not_original_project_reproduction",
   "summary_csv": "design_summary.csv",
-  "summary_csv_sha256": "d777a7781cc6c75ea3cdd8467e7f7374c4f639f837aa8c6873bdba9fce8d318b"
+  "summary_csv_sha256": "57f29447cc50a1c57b644aedced25ed52f08310979a7d0e3c739cc55059c9250"
 }

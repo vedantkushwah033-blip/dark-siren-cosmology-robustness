@@ -1,0 +1,95 @@
+{
+  "checks_passed": true,
+  "groups": [
+    {
+      "attempted": 10000,
+      "checks": {
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "failed_count": true,
+        "mean_error0": true,
+        "mean_error1": true,
+        "successful_count": true
+      },
+      "failed": 0,
+      "n": 100,
+      "reconstructed_covariance": [
+        [
+          0.05338917391357845,
+          -0.013549156822847073
+        ],
+        [
+          -0.013549156822847073,
+          0.07546915579951034
+        ]
+      ],
+      "reconstructed_mean_error": [
+        -0.016903227140957933,
+        0.03990361652386709
+      ],
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "failed_count": true,
+        "mean_error0": true,
+        "mean_error1": true,
+        "successful_count": true
+      },
+      "failed": 0,
+      "n": 300,
+      "reconstructed_covariance": [
+        [
+          0.014450530914952233,
+          -0.00323917289875502
+        ],
+        [
+          -0.00323917289875502,
+          0.01985552296635114
+        ]
+      ],
+      "reconstructed_mean_error": [
+        -0.003134461526178023,
+        0.010037043492705955
+      ],
+      "successful": 10000
+    },
+    {
+      "attempted": 10000,
+      "checks": {
+        "cov00": true,
+        "cov01": true,
+        "cov11": true,
+        "failed_count": true,
+        "mean_error0": true,
+        "mean_error1": true,
+        "successful_count": true
+      },
+      "failed": 0,
+      "n": 600,
+      "reconstructed_covariance": [
+        [
+          0.005299216355314451,
+          -0.001255681862264534
+        ],
+        [
+          -0.001255681862264534,
+          0.007396784285894095
+        ]
+      ],
+      "reconstructed_mean_error": [
+        -0.0015772939697592525,
+        0.0036370763686076613
+      ],
+      "successful": 10000
+    }
+  ],
+  "raw_rows": 30000,
+  "raw_sha256": "f1e8cc35bcde45c80f3dca279be7f9e18a119828aec86e6cadd810df5e692ff6",
+  "summary_sha256": "57f29447cc50a1c57b644aedced25ed52f08310979a7d0e3c739cc55059c9250"
+}
