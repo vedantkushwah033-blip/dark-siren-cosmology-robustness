@@ -122,6 +122,7 @@ def main() -> None:
             mean=float(bias.mean()); se=float(bias.std(ddof=1)/np.sqrt(n))
             crit=float(t.ppf(.975,n-1))
             lo,hi=bootstrap_ci(bias,reps=a.bootstrap_reps,seed=20261205+int(gamma*100)+int(nval))
+            coverage68_ci=bootstrap_ci(ok.coverage_difference_68.to_numpy(float),reps=a.bootstrap_reps,seed=20261206+int(gamma*100)+int(nval))
             row.update({
               "ipw_mean_bias":float(ok.median_bias.mean()),
               "oracle_mean_bias":float(ok.oracle_median_bias.mean()),
@@ -132,8 +133,8 @@ def main() -> None:
               "ipw_coverage68":float(ok.covered68.mean()),
               "oracle_coverage68":float(ok.oracle_covered68.mean()),
               "coverage68_difference":float(ok.coverage_difference_68.mean()),
-              "coverage68_difference_bootstrap95_low":bootstrap_ci(ok.coverage_difference_68.to_numpy(float),reps=a.bootstrap_reps,seed=20261206+int(gamma*100)+int(nval))[0],
-              "coverage68_difference_bootstrap95_high":bootstrap_ci(ok.coverage_difference_68.to_numpy(float),reps=a.bootstrap_reps,seed=20261207+int(gamma*100)+int(nval))[1],
+              "coverage68_difference_bootstrap95_low":coverage68_ci[0],
+              "coverage68_difference_bootstrap95_high":coverage68_ci[1],
               "ipw_coverage90":float(ok.covered90.mean()),
               "oracle_coverage90":float(ok.oracle_covered90.mean()),
               "coverage90_difference":float(ok.coverage_difference_90.mean()),
