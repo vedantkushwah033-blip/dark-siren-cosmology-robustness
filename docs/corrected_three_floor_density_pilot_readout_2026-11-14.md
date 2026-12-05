@@ -101,3 +101,31 @@ Aggregate Arm E summaries have no single weight vector and therefore no Kish ESS
 4. Run a separately preregistered quadratic-logit curvature family that preserves the parent-average inclusion rate while changing only curvature.
 5. Keep H0 propagation blocked until density estimands, bandwidth selection, and independent audits are frozen.
 
+
+
+## Independent full-bandwidth reanalysis (2026-12-05)
+
+I downloaded all three original GitHub Actions artifacts (catalogue floors 0.00, 0.10, 0.25), verified the ZIP integrity, and independently recomputed the root and child SHA-256 manifests. Each artifact's root manifest covers 244 files; all root and child manifest entries matched.
+
+I then recomputed paired replicate-level IAE contrasts for all 3 validation sizes (100, 300, 1,000), all 5 fixed bandwidths (0.012, 0.016, 0.024, 0.032, 0.040), and four contrasts (D−A, D−C, C−B, E−D): 180 paired contrast cells in total.
+
+### Bandwidth-robust findings
+
+At validation size 1,000, the D−A contrast (MAP estimated-IPW IAE minus catalogue-only IAE) has a consistent sign across all five bandwidths:
+- Floor 0.00: all five contrasts are negative, ranging from −0.323 to −0.273. Estimated IPW improves density reconstruction relative to catalogue-only.
+- Floor 0.10: all five are negative, ranging from −0.082 to −0.053. The gain is smaller but still resolved.
+- Floor 0.25: all five are positive, ranging from +0.057 to +0.060. Estimated IPW worsens density reconstruction relative to catalogue-only.
+
+The D−C contrast (MAP estimated-IPW IAE minus known-probability-IPW IAE) is statistically unresolved across the five widths at floor 0.00, but is positive and resolved in all five widths at floors 0.10 and 0.25. At validation size 1,000, D−C ranges from +0.091 to +0.110 at floor 0.10 and +0.077 to +0.093 at floor 0.25.
+
+At floor 0.10, the D−A contrast becomes progressively more negative with validation size: 0/5 bandwidths resolved at n=100, 3/5 at n=300, and 5/5 at n=1,000. At floor 0.25, D−A is positive and resolved across all five widths at all three validation sizes.
+
+### Interpretation
+
+The sign reversal at floor 0.25 is not an artifact of choosing bandwidth 0.016: it persists across the full prespecified five-width grid. More importantly, the estimated-IPW versus known-probability-IPW gap remains positive at floors 0.10 and 0.25 even at validation size 1,000. This points to inclusion-model misspecification, not merely finite validation or bandwidth choice, as a driver of host-density reconstruction error in this pilot.
+
+The results remain exploratory: only 20 paired replicates per cell, a synthetic design, and three catalogue-floor conditions. They do not establish a universal floor threshold or prove that larger validation samples cannot help under other model specifications.
+
+Full paired results: `research/paper1/data/2026-12-05_density_pilot_full_bandwidth_paired_contrasts.csv`  
+Summary: `research/paper1/data/2026-12-05_density_pilot_full_bandwidth_summary.json`  
+Raw artifacts: `research/paper1/raw_archive/density_pilot/`
