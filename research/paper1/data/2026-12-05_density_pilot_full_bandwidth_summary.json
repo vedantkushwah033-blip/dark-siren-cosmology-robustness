@@ -1,30 +1,205 @@
 {
- "status":"INDEPENDENTLY_RECOMPUTED_FROM_RAW_ARTIFACTS",
- "source_workflow_run_id":43617052487,
- "source_artifact_ids":{"floor_000":14122697946,"floor_010":14122916425,"floor_025":14122767902},
- "replicates_per_cell":20,
- "validation_sizes":[100,300,1000],
- "bandwidths_sd":[0.012,0.016,0.024,0.032,0.04],
- "paired_contrast_cells":180,
- "D_minus_A_significance_counts":{
-  "floor_000":{"n100":"5/5 negative","n300":"5/5 negative","n1000":"5/5 negative"},
-  "floor_010":{"n100":"0/5 statistically resolved; means near zero","n300":"3/5 negative","n1000":"5/5 negative"},
-  "floor_025":{"n100":"5/5 positive","n300":"5/5 positive","n1000":"5/5 positive"}
- },
- "D_minus_C_significance_counts":{
-  "floor_000":{"n100":"0/5","n300":"0/5","n1000":"0/5"},
-  "floor_010":{"n100":"5/5 positive","n300":"5/5 positive","n1000":"5/5 positive"},
-  "floor_025":{"n100":"5/5 positive","n300":"5/5 positive","n1000":"5/5 positive"}
- },
- "n1000_d_minus_a_mean_ranges":{
-  "floor_000":[-0.3232972936,-0.2728206334],
-  "floor_010":[-0.08191527016,-0.05338870832],
-  "floor_025":[0.05672043313,0.0604539546]
- },
- "n1000_d_minus_c_mean_ranges":{
-  "floor_000":[0.003287344951,0.004078595537],
-  "floor_010":[0.09058205024,0.1103254667],
-  "floor_025":[0.07711481123,0.09266495931]
- },
- "interpretation":"The sign of the MAP estimated-IPW versus catalogue-only density-error contrast is robust across all five fixed bandwidths at validation n=1000: estimated IPW improves IAE at floors 0 and 0.10, but worsens it at floor 0.25. The estimated-IPW versus known-probability-IPW gap is unresolved at floor 0, but positive and statistically resolved across all bandwidths at floors 0.10 and 0.25. This supports a misspecification-dependent host-reconstruction effect; it is a small 20-replicate synthetic pilot, not a general theorem."
+  "D-A_significance_counts": {
+    "0.00": {
+      "100": {
+        "mean_range": [
+          -0.2803774304247927,
+          -0.24128098074597845
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "1000": {
+        "mean_range": [
+          -0.3232972936168091,
+          -0.2728206334183557
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "300": {
+        "mean_range": [
+          -0.3091882508700148,
+          -0.26642499774497386
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      }
+    },
+    "0.10": {
+      "100": {
+        "mean_range": [
+          -0.025874214658850057,
+          -0.0006031771120300455
+        ],
+        "significant_cells": 0,
+        "total_bandwidths": 5
+      },
+      "1000": {
+        "mean_range": [
+          -0.08191527015996099,
+          -0.05338870832087661
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "300": {
+        "mean_range": [
+          -0.06169314823292769,
+          -0.034034591772661146
+        ],
+        "significant_cells": 2,
+        "total_bandwidths": 5
+      }
+    },
+    "0.25": {
+      "100": {
+        "mean_range": [
+          0.08323935716266576,
+          0.08992032095786655
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "1000": {
+        "mean_range": [
+          0.05672043313250717,
+          0.06045395460359635
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "300": {
+        "mean_range": [
+          0.04524473154633134,
+          0.05116389561808528
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      }
+    }
+  },
+  "D-C_significance_counts": {
+    "0.00": {
+      "100": {
+        "mean_range": [
+          0.03551277986261915,
+          0.04620720814311442
+        ],
+        "significant_cells": 0,
+        "total_bandwidths": 5
+      },
+      "1000": {
+        "mean_range": [
+          0.0032873449510980217,
+          0.004078595536587343
+        ],
+        "significant_cells": 0,
+        "total_bandwidths": 5
+      },
+      "300": {
+        "mean_range": [
+          0.010368762863623721,
+          0.017396387697892347
+        ],
+        "significant_cells": 0,
+        "total_bandwidths": 5
+      }
+    },
+    "0.10": {
+      "100": {
+        "mean_range": [
+          0.14336758144680015,
+          0.168199962015085
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "1000": {
+        "mean_range": [
+          0.0905820502379536,
+          0.11032546667814143
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "300": {
+        "mean_range": [
+          0.10993616678616906,
+          0.13230376089670806
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      }
+    },
+    "0.25": {
+      "100": {
+        "mean_range": [
+          0.10363373526349787,
+          0.12219547466319691
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "1000": {
+        "mean_range": [
+          0.07711481123333927,
+          0.09266495930602997
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      },
+      "300": {
+        "mean_range": [
+          0.06923981325550481,
+          0.08131998140226078
+        ],
+        "significant_cells": 5,
+        "total_bandwidths": 5
+      }
+    }
+  },
+  "ci_method": "paired t interval with n=20 and df=19",
+  "inputs": {
+    "0.00": {
+      "manifest_entries_verified": 484,
+      "manifests_verified": 21,
+      "metrics_path": "absolute_width_density_pilot_no-floor/density_metrics_all_replicates.csv",
+      "rows": 9300,
+      "zip_path": "research/paper1/raw_archive/density_pilot/floor_000.zip",
+      "zip_sha256": "42ae86be7900f5fb3a1a738115f85b46713db1b7cb43fd1337ca2223d3731e02"
+    },
+    "0.10": {
+      "manifest_entries_verified": 484,
+      "manifests_verified": 21,
+      "metrics_path": "absolute_width_density_pilot_floor-010/density_metrics_all_replicates.csv",
+      "rows": 9300,
+      "zip_path": "research/paper1/raw_archive/density_pilot/floor_010.zip",
+      "zip_sha256": "bd52f2b8a0acbf81a2380ae2b67c686c8210910393d75fcc9606dbecb398e814"
+    },
+    "0.25": {
+      "manifest_entries_verified": 484,
+      "manifests_verified": 21,
+      "metrics_path": "absolute_width_density_pilot_floor-025/density_metrics_all_replicates.csv",
+      "rows": 9300,
+      "zip_path": "research/paper1/raw_archive/density_pilot/floor_025.zip",
+      "zip_sha256": "5718cd1dc572265975e2ab9b03e866641d95c9ed38e88af4f35d653052e2c64f"
+    }
+  },
+  "n1000_D_minus_A_ranges": {
+    "0.00": [
+      -0.3232972936168091,
+      -0.2728206334183557
+    ],
+    "0.10": [
+      -0.08191527015996099,
+      -0.05338870832087661
+    ],
+    "0.25": [
+      0.05672043313250717,
+      0.06045395460359635
+    ]
+  },
+  "paired_contrast_cells": 180,
+  "status": "REPRODUCED_FROM_RAW_ZIP_ARTIFACTS"
 }
