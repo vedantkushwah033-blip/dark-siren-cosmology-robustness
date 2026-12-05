@@ -871,3 +871,104 @@ The observed interval-sharp pass rate was 4.9569% in these same frames. There is
 **Research decision:** retain this as a second valid but numerically uninformative concentration route. The variance-sensitive scalar inequality does not improve the practical lower guarantee when applied entrywise with a union bound. Further work should preserve joint matrix/score structure through an established finite-population matrix or vector concentration result; do not claim a positive probability guarantee until such a derivation has been checked.
 
 The complete execution record is `research/paper2/execution_record_bernstein_serfling_probability_bound_2026-12-05.md`, with the 360 grid rows, 2,160 coordinate radii, six frame envelopes, and 36 best-by-cell rows preserved in the experiment output directory.
+
+
+## 27. Matrix-valued interval-sharp Hessian Lipschitz bound
+
+Section 20 bounded the Hessian difference by summing the spectral norms of its individual rank-one contributions. This can be sharpened without changing the proof's localization radius or certificate threshold.
+
+In sample-Hessian-whitened coordinates, the validation Hessian is
+[
+J_S(\theta)=\frac1n\sum_{i\in S}q(\eta_i+W_i^\top\theta)W_iW_i^\top,
+qquad J_S(0)=I_d.
+]
+Fix (r=4.1\|v_S\|_2), and retain the exact interval derivative supremum (c_i(r)) from Section 20. For any (	heta,	heta') in the radius-(r) ball,
+[
+|q(\eta_i+W_i^\top\theta)-q(\eta_i+W_i^\top\theta')|
+\le c_i(r)|W_i^\top(\theta-\theta')|
+\le c_i(r)\|W_i\|_2\|\theta-\theta'\|_2.
+]
+Therefore
+[
+\begin{aligned}
+\|J_S(\theta)-J_S(\theta')\|_{op}
+&\le \frac1n\sum_{i\in S}
+c_i(r)\|W_i\|_2
+\|W_iW_i^\top\|_{op}
+\|\theta-\theta'\|_2\\
+&=L_S^{scalar}(r)\|\theta-\theta'\|_2,
+\end{aligned}
+]
+where Section 20 used
+(L_S^{scalar}(r)=n^{-1}\sum_i c_i(r)\|W_i\|^3).
+
+But the rank-one matrices are positive semidefinite, so the sum can be formed before taking the operator norm. Define
+[
+\boxed{
+L_S^{matrix}(r)=
+\left\|
+\frac1n\sum_{i\in S}
+c_i(r)\|W_i\|_2 W_iW_i^\top
+\right\|_{op}.
+}
+\tag{27.1}
+]
+Then
+[
+\boxed{
+\|J_S(\theta)-J_S(\theta')\|_{op}
+\le L_S^{matrix}(r)\|\theta-\theta'\|_2,
+}
+\tag{27.2}
+]
+and, by the triangle inequality,
+[
+0\le L_S^{matrix}(r)\le L_S^{scalar}(r).
+]
+
+**Proposition (matrix interval-sharp certificate).** Under the same assumptions as Section 20, if
+[
+\boxed{
+rL_S^{matrix}(r)\le\frac12,
+\qquad r=4.1\|v_S\|_2,
+}
+\tag{27.3}
+]
+then the unpenalized validation-sample logistic likelihood has a finite unique MLE, its information-whitened displacement satisfies
+[
+\|\hat\theta_S\|_2\le2\|v_S\|_2,
+]
+and its Newton-step remainder obeys
+[
+\boxed{
+\|\hat\theta_S-v_S\|_2
+\le4L_S^{matrix}(r)\|v_S\|_2^2.
+}
+\tag{27.4}
+]
+
+**Proof.** Equation (27.2) and (J_S(0)=I_d) imply that, throughout the radius-(r) ball,
+[
+\lambda_{min}\{J_S(\theta)\}
+\ge1-L_S^{matrix}(r)r\ge\frac12.
+]
+The negative log likelihood increment on the boundary is at least
+[
+-\|v_S\|r+\frac14r^2=0.1025\|v_S\|^2>0.
+]
+The compact-ball minimizer is therefore interior and finite. Positive curvature in the ball and convexity of logistic negative log likelihood give uniqueness. The integrated Hessian along the segment to the minimizer is bounded below by (I_d/2), giving displacement at most (2\|v_S\|). Its deviation from identity is at most (2L_S^{matrix}(r)\|v_S\|); the inverse perturbation identity yields the remainder bound (27.4). (square)
+
+### 27.1 Expected benefit and limitations
+
+The matrix bound preserves the directions of the whitened validation covariates before taking the spectral norm. It can be strictly smaller than the scalar sum when the (W_i) directions are not aligned. It is not guaranteed to be dramatically smaller, especially in nearly collinear rare-event frames.
+
+No new global constant is introduced: the (c_i(r)) are the same analytically exact interval suprema from Section 20. This is a deterministic tightening of the sample-specific Lipschitz bound, not a data-tuned threshold.
+
+A fresh, pre-specified experiment should store:
+- (L_S^{scalar}(r)) and (L_S^{matrix}(r));
+- the matrix (rac1n\sum_i c_i(r)\|W_i\|W_iW_i^\top) or enough per-sample data to reconstruct it;
+- both scalar and matrix certificate flags;
+- observed nonlinear-MLE status and remainder;
+- eigenvalues/eigenvectors of the Lipschitz matrix.
+
+The standard certificate auditor must verify (L_S^{matrix}(r)\le L_S^{scalar}(r)), no matrix-certified MLE failures, and no matrix-certified remainder-bound violations. Independent RNG replay should reproduce both bounds.
