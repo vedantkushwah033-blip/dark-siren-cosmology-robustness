@@ -1,0 +1,1199 @@
+{
+  "audit": "independent_reconstruction_from_raw_replicate_ledgers",
+  "checks_passed": true,
+  "design_groups": 36,
+  "raw_rows": 360000,
+  "reports": [
+    {
+      "groups": [
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.2660315582466756,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 1799,
+          "failure_rate": 0.17989999999999995,
+          "mle_to_one_step_paired_success_trace_ratio": 2.363319242378247,
+          "n": 100,
+          "one_step_cov_trace_ratio_recorded": 1.0243504526449934,
+          "one_step_cov_trace_ratio_to_linearized": 1.0243504526449934,
+          "one_step_mean_error_norm": 0.011856294710950035,
+          "one_step_success_to_all_draws_trace_ratio": 0.9482095595950888,
+          "scenario": "rare_1_5pct_seed10",
+          "seed": 20261216,
+          "status_counts": {
+            "all_zero": 1620,
+            "complete_separation": 178,
+            "line_search_failed": 1,
+            "success": 8201
+          },
+          "successful": 8201
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.19745045412187046,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 34,
+          "failure_rate": 0.0033999999999999586,
+          "mle_to_one_step_paired_success_trace_ratio": 1.969040734328718,
+          "n": 300,
+          "one_step_cov_trace_ratio_recorded": 0.9858320960821519,
+          "one_step_cov_trace_ratio_to_linearized": 0.9858320960821519,
+          "one_step_mean_error_norm": 0.014880901161326494,
+          "one_step_success_to_all_draws_trace_ratio": 0.9922976305248685,
+          "scenario": "rare_1_5pct_seed10",
+          "seed": 20261216,
+          "status_counts": {
+            "all_zero": 26,
+            "complete_separation": 8,
+            "success": 9966
+          },
+          "successful": 9966
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.06285354213487444,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.2618942361821912,
+          "n": 600,
+          "one_step_cov_trace_ratio_recorded": 1.0090051981111268,
+          "one_step_cov_trace_ratio_to_linearized": 1.0090051981111268,
+          "one_step_mean_error_norm": 0.0010679121269566755,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed10",
+          "seed": 20261216,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.0218094551132988,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.12656418438648,
+          "n": 1000,
+          "one_step_cov_trace_ratio_recorded": 0.9978004896659027,
+          "one_step_cov_trace_ratio_to_linearized": 0.9978004896659027,
+          "one_step_mean_error_norm": 0.002540330289104496,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed10",
+          "seed": 20261216,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.011569905664766091,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.103462675590664,
+          "n": 1200,
+          "one_step_cov_trace_ratio_recorded": 1.0035383293665603,
+          "one_step_cov_trace_ratio_to_linearized": 1.0035383293665603,
+          "one_step_mean_error_norm": 0.00221090004165615,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed10",
+          "seed": 20261216,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.004582204534725321,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.094419419918851,
+          "n": 1350,
+          "one_step_cov_trace_ratio_recorded": 1.0298497716160557,
+          "one_step_cov_trace_ratio_to_linearized": 1.0298497716160557,
+          "one_step_mean_error_norm": 0.0007619894665257665,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed10",
+          "seed": 20261216,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        }
+      ],
+      "raw_sha256": "d6ce48648f290336faed799e4704291d44f985bf62864224819080e9c19220ab",
+      "scenario": "rare_1_5pct_seed10",
+      "summary_sha256": "1687bf389b184cdcfefed540d308afcdbf0f97c814ed60fb4356adb51208f5fa"
+    },
+    {
+      "groups": [
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.601532634128546,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 2441,
+          "failure_rate": 0.24409999999999998,
+          "mle_to_one_step_paired_success_trace_ratio": 2.5913320337245462,
+          "n": 100,
+          "one_step_cov_trace_ratio_recorded": 1.0337017047283648,
+          "one_step_cov_trace_ratio_to_linearized": 1.0337017047283648,
+          "one_step_mean_error_norm": 0.03862457996490191,
+          "one_step_success_to_all_draws_trace_ratio": 1.0606075406091864,
+          "scenario": "rare_1_5pct_seed6",
+          "seed": 20261212,
+          "status_counts": {
+            "all_zero": 2097,
+            "complete_separation": 329,
+            "line_search_failed": 15,
+            "success": 7559
+          },
+          "successful": 7559
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.346694935883013,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 96,
+          "failure_rate": 0.009600000000000053,
+          "mle_to_one_step_paired_success_trace_ratio": 2.385778304334,
+          "n": 300,
+          "one_step_cov_trace_ratio_recorded": 0.9992213457253231,
+          "one_step_cov_trace_ratio_to_linearized": 0.9992213457253231,
+          "one_step_mean_error_norm": 0.0052304911194345025,
+          "one_step_success_to_all_draws_trace_ratio": 0.9919605822330041,
+          "scenario": "rare_1_5pct_seed6",
+          "seed": 20261212,
+          "status_counts": {
+            "all_zero": 72,
+            "complete_separation": 21,
+            "line_search_failed": 3,
+            "success": 9904
+          },
+          "successful": 9904
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.1157271265153716,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.4698596930180137,
+          "n": 600,
+          "one_step_cov_trace_ratio_recorded": 1.0240528314763555,
+          "one_step_cov_trace_ratio_to_linearized": 1.0240528314763555,
+          "one_step_mean_error_norm": 0.005835081251219636,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed6",
+          "seed": 20261212,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.031807295300436855,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.2101118737728354,
+          "n": 1000,
+          "one_step_cov_trace_ratio_recorded": 1.0057375833993683,
+          "one_step_cov_trace_ratio_to_linearized": 1.0057375833993683,
+          "one_step_mean_error_norm": 0.003201888653036436,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed6",
+          "seed": 20261212,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.014277643604110973,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.1623699616149157,
+          "n": 1200,
+          "one_step_cov_trace_ratio_recorded": 1.0028295109597498,
+          "one_step_cov_trace_ratio_to_linearized": 1.0028295109597498,
+          "one_step_mean_error_norm": 0.0019374506281407914,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed6",
+          "seed": 20261212,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.0057315820115049565,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.1406662812701507,
+          "n": 1350,
+          "one_step_cov_trace_ratio_recorded": 0.9691751760300407,
+          "one_step_cov_trace_ratio_to_linearized": 0.9691751760300407,
+          "one_step_mean_error_norm": 0.001143322403837696,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed6",
+          "seed": 20261212,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        }
+      ],
+      "raw_sha256": "fb119929b4b631b7d71e07909d21d392da17837f5f0d7ddca324ce652bded6bf",
+      "scenario": "rare_1_5pct_seed6",
+      "summary_sha256": "9ed80a8f03363e453991ae50fcf296dc14283eb65cefb848b2bcf2d271d160c5"
+    },
+    {
+      "groups": [
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.7020143381798455,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 2566,
+          "failure_rate": 0.25660000000000005,
+          "mle_to_one_step_paired_success_trace_ratio": 2.514308686801735,
+          "n": 100,
+          "one_step_cov_trace_ratio_recorded": 0.9999446310665917,
+          "one_step_cov_trace_ratio_to_linearized": 0.9999446310665917,
+          "one_step_mean_error_norm": 0.004562125987569916,
+          "one_step_success_to_all_draws_trace_ratio": 1.1169793876486276,
+          "scenario": "rare_1_5pct_seed7",
+          "seed": 20261213,
+          "status_counts": {
+            "all_zero": 2477,
+            "complete_separation": 75,
+            "line_search_failed": 14,
+            "success": 7434
+          },
+          "successful": 7434
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.3555973865811023,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 126,
+          "failure_rate": 0.012599999999999945,
+          "mle_to_one_step_paired_success_trace_ratio": 2.3635206852192545,
+          "n": 300,
+          "one_step_cov_trace_ratio_recorded": 0.9871706036694868,
+          "one_step_cov_trace_ratio_to_linearized": 0.9871706036694868,
+          "one_step_mean_error_norm": 0.008438625324283446,
+          "one_step_success_to_all_draws_trace_ratio": 0.9918336751541307,
+          "scenario": "rare_1_5pct_seed7",
+          "seed": 20261213,
+          "status_counts": {
+            "all_zero": 126,
+            "success": 9874
+          },
+          "successful": 9874
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.11188359031180176,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.408198189934591,
+          "n": 600,
+          "one_step_cov_trace_ratio_recorded": 1.0043679117043447,
+          "one_step_cov_trace_ratio_to_linearized": 1.0043679117043447,
+          "one_step_mean_error_norm": 0.0013155455456744691,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed7",
+          "seed": 20261213,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.03536350692087964,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.240632502163708,
+          "n": 1000,
+          "one_step_cov_trace_ratio_recorded": 0.9986471074432675,
+          "one_step_cov_trace_ratio_to_linearized": 0.9986471074432675,
+          "one_step_mean_error_norm": 0.0012133621300074967,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed7",
+          "seed": 20261213,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.01685905140955253,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.1840644452588063,
+          "n": 1200,
+          "one_step_cov_trace_ratio_recorded": 0.9940720137002633,
+          "one_step_cov_trace_ratio_to_linearized": 0.9940720137002633,
+          "one_step_mean_error_norm": 0.0003145549673648934,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed7",
+          "seed": 20261213,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.008807015224657527,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.1536652335242918,
+          "n": 1350,
+          "one_step_cov_trace_ratio_recorded": 1.0044594112078895,
+          "one_step_cov_trace_ratio_to_linearized": 1.0044594112078895,
+          "one_step_mean_error_norm": 0.0013520929052829303,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed7",
+          "seed": 20261213,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        }
+      ],
+      "raw_sha256": "7392b5ee910c2d40fa8e5c674aecafc651d9b60b6207566845d2b5a852e19876",
+      "scenario": "rare_1_5pct_seed7",
+      "summary_sha256": "8d98448e48c66a97bb94828bfba79e816ae4c5a9b97f652110639afe43ce6f38"
+    },
+    {
+      "groups": [
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.5120361723459586,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 2036,
+          "failure_rate": 0.2036,
+          "mle_to_one_step_paired_success_trace_ratio": 2.6604515130762176,
+          "n": 100,
+          "one_step_cov_trace_ratio_recorded": 1.024900235356586,
+          "one_step_cov_trace_ratio_to_linearized": 1.024900235356586,
+          "one_step_mean_error_norm": 0.0042125450430709685,
+          "one_step_success_to_all_draws_trace_ratio": 1.024790189881322,
+          "scenario": "rare_1_5pct_seed8",
+          "seed": 20261214,
+          "status_counts": {
+            "all_zero": 1797,
+            "complete_separation": 222,
+            "line_search_failed": 17,
+            "success": 7964
+          },
+          "successful": 7964
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.26457212186242113,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 52,
+          "failure_rate": 0.005199999999999982,
+          "mle_to_one_step_paired_success_trace_ratio": 2.6167142956187543,
+          "n": 300,
+          "one_step_cov_trace_ratio_recorded": 0.9862487966490048,
+          "one_step_cov_trace_ratio_to_linearized": 0.9862487966490048,
+          "one_step_mean_error_norm": 0.003895577671898232,
+          "one_step_success_to_all_draws_trace_ratio": 0.9940087680256523,
+          "scenario": "rare_1_5pct_seed8",
+          "seed": 20261214,
+          "status_counts": {
+            "all_zero": 48,
+            "complete_separation": 3,
+            "line_search_failed": 1,
+            "success": 9948
+          },
+          "successful": 9948
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.07737749097957913,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.3020919035189968,
+          "n": 600,
+          "one_step_cov_trace_ratio_recorded": 1.008447809494172,
+          "one_step_cov_trace_ratio_to_linearized": 1.008447809494172,
+          "one_step_mean_error_norm": 0.004233232794014349,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed8",
+          "seed": 20261214,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.02386398070925768,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.153051587331396,
+          "n": 1000,
+          "one_step_cov_trace_ratio_recorded": 1.0083053461638707,
+          "one_step_cov_trace_ratio_to_linearized": 1.0083053461638707,
+          "one_step_mean_error_norm": 0.003057472693102533,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed8",
+          "seed": 20261214,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.011219739652719055,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.1140896281348263,
+          "n": 1200,
+          "one_step_cov_trace_ratio_recorded": 0.9842585601270588,
+          "one_step_cov_trace_ratio_to_linearized": 0.9842585601270588,
+          "one_step_mean_error_norm": 0.0012757234537328689,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed8",
+          "seed": 20261214,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.005737115877996987,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.1084804108530268,
+          "n": 1350,
+          "one_step_cov_trace_ratio_recorded": 1.0038262893334107,
+          "one_step_cov_trace_ratio_to_linearized": 1.0038262893334107,
+          "one_step_mean_error_norm": 0.0003136998393935686,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed8",
+          "seed": 20261214,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        }
+      ],
+      "raw_sha256": "63857ec28f2cb62d5e5583f53be8e546fb3ed0f7d8097e41f3febae545615024",
+      "scenario": "rare_1_5pct_seed8",
+      "summary_sha256": "378883365fca5b15d010985c1bb0ec2abcd0ea443befcc7fb36dc4b30cbc50b5"
+    },
+    {
+      "groups": [
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.4266106119247501,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 1513,
+          "failure_rate": 0.1513,
+          "mle_to_one_step_paired_success_trace_ratio": 3.1987906298753224,
+          "n": 100,
+          "one_step_cov_trace_ratio_recorded": 0.9936161417207816,
+          "one_step_cov_trace_ratio_to_linearized": 0.9936161417207816,
+          "one_step_mean_error_norm": 0.00928350483037541,
+          "one_step_success_to_all_draws_trace_ratio": 0.9576198258020431,
+          "scenario": "rare_1_5pct_seed9",
+          "seed": 20261215,
+          "status_counts": {
+            "all_zero": 1246,
+            "complete_separation": 255,
+            "line_search_failed": 12,
+            "success": 8487
+          },
+          "successful": 8487
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.18099190754625957,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 21,
+          "failure_rate": 0.0020999999999999908,
+          "mle_to_one_step_paired_success_trace_ratio": 2.029024015749762,
+          "n": 300,
+          "one_step_cov_trace_ratio_recorded": 1.0040381833258627,
+          "one_step_cov_trace_ratio_to_linearized": 1.0040381833258627,
+          "one_step_mean_error_norm": 0.0029917974154658874,
+          "one_step_success_to_all_draws_trace_ratio": 0.9954563541432729,
+          "scenario": "rare_1_5pct_seed9",
+          "seed": 20261215,
+          "status_counts": {
+            "all_zero": 15,
+            "complete_separation": 5,
+            "line_search_failed": 1,
+            "success": 9979
+          },
+          "successful": 9979
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.06139619523363643,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.25795937493939,
+          "n": 600,
+          "one_step_cov_trace_ratio_recorded": 1.0180838932957628,
+          "one_step_cov_trace_ratio_to_linearized": 1.0180838932957628,
+          "one_step_mean_error_norm": 0.003287657193989514,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed9",
+          "seed": 20261215,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.01597418504427407,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.1168801949553657,
+          "n": 1000,
+          "one_step_cov_trace_ratio_recorded": 0.9886033386489765,
+          "one_step_cov_trace_ratio_to_linearized": 0.9886033386489765,
+          "one_step_mean_error_norm": 0.0027391287718695253,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed9",
+          "seed": 20261215,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.00937424348039821,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.1030575787557613,
+          "n": 1200,
+          "one_step_cov_trace_ratio_recorded": 1.0119417941950608,
+          "one_step_cov_trace_ratio_to_linearized": 1.0119417941950608,
+          "one_step_mean_error_norm": 0.0007288355043841421,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed9",
+          "seed": 20261215,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.0035700185519169946,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.0837032502914379,
+          "n": 1350,
+          "one_step_cov_trace_ratio_recorded": 1.018170898991972,
+          "one_step_cov_trace_ratio_to_linearized": 1.018170898991972,
+          "one_step_mean_error_norm": 0.0006223861496742389,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "rare_1_5pct_seed9",
+          "seed": 20261215,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        }
+      ],
+      "raw_sha256": "a4cbb5b553d3eb3a337b5fd5839f7eb37abb823dcebb3834013523990f927805",
+      "scenario": "rare_1_5pct_seed9",
+      "summary_sha256": "3ab5e598dfdfc3e0ece3141b4e5355dc5360c0dc182a97ca6d3b0f178206824d"
+    },
+    {
+      "groups": [
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.27506408325921583,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 29,
+          "failure_rate": 0.0029000000000000137,
+          "mle_to_one_step_paired_success_trace_ratio": 2.5488953397288396,
+          "n": 100,
+          "one_step_cov_trace_ratio_recorded": 1.0043618196401136,
+          "one_step_cov_trace_ratio_to_linearized": 1.0043618196401136,
+          "one_step_mean_error_norm": 0.008402196699496992,
+          "one_step_success_to_all_draws_trace_ratio": 0.9946379908988514,
+          "scenario": "reference_seed2",
+          "seed": 20261217,
+          "status_counts": {
+            "all_zero": 13,
+            "complete_separation": 14,
+            "line_search_failed": 2,
+            "success": 9971
+          },
+          "successful": 9971
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.061497432375126476,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.2103650626942055,
+          "n": 300,
+          "one_step_cov_trace_ratio_recorded": 0.9934065974608297,
+          "one_step_cov_trace_ratio_to_linearized": 0.9934065974608297,
+          "one_step_mean_error_norm": 0.001665065112908581,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "reference_seed2",
+          "seed": 20261217,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.026823564225168958,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.089799059545323,
+          "n": 600,
+          "one_step_cov_trace_ratio_recorded": 1.0035019133599554,
+          "one_step_cov_trace_ratio_to_linearized": 1.0035019133599554,
+          "one_step_mean_error_norm": 0.004912385709287533,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "reference_seed2",
+          "seed": 20261217,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.005258675289452896,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.043815617151912,
+          "n": 1000,
+          "one_step_cov_trace_ratio_recorded": 0.9823800010313027,
+          "one_step_cov_trace_ratio_to_linearized": 0.9823800010313027,
+          "one_step_mean_error_norm": 0.0018587102888100828,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "reference_seed2",
+          "seed": 20261217,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.0036061461330594903,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.035384608277877,
+          "n": 1200,
+          "one_step_cov_trace_ratio_recorded": 1.0311487410466418,
+          "one_step_cov_trace_ratio_to_linearized": 1.0311487410466418,
+          "one_step_mean_error_norm": 0.00036386220869347435,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "reference_seed2",
+          "seed": 20261217,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        },
+        {
+          "M": 1500,
+          "MLE_success_mean_error_norm": 0.0020259287341584924,
+          "attempted": 10000,
+          "checks": {
+            "mle_cov_00_success": true,
+            "mle_cov_01_success": true,
+            "mle_cov_11_success": true,
+            "mle_mean_0_success": true,
+            "mle_mean_1_success": true,
+            "one_step_cov_00": true,
+            "one_step_cov_01": true,
+            "one_step_cov_11": true,
+            "one_step_mean_0": true,
+            "one_step_mean_1": true
+          },
+          "failed": 0,
+          "failure_rate": 0.0,
+          "mle_to_one_step_paired_success_trace_ratio": 1.0315782853034319,
+          "n": 1350,
+          "one_step_cov_trace_ratio_recorded": 1.0121823273871426,
+          "one_step_cov_trace_ratio_to_linearized": 1.0121823273871426,
+          "one_step_mean_error_norm": 0.0004392015441502293,
+          "one_step_success_to_all_draws_trace_ratio": 1.0,
+          "scenario": "reference_seed2",
+          "seed": 20261217,
+          "status_counts": {
+            "success": 10000
+          },
+          "successful": 10000
+        }
+      ],
+      "raw_sha256": "700a50054d3522079d1ddab1f41f0a9eb02715502b90a48f46737b9a8d647ce1",
+      "scenario": "reference_seed2",
+      "summary_sha256": "ad1a964bc94e64e82f074f5e306171e895d83429e9847b4a8544b5ba2b13d175"
+    }
+  ],
+  "scenarios": 6,
+  "total_failed": 10713,
+  "total_successful": 349287
+}
