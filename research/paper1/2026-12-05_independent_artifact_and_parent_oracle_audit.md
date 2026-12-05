@@ -376,3 +376,21 @@ Saved:
 - `research/paper1/data/2026-12-05_prior_support_sensitivity_summary.json`
 
 The point-estimator results are exact-replay diagnostics from 100 replicates; do not interpret their Monte Carlo precision as equivalent to the 4,000-event follow-up.
+
+
+## 11. Event-count sensitivity: first GitHub Actions results
+
+The first reproducible event-count sensitivity workflow completed successfully (run `47488442308`, artifact `15919742396`). It used the same 100 parent populations, H0=70, σ=140 Mpc, threshold=250 Mpc, [20,300] H0 support, and 281-point grid. Each condition used independent per-parent RNG streams.
+
+| Detected events per set | Event sets | Mean median bias | RMSE | 68% coverage | Parent-cluster 95% interval | Mean 68% width |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4,000 | +6.231 | 18.721 | 0.668 | [0.652, 0.684] | 23.815 |
+| 8 | 600 | +2.257 | 8.775 | 0.702 | [0.665, 0.737] | 15.076 |
+| 16 | 600 | +1.239 | 6.076 | 0.620 | [0.582, 0.658] | 10.354 |
+| 32 | 400 | +0.526 | 3.632 | 0.708 | [0.660, 0.753] | 7.156 |
+
+The median bias and RMSE decrease as the number of detected events increases, and posterior intervals become narrower. The 16-event condition has unexpectedly low 68% coverage (0.62; parent-cluster interval below 0.68), while the 8- and 32-event conditions are near or above nominal. This is not a monotone coverage pattern and should not be explained away.
+
+**Required check:** the 16-event result is being repeated with a second independent event-seed stream on the same 100 parent populations. If it reproduces, investigate interval undercoverage at intermediate event counts; if it does not, quantify the Monte Carlo/parent heterogeneity. Do not infer a general event-count law from the first sensitivity grid alone.
+
+The event-count runs are fixed-truth repeated-sampling diagnostics, not SBC. They test the full-parent oracle before adding catalogue inclusion correction. This remains within Paper 1 because it establishes the oracle reference against which IPW host reconstruction must be judged.
