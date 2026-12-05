@@ -35,7 +35,7 @@ The independent orchestration audit inside the artifact reports:
 - Aggregate summary metrics recomputed.
 - Audit interpretation explicitly limited to arithmetic, pairing, nested design, and artifact integrity — **not calibration evidence**.
 
-I independently recomputed SHA-256 for all 14,106 files listed in the aggregate manifest: **zero missing files and zero hash mismatches**.
+I independently recomputed SHA-256 for all 14,106 files listed in the aggregate manifest: **zero missing files and zero hash mismatches**. I also opened all 600 per-replicate `audit_report.json` files; all 600 report `status: PASS`.
 
 ### Full-parent fixed-count baseline
 
