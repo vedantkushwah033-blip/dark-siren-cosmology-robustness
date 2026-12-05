@@ -1,0 +1,89 @@
+{
+  "status": "exploratory_pilot_not_publication_result",
+  "paper": "Paper 3: Bayesian Hierarchical Modelling of Missing Galaxy Populations in Dark-Siren Cosmology",
+  "replicates": 500,
+  "seed": 20261205,
+  "true_parameters": {
+    "H0": 70.0,
+    "parent_ppp_rate": 3000.0,
+    "completeness_intercept": 0.8,
+    "completeness_slope": -1.4,
+    "n_events_per_replicate": 10
+  },
+  "metrics": {
+    "hierarchical": {
+      "replicates": 500,
+      "bias_median": 0.7265696358008535,
+      "rmse_median": 4.041190123899196,
+      "median_absolute_error": 2.8882746680130182,
+      "coverage68": 0.692,
+      "coverage68_wilson95": [
+        0.6501980013173227,
+        0.7308742519454412
+      ],
+      "coverage95": 0.962,
+      "coverage95_wilson95": [
+        0.9414152274693561,
+        0.9755398819441696
+      ],
+      "mean_width68": 8.026912351312873,
+      "mean_width95": 16.02767813198515
+    },
+    "observed_only": {
+      "replicates": 500,
+      "bias_median": -1.2038755861735118,
+      "rmse_median": 4.068885497765384,
+      "median_absolute_error": 3.111865997550808,
+      "coverage68": 0.672,
+      "coverage68_wilson95": [
+        0.6296734167218158,
+        0.7117038101594103
+      ],
+      "coverage95": 0.954,
+      "coverage95_wilson95": [
+        0.9319222072317267,
+        0.9691548916291838
+      ],
+      "mean_width68": 8.823809256931138,
+      "mean_width95": 17.490884238961932
+    },
+    "oracle_simulation_only": {
+      "replicates": 500,
+      "bias_median": 0.7367587186799679,
+      "rmse_median": 4.041297507032467,
+      "median_absolute_error": 2.8668729938466697,
+      "coverage68": 0.69,
+      "coverage68_wilson95": [
+        0.6481416618981787,
+        0.7289610887264314
+      ],
+      "coverage95": 0.962,
+      "coverage95_wilson95": [
+        0.9414152274693561,
+        0.9755398819441696
+      ],
+      "mean_width68": 8.018327369832534,
+      "mean_width95": 16.004015008816808
+    },
+    "completeness_parameter_recovery": {
+      "alpha_true": 0.8,
+      "alpha_mean_estimate": 0.8077840518290057,
+      "alpha_bias": 0.007784051829005656,
+      "alpha_rmse": 0.12645020278874036,
+      "beta_true": -1.4,
+      "beta_mean_estimate": -1.3933412597702521,
+      "beta_bias": 0.006658740229747773,
+      "beta_rmse": 0.19182053230094262
+    }
+  },
+  "runtime_seconds": 46.88372540473938,
+  "limitations": [
+    "Synthetic low-redshift redshift-only model; no real GW or survey data.",
+    "Known parent redshift-shape and fixed parent PPP rate; these are not inferred.",
+    "Missing galaxies are marginalized through PPP intensity, not sampled as a shared finite latent catalogue.",
+    "GW event likelihood uses normalized expected galaxy intensity, not exact shared-realization marginalization.",
+    "Catalogue likelihood is coarsened to ten redshift-bin Poisson counts.",
+    "No sky position, luminosity, stellar mass, detector selection, peculiar velocity, or redshift measurement error.",
+    "Exploratory grid posterior; no publication-grade calibration claim."
+  ]
+}

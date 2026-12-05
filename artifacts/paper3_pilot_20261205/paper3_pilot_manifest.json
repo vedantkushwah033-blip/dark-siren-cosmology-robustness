@@ -1,0 +1,58 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "script_sha256": "5f91c456eaba9811e28027e80c394493527846b166e8c5ea78748aa4f8cdd6b2",
+  "replicate_csv_sha256": "68f5038b35b3aba1fd90700832d08365ff3acb6ff52d3bcd240e251442d9ad9b",
+  "summary_sha256": "279b547a7d7d3a3fb76ca08c2e00bc3c391d316c7aac27938d68f285c2a156f5",
+  "raw_galaxy_rows": 1499843,
+  "raw_event_rows": 5000,
+  "raw_base64_exports": {
+    "paper3_raw_galaxies_reps_000_049.csv.gz.b64": {
+      "sha256": "90161ee65271e04f4717a7026b16ca47087f8f0498366b4a12c63d98b14a0aed",
+      "bytes": 2563445
+    },
+    "paper3_raw_galaxies_reps_050_099.csv.gz.b64": {
+      "sha256": "6828cae8a0274d7bf13022560e89ab7a776520c2812a32c2a8d7b19d6b84674f",
+      "bytes": 2561465
+    },
+    "paper3_raw_galaxies_reps_100_149.csv.gz.b64": {
+      "sha256": "6f393f97d3a244903d8105f26a26ab168107abbf27d78cee11500a9a1d3fdefc",
+      "bytes": 2557417
+    },
+    "paper3_raw_galaxies_reps_150_199.csv.gz.b64": {
+      "sha256": "11a56bd99cdc4737076c47af191e333b9ea023654f925793b7c3ef410f5e7084",
+      "bytes": 2544805
+    },
+    "paper3_raw_galaxies_reps_200_249.csv.gz.b64": {
+      "sha256": "49cefe3f136579433deb8d4d653af9a27fcf2a08ba8230b533c5e1bbbd867cd0",
+      "bytes": 2541749
+    },
+    "paper3_raw_galaxies_reps_250_299.csv.gz.b64": {
+      "sha256": "c00e7fd51cd5ab9cac737c7fa6345976cb96fed37749278eb794f94c67f54228",
+      "bytes": 2560841
+    },
+    "paper3_raw_galaxies_reps_300_349.csv.gz.b64": {
+      "sha256": "5c0856a448c47ea19c709e6812acbb140c183fb99549014ec056203c4ebbaf97",
+      "bytes": 2546361
+    },
+    "paper3_raw_galaxies_reps_350_399.csv.gz.b64": {
+      "sha256": "03cdd7e2d06d9ccc59dec3d986e2e004385b428c75c27b676aea5c89dbb00a9d",
+      "bytes": 2554773
+    },
+    "paper3_raw_galaxies_reps_400_449.csv.gz.b64": {
+      "sha256": "80e54ac8650455bdff1c33984364080365b6ef0dbc2d40fc7ae6422f9a65bbac",
+      "bytes": 2559617
+    },
+    "paper3_raw_galaxies_reps_450_499.csv.gz.b64": {
+      "sha256": "0adc38ddd6defcbb76efb75a77f9dddf2face6d0740452863a95f74564f7fb92",
+      "bytes": 2565177
+    },
+    "paper3_raw_gw_events.csv.gz.b64": {
+      "sha256": "7ecc05a13d31cf9947cdc3c696a645d3b809d2cc440cc0efdec0dd451b675277",
+      "bytes": 208917
+    }
+  },
+  "runtime_seconds": 65.54251956939697
+}

@@ -1,0 +1,15 @@
+{
+  "seed": 20261205,
+  "coarse_h0_median": 65.66824764539489,
+  "fine_h0_median": 65.8831860569245,
+  "absolute_median_difference": 0.2149384115296158,
+  "coarse_95_interval": [
+    57.04686901273246,
+    73.18553489929013
+  ],
+  "fine_95_interval": [
+    57.32244791715328,
+    73.37185824491367
+  ],
+  "interpretation": "single-dataset sensitivity diagnostic, not a general convergence proof"
+}
