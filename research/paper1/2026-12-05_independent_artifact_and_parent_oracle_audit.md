@@ -293,3 +293,64 @@ The original 100-replicate oracle undercoverage is exactly reproducible, but its
 - `.github/workflows/paper1-same-parent-oracle-replication.yml` — exact 100-stream replay plus both 2,000-event streams; artifact retention 90 days.
 
 The notebook execution completed the 4,000 posterior reconstructions and 20,000-resample parent-cluster bootstrap analyses. The committed command-line scripts and workflow preserve a reproducible rerun path; GitHub Actions execution of the newly added workflow has not yet been confirmed in this session.
+
+
+## 9. Mandatory data-quality correction and authoritative GitHub Actions rerun
+
+A later seed audit found a flaw in the notebook-only follow-up that had been used for the provisional 64.475% pooled result in Section 8. The first 2,000-event stream assigned each event RNG seed as
+
+`seed = 8,810,000 + 10 × parent_replicate + event_replicate`
+
+while `event_replicate` ranged from 0 through 19. The stride between parent populations was only 10, so seeds collided across parent populations (for example, parent 0/event 10 and parent 1/event 0 received the same seed). This violates the intended independent-stream design. **That first notebook-only stream and every pooled result that included it are invalid for primary inference.** The raw file remains in GitHub for audit transparency; its summary file has been marked invalid.
+
+The second notebook-only stream used unique per-event seeds and remains a valid exploratory run, but it is superseded by the reproducible GitHub Actions implementation.
+
+### Authoritative GitHub Actions execution
+
+The expanded workflow completed successfully:
+
+- Workflow run: `47487272674`
+- Run number: 2
+- Job: `same-parent-oracle`
+- Conclusion: **success**
+- Artifact ID: `15919121026`
+- Artifact digest: `sha256:d01a4e7d8b6f01853b74522ed497783a6c905bc961baea3a631f1ac74c6e555f`
+- Artifact expiry: 2027-03-05
+- Artifact includes exact original replay, both 2,000-event streams, replicate-level data, parent summaries, summaries and manifests.
+
+The workflow independently compiled both committed runners, replayed the original 100 parent/event streams, ran the two new 2,000-event follow-ups, and uploaded the outputs. All steps succeeded.
+
+### Corrected authoritative results
+
+The two GitHub Actions streams use one sequential RNG stream per parent, seeded as `event_seed_base + parent_replicate × events_per_parent`. The seed ranges do not overlap across parent populations.
+
+| Stream | Event sets | Mean median bias | RMSE | 68% coverage | 90% coverage | 95% coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed base 8,810,000 | 2,000 | +6.46375 | 19.00945 | 0.6645 | 0.8885 | 0.9395 |
+| Seed base 9,910,000 | 2,000 | +5.99748 | 18.42706 | 0.6715 | 0.8950 | 0.9445 |
+| **Pooled** | **4,000** | **+6.23061** | **18.72052** | **0.6680** | **0.89175** | **0.9420** |
+
+Pooled 20,000-resample parent-cluster bootstrap intervals:
+- Mean median bias: [5.63309, 6.84803] km s⁻¹ Mpc⁻¹.
+- 68% coverage: **[0.6520, 0.6840]**.
+- 90% coverage: [0.8820, 0.90125].
+- 95% coverage: [0.93475, 0.94925].
+
+The 68% interval includes nominal 0.68. Therefore, this reproducible follow-up does **not** establish statistically significant undercoverage of the four-event full-parent oracle. It does show a positive median-bias tendency around +6.2 km s⁻¹ Mpc⁻¹, which remains a Paper 1 issue to explain.
+
+### Reassessment of the original 54/100 result
+
+The exact replay still reproduces the original 54/100 68% coverage result. Using the parent-specific rates estimated from the authoritative 4,000-event run, 200,000 one-event-per-parent predictive draws gave a probability of **0.004475 (0.4475%)** for 54 or fewer covered intervals. This is an unusually low-tail outcome. It should be reported as such, not discarded or used alone as the calibration estimate.
+
+### Corrected status of earlier conclusions
+
+- Section 8's 64.475% coverage and [63.025%, 65.925%] interval came from a seed-collided exploratory stream and are **superseded / invalid for inference**.
+- The authoritative GitHub Actions estimate is 66.8%, with parent-cluster interval [65.2%, 68.4%].
+- The exact original 100-event replay remains valid and independently reproduced.
+- The earlier 10-parent, 2,000-event baseline's 67.2% coverage is consistent with the authoritative 100-parent follow-up.
+- Do not claim proven full-parent 68% undercoverage from the current evidence.
+- Positive median bias remains visible across the exact replay and both new streams; its cause is unresolved.
+
+### Next work
+
+The expanded workflow now adds 8-, 16-, and 32-detected-event sensitivity runs, each with non-overlapping per-parent RNG streams, in addition to the exact replay and two 4-event follow-ups. This tests whether low event counts explain the positive median bias and any coverage variation. Treat those runs as unverified until the new workflow finishes successfully.
