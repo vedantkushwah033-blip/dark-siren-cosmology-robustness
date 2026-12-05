@@ -2,7 +2,7 @@
 
 **Execution date:** 2026-12-05  
 **Workflow:** Paper 2 fixed-frame SRSWOR experiment  
-**Successful durable run:** [GitHub Actions run 47485173978](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/47485173978)  
+**Successful durable run:** [GitHub Actions run 47485322941](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/47485173978)  
 **Branch:** `research/paper2-finite-validation-uncertainty-20261205`  
 **Status:** Completed; exploratory evidence only.
 
@@ -66,12 +66,13 @@ All outputs were committed to the Paper 2 research branch by the successful work
 - `replicate_estimates.csv`: all 30,000 attempted fits, including status and coefficients.
 - `design_summary.csv`: design-level covariance comparisons and batch MC errors.
 - `manifest.json`: frozen settings, software versions, and checksums.
+- `independent_audit.json`: independent raw-ledger reconstruction; all covariance, mean-error, attempt-count, and checksum checks passed.
 
 SHA-256:
-- raw replicate CSV: `435d48b04082d9e093df315cedf71965444263d384204bb6313777088a195b9b`
-- summary CSV: `d777a7781cc6c75ea3cdd8467e7f7374c4f639f837aa8c6873bdba9fce8d318b`
+- raw replicate CSV: `f1e8cc35bcde45c80f3dca279be7f9e18a119828aec86e6cadd810df5e692ff6`
+- summary CSV: `57f29447cc50a1c57b644aedced25ed52f08310979a7d0e3c739cc55059c9250`
 
-The run completed with the persistence step successful, and the output files were verified by fetching the committed manifest and summary from the branch.
+The run completed with the independent reconstruction and persistence steps successful. The separate audit script re-read all 30,000 raw rows, verified SHA-256 against the manifest, independently recomputed the covariance entries and coefficient mean errors for all three sample sizes, and passed every check. Its result is stored as `independent_audit.json`.
 
 ## 5. Next Paper 2-only research steps
 
