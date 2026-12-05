@@ -310,7 +310,7 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
         "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
         "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
         "existence_certificate": "For each draw: Delta_S + 4.1 L_S b_S/lambda_min(A_F) <= lambda_min(A_F)/2, where b_S=||mean_S u_i||, Delta_S=||H_S(beta_F)-A_F||_op, and L_S=(4n)^-1 sum_S ||x_i||^3. This is a sufficient deterministic existence/remainder certificate; failure is inconclusive.",
-        "remainder_bound": "On certificate pass, ||r_S|| <= 2 Delta_S b_S/lambda^2 + 4 L_S b_S^2/lambda^3."
+        "remainder_bound": "On certificate pass, ||r_S|| <= 2 Delta_S b_S/lambda^2 + 4 L_S b_S^2/lambda^3.",
         "python": platform.python_version(), "numpy": np.__version__,
         "raw_csv": raw_path.name, "raw_csv_sha256": sha256(raw_path),
         "summary_csv": summary_path.name, "summary_csv_sha256": sha256(summary_path),
