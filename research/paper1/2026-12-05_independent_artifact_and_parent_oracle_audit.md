@@ -263,7 +263,7 @@ Parent-cluster bootstrap intervals (20,000 resamples of the 100 parent populatio
 - 90% coverage: [0.87075, 0.89100].
 - 95% coverage: [0.92400, 0.94000].
 
-The 68% parent-cluster interval is below the nominal 0.68 target. This is evidence of undercoverage in the full-parent oracle toy likelihood, not merely a noisy 100-event anomaly. The 10-parent archived baseline's parent-cluster bootstrap interval was [0.648, 0.6965]; it overlaps the new 100-parent interval only over approximately [0.648, 0.659], and its 10 parent clusters provide a much less stable estimate of parent-population variation.
+The 68% parent-cluster interval is below the nominal 0.68 target. This is evidence of undercoverage in the full-parent oracle toy likelihood, not merely a noisy 100-event anomaly. The 10-parent archived baseline's parent-cluster bootstrap interval was [0.648, 0.697]; it overlaps the new 100-parent interval only over approximately [0.648, 0.659], and its 10 parent clusters provide a much less stable estimate of parent-population variation.
 
 Using the pooled empirical parent-specific coverage rates, 200,000 one-event-per-parent predictive simulations gave a probability of 0.018155 (1.82%) for obtaining 54 or fewer covered intervals out of 100. Thus the original exact 54/100 result remains a low-tail outcome, but the more stable estimate is approximately 64.5%, not 68%.
 
