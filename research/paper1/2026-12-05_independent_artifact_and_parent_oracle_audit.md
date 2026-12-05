@@ -47,7 +47,7 @@ I independently recomputed SHA-256 for all 14,106 files listed in the aggregate 
 - Artifact size: 165,252 bytes
 - All three entries in its aggregate manifest independently re-hashed with zero mismatches.
 
-The saved 2,000-event baseline reports mean posterior-median bias +6.420 km s\u207b\u00b9 Mpc\u207b\u00b9, RMSE 19.58, 68% coverage 0.672 (Wilson 95%: 0.651–0.692), 90% coverage 0.884, and 95% coverage 0.943. It uses 10 fixed parent populations and 200 newly generated detected-event sets per parent. It is a separate repeated-sampling experiment, not the same 100 event sets analysed below.
+I independently recomputed all 2,000 replicate-level rows and matched the saved summary exactly: mean posterior-median bias +6.420 km s⁻¹ Mpc⁻¹, RMSE 19.581, 68% coverage 0.672 (Wilson 95%: 0.651–0.692), 90% coverage 0.884, and 95% coverage 0.943. It uses 10 fixed parent populations and 200 newly generated detected-event sets per parent. It is a separate repeated-sampling experiment, not the same 100 event sets analysed below.
 
 ## 2. 100-replicate estimated-inclusion results
 
