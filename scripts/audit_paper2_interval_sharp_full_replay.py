@@ -163,22 +163,34 @@ def reconstruct_frame(d):
                 raise SystemExit(f"{d.name}, n={n}, rep={j}: sample Hessian entry mismatch")
             if not np.allclose(u_bar,score_record,rtol=1e-9,atol=1e-12):
                 raise SystemExit(f"{d.name}, n={n}, rep={j}: sample score mean mismatch")
+            # Some ledgers predate the expanded interval-diagnostic columns.
+            # Reconstruct every quantity regardless; compare each field that
+            # exists in the immutable raw CSV header.
             matrix_checks={
               "whitened_score0":close(v[0],row["sample_whitened_score_0"]),
               "whitened_score1":close(v[1],row["sample_whitened_score_1"]),
               "whitened_score_norm":close(a,row["sample_whitened_score_norm"]),
               "sample_hessian_min_eigenvalue":close(hmin,row["sample_hessian_min_eigenvalue"]),
               "sample_hessian_condition":close(hmax/hmin,row["sample_hessian_condition_number"]),
-              "interval_radius":close(r,row["interval_local_radius"]),
-              "interval_c_mean":close(c_mean,row["interval_local_c_mean"]),
-              "interval_weighted_c_mean":close(c_weighted,row["interval_local_weighted_c_mean"]),
-              "interval_w3_mean":close(w3_mean,row["interval_local_w3_mean"]),
-              "interval_local_L":close(L_local,row["interval_local_lipschitz_L"]),
               "interval_certificate_lhs":close(lhs,row["interval_local_certificate_lhs"]),
-              "interval_certificate_pass":passed==int(row["interval_local_certificate_pass"]),
-              "interval_remainder_bound":close(bound,row["interval_local_remainder_bound"]),
-              "interval_peak_count":int(np.count_nonzero(hits))==int(row["interval_local_critical_hit_count"])
+              "interval_certificate_pass":passed==int(row["interval_local_certificate_pass"])
             }
+            optional_checks={
+              "interval_radius":("interval_local_radius",r),
+              "interval_c_mean":("interval_local_c_mean",c_mean),
+              "interval_weighted_c_mean":("interval_local_weighted_c_mean",c_weighted),
+              "interval_w3_mean":("interval_local_w3_mean",w3_mean),
+              "interval_local_L":("interval_local_lipschitz_L",L_local),
+              "interval_remainder_bound":("interval_local_remainder_bound",bound),
+              "interval_peak_count":("interval_local_critical_hit_count",int(np.count_nonzero(hits)))
+            }
+            for label,(column,reconstructed) in optional_checks.items():
+                if column in row:
+                    matrix_checks[label]=(
+                        int(reconstructed)==int(row[column])
+                        if label=="interval_peak_count"
+                        else close(reconstructed,row[column])
+                    )
             if not all(matrix_checks.values()):
                 raise SystemExit(f"{d.name}, n={n}, rep={j}: interval reconstruction mismatch {matrix_checks}")
             old_L=float(np.mean(w_norm**3)/4.0)
