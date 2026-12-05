@@ -30,7 +30,7 @@ jobs:
             --floor-010 research/paper1/raw_archive/density_pilot/floor_010.zip \
             --floor-025 research/paper1/raw_archive/density_pilot/floor_025.zip \
             --output-dir /tmp/paper1_density_full_bandwidth
-      - name: Commit reproducible t-interval results
+      - name: Commit reproducible t-interval and weight-diagnostic results
         run: |
           DEST="research/paper1/raw_archive/density_pilot/derived_full_bandwidth_audit"
           mkdir -p "$DEST"
