@@ -638,3 +638,20 @@ Therefore the convex logistic negative log likelihood attains a finite minimum i
 Because (c_i(r)\le\sqrt3/18\le1/4), the interval-sharp (L_S(r)) is no larger than either previous global Lipschitz bound. This is a pointwise analytic tightening, not a fitted or tuned constant. The price is that the bound is sample- and radius-dependent, and its computation requires retaining the sample's (\eta_i) and (\|W_i\|) values.
 
 The condition must be evaluated with the radius fixed at (r=4.1a_S); one must not optimize the radius or a multiplicative threshold after inspecting simulation success/failure. A fresh pre-specified simulation should store the interval endpoints, (c_i(r)) values (or auditable sufficient summaries), (L_S(r)), certificate decision, observed fit status, and nonlinear remainder.
+
+
+## 21. First independent interval-sharp simulation assessment
+
+The Section 20 condition was evaluated on six newly generated finite frames (five rare-event frames and one reference), with (M=1500), (n\in\{100,300,600,1000,1200,1350\}), and 2,000 SRSWOR draws per frame/design cell. The experiment produced 72,000 raw attempts and its standard independent audit passed all 36 groups.
+
+The condition passed **3,569/72,000** draws (4.9569% of attempts; 5.1470% of successful MLE fits). Its pass counts by validation size were 9, 75, 146, 466, 974, and 1,899 at (n=100,300,600,1000,1200,1350), respectively.
+
+Among the 3,569 certified draws:
+- no all-zero/all-one or complete-separation sample was certified;
+- no numerical line-search failure was certified;
+- no observed information-norm remainder exceeded its interval-sharp bound;
+- the maximum observed remainder/bound ratio was 0.06886.
+
+This is substantially more informative than the prior global sample-Hessian bound, while retaining the deterministic sufficient-condition structure. However, it is still a first six-frame simulation in one low-dimensional logistic design. The condition is not necessary, and the pass rates cannot be interpreted as universal probabilities. The experiment record is `research/paper2/execution_record_interval_sharp_certificate_2026-12-05.md`.
+
+A deeper audit is separately running to regenerate every frame and SRSWOR sample from the manifest seeds, verify every membership SHA-256, recompute each interval supremum and local Lipschitz constant, and refit all validation-sample MLEs. The stronger audit has not yet been counted as complete.
