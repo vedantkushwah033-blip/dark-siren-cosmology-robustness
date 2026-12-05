@@ -1,0 +1,355 @@
+{
+  "experiment": "paper2_rare_event_fixed_frame_srswor",
+  "scenarios": [
+    {
+      "M": 1500,
+      "attempted_fits_total": 60000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Interval-sharp sample-Hessian certificate: r=4.1||v_S||, c_i(r)=sup_{|t-eta_i|<=r||W_i||}|q'(t)|, L_S(r)=mean[c_i(r)||W_i||^3]; certify if r L_S(r)<=1/2. c_i(r) is computed exactly from interval endpoints and the two critical logits +/-log((3+sqrt(3))/(3-sqrt(3))). Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sharp_logistic_hessian_existence_certificate_sixth_seedset_interval_sharp",
+      "frame_event_count": 31,
+      "frame_event_fraction": 0.020666666666666667,
+      "frame_information_A": [
+        [
+          0.019928187004379923,
+          0.014261177622839164
+        ],
+        [
+          0.014261177622839164,
+          0.028386576972294752
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -4.153597748462113,
+        0.7959815038265722
+      ],
+      "frame_target_score_norm": 1.8168859861594368e-07,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "hessian_lipschitz_derivative_constant": 0.09622504486493762,
+      "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit.",
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "previous_loose_derivative_bound": 0.25,
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "a8e4e8da7ebe63049024734e3f3fd7b18e5d3b9f236ee65d6c62cfb9dbe0aa73",
+      "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 10000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed26",
+      "seed": 20261236,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "sharp_to_previous_lipschitz_ratio": 0.38490017945975047,
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "d7e2bdd4a5eb6ec0465e5dbf2060db77628adb4c422388e22c860d4e98802a4f"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 60000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Interval-sharp sample-Hessian certificate: r=4.1||v_S||, c_i(r)=sup_{|t-eta_i|<=r||W_i||}|q'(t)|, L_S(r)=mean[c_i(r)||W_i||^3]; certify if r L_S(r)<=1/2. c_i(r) is computed exactly from interval endpoints and the two critical logits +/-log((3+sqrt(3))/(3-sqrt(3))). Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sharp_logistic_hessian_existence_certificate_sixth_seedset_interval_sharp",
+      "frame_event_count": 29,
+      "frame_event_fraction": 0.019333333333333334,
+      "frame_information_A": [
+        [
+          0.01853295993390779,
+          0.0157856408086738
+        ],
+        [
+          0.0157856408086738,
+          0.03192756663518334
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -4.315997735093755,
+        0.8997549291726288
+      ],
+      "frame_target_score_norm": 1.1942451162260453e-06,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "hessian_lipschitz_derivative_constant": 0.09622504486493762,
+      "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit.",
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "previous_loose_derivative_bound": 0.25,
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "73101d93ea446f3b4b25a33b996c58ac72eb507fa851f00c3263460ccbef59a8",
+      "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 10000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed27",
+      "seed": 20261237,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "sharp_to_previous_lipschitz_ratio": 0.38490017945975047,
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "e4fa8124b9d0b751da971694b9ea2c1d589b61d148310f1c52e7c12601c7ac7a"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 60000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Interval-sharp sample-Hessian certificate: r=4.1||v_S||, c_i(r)=sup_{|t-eta_i|<=r||W_i||}|q'(t)|, L_S(r)=mean[c_i(r)||W_i||^3]; certify if r L_S(r)<=1/2. c_i(r) is computed exactly from interval endpoints and the two critical logits +/-log((3+sqrt(3))/(3-sqrt(3))). Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sharp_logistic_hessian_existence_certificate_sixth_seedset_interval_sharp",
+      "frame_event_count": 23,
+      "frame_event_fraction": 0.015333333333333332,
+      "frame_information_A": [
+        [
+          0.015017078328744913,
+          0.00788361060921232
+        ],
+        [
+          0.007883610609212322,
+          0.017933948911803617
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -4.314852270363416,
+        0.5786728276217518
+      ],
+      "frame_target_score_norm": 9.658068141539532e-07,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "hessian_lipschitz_derivative_constant": 0.09622504486493762,
+      "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit.",
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "previous_loose_derivative_bound": 0.25,
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "9069dc61523765879ed50673c7e75a954c2d57c1e68e07559cb68bdbd1513ae7",
+      "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 10000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed28",
+      "seed": 20261238,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "sharp_to_previous_lipschitz_ratio": 0.38490017945975047,
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "aa895b50d339f52d84b0214686dc5027dce7c83981c133799b3d99da0e58ee87"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 60000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Interval-sharp sample-Hessian certificate: r=4.1||v_S||, c_i(r)=sup_{|t-eta_i|<=r||W_i||}|q'(t)|, L_S(r)=mean[c_i(r)||W_i||^3]; certify if r L_S(r)<=1/2. c_i(r) is computed exactly from interval endpoints and the two critical logits +/-log((3+sqrt(3))/(3-sqrt(3))). Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sharp_logistic_hessian_existence_certificate_sixth_seedset_interval_sharp",
+      "frame_event_count": 16,
+      "frame_event_fraction": 0.010666666666666666,
+      "frame_information_A": [
+        [
+          0.010481898572050483,
+          0.006651718328581803
+        ],
+        [
+          0.006651718328581804,
+          0.013458444765317391
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 8,
+      "frame_target_mle": [
+        -4.762191458271521,
+        0.7539274710879937
+      ],
+      "frame_target_score_norm": 3.868106312987537e-10,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "hessian_lipschitz_derivative_constant": 0.09622504486493762,
+      "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit.",
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "previous_loose_derivative_bound": 0.25,
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "271f4ecefda0ec2189e3549ed35a5c73442fbfa7ebf75424efe66c9faf453b2e",
+      "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 10000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed29",
+      "seed": 20261239,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "sharp_to_previous_lipschitz_ratio": 0.38490017945975047,
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "b85d9d40694d41de981b66a79f8e5ef0714139203ab1578e3eafd22fa733d565"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 60000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Interval-sharp sample-Hessian certificate: r=4.1||v_S||, c_i(r)=sup_{|t-eta_i|<=r||W_i||}|q'(t)|, L_S(r)=mean[c_i(r)||W_i||^3]; certify if r L_S(r)<=1/2. c_i(r) is computed exactly from interval endpoints and the two critical logits +/-log((3+sqrt(3))/(3-sqrt(3))). Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sharp_logistic_hessian_existence_certificate_sixth_seedset_interval_sharp",
+      "frame_event_count": 32,
+      "frame_event_fraction": 0.021333333333333333,
+      "frame_information_A": [
+        [
+          0.02051098243203753,
+          0.015366960938166935
+        ],
+        [
+          0.015366960938166935,
+          0.031143233551309726
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 7,
+      "frame_target_mle": [
+        -4.135488105826021,
+        0.8073689775318159
+      ],
+      "frame_target_score_norm": 1.7213153568942227e-07,
+      "generator_coefficients": [
+        -4.5,
+        0.9
+      ],
+      "hessian_lipschitz_derivative_constant": 0.09622504486493762,
+      "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit.",
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "previous_loose_derivative_bound": 0.25,
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "25556ee08a1a0584e4de52e8edf33428524371fa09b82b9ae78d3efb0dda68fc",
+      "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 10000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "rare_1_5pct_seed30",
+      "seed": 20261240,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "sharp_to_previous_lipschitz_ratio": 0.38490017945975047,
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "4df2d1937c95589662e2c629eef0f228dbad88344d576fd2ce6d8201f63b930e"
+    },
+    {
+      "M": 1500,
+      "attempted_fits_total": 60000,
+      "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+      "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+      "existence_certificate": "Interval-sharp sample-Hessian certificate: r=4.1||v_S||, c_i(r)=sup_{|t-eta_i|<=r||W_i||}|q'(t)|, L_S(r)=mean[c_i(r)||W_i||^3]; certify if r L_S(r)<=1/2. c_i(r) is computed exactly from interval endpoints and the two critical logits +/-log((3+sqrt(3))/(3-sqrt(3))). Requires H_SF positive definite. Failure is inconclusive.",
+      "experiment": "paper2_sharp_logistic_hessian_existence_certificate_sixth_seedset_interval_sharp",
+      "frame_event_count": 107,
+      "frame_event_fraction": 0.07133333333333333,
+      "frame_information_A": [
+        [
+          0.06198572775804597,
+          0.0428072563356492
+        ],
+        [
+          0.0428072563356492,
+          0.0825346641322932
+        ]
+      ],
+      "frame_target_fit_status": "success",
+      "frame_target_iterations": 6,
+      "frame_target_mle": [
+        -2.903700610812916,
+        0.9384902623954805
+      ],
+      "frame_target_score_norm": 7.915565493735963e-08,
+      "generator_coefficients": [
+        -3.0,
+        0.9
+      ],
+      "hessian_lipschitz_derivative_constant": 0.09622504486493762,
+      "interval_supremum_definition": "Maximum of |q'(eta_lo)|, |q'(eta_hi)|, and sqrt(3)/18 if interval contains either critical logit.",
+      "numpy": "2.5.5",
+      "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+      "previous_loose_derivative_bound": 0.25,
+      "python": "3.12.16",
+      "raw_csv": "replicate_estimates.csv",
+      "raw_csv_sha256": "2f84a96341ad39b5f7f52cbcf31a1c1b053bcd47debfe4dc8bb3e0c7d5d603c0",
+      "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
+      "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+      "replicates_per_size": 10000,
+      "sample_sizes": [
+        100,
+        300,
+        600,
+        1000,
+        1200,
+        1350
+      ],
+      "scenario": "reference_seed6",
+      "seed": 20261241,
+      "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+      "sharp_to_previous_lipschitz_ratio": 0.38490017945975047,
+      "status": "new_exploratory_design_not_original_project_reproduction",
+      "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+      "summary_csv": "design_summary.csv",
+      "summary_csv_sha256": "1a00399df386c008ca2dbc0c2d1ba93958e9b03e56b4297114e65e6b92834401"
+    }
+  ],
+  "status": "new_exploratory_design_not_original_project_reproduction",
+  "total_attempted_fits": 360000
+}
