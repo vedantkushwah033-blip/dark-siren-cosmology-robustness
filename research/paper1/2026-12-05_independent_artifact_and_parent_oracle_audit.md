@@ -755,3 +755,46 @@ The raw truth files confirm that all three density-pilot floors share exactly th
 
 
 The explicit inclusion-model contrast is `pi_f(z)=f+(1-f) expit((0.22-z)/0.05)` for the truth and `pi_hat(z; beta)=expit(beta_0+beta_1(z-0.205)/0.195)` for the fitted degree-one logistic model. At floor zero the truth is exactly representable (`beta=(0.3,-3.9))); at nonzero floors the affine floor transform is not an ordinary logistic curve. This establishes the intended misspecification mechanism mathematically and in the implementation.
+
+
+## 7. Follow-up: fixed-parent 2,000-replicate reconciliation run
+
+After the initial 100-replicate same-event audit, I ran an additional fixed-parent repeated-sampling experiment locally.
+
+### Design
+
+- Selected the first 10 fixed parent populations from the `gp0_n100` cells of the 100-replicate campaign.
+- Each parent contains 1,200 galaxies.
+- Generated 200 new four-event detected samples per parent (2,000 total).
+- Used the exact truncated-normal sampler conditional on the GW detection threshold.
+- Used the same discrete finite-parent host mixture, selection normalization, Gaussian distance uncertainty (140 Mpc), detection threshold (250 Mpc), true H0 (70), and 281-point H0 grid on [20, 300].
+- Random seed for parent replicate r: `990000 + r`.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Replicates | 2,000 |
+| Mean posterior-median bias | +6.754 km s⁻¹ Mpc⁻¹ |
+| RMSE | 20.047 km s⁻¹ Mpc⁻¹ |
+| 68% coverage | 0.642 |
+| 68% Wilson 95% interval | [0.621, 0.663] |
+| Parent-cluster SE of 68% coverage | 0.00757 |
+| 90% coverage | 0.8765 |
+| 95% coverage | 0.9295 |
+| Mean 68% interval width | 23.855 km s⁻¹ Mpc⁻¹ |
+
+The 10 parent-level 68% coverage estimates range from 0.595 to 0.675. Full parent-level results are in `research/paper1/data/2026-12-05_fixed_parent_reconciliation_parent_summary.csv`; the aggregate is in `research/paper1/data/2026-12-05_fixed_parent_reconciliation_summary.json`.
+
+### Revised interpretation of the apparent 54% versus 67.2% discrepancy
+
+The original 100-replicate same-event oracle estimate was 0.54 (54/100; Wilson 95% interval [0.443, 0.634]). The new 2,000-replicate fixed-parent estimate is 0.642 (Wilson 95% interval [0.621, 0.663]). The separate historical 2,000-replicate full-parent campaign reported 0.672 (Wilson 95% interval [0.651, 0.692]).
+
+The 100-replicate interval overlaps the lower edge of the larger-run interval. The two 2,000-replicate estimates differ by 0.030; their respective parent-cluster standard errors are approximately 0.00757 and 0.01309. This difference is not negligible, but it is not evidence by itself of a likelihood defect. The historical campaign uses a different set of fixed parent populations; parent-frame variation and Monte Carlo variation are plausible contributors.
+
+**Revised decision:** the dramatic-looking 54% versus 67.2% discrepancy is substantially reduced by increasing the same design to 2,000 repeated samples. The current evidence is consistent with a baseline coverage problem around the mid-60% range, but the two 2,000-replicate campaigns still need a common-parent paired comparison before being treated as one calibration estimate.
+
+### Reproducibility status
+
+The 2,000-replicate run completed locally in the analysis environment. The committed script `scripts/run_paper1_parent_oracle_reconciliation.py` reproduces it and writes all 2,000 replicate-level rows, parent summaries, aggregate JSON and SHA-256 manifest. A GitHub Actions workflow has also been committed at `.github/workflows/paper1-parent-oracle-reconciliation.yml`; it downloads the original source artifact and archives the complete outputs. The workflow was **not observed to trigger automatically** from the API-created commit, so the full 2,000-row output is not yet present as a GitHub Actions artifact. The summary and parent-level data are committed now. Do not describe the replicate-level CSV as already archived on GitHub until the workflow has actually run.
+
