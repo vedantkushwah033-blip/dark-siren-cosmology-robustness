@@ -1,0 +1,54 @@
+{
+  "M": 1500,
+  "attempted_fits_total": 12000,
+  "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
+  "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
+  "existence_certificate": "Sample-Hessian-whitened sufficient condition: 4.1 L_S ||v_S|| <= 1/2, where H_SF is the sample Hessian at beta_F, W_i=H_SF^(-1/2)x_i, v_S=H_SF^(-1/2) mean_S[u_i], and L_S=(4n)^-1 sum_S ||W_i||^3. Requires H_SF positive definite. Failure is inconclusive.",
+  "experiment": "paper2_sample_hessian_whitened_existence_certificate_second_seedset",
+  "frame_event_count": 22,
+  "frame_event_fraction": 0.014666666666666666,
+  "frame_information_A": [
+    [
+      0.014143734761339885,
+      0.013144439813581904
+    ],
+    [
+      0.013144439813581904,
+      0.025212201517654735
+    ]
+  ],
+  "frame_target_fit_status": "success",
+  "frame_target_iterations": 8,
+  "frame_target_mle": [
+    -4.689944758900168,
+    1.0093295803206979
+  ],
+  "frame_target_score_norm": 9.794289944534496e-11,
+  "generator_coefficients": [
+    -4.5,
+    0.9
+  ],
+  "numpy": "2.5.5",
+  "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+  "python": "3.12.16",
+  "raw_csv": "replicate_estimates.csv",
+  "raw_csv_sha256": "c3ef00f12a97b2f3eb5c87970ecc35b1d184224aefb046052989b7b4a3d12a76",
+  "remainder_bound": "On certificate pass, sample-information norm remainder <= 4 L_S ||v_S||^2.",
+  "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
+  "replicates_per_size": 2000,
+  "sample_sizes": [
+    100,
+    300,
+    600,
+    1000,
+    1200,
+    1350
+  ],
+  "scenario": "rare_1_5pct_seed6",
+  "seed": 20261212,
+  "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
+  "status": "new_exploratory_design_not_original_project_reproduction",
+  "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
+  "summary_csv": "design_summary.csv",
+  "summary_csv_sha256": "705ff54b0b67d29dff13e3c91637c824bf098ec009dea654dcfc35f3f9883f5c"
+}
