@@ -12,7 +12,7 @@ on:
       replicates:
         description: "Validation samples per sample size (100–100000)"
         required: false
-        default: "1000"
+        default: "10000"
       seed:
         description: "Fixed RNG seed"
         required: false
@@ -39,7 +39,7 @@ jobs:
       - name: Run fixed-frame experiment
         run: |
           python scripts/run_paper2_fixed_frame_srswor.py \
-            --replicates "${{ inputs.replicates || '1000' }}" \
+            --replicates "${{ inputs.replicates || '10000' }}" \
             --seed "${{ inputs.seed || '20261205' }}"
       - name: Persist raw data and summaries in GitHub branch
         env:
