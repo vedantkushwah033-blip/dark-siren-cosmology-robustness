@@ -1,0 +1,26 @@
+{
+  "status": "GITHUB_ACTIONS_REPRODUCED",
+  "workflow_run_id": 47487272674,
+  "artifact_id": 15919121026,
+  "event_seed_base": 8810000,
+  "parents": 100,
+  "event_sets_per_parent": 20,
+  "total_event_sets": 2000,
+  "mean_bias": 6.463745634373964,
+  "rmse": 19.009451658403144,
+  "coverage68": 0.6645,
+  "coverage90": 0.8885,
+  "coverage95": 0.9395,
+  "mean_width68": 23.93635297709,
+  "bias_parent_cluster_bootstrap_95": [
+    5.667243998544734,
+    6.457933145828223,
+    7.31367344446323
+  ],
+  "coverage68_parent_cluster_bootstrap_95": [
+    0.6425,
+    0.6645,
+    0.6865
+  ],
+  "note": "Authoritative first stream from GitHub Actions, using one independent sequential RNG stream per parent population."
+}
