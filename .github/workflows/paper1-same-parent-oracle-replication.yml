@@ -93,6 +93,16 @@ jobs:
             --sigma-mpc 140 --threshold-mpc 250 \
             --grid-points 281 --grid-min 20 --grid-max 300 \
             --bootstrap-reps 20000
+      - name: Replicate 16-event sensitivity with an independent seed stream
+        run: |
+          python scripts/run_paper1_same_parent_oracle_replication.py \
+            --output-dir artifacts/paper1_event_count_16_seed13020000 \
+            --parents 100 --parent-size 1200 --events-per-parent 6 \
+            --events-per-set 16 --master-seed 2026111927 \
+            --event-seed-base 13020000 --h0-true 70 \
+            --sigma-mpc 140 --threshold-mpc 250 \
+            --grid-points 281 --grid-min 20 --grid-max 300 \
+            --bootstrap-reps 20000
       - name: Run 32-event-per-event-set sensitivity
         run: |
           python scripts/run_paper1_same_parent_oracle_replication.py \
