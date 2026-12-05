@@ -51,3 +51,42 @@ Whether this is novel remains unverified. It requires a wider literature search 
 - Arratia, Goldstein & Langholz, DOI 10.1214/009053604000000706: https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/rem.pdf
 
 This note is not a complete bibliography and does not certify novelty.
+
+
+## 5. Additional literature retrieved on 2026-12-05
+
+### Demnati and Rao (2004) — directly relevant logistic calibration variance prior art
+Abdellatif Demnati and J. N. K. Rao, “Linearization variance estimators for survey data,” *Survey Methodology*, 30(1), 17–26 (2004). Statistics Canada catalogue record: https://www150.statcan.gc.ca/n1/en/catalogue/12-001-X20040016991.
+
+The official Statistics Canada description says the paper develops Taylor-linearization variance estimators for nonlinear finite-population (census) parameters and estimators that are explicit or implicit solutions of estimating equations. It specifically studies logistic-regression parameter estimators with calibration weights and extends the approach to two-phase sampling.
+
+**Consequence:** a generic claim to have introduced Taylor-linearized variance estimation for logistic-regression parameters in survey sampling is not defensible. Paper 2 needs to isolate what is different: the explicitly finite-frame inclusion-model target, an SRSWOR validation subsample, the exact one-step covariance identity, and rigorous treatment of the nonlinear sample-MLE existence/remainder event.
+
+### McCullagh (2008) — sampling-plan effects in logistic models
+Peter McCullagh, “Sampling Bias and Logistic Models,” *Journal of the Royal Statistical Society: Series B*, 70(4), 643–677 (2008). DOI: https://doi.org/10.1111/j.1467-9868.2007.00660.x.
+
+The paper analyses how sampling plans affect the distributional structure underlying logistic regression. The work is not the same fixed-frame design-based target studied here, but it is important prior art on the interaction between sample selection and logistic-model inference.
+
+**Consequence:** avoid broad novelty claims concerning sampling bias in logistic regression or the importance of specifying the sampling scheme.
+
+### Abuhasel (2026) — finite-population M-estimation under SRSWOR
+Khaled Ali Abuhasel, “A robust methodology for finite population mean estimation based on Generalized M estimation,” *Scientific Reports*, 16, 5182 (2026), published 13 January 2026. DOI: https://doi.org/10.1038/s41598-026-35592-5.
+
+This recent paper derives first-order bias/MSE expressions and studies generalized M-estimation-based finite-population mean estimators under SRSWOR and stratified double sampling. It is not a logistic coefficient estimator and has a different estimand, but establishes that first-order finite-population M-estimation under SRSWOR is an active and recently published topic.
+
+**Consequence:** Paper 2's positioning must be precise about the logistic score, coefficient target, nonlinear MLE existence, and validation-frame conditioning. "Finite-population M-estimation under SRSWOR" alone is not a novelty claim.
+
+### Separation diagnostics in sparse logistic regression
+Paul D. Allison? No—do not attribute this source to a guessed author. The verified article is “Separation in Logistic Regression: Causes, Consequences, and Control,” *American Journal of Epidemiology*, 187(4), 864–870 (2018), DOI: https://doi.org/10.1093/aje/kwx299.
+
+The article describes complete/quasi-complete separation, sparse-data contexts, and the possibility of infinite maximum-likelihood estimates. It supports the methodological requirement to make existence/failure reporting explicit. It is not a design-based SRSWOR paper.
+
+## 6. Updated novelty assessment
+
+The literature screen now rules out several overly broad formulations:
+- "first use of Taylor linearization for logistic regression under survey sampling" — contradicted by Demnati and Rao (2004);
+- "first consideration of sampling-plan effects for logistic models" — contradicted by McCullagh (2008);
+- "first finite-population M-estimation under SRSWOR" — contradicted in a broader, non-logistic sense by Abuhasel (2026);
+- "first recognition that sparse logistic samples can have non-finite MLEs" — contradicted by established separation literature.
+
+The remaining candidate is narrower and still unproven: a finite-frame, SRSWOR-specific characterization of (i) an exact one-step design covariance, (ii) the nonlinear logistic sample-MLE's existence probability and success-conditioning effects, and (iii) a quantified inverse-Hessian/Taylor remainder under explicit finite-frame regularity assumptions. A systematic search specifically for this exact combination remains necessary.
