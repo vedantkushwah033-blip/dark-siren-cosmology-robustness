@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """New, explicitly exploratory fixed-frame SRSWOR logistic-MLE experiment.
-# 2026-12-05 extension: 10000-draw run and batch-based Monte Carlo errors.
+# 2026-12-05 extension: 10000-draw run, batch MC errors, durable output path.
 
 This is NOT a reproduction of the missing original generator. It studies one
 pre-registered synthetic finite frame and compares the empirical design
