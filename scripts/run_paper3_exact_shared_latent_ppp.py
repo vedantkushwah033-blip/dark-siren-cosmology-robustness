@@ -202,7 +202,7 @@ def run(replicates,seed,output,mc_draws=50000):
     t0=time.time(); rows=[]; first=None; check=None
     galaxy_path=output/"paper3_exact_latent_galaxies.csv.gz"
     event_path=output/"paper3_exact_latent_events.csv.gz"
-    with gzip.open(galaxy_path,"wt",newline="",encoding="utf-8") as gf, \\
+    with gzip.open(galaxy_path,"wt",newline="",encoding="utf-8") as gf, \
          gzip.open(event_path,"wt",newline="",encoding="utf-8") as ef:
         gw=csv.writer(gf); ew=csv.writer(ef)
         gw.writerow(["replicate","seed","galaxy_id","redshift","catalogued","host_event_count"])
@@ -221,12 +221,21 @@ def run(replicates,seed,output,mc_draws=50000):
                     f"{d['d_obs'][eid]:.8f}",f"{d['sigma'][eid]:.8f}",H0_TRUE])
             fit=posterior_for_dataset(d)
             if r==0:
-            first={"seed":d["seed"],"fit":fit,
-                   "host_indices":d["host_idx"].tolist(),
-                   "observed_redshifts":d["z_obs"].tolist(),
-                   "event_distances":d["d_obs"].tolist(),
-                   "event_sigmas":d["sigma"].tolist()}
-            check=mc_check(d,draws=mc_draws)
+                first={"seed":d["seed"],"fit":fit,
+                       "host_indices":d["host_idx"].tolist(),
+                       "observed_redshifts":d["z_obs"].tolist(),
+                       "event_distances":d["d_obs"].tolist(),
+                       "event_sigmas":d["sigma"].tolist()}
+                check=mc_check(d,draws=mc_draws)
+            row={"replicate":r,"seed":d["seed"],"n_parent":d["n_parent"],
+                 "n_observed":len(d["z_obs"]),"n_missing":len(d["z_miss"])}
+            for arm in ("exact_shared_latent","independent_intensity_approx"):
+                s=fit[arm]
+                for key in ("median","lo68","hi68","lo95","hi95"):
+                    row[f"{arm}_{key}"]=s[key]
+            rows.append(row)
+            if (r+1)%10==0 or r+1==replicates:
+                print(f"completed {r+1}/{replicates}",flush=True)
         row={"replicate":r,"seed":d["seed"],"n_parent":d["n_parent"],
              "n_observed":len(d["z_obs"]),"n_missing":len(d["z_miss"])}
         for arm in ("exact_shared_latent","independent_intensity_approx"):
