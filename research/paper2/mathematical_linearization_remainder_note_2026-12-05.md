@@ -400,3 +400,62 @@ The 11 passes occurred only in four frame/design cells: the 6.2% reference frame
 **Assessment:** this is non-vacuous compared with the scalar certificate (0/48,000), but its empirical sensitivity remains extremely low. The pass subset is too small to establish a strong empirical validation of the remainder bound, although no counterexample was observed. The condition must not be presented as a useful classifier or a practically validated diagnostic. It remains a conservative sufficient statement, and the proof should be improved before treating it as the paper's central theoretical contribution.
 
 The experiment and audit are recorded in `research/paper2/execution_record_whitened_certificate_2026-12-05.md`; the raw ledgers and independent audit artifacts are in `research/paper2/experiments/finite_frame_whitened_certificate_2026-12-05/`.
+
+
+## 15. Sample-Hessian-whitened sufficient existence and remainder condition
+
+Section 14 standardized the local curvature using the full-frame information matrix (A_M). That condition still requires a sample Hessian deviation term (D_S), which accounted for part of its conservatism. A second coordinate choice uses the validation-sample Hessian at the frame target itself. This gives a new sufficient condition with no separate Hessian-deviation term. It is a deterministic reparameterization argument and must not be confused with a new exact covariance identity.
+
+Let
+[
+H_{S,F}=H_S(\hat\beta_F)
+=\frac1n\sum_{i\in S}p_i(\hat\beta_F)
+\{1-p_i(\hat\beta_F)\}x_ix_i^\top.
+]
+Assume (H_{S,F}\succ0), and define
+[
+W_{S,i}=H_{S,F}^{-1/2}x_i,quad
+v_S=H_{S,F}^{-1/2}\bar u_S,quad
+a_S=\|v_S\|_2,quad
+L_S=\frac1{4n}\sum_{i\in S}\|W_{S,i}\|_2^3.
+]
+In these sample-Hessian-whitened coordinates, the validation-sample Hessian at the frame target is exactly the identity. The logistic derivative bound (|q'(t)|\le1/4) implies
+[
+\|J_S(\theta)-J_S(\theta')\|_{op}
+\le L_S\|\theta-\theta'\|_2.
+]
+
+**Proposition (sample-Hessian-whitened sufficient condition).** If (H_{S,F}\succ0), (a_S>0), and
+[
+\boxed{4.1L_Sa_S\le\frac12,}
+\tag{15.1}
+]
+then the ordinary, unpenalized validation-sample logistic likelihood has a finite unique maximizer (hat\beta_S). In transformed coordinates,
+[
+\|H_{S,F}^{1/2}(\hat\beta_S-\hat\beta_F)\|_2\le2a_S,
+]
+and the Newton-step remainder obeys
+[
+\boxed{
+\|H_{S,F}^{1/2}(\hat\beta_S-\hat\beta_F)-v_S\|_2
+\le4L_Sa_S^2.
+}
+\tag{15.2}
+]
+If (a_S=0), the sample score at (hat\beta_F) is already zero, and (H_{S,F}\succ0) gives a finite unique sample MLE equal to (hat\beta_F).
+
+**Proof.** Use (	heta=H_{S,F}^{1/2}(\beta-\hat\beta_F)). The transformed sample negative log-likelihood has score (-v_S) at zero, Hessian (I) at zero, and a globally (L_S)-Lipschitz Hessian. On the closed ball (|\theta|le4.1a_S), (15.1) makes the Hessian at least (I/2). On the boundary, the objective difference from the origin is bounded below by
+[
+-a_S(4.1a_S)+\frac14(4.1a_S)^2
+=0.1025a_S^2>0.
+]
+A finite minimizer therefore lies in the interior and is a score root. Strict convexity on the ball and convexity of logistic negative log-likelihood give a unique global minimizer. The integrated Hessian along the segment to the minimizer has eigenvalues at least (1/2), so the score identity gives transformed displacement norm at most (2a_S). Along that segment the integrated Hessian differs from the identity by at most (2L_Sa_S). The inverse perturbation identity then bounds its inverse's difference from identity by (4L_Sa_S); multiplication by (a_S) gives (15.2). (square)
+
+### 15.1 Important interpretation
+
+- This certificate uses a sample-dependent metric (H_{S,F}); it is a deterministic sufficient condition for each realized validation sample, not a design-unconditional variance formula.
+- It is only evaluated when (H_{S,F}) is positive definite. A singular sample information matrix is separately recorded as uncertifiable; no regularization is substituted.
+- The condition is sufficient but not necessary. Failure to pass it does not imply the sample MLE fails to exist.
+- The remainder is measured relative to the validation-sample Newton step (H_{S,F}^{-1}\bar u_S), not relative to the full-frame one-step estimator (A_M^{-1}\bar u_S). These must not be conflated.
+- The condition may still be conservative because (L_S) is a global Lipschitz bound. The simulation should report pass rate, actual MLE status, false certification count, and observed remainder/bound ratios.
+- It must be derived and frozen before running the corresponding experiment; do not tune the 4.1 constant after inspecting outcomes.
