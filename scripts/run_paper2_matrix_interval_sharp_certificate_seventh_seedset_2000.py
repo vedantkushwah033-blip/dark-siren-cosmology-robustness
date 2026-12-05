@@ -278,6 +278,8 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     matrix_interval_lipschitz_01 = float(matrix_lipschitz[0, 1])
                     matrix_interval_lipschitz_11 = float(matrix_lipschitz[1, 1])
                     matrix_interval_lipschitz_L = float(matrix_eigenvalues[-1])
+                    if matrix_interval_lipschitz_L > interval_local_lipschitz_L + 1e-10 * (1.0 + interval_local_lipschitz_L):
+                        raise SystemExit("Matrix interval Lipschitz bound exceeded scalar interval bound.")
                     matrix_interval_certificate_lhs = (
                         interval_local_radius * matrix_interval_lipschitz_L
                     )
@@ -463,6 +465,7 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
         "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
         "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
         "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
+        "matrix_certificate": "L_matrix(r)=||n^{-1} sum_i c_i(r)||W_i|| W_i W_i'||_op <= L_scalar(r)=n^{-1} sum_i c_i(r)||W_i||^3. Uses same interval radius r=4.1||v_S|| and same pass threshold 1/2. Its information-norm remainder bound is 4 L_matrix(r)||v_S||^2.",
         "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
         "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; exact for one-step estimator, first-order for nonlinear sample MLE",
         "hessian_lipschitz_derivative_constant": math.sqrt(3.0) / 18.0,
@@ -497,7 +500,7 @@ def main() -> None:
     for name, config in SCENARIOS.items():
         manifests.append(one_scenario(name, config, args.M, args.replicates, args.output_root))
     index = {
-        "experiment": "paper2_rare_event_fixed_frame_srswor",
+        "experiment": "paper2_matrix_interval_sharp_hessian_certificate_seventh_seedset",
         "status": "new_exploratory_design_not_original_project_reproduction",
         "scenarios": manifests,
         "total_attempted_fits": sum(x["attempted_fits_total"] for x in manifests),
