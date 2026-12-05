@@ -49,6 +49,14 @@ jobs:
             --mc-draws 30000 \
             --output artifacts/paper3_exact_latent_20261206
 
+      - name: Upload complete raw Paper 3 dataset as a durable GitHub Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper3-exact-shared-latent-raw-data
+          path: artifacts/paper3_exact_latent_20261206/
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Commit all summaries and raw synthetic data to this research branch
         run: |
           git config user.name "github-actions[bot]"
