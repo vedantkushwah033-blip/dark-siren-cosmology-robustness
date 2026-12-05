@@ -61,14 +61,15 @@ def simulate(seed,n_events=N_EVENTS):
             "d_true":dtrue,"d_obs":dobs,"sigma":sig,"n_parent":n}
 
 def coefficient_C(mu,nobs,k,r,n_tail=100):
-    """C_r=E[(N)_r/(nobs+N)^k], N~Poisson(mu), via size-bias identity."""
-    if r==0 and mu==0:
-        return float(nobs**(-k))
-    if mu==0:
-        return 0.0
+    """C_r=E[(nobs+r+N')^(-k)], N'~Poisson(mu).
+
+    The PPP factorial-moment identity contributes one intensity integral J_B
+    per distinct missing host. Those J_B already contain the factors mu, so
+    no additional mu**r multiplier belongs in C_r.
+    """
     m=np.arange(n_tail+1)
     lp=poisson.logpmf(m,mu)-k*np.log(nobs+r+m)
-    return float(np.exp(r*np.log(mu)+logsumexp(lp)))
+    return float(np.exp(logsumexp(lp)))
 
 def exact_shared_ppp_likelihood(dobs,sigma,zobs,h0,alpha,beta,
                                 zq,n_events=None,lam=LAMBDA_TRUE):
