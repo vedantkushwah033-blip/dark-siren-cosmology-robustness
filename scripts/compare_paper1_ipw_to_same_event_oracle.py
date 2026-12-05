@@ -60,6 +60,9 @@ def main() -> None:
     # Verify exact parent and event pairing for every gamma/validation cell.
     mismatches=[]
     seed_rows=[]
+    max_parent_abs_diff=0.0
+    max_event_abs_diff=0.0
+    pairing_atol=5e-10
     for rep in range(100):
         group=ledger[ledger.replicate==rep]
         if len(group)!=6:
@@ -81,10 +84,18 @@ def main() -> None:
                 continue
             z=pd.read_csv(pfile).redshift.to_numpy(float)
             d=pd.read_csv(efile).distance_mpc.to_numpy(float)
-            if not np.array_equal(z,z_oracle):
-                mismatches.append({"cell_id":row.cell_id,"reason":"parent redshifts differ from oracle replay"})
-            if not np.array_equal(d,d_oracle):
-                mismatches.append({"cell_id":row.cell_id,"reason":"GW event distances differ from oracle replay"})
+            if z.shape!=z_oracle.shape:
+                mismatches.append({"cell_id":row.cell_id,"reason":"parent redshift vector shape differs from oracle replay"})
+            else:
+                max_parent_abs_diff=max(max_parent_abs_diff,float(np.max(np.abs(z-z_oracle))))
+                if not np.allclose(z,z_oracle,rtol=0.0,atol=pairing_atol):
+                    mismatches.append({"cell_id":row.cell_id,"reason":"parent redshifts differ from oracle replay beyond CSV precision tolerance"})
+            if d.shape!=d_oracle.shape:
+                mismatches.append({"cell_id":row.cell_id,"reason":"GW event vector shape differs from oracle replay"})
+            else:
+                max_event_abs_diff=max(max_event_abs_diff,float(np.max(np.abs(d-d_oracle))))
+                if not np.allclose(d,d_oracle,rtol=0.0,atol=pairing_atol):
+                    mismatches.append({"cell_id":row.cell_id,"reason":"GW event distances differ from oracle replay beyond CSV precision tolerance"})
     if mismatches:
         (out/"pairing_mismatches.json").write_text(json.dumps(mismatches,indent=2))
         raise AssertionError(f"{len(mismatches)} parent/event pairing mismatches; see pairing_mismatches.json")
@@ -137,6 +148,9 @@ def main() -> None:
     validation={"status":"PASS","planned_cells":len(ledger),"oracle_replicates":len(odf),
         "paired_cells_verified":len(ledger),"parent_redshift_mismatches":0,
         "event_distance_mismatches":0,"analysis_seed_mismatches":0,
+        "max_parent_absolute_difference":max_parent_abs_diff,
+        "max_event_absolute_difference":max_event_abs_diff,
+        "csv_precision_absolute_tolerance":pairing_atol,
         "status_counts":{str(k):int(v) for k,v in ledger.status.value_counts().items()},
         "master_seed":a.master_seed,"bootstrap_reps":a.bootstrap_reps}
     (out/"pairing_validation.json").write_text(json.dumps(validation,indent=2,sort_keys=True)+"\n")
