@@ -48,3 +48,7 @@ The original 475.7 MB IPW source artifact remains in GitHub Actions run `4441166
 - Raw ZIP artifacts: `raw_archive/density_pilot/floor_000.zip`, `floor_010.zip`, and `floor_025.zip` (permanently archived in the Paper 1 research branch).
 
 The full-bandwidth density-pilot archive also includes reproducible `weight_diagnostic_summary.csv` and `density_iae_by_floor.csv` under `raw_archive/density_pilot/derived_full_bandwidth_audit/`.
+
+## Active computation
+
+A fresh 100-replicate host-density reconstruction campaign is running in GitHub Actions (run `47494370392`), covering catalogue floors 0.00, 0.10, and 0.25 with a new seed schedule. Its outputs will be added to the experiment ledger and archived as soon as the run completes.
