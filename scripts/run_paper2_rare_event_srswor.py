@@ -251,7 +251,7 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
         "frame_target_iterations": it_F, "frame_target_score_norm": score_F,
         "estimand": "conditional on this realized frame; repeated SRSWOR validation draws",
         "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
-        "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity."
+        "one_step_warning": "The one-step estimator beta_F + A_F^{-1} times the validation-sample mean score is defined for every draw. Its exact design covariance is the stated finite-frame linearized covariance; empirical comparison is a Monte Carlo check of that identity.",
         "separation_diagnostic": "For an intercept plus one continuous covariate, checks disjoint outcome-class covariate ranges for complete separation; all-zero and all-one samples are separately classified.",
         "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; first-order approximation for nonlinear sample MLE",
         "python": platform.python_version(), "numpy": np.__version__,
