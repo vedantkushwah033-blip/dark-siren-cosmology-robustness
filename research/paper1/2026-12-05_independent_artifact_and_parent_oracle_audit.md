@@ -528,3 +528,29 @@ This suggests the positive finite-event median bias decreases approximately like
 Saved:
 - `2026-12-05_event_count_bias_scaling_exploratory.json`
 - `2026-12-05_event_count_bias_parent_means.csv`
+
+
+## 19. Selected-event probability-integral-transform validation
+
+Using the complete raw parent and event observations in workflow run `47489692856` (artifact `15919374364`), I computed the marginal selected-event PIT for 16,000 detected distances across 100 parent populations and two independent four-event streams.
+
+For each parent, the selected-event CDF was evaluated as
+[
+F(dmid H_0,D=1)=
+rac{sum_i b_ileft[Phi!left(rac{d-mu_i}{sigma}ight)
+-Phi!left(rac{d_{m th}-mu_i}{sigma}ight)ight]}
+{sum_i b_iPhi!left(rac{mu_i-d_{m th}}{sigma}ight)}.
+]
+
+Results:
+- Pooled PIT mean: 0.49956.
+- Pooled PIT variance: 0.08328 (uniform target 1/12 = 0.08333).
+- Decile counts: [1620, 1613, 1553, 1560, 1650, 1553, 1640, 1644, 1586, 1581].
+- Parent-cluster bootstrap 95% interval for mean PIT: [0.49562, 0.50353].
+- Parent-cluster bootstrap 95% interval for PIT variance: [0.08225, 0.08431].
+
+Both independent streams were similarly close to uniform. The naive pooled KS p-value is 0.789, but it is descriptive only because observations share parent clusters. The cluster-bootstrap intervals are the primary uncertainty summary.
+
+This supports the internal consistency of the finite-parent detected-event generator and selected likelihood in the synthetic benchmark. It does not establish calibration of the estimated-IPW arms or validate real-data astrophysical assumptions.
+
+Saved summary: `research/paper1/data/2026-12-05_selected_event_pit_summary.json`. Reproducibility script: `scripts/audit_paper1_selected_event_pit.py`.
