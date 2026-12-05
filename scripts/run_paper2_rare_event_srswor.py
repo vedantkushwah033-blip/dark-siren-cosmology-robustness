@@ -22,6 +22,7 @@ import numpy as np
 SCENARIOS = {
     "rare_6pct": {"seed": 20261206, "beta": [-3.0, 0.9]},
     "rare_1_5pct": {"seed": 20261207, "beta": [-4.5, 0.9]},
+    "rare_1_5pct_seed2": {"seed": 20261208, "beta": [-4.5, 0.9]},
 }
 SAMPLE_FRACTIONS = (1 / 15, 1 / 5, 2 / 5)
 
@@ -271,7 +272,7 @@ def main() -> None:
     parser.add_argument("--replicates", type=int, default=10000)
     parser.add_argument("--M", type=int, default=1500)
     parser.add_argument("--output-root", type=Path,
-                        default=Path("research/paper2/experiments/rare_event_srswor_2026-12-05_onestep"))
+                        default=Path("research/paper2/experiments/rare_event_srswor_2026-12-05_second_seed"))
     args = parser.parse_args()
     if args.M < 100 or args.replicates < 100 or args.replicates > 100000:
         raise SystemExit("Require M >= 100 and 100 <= replicates <= 100000.")
