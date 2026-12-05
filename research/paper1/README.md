@@ -34,6 +34,6 @@ These are synthetic benchmark findings only, not real LVK/GWTC measurements or o
 ## Permanent raw archive
 
 - `raw_archive/workflow_run_47490719784/` — full raw oracle and event-count outputs, PIT data, and pooled summaries.
-- `raw_archive/workflow_run_47492103132/` — original 600-cell paired IPW-oracle cell results and summaries.
+- `raw_archive/workflow_run_47492103132/` — original 600-cell paired IPW-oracle cell results, summaries, and archived weight-diagnostic correlations.
 
 The original 475.7 MB IPW source artifact remains in GitHub Actions run `44411667480` (artifact `14485703115`); derived paired outputs are permanently archived in this repository.
