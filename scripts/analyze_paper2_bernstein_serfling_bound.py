@@ -54,7 +54,7 @@ def main():
     args=ap.parse_args();root=args.root
     dirs=sorted(x for x in root.iterdir() if x.is_dir())
     if len(dirs)!=6:raise SystemExit("Expected six frame directories")
-    frame_rows=[];coord_rows=[];cell_rows=[]
+    frame_rows=[];coord_rows=[];grid_rows=[];best_rows=[]
     for d in dirs:
         m=json.loads((d/"manifest.json").read_text(encoding="utf-8"));M=int(m["M"])
         rng=np.random.default_rng(int(m["seed"]))
@@ -93,7 +93,7 @@ def main():
                   "condition_holds":holds,
                   "guaranteed_lower_probability":1-alpha if holds else 0.0,
                   "observed_certificate_passes":int(summaries[n]["interval_local_certificate_pass_count"])}
-                results.append(result);cell_rows.append(result)
+                results.append(result);grid_rows.append(result)
                 for j,x in enumerate(sr):
                     coord_rows.append({"scenario":m["scenario"],"seed":m["seed"],"n":n,
                       "alpha":alpha,"kind":"score","row":j,"column":"","population_mean":x["mean"],
@@ -108,29 +108,22 @@ def main():
                           "gamma2":x["gamma2"],"radius":x["radius"],"branch":x["branch"]})
             passing=[x for x in results if x["condition_holds"]]
             chosen=max(passing,key=lambda x:x["guaranteed_lower_probability"]) if passing else results[-1]
-            cell_rows.append({**chosen,"record_type":"best_guarantee"})
+            best_rows.append(chosen)
     grid=root/"bernstein_serfling_alpha_grid.csv"
     coords=root/"bernstein_serfling_coordinate_radii.csv"
     frames=root/"bernstein_serfling_frame_envelopes.csv"
     best=root/"bernstein_serfling_best_guarantee_by_frame_n.csv"
     with grid.open("w",newline="",encoding="utf-8") as f:
-        w=csv.DictWriter(f,fieldnames=list(cell_rows[0]));w.writeheader();w.writerows(cell_rows)
+        w=csv.DictWriter(f,fieldnames=list(grid_rows[0]));w.writeheader();w.writerows(grid_rows)
     with coords.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=list(coord_rows[0]));w.writeheader();w.writerows(coord_rows)
     with frames.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=list(frame_rows[0]));w.writeheader();w.writerows(frame_rows)
-    # Keep one best row per frame/design, and re-evaluate all fixed alpha values.
-    best_rows=[]
-    for fr in frame_rows:
-        for n in map(int,dirs[0].joinpath("manifest.json").read_text(encoding="utf-8") and json.loads((next(d for d in dirs if json.loads((d/"manifest.json").read_text())["scenario"]==fr["scenario"])/"manifest.json").read_text())["sample_sizes"]):
-            rows=[x for x in cell_rows if x.get("record_type")!="best_guarantee" and x["scenario"]==fr["scenario"] and x["n"]==n]
-            passing=[x for x in rows if x["condition_holds"]]
-            best_rows.append(max(passing,key=lambda x:x["guaranteed_lower_probability"]) if passing else rows[-1])
     with best.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=list(best_rows[0]));w.writeheader();w.writerows(best_rows)
     payload={"source":"Bardenet & Maillard (2015), Theorem 3.5, DOI 10.3150/14-BEJ605",
       "allocation":"two-sided component q=alpha/(2d) for score and alpha/(2d^2) for Hessian; theorem auxiliary delta=q/4; exponential term <=q/4",
-      "alpha_grid":list(ALPHAS),"frames":6,"design_cells":36,"evaluations":360,
+      "alpha_grid":list(ALPHAS),"frames":6,"design_cells":36,"evaluations":len(grid_rows),
       "positive_guarantee_cells":sum(x["guaranteed_lower_probability"]>0 for x in best_rows),
       "maximum_guaranteed_lower_probability":max(x["guaranteed_lower_probability"] for x in best_rows),
       "best_rows":best_rows}
