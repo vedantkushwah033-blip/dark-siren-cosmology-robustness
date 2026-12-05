@@ -1,0 +1,74 @@
+name: Paper 2 variance-sensitive Bernstein-Serfling certificate probability bound
+
+on:
+  push:
+    branches:
+      - research/paper2-finite-validation-uncertainty-20261205
+    paths:
+      - "scripts/analyze_paper2_bernstein_serfling_bound.py"
+      - "scripts/audit_paper2_bernstein_serfling_bound.py"
+      - ".github/workflows/paper2-bernstein-serfling-bound.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper2-bernstein-serfling-bound
+  cancel-in-progress: false
+
+jobs:
+  variance-sensitive-bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out Paper 2 research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper2-finite-validation-uncertainty-20261205
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy
+        run: python -m pip install --disable-pip-version-check numpy
+      - name: Recreate six finite frames and evaluate Theorem 3.5 over predeclared alpha grid
+        run: python scripts/analyze_paper2_bernstein_serfling_bound.py
+      - name: Independently replay all formulae and coordinate radii
+        run: python scripts/audit_paper2_bernstein_serfling_bound.py
+      - name: Upload complete bound tables as artifact backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper2-bernstein-serfling-certificate-bound
+          path: research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/bernstein_serfling_*
+          retention-days: 90
+      - name: Commit complete outputs with retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/bernstein_serfling_alpha_grid.csv
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/bernstein_serfling_coordinate_radii.csv
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/bernstein_serfling_frame_envelopes.csv
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/bernstein_serfling_best_guarantee_by_frame_n.csv
+          git add research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/bernstein_serfling_probability_summary.json
+          git commit -m "Add variance-sensitive Paper 2 Bernstein-Serfling certificate bounds" || {
+            echo "No new output files."
+          }
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin research/paper2-finite-validation-uncertainty-20261205
+            git rebase origin/research/paper2-finite-validation-uncertainty-20261205 || {
+              git rebase --abort || true
+              sleep $((attempt * 2))
+              continue
+            }
+            if git push origin HEAD:research/paper2-finite-validation-uncertainty-20261205; then
+              echo "Committed Bernstein-Serfling outputs on attempt $attempt."
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          exit 1
