@@ -120,7 +120,7 @@ def audit_scenario(d:Path)->dict:
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--root",type=Path,default=Path("research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fourth_seedset_sharp"))
+    p.add_argument("--root",type=Path,default=Path("research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fourth_seedset_sharp_10000"))
     args=p.parse_args()
     scenario_dirs=sorted(x for x in args.root.iterdir() if x.is_dir())
     if len(scenario_dirs)!=6: raise SystemExit(f"Expected six frame folders, found {len(scenario_dirs)}")
