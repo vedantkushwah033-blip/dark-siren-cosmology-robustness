@@ -568,3 +568,12 @@ The constant (\sqrt3/18) is fixed by analytic maximization and is not a free tun
 4. verify every newly certified draw has a finite successful MLE and observed remainder below the bound.
 
 This reclassification is a mathematical tightening of a previously derived global inequality, not an empirical choice of threshold. It should be reported as a secondary post-hoc analysis of archived draws. A fresh, separately seeded experiment using the frozen sharp constant is required for independent validation.
+
+
+## 19. Post-hoc sharp-constant reclassification of the 360k archived draws
+
+The exact derivative supremum from Section 18 was applied to the already committed 360,000-row second-frame-set precision ledger. The sharp Lipschitz constant is (2\sqrt3/9\approx0.38490018) times the earlier loose bound. The number of certified draws increased from 133 to **863/360,000** (0.2397% of attempts; 0.2471% of successful MLE fits).
+
+By validation size the new certificate passed 5, 11, 39, 132, 219, and 457 draws respectively at (n=100,300,600,1000,1200,1350). There were zero certified mathematical non-existence cases, zero certified numerical failures, and zero observed remainder-bound violations; the maximum certified remainder/bound ratio was 0.01634.
+
+This materially improves the earlier condition's pass rate but does not make it a high-sensitivity classifier: fewer than 0.25% of successful MLE fits were certified overall. This is a deterministic post-hoc reclassification, not a new independent sample. The raw files, exact rescaling, Wilson Monte Carlo intervals, and checks are recorded in `research/paper2/execution_record_sharp_logistic_derivative_reclassification_2026-12-05.md`. A separately seeded fourth-frame-set experiment is registered using the frozen sharp constant for independent validation.
