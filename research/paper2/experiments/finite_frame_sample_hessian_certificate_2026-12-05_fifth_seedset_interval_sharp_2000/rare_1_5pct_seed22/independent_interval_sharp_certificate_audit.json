@@ -27,7 +27,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 25,
-      "max_certified_remainder_to_bound_ratio": 0.05383891920238945,
+      "max_certified_remainder_to_bound_ratio": 0.05383891920243498,
       "n": 300,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -44,7 +44,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.05607496207661356,
+      "max_certified_remainder_to_bound_ratio": 0.056074962076484436,
       "n": 600,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -60,7 +60,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.05283905605812112,
+      "max_certified_remainder_to_bound_ratio": 0.05283905605815523,
       "n": 1000,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -76,7 +76,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.05898966300013272,
+      "max_certified_remainder_to_bound_ratio": 0.05898966299939689,
       "n": 1200,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -92,7 +92,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.05853526224147172,
+      "max_certified_remainder_to_bound_ratio": 0.05853526223739748,
       "n": 1350,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -101,8 +101,8 @@
       "successful": 2000
     }
   ],
-  "raw_sha256": "9e28c65e6f8a4372b7292b36a496be775d1b67457fc12968ca6cf9cd52adb599",
+  "raw_sha256": "139fd939a699f025317546520b8ca91cc83b019dac150692e2ec17437eb8bb62",
   "rows": 12000,
   "scenario": "rare_1_5pct_seed22",
-  "summary_sha256": "58ea6b45d0faf9a29df89f79442d7688e58c3e3156f133e554e313d647f29af7"
+  "summary_sha256": "4c44ccea69af235fa39081be33a2b1a5f7e252dbd93700a93d81bd7b05def223"
 }

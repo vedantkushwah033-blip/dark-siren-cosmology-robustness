@@ -27,7 +27,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.06687687836064635,
+      "max_certified_remainder_to_bound_ratio": 0.06687687836063477,
       "n": 300,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -43,7 +43,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.06687417532194932,
+      "max_certified_remainder_to_bound_ratio": 0.06687417532191314,
       "n": 600,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -59,7 +59,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.06667832121739439,
+      "max_certified_remainder_to_bound_ratio": 0.06667832121738271,
       "n": 1000,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -75,7 +75,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.06732995194696502,
+      "max_certified_remainder_to_bound_ratio": 0.0673299519470176,
       "n": 1200,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -91,7 +91,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.06885995493710226,
+      "max_certified_remainder_to_bound_ratio": 0.06885995493425659,
       "n": 1350,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -100,8 +100,8 @@
       "successful": 2000
     }
   ],
-  "raw_sha256": "b249ab5db22b8cb8342cde1f98323a82147a373ca16344f2e727e5dfde903e5c",
+  "raw_sha256": "fed9912e09dc1ccfee9c2fee1ac3904fc4960f9afc3cb9c2871acb22afd54fca",
   "rows": 12000,
   "scenario": "reference_seed5",
-  "summary_sha256": "ad771937527f4a324a9aa1e54743aef22067a1983f26d7018e167527c1a3b2e5"
+  "summary_sha256": "79689353790a679b0f5b41587e27a64b72dc59c59fa423e863abefee0ac894c6"
 }

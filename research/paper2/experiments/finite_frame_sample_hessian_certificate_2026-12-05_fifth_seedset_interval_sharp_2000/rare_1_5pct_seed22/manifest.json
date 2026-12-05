@@ -9,21 +9,21 @@
   "frame_event_fraction": 0.013333333333333334,
   "frame_information_A": [
     [
-      0.012931378492991762,
-      0.01131445121410087
+      0.012931378492991755,
+      0.011314451214100869
     ],
     [
       0.011314451214100869,
-      0.022008271039745456
+      0.022008271039745432
     ]
   ],
   "frame_target_fit_status": "success",
   "frame_target_iterations": 8,
   "frame_target_mle": [
-    -4.725093093379376,
+    -4.725093093379377,
     0.953100121947306
   ],
-  "frame_target_score_norm": 2.002154623376801e-10,
+  "frame_target_score_norm": 2.001974533453908e-10,
   "generator_coefficients": [
     -4.5,
     0.9
@@ -35,7 +35,7 @@
   "previous_loose_derivative_bound": 0.25,
   "python": "3.12.16",
   "raw_csv": "replicate_estimates.csv",
-  "raw_csv_sha256": "9e28c65e6f8a4372b7292b36a496be775d1b67457fc12968ca6cf9cd52adb599",
+  "raw_csv_sha256": "139fd939a699f025317546520b8ca91cc83b019dac150692e2ec17437eb8bb62",
   "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
   "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
   "replicates_per_size": 2000,
@@ -54,5 +54,5 @@
   "status": "new_exploratory_design_not_original_project_reproduction",
   "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
   "summary_csv": "design_summary.csv",
-  "summary_csv_sha256": "58ea6b45d0faf9a29df89f79442d7688e58c3e3156f133e554e313d647f29af7"
+  "summary_csv_sha256": "4c44ccea69af235fa39081be33a2b1a5f7e252dbd93700a93d81bd7b05def223"
 }

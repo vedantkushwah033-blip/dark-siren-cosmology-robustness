@@ -14,7 +14,7 @@
     ],
     [
       0.01298451047444978,
-      0.02705519442111528
+      0.027055194421115265
     ]
   ],
   "frame_target_fit_status": "success",
@@ -23,7 +23,7 @@
     -4.419412331538177,
     0.8668285688323796
   ],
-  "frame_target_score_norm": 5.057140032541626e-13,
+  "frame_target_score_norm": 5.057166549454779e-13,
   "generator_coefficients": [
     -4.5,
     0.9
@@ -35,7 +35,7 @@
   "previous_loose_derivative_bound": 0.25,
   "python": "3.12.16",
   "raw_csv": "replicate_estimates.csv",
-  "raw_csv_sha256": "b83ec3be90cb317f2da854dcabd365ed2bd74a9b96c79ea8f5d696b833878ed7",
+  "raw_csv_sha256": "4e36d17f00a2e86049cef29a4345f803e3c2e8dc35c34e4ecac8c53a3003a577",
   "remainder_bound": "On interval-sharp certificate pass, sample-information norm remainder <= 4 L_S(r) ||v_S||^2.",
   "remainder_norm_scale": "||H_SF^(1/2)(beta_hat_S-beta_F)-v_S||_2",
   "replicates_per_size": 2000,
@@ -54,5 +54,5 @@
   "status": "new_exploratory_design_not_original_project_reproduction",
   "success_only_warning": "Nonlinear MLE covariance and mean errors use successful fits only; failures are counted by status. This conditioning can induce selection bias and must be interpreted jointly with fit failure rates.",
   "summary_csv": "design_summary.csv",
-  "summary_csv_sha256": "b4b5f1a0bfe74344cb1af520bb0b5313c719c5e9296d89baa6e2d8c8d492d3c0"
+  "summary_csv_sha256": "2588ec7549342918babb58a809a9100acc0b0073e7ca028823db319943c00be1"
 }

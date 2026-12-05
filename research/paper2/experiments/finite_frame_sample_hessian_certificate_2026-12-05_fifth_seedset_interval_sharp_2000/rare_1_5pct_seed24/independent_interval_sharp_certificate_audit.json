@@ -28,7 +28,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 58,
-      "max_certified_remainder_to_bound_ratio": 0.041188758201612954,
+      "max_certified_remainder_to_bound_ratio": 0.041188758201614654,
       "n": 300,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -62,7 +62,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.04380646470963721,
+      "max_certified_remainder_to_bound_ratio": 0.04380646470963818,
       "n": 1000,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -78,7 +78,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.04837802081036071,
+      "max_certified_remainder_to_bound_ratio": 0.04837802081058521,
       "n": 1200,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -94,7 +94,7 @@
       "certified_mathematical_nonexistence": 0,
       "certified_numerical_failures": 0,
       "failed": 0,
-      "max_certified_remainder_to_bound_ratio": 0.044590187156328495,
+      "max_certified_remainder_to_bound_ratio": 0.04459018715631546,
       "n": 1350,
       "singular_sample_hessian": 0,
       "status_counts": {
@@ -103,8 +103,8 @@
       "successful": 2000
     }
   ],
-  "raw_sha256": "a646b28898f62f6307b4f6fd602892b719e45639fb174bfb355adfa521994a6e",
+  "raw_sha256": "dd46aeaa8e2bf56d6683bf801b8c47c8ac11040ca640f63320dc37101eba7a0d",
   "rows": 12000,
   "scenario": "rare_1_5pct_seed24",
-  "summary_sha256": "ee2d017000c5b995b469b55c3d65e80d00d015f385abcd8dfef7bd409d81bde0"
+  "summary_sha256": "135502e8cd3ddb639ddc49d3c69af25552f25ba19766d7da0c3ee3bb1b1b7936"
 }

@@ -33,7 +33,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 14,
-          "max_certified_remainder_to_bound_ratio": 0.03565317945178435,
+          "max_certified_remainder_to_bound_ratio": 0.035653179451781265,
           "n": 300,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -66,7 +66,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.04363803720994006,
+          "max_certified_remainder_to_bound_ratio": 0.043638037209942804,
           "n": 1000,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -82,7 +82,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05029283366827496,
+          "max_certified_remainder_to_bound_ratio": 0.05029283366830849,
           "n": 1200,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -98,7 +98,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05259692192995067,
+          "max_certified_remainder_to_bound_ratio": 0.05259692192995555,
           "n": 1350,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -107,10 +107,10 @@
           "successful": 2000
         }
       ],
-      "raw_sha256": "e7748fd64745479aa828ef2c74c9b87b3ec2d490ae46b16b48f07056b4041259",
+      "raw_sha256": "f3e154f2b81e2f053c21c230b77e8b0681c63a28002fb9bd6e7589b569797ffa",
       "rows": 12000,
       "scenario": "rare_1_5pct_seed21",
-      "summary_sha256": "ed94d201adf1128dfee446e8a0fa6f1e3359a75a345dc0bc4bcaa4c0c6f1514e"
+      "summary_sha256": "f214851df0a42a022fc432ce3a69746a2658a497d36cc4e59555f1a87a9fceb3"
     },
     {
       "checks_passed": true,
@@ -141,7 +141,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 25,
-          "max_certified_remainder_to_bound_ratio": 0.05383891920238945,
+          "max_certified_remainder_to_bound_ratio": 0.05383891920243498,
           "n": 300,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -158,7 +158,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05607496207661356,
+          "max_certified_remainder_to_bound_ratio": 0.056074962076484436,
           "n": 600,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -174,7 +174,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05283905605812112,
+          "max_certified_remainder_to_bound_ratio": 0.05283905605815523,
           "n": 1000,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -190,7 +190,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05898966300013272,
+          "max_certified_remainder_to_bound_ratio": 0.05898966299939689,
           "n": 1200,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -206,7 +206,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05853526224147172,
+          "max_certified_remainder_to_bound_ratio": 0.05853526223739748,
           "n": 1350,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -215,10 +215,10 @@
           "successful": 2000
         }
       ],
-      "raw_sha256": "9e28c65e6f8a4372b7292b36a496be775d1b67457fc12968ca6cf9cd52adb599",
+      "raw_sha256": "139fd939a699f025317546520b8ca91cc83b019dac150692e2ec17437eb8bb62",
       "rows": 12000,
       "scenario": "rare_1_5pct_seed22",
-      "summary_sha256": "58ea6b45d0faf9a29df89f79442d7688e58c3e3156f133e554e313d647f29af7"
+      "summary_sha256": "4c44ccea69af235fa39081be33a2b1a5f7e252dbd93700a93d81bd7b05def223"
     },
     {
       "checks_passed": true,
@@ -250,7 +250,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 8,
-          "max_certified_remainder_to_bound_ratio": 0.049630176130254396,
+          "max_certified_remainder_to_bound_ratio": 0.0496301761302552,
           "n": 300,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -267,7 +267,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.048656750523867746,
+          "max_certified_remainder_to_bound_ratio": 0.048656750523862875,
           "n": 600,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -283,7 +283,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05317558349375628,
+          "max_certified_remainder_to_bound_ratio": 0.05317558349377886,
           "n": 1000,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -299,7 +299,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05690136537905269,
+          "max_certified_remainder_to_bound_ratio": 0.05690136537432753,
           "n": 1200,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -315,7 +315,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.05462290895750636,
+          "max_certified_remainder_to_bound_ratio": 0.05462290895745862,
           "n": 1350,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -324,10 +324,10 @@
           "successful": 2000
         }
       ],
-      "raw_sha256": "b83ec3be90cb317f2da854dcabd365ed2bd74a9b96c79ea8f5d696b833878ed7",
+      "raw_sha256": "4e36d17f00a2e86049cef29a4345f803e3c2e8dc35c34e4ecac8c53a3003a577",
       "rows": 12000,
       "scenario": "rare_1_5pct_seed23",
-      "summary_sha256": "b4b5f1a0bfe74344cb1af520bb0b5313c719c5e9296d89baa6e2d8c8d492d3c0"
+      "summary_sha256": "2588ec7549342918babb58a809a9100acc0b0073e7ca028823db319943c00be1"
     },
     {
       "checks_passed": true,
@@ -359,7 +359,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 58,
-          "max_certified_remainder_to_bound_ratio": 0.041188758201612954,
+          "max_certified_remainder_to_bound_ratio": 0.041188758201614654,
           "n": 300,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -393,7 +393,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.04380646470963721,
+          "max_certified_remainder_to_bound_ratio": 0.04380646470963818,
           "n": 1000,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -409,7 +409,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.04837802081036071,
+          "max_certified_remainder_to_bound_ratio": 0.04837802081058521,
           "n": 1200,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -425,7 +425,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.044590187156328495,
+          "max_certified_remainder_to_bound_ratio": 0.04459018715631546,
           "n": 1350,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -434,10 +434,10 @@
           "successful": 2000
         }
       ],
-      "raw_sha256": "a646b28898f62f6307b4f6fd602892b719e45639fb174bfb355adfa521994a6e",
+      "raw_sha256": "dd46aeaa8e2bf56d6683bf801b8c47c8ac11040ca640f63320dc37101eba7a0d",
       "rows": 12000,
       "scenario": "rare_1_5pct_seed24",
-      "summary_sha256": "ee2d017000c5b995b469b55c3d65e80d00d015f385abcd8dfef7bd409d81bde0"
+      "summary_sha256": "135502e8cd3ddb639ddc49d3c69af25552f25ba19766d7da0c3ee3bb1b1b7936"
     },
     {
       "checks_passed": true,
@@ -469,7 +469,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 5,
-          "max_certified_remainder_to_bound_ratio": 0.04409001228438573,
+          "max_certified_remainder_to_bound_ratio": 0.044090012284390266,
           "n": 300,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -487,7 +487,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.06334739320320618,
+          "max_certified_remainder_to_bound_ratio": 0.06334739320290214,
           "n": 600,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -503,7 +503,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.060581489615802626,
+          "max_certified_remainder_to_bound_ratio": 0.060581489615713205,
           "n": 1000,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -519,7 +519,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.06420664818646281,
+          "max_certified_remainder_to_bound_ratio": 0.06420664818641361,
           "n": 1200,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -535,7 +535,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.06524933774389308,
+          "max_certified_remainder_to_bound_ratio": 0.06524933774345151,
           "n": 1350,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -544,10 +544,10 @@
           "successful": 2000
         }
       ],
-      "raw_sha256": "5d566bf428faa6fdfaf2972a378bf2f84e2ad5671a7ff3043e34244120881d71",
+      "raw_sha256": "a7df3e8841e177ab3c7dd5b7de6586891761b9606e5a09d0b588f34c1ec99bbb",
       "rows": 12000,
       "scenario": "rare_1_5pct_seed25",
-      "summary_sha256": "f9e9599e5d7542f8ba853c5b7216e6f7f5e79da5ad532ceaedfbc4bc40bd8a01"
+      "summary_sha256": "fda20bc49573b1e7a332a1828f4fa59ab0123f733475b515d8075d7de57e349d"
     },
     {
       "checks_passed": true,
@@ -578,7 +578,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.06687687836064635,
+          "max_certified_remainder_to_bound_ratio": 0.06687687836063477,
           "n": 300,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -594,7 +594,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.06687417532194932,
+          "max_certified_remainder_to_bound_ratio": 0.06687417532191314,
           "n": 600,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -610,7 +610,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.06667832121739439,
+          "max_certified_remainder_to_bound_ratio": 0.06667832121738271,
           "n": 1000,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -626,7 +626,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.06732995194696502,
+          "max_certified_remainder_to_bound_ratio": 0.0673299519470176,
           "n": 1200,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -642,7 +642,7 @@
           "certified_mathematical_nonexistence": 0,
           "certified_numerical_failures": 0,
           "failed": 0,
-          "max_certified_remainder_to_bound_ratio": 0.06885995493710226,
+          "max_certified_remainder_to_bound_ratio": 0.06885995493425659,
           "n": 1350,
           "singular_sample_hessian": 0,
           "status_counts": {
@@ -651,10 +651,10 @@
           "successful": 2000
         }
       ],
-      "raw_sha256": "b249ab5db22b8cb8342cde1f98323a82147a373ca16344f2e727e5dfde903e5c",
+      "raw_sha256": "fed9912e09dc1ccfee9c2fee1ac3904fc4960f9afc3cb9c2871acb22afd54fca",
       "rows": 12000,
       "scenario": "reference_seed5",
-      "summary_sha256": "ad771937527f4a324a9aa1e54743aef22067a1983f26d7018e167527c1a3b2e5"
+      "summary_sha256": "79689353790a679b0f5b41587e27a64b72dc59c59fa423e863abefee0ac894c6"
     }
   ],
   "scenarios": 6
