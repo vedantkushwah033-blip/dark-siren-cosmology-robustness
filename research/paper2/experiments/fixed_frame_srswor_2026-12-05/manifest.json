@@ -1,0 +1,35 @@
+{
+  "M": 1500,
+  "attempted_fits_total": 3000,
+  "covariance_definition": "(1-n/M)/n * A_F^{-1} S_u A_F^{-1}; first-order only for nonlinear sample MLE",
+  "estimand": "conditional on one realized finite frame; SRSWOR validation design",
+  "experiment": "fixed_frame_logistic_mle_srswor_linearization",
+  "frame_event_count": 586,
+  "frame_event_fraction": 0.39066666666666666,
+  "frame_target_fit_status": "success",
+  "frame_target_iterations": 5,
+  "frame_target_mle": [
+    -0.554489926299164,
+    0.9943499937885136
+  ],
+  "frame_target_score_norm": 3.631804077084583e-14,
+  "generator_coefficients": [
+    -0.6,
+    0.9
+  ],
+  "interpretation_warning": "Empirical covariance is conditional on this one frame and uses successful fits; failure rates are reported separately. It is not unconditional regenerated-frame inference.",
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "raw_csv": "replicate_estimates.csv",
+  "raw_csv_sha256": "63264b5c0252d426dd1877c78ea7e25331ec757496267452298ac69e206e96f0",
+  "replicates_per_size": 1000,
+  "sample_sizes": [
+    100,
+    300,
+    600
+  ],
+  "seed": 20261205,
+  "status": "new_exploratory_design_not_original_project_reproduction",
+  "summary_csv": "design_summary.csv",
+  "summary_csv_sha256": "0d82c71d3c056aa37a85467ce874db1c8bea217e063418d5f0a65049831943b9"
+}
