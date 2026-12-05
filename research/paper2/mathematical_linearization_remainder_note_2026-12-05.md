@@ -266,3 +266,44 @@ Multiplying by (b_S) gives (11.2). \(\square\)
 ### 11.2 Simulation protocol implied by the proposition
 
 For every validation replicate, compute and preserve (b_S), (\Delta_S), the indicator of (11.1), the observed nonlinear-MLE status, and—when the MLE exists—the vector remainder (r_S). Report the certificate's sensitivity and specificity against the actual status, not only its success rate. A certified sample must be a subset of samples with a finite MLE if the proof is implemented correctly; any counterexample indicates a coding or proof error and blocks the claim.
+
+
+## 12. Sharper sample-specific Hessian-Lipschitz certificate
+
+The global (B^3/4) constant in Section 11 is valid but can be unnecessarily conservative. For a realized validation sample define
+[
+L_S=\frac{1}{4n}\sum_{i\in S}\|x_i\|_2^3.
+]
+The same derivative calculation gives the sample-specific global bound
+[
+\|H_S(\beta)-H_S(\beta')\|_{op}
+\le L_S\|\beta-\beta'\|_2
+\quad\text{for all }\beta,\beta'.
+]
+This uses the actual sampled covariate norms and is no larger than (B^3/4).
+
+Let (b_S=\|\bar u_S\|_2), (Delta_S=\|H_S(\hat\beta_F)-A_M\|_{op}), and (lambda_0=\lambda_{\min}(A_M)>0). A less conservative sufficient condition is
+[
+\boxed{
+\Delta_S+\frac{4.1L_Sb_S}{\lambda_0}
+\le\frac{\lambda_0}{2}.
+}
+\tag{12.1}
+]
+The proof is the Section 11 argument with ball radius (r=4.1b_S/\lambda_0): on its boundary,
+[
+-b_Sr+\frac{\lambda_0}{4}r^2
+=0.1025\,\frac{b_S^2}{\lambda_0}>0.
+]
+Hence a finite unique MLE exists inside the ball. The integrated Hessian then has minimum eigenvalue at least (lambda_0/2), giving (|\hat\beta_S-\hat\beta_F|le2b_S/\lambda_0). The remainder obeys
+[
+\boxed{
+\|r_S\|_2
+\le\frac{2\Delta_Sb_S}{\lambda_0^2}
++\frac{4L_Sb_S^2}{\lambda_0^3}.
+}
+\tag{12.2}
+]
+The certificate remains sufficient, not necessary. Its empirical sensitivity (fraction of actual finite-MLE samples certified) is a diagnostic; its false-positive count must be zero for the implementation and proof to be consistent.
+
+This sample-specific version is preferable for the next simulation audit. Preserve (b_S), (Delta_S), (L_S), certificate status, actual MLE status, and observed remainder for every replicate.
