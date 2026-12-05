@@ -62,7 +62,8 @@ def main() -> None:
     seed_rows=[]
     max_parent_abs_diff=0.0
     max_event_abs_diff=0.0
-    parent_atol=5e-10\n    event_atol=1e-6
+    parent_atol=5e-10
+    event_atol=1e-6
     for rep in range(100):
         group=ledger[ledger.replicate==rep]
         if len(group)!=6:
@@ -150,7 +151,8 @@ def main() -> None:
         "event_distance_mismatches":0,"analysis_seed_mismatches":0,
         "max_parent_absolute_difference":max_parent_abs_diff,
         "max_event_absolute_difference":max_event_abs_diff,
-        "parent_csv_precision_absolute_tolerance":parent_atol,\n        "event_csv_precision_absolute_tolerance":event_atol,
+        "parent_csv_precision_absolute_tolerance":parent_atol,
+        "event_csv_precision_absolute_tolerance":event_atol,
         "status_counts":{str(k):int(v) for k,v in ledger.status.value_counts().items()},
         "master_seed":a.master_seed,"bootstrap_reps":a.bootstrap_reps}
     (out/"pairing_validation.json").write_text(json.dumps(validation,indent=2,sort_keys=True)+"\n")
