@@ -389,3 +389,14 @@ Thus a finite minimizer lies in the interior of the compact ball and solves the 
 - It is not a probability guarantee; its pass rate and remainder coverage need to be tested on frozen finite-frame designs.
 - Any certified sample must have a finite MLE and satisfy the bound. A false certificate or remainder violation blocks the proposition's implementation.
 - The empirical experiment must be interpreted as a test of a pre-derived sufficient condition, not as a threshold tuned to the simulation outputs.
+
+
+## 15. Empirical assessment of the information-whitened certificate
+
+The information-whitened condition in Section 14 was evaluated on 72,000 validation draws across six realized finite frames and six validation sizes (100, 300, 600, 1000, 1200, 1350). It passed **11 draws** (0.0153% of attempts; 0.0157% of successful MLE fits). All 11 certified draws were finite successful MLEs, and the independent audit found no certified failure and no remainder-bound violation. The largest observed information-norm remainder/bound ratio among these 11 draws was 0.1438.
+
+The 11 passes occurred only in four frame/design cells: the 6.2% reference frame at n=1000 (2), n=1200 (3), n=1350 (3), and one 1.933% rare frame at n=1350 (3). No other rare-frame cells passed.
+
+**Assessment:** this is non-vacuous compared with the scalar certificate (0/48,000), but its empirical sensitivity remains extremely low. The pass subset is too small to establish a strong empirical validation of the remainder bound, although no counterexample was observed. The condition must not be presented as a useful classifier or a practically validated diagnostic. It remains a conservative sufficient statement, and the proof should be improved before treating it as the paper's central theoretical contribution.
+
+The experiment and audit are recorded in `research/paper2/execution_record_whitened_certificate_2026-12-05.md`; the raw ledgers and independent audit artifacts are in `research/paper2/experiments/finite_frame_whitened_certificate_2026-12-05/`.
