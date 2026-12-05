@@ -852,3 +852,22 @@ The output files are:
 - `serfling_certificate_probability_bound.json`.
 
 The formula audit independently reconstructed all 35,964 grid entries and checksums. The next theoretical alternative is a variance-sensitive Bernstein–Serfling inequality, which can exploit the realized finite-frame variances of score and Hessian entries rather than only their ranges. Bardenet and Maillard (2015), Theorem 3.5, derive such a bound for sampling without replacement (DOI 10.3150/14-BEJ605). This theorem must be carefully adapted entrywise with a valid union allocation; it should not be treated as automatically yielding a useful result.
+
+
+## 26. Variance-sensitive Bernstein–Serfling probability-bound assessment
+
+The Section 24 coordinatewise Hoeffding–Serfling bound was replaced by the variance-sensitive Bernstein–Serfling bound in Bardenet and Maillard (2015), Theorem 3.5. The calculation used the finite-frame coordinate variances and ranges of the whitened score and Hessian entries, with a predeclared ten-point alpha grid and a Bonferroni allocation across two score coordinates and four Hessian entries.
+
+The full independent analysis ran over six fixed frames and six validation sizes:
+- 360 frame/design/alpha combinations;
+- 2,160 coordinate radii;
+- every finite frame regenerated from its seed and its score/Hessian populations independently recomputed;
+- all formulae and output rows independently audited.
+
+The result remained numerically vacuous: **zero of 36 frame/design cells** received a positive guaranteed lower probability, even at the most permissive alpha of 0.99. At that alpha, 13 cells had a Hessian Frobenius radius at least one; in the remaining cells the score-radius bound exceeded the sufficient score threshold by factors of roughly 417 to 138,426.
+
+The observed interval-sharp pass rate was 4.9569% in these same frames. There is no contradiction: the theorem's zero lower bound means the coordinatewise Bernstein–Serfling envelope is too weak to guarantee a positive rate, not that actual certificate passage has zero probability.
+
+**Research decision:** retain this as a second valid but numerically uninformative concentration route. The variance-sensitive scalar inequality does not improve the practical lower guarantee when applied entrywise with a union bound. Further work should preserve joint matrix/score structure through an established finite-population matrix or vector concentration result; do not claim a positive probability guarantee until such a derivation has been checked.
+
+The complete execution record is `research/paper2/execution_record_bernstein_serfling_probability_bound_2026-12-05.md`, with the 360 grid rows, 2,160 coordinate radii, six frame envelopes, and 36 best-by-cell rows preserved in the experiment output directory.
