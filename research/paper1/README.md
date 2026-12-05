@@ -4,6 +4,8 @@ This directory is exclusively for Paper 1. Work on Paper 2 (finite-population va
 
 ## Start here
 
+- [Experiment and artifact ledger](EXPERIMENT_LEDGER_2026-12-05.csv)
+
 - [Current research status](PAPER1_CURRENT_STATUS_2026-12-05.md)
 - [Full independent artifact and calibration audit](2026-12-05_independent_artifact_and_parent_oracle_audit.md)
 - [Data and reproducibility index](data/README_same_parent_oracle_replication.md)
