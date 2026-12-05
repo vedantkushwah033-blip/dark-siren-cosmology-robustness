@@ -669,3 +669,17 @@ Across the 1,130 certified draws:
 - the maximum observed remainder/bound ratio was 0.01832.
 
 This is independent validation of the exact-global-constant implementation on new realized frames, not a proof of certificate necessity or a general existence probability. The condition still has low sensitivity among successful MLE fits and is not a practical fit-existence classifier. Results are in `research/paper2/execution_record_sharp_global_certificate_fourth_seedset_2026-12-05.md`.
+
+
+## 23. Full RNG replay and independent MLE-refit verification of the interval-sharp experiment
+
+The Section 20 simulation audit has now been extended from arithmetic reconstruction to full design regeneration. The independent replay [GitHub Actions 47491244829](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/47491244829) regenerated each of the six parent frames from its manifest seed and generator coefficients, replayed all 72,000 SRSWOR sample draws, verified every selected-unit membership SHA-256, reconstructed the sample Hessian and whitened score, recomputed every interval-specific derivative supremum and Lipschitz constant, and independently refit the unpenalized logistic MLE for every validation sample.
+
+The replay matched all **72,000/72,000 raw attempts** across 36 design groups. It reproduced:
+- 69,342 successful MLE fits and 2,658 failures;
+- 3,569 interval-sharp certificate passes;
+- zero certified all-zero/all-one, separation, or numerical-failure samples;
+- zero violations of the interval-sharp remainder bound;
+- maximum certified remainder/bound ratio 0.06886.
+
+The run's saved JSON is `research/paper2/experiments/finite_frame_sample_hessian_certificate_2026-12-05_fifth_seedset_interval_sharp_2000/full_rng_replay_and_refit_audit.json`. This provides a stronger reproducibility check than re-reading stored per-sample summaries: the random finite frames, sample memberships, interval bounds, and MLE estimates were independently regenerated and matched.
