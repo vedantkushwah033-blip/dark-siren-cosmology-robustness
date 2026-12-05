@@ -1,0 +1,20 @@
+{
+ "status":"GITHUB_ACTIONS_REPRODUCED",
+ "workflow_run_id":47490719784,
+ "artifact_id":15920259030,
+ "event_seed_base":14020000,
+ "parents":100,
+ "event_sets_per_parent":6,
+ "total_event_sets":600,
+ "events_per_set":16,
+ "mean_median_bias":1.3139464761616226,
+ "rmse":5.6500304919801145,
+ "coverage68":0.6616666666666666,
+ "coverage90":0.895,
+ "coverage95":0.9466666666666667,
+ "mean_width68":10.33017235155452,
+ "coverage68_parent_cluster_bootstrap_95":[0.6283333333333333,0.695],
+ "coverage90_parent_cluster_bootstrap_95":[0.8716666666666667,0.9183333333333333],
+ "coverage95_parent_cluster_bootstrap_95":[0.93,0.9633333333333334],
+ "interpretation":"Third independent event-seed stream. Its 90% coverage is 0.895, close to nominal 0.90."
+}
