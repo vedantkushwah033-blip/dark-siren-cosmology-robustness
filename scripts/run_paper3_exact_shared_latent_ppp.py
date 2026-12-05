@@ -67,8 +67,11 @@ def coefficient_C(mu,nobs,k,r,n_tail=100):
     per distinct missing host. Those J_B already contain the factors mu, so
     no additional mu**r multiplier belongs in C_r.
     """
+    n_tail=max(n_tail,int(np.ceil(mu+12*np.sqrt(mu+1)+50)))
     m=np.arange(n_tail+1)
-    lp=poisson.logpmf(m,mu)-k*np.log(nobs+r+m)
+    denom=nobs+r+m
+    lp=poisson.logpmf(m,mu)-k*np.log(np.maximum(denom,1))
+    lp=np.where(denom>0,lp,-np.inf)
     return float(np.exp(logsumexp(lp)))
 
 def exact_shared_ppp_likelihood(dobs,sigma,zobs,h0,alpha,beta,
@@ -76,8 +79,6 @@ def exact_shared_ppp_likelihood(dobs,sigma,zobs,h0,alpha,beta,
     """Exact p(d_1..d_K | observed catalogue, H0, eta) for shared missing PPP."""
     k=len(dobs) if n_events is None else n_events
     nobs=len(zobs)
-    if nobs==0:
-        return 0.0
     xq=2*(zq-Z_MIN)/(Z_MAX-Z_MIN)-1
     cq=expit(alpha+beta*xq)
     dq=distance_base(zq)*70/h0
