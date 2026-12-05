@@ -15,3 +15,4 @@ workflow_run_id,workflow_name,purpose,status,artifact_ids,raw_or_derived_data,no
 47493717064,recompute-paper1-density-pilot-full-bandwidth,Recompute 180 paired IAE contrasts with paired t intervals,IN_PROGRESS,,"Reads permanently archived raw ZIPs and commits reproducible outputs"
 47490289867,paper1-ipw-paired-calibration,Fresh independent 100-replicate 600-cell IPW campaign,IN_PROGRESS,,"Master seed 2026120505; paired analysis pending"
 47490402251,paper1-ipw-paired-calibration,Duplicate queued campaign from pre-tolerance workflow version,QUEUED,,"Intended to be cancelled after run 47490289867 completes; post-hoc pairing will use latest script"
+47493995354,recompute-paper1-density-pilot-full-bandwidth,Add ESS and weight-concentration summaries to density pilot,COMPLETED,,Verified weight concentration and density IAE summaries committed to raw archive
