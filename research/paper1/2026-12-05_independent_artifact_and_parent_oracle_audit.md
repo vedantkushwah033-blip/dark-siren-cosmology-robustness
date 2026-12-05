@@ -1,0 +1,172 @@
+# Paper 1 — Independent artifact and same-event parent-oracle audit
+
+**Audit date:** 2026-12-05  
+**Scope:** Paper 1 only — *Robust Galaxy-Host Reconstruction for Dark-Siren Cosmology under Catalogue Incompleteness*.  
+**Data class:** Synthetic low-redshift Euclidean benchmark; no LVK/GWTC or observational data.  
+**Branch:** `research/paper1-independent-artifact-audit-20261205`
+
+## Executive result
+
+Two existing GitHub Actions artifacts were downloaded and inspected. The 100-replicate fixed-truth experiment artifact was independently hash-checked (all 14,106 aggregate-manifest entries matched), its 600-cell ledger and summary were inspected, and a new same-event finite-parent oracle reconstruction was computed from its truth-only parent redshifts and observable GW distances.
+
+The key Paper 1 finding is a **serious calibration warning**: on the exact same 100 event sets, a discrete full-parent oracle likelihood has 68% equal-tailed interval coverage of **54/100 = 0.54** (Wilson 95% interval 0.443–0.634). At the correctly specified γ=0 inclusion condition, estimated-IPW coverage is 0.51 for both validation sizes, while the same-event parent oracle is 0.54. Thus the low coverage is not explained solely by finite-validation estimation or inclusion-model misspecification. The oracle comparison is a discrete finite-parent mixture (no KDE), so it is a deliberately different, transparent benchmark; it must not be conflated with the production KDE arms.
+
+This is a diagnostic, not proof that the selected-event likelihood is wrong. It does mean the paper cannot claim calibrated H0 inference from the current campaign.
+
+## 1. GitHub artifacts inspected
+
+### 100-replicate fixed-truth calibration campaign
+
+- Workflow run: `44411667480`
+- Job: `paired-fixed-truth-calibration`
+- GitHub job conclusion: `success`
+- Artifact ID: `14485703115`
+- Artifact name: `h0-100rep-calibration-precision-py3.12`
+- Size: 475,742,896 bytes
+- GitHub artifact digest: `sha256:0d6141e8efda49aacba713f1be77548ae61002680461f8585c8d13cb96aad864`
+- Artifact expiry reported by GitHub: 2027-02-16
+- The artifact contains the full 600-cell planned ledger, per-replicate files, truth-only inputs, observable inputs, child audit reports, quadrature outputs, summaries, and manifests.
+
+The independent orchestration audit inside the artifact reports:
+- 600 planned cells and 600 child audits verified.
+- 599 SUCCESS, 1 NON_EVALUABLE, 0 FAILED, 0 NOT_RUN.
+- 300 nested-validation blocks and 200 paired-validation blocks checked.
+- 14,106 aggregate-manifest entries verified.
+- Aggregate summary metrics recomputed.
+- Audit interpretation explicitly limited to arithmetic, pairing, nested design, and artifact integrity — **not calibration evidence**.
+
+I independently recomputed SHA-256 for all 14,106 files listed in the aggregate manifest: **zero missing files and zero hash mismatches**.
+
+### Full-parent fixed-count baseline
+
+- Workflow run: `44417807075`
+- Job: `full-parent-baseline`
+- Job conclusion: `success`
+- Artifact ID: `14479644393`
+- Artifact name: `full-parent-fixed-count-h0-baseline-2000`
+- Artifact size: 165,252 bytes
+- All three entries in its aggregate manifest independently re-hashed with zero mismatches.
+
+The saved 2,000-event baseline reports mean posterior-median bias +6.420 km s\u207b\u00b9 Mpc\u207b\u00b9, RMSE 19.58, 68% coverage 0.672 (Wilson 95%: 0.651–0.692), 90% coverage 0.884, and 95% coverage 0.943. It uses 10 fixed parent populations and 200 newly generated detected-event sets per parent. It is a separate repeated-sampling experiment, not the same 100 event sets analysed below.
+
+## 2. 100-replicate estimated-inclusion results
+
+The campaign has six γ-by-validation-size cells. All intervals below are empirical equal-tailed intervals; coverage uncertainty is material at n=99 or 100.
+
+| γ | Validation n | Successful / planned | Mean median bias | RMSE | 68% coverage | 90% coverage | 95% coverage | Median minimum Kish ESS | Median max normalized weight |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -1 | 100 | 99/100 | +2.020 | 17.455 | 0.545 | 0.727 | 0.798 | 19.70 | 0.155 |
+| -1 | 500 | 100/100 | +2.255 | 17.215 | 0.510 | 0.740 | 0.780 | 60.89 | 0.078 |
+| 0 | 100 | 100/100 | +6.428 | 19.930 | 0.510 | 0.790 | 0.860 | 13.91 | 0.198 |
+| 0 | 500 | 100/100 | +6.768 | 19.843 | 0.510 | 0.770 | 0.850 | 42.41 | 0.095 |
+| +1 | 100 | 100/100 | +10.396 | 21.587 | 0.560 | 0.820 | 0.880 | 13.30 | 0.162 |
+| +1 | 500 | 100/100 | +11.114 | 22.071 | 0.540 | 0.720 | 0.880 | 34.53 | 0.091 |
+
+The γ=0 condition is the correctly specified reference for the degree-one fitted inclusion model. Its 68% coverage is only 0.51 (Wilson 95%: 0.413–0.606) at both validation sizes. Increasing validation size raises the median minimum Kish ESS and reduces maximum normalized weight, but does not materially repair 68% coverage or the positive median bias in this campaign.
+
+The single NON_EVALUABLE cell is `gm1_n100_r057`: its inclusion quadrature did not converge at orders 3, 5, 7, or 9. Its minimum catalogue Kish ESS was 8.40 and its maximum normalized weight was 0.316. The cell was correctly retained as NON_EVALUABLE rather than silently counted as a successful posterior result.
+
+## 3. New same-event discrete full-parent oracle reconstruction
+
+### Method
+
+For each of the 100 replicate indices, I used:
+- the truth-only full-parent redshift list (1,200 galaxies);
+- the observable four-event distance list;
+- the declared host/base weight \(b(z)=1+1.5(z-z_{\min})/(z_{\max}-z_{\min})\);
+- the declared Gaussian distance model with \(\sigma=140\) Mpc;
+- the one-sided detection threshold \(d_{\rm th}=250\) Mpc;
+- a uniform H0 prior on [20, 300] km s\u207b\u00b9 Mpc\u207b\u00b9.
+
+The discrete full-parent selected likelihood is proportional to
+
+\[
+L(H_0)=\prod_{j=1}^{4}
+\frac{\sum_g b_g\,\mathcal N(d_j;cz_g/H_0,140^2)}
+{\sum_g b_g\,\Phi((cz_g/H_0-250)/140)}.
+\]
+
+This is the exact finite-parent mixture for the declared toy model; it avoids KDE smoothing and uses no catalogue inclusion weights. The calculation was evaluated on a 561-point H0 grid. I also compared the 281- and 561-point median estimates: the maximum absolute median shift over the 100 replicates was 0.00797 km s\u207b\u00b9 Mpc\u207b\u00b9.
+
+I checked that, within each replicate, the full-parent redshift coordinates and observed event distances are exactly shared across γ=-1, 0, +1 and validation sizes 100 and 500. This makes the oracle comparison paired on the same event data. The inclusion-probability and retention columns naturally differ across γ; only the underlying parent redshift coordinates are held fixed.
+
+### Oracle results
+
+| Quantity | Same-event parent oracle |
+|---|---:|
+| Replicates | 100 |
+| Mean posterior-median bias | +7.048 km s\u207b\u00b9 Mpc\u207b\u00b9 |
+| RMSE | 19.327 km s\u207b\u00b9 Mpc\u207b\u00b9 |
+| 68% coverage | 0.540 (54/100) |
+| 68% Wilson 95% interval | [0.443, 0.634] |
+| 90% coverage | 0.830 (83/100) |
+| 95% coverage | 0.910 (91/100) |
+| Monte Carlo SE of mean median bias | 1.809 |
+
+### Paired estimated-IPW versus parent-oracle median-bias contrasts
+
+The difference is estimated-IPW bias minus same-event parent-oracle bias. Intervals are paired t 95% intervals.
+
+| γ | Validation n | Paired n | Estimated bias | Oracle bias | Difference | 95% interval |
+|---:|---:|---:|---:|---:|---:|---:|
+| -1 | 100 | 99 | +2.020 | +6.925 | -4.905 | [-5.746, -4.064] |
+| -1 | 500 | 100 | +2.255 | +7.048 | -4.793 | [-5.588, -3.999] |
+| 0 | 100 | 100 | +6.428 | +7.048 | -0.620 | [-1.475, +0.234] |
+| 0 | 500 | 100 | +6.768 | +7.048 | -0.280 | [-1.035, +0.475] |
+| +1 | 100 | 100 | +10.396 | +7.048 | +3.348 | [+2.432, +4.264] |
+| +1 | 500 | 100 | +11.114 | +7.048 | +4.066 | [+3.301, +4.831] |
+
+At γ=0, the estimated-IPW versus oracle median-bias contrasts include zero at both validation sizes. The two methods also have similar 68% coverage (0.51 versus 0.54). Under γ=-1 and +1, the estimated-IPW bias shifts in opposite directions relative to the parent oracle, consistent with curvature misspecification effects in this design.
+
+## 4. Interpretation for Paper 1
+
+1. **The correctly specified inclusion reference still undercovers in the 100-replicate campaign.** At γ=0, estimated-IPW 68% coverage is 0.51, while the same-event discrete parent oracle is 0.54. This rules out a claim that finite validation or logistic misspecification alone explains the observed undercoverage.
+2. **The parent-oracle result is an essential baseline.** The estimated-IPW arm is not being compared only against a theoretical ideal; it is compared against the exact finite parent mixture for the same four observed GW events.
+3. **Validation n=500 improves weight concentration but not calibration in this run.** This separates a weight-stability improvement from downstream posterior calibration.
+4. **Misspecification appears to move median bias directionally.** The γ=-1 and +1 contrasts are substantial and opposite in sign, whereas the γ=0 contrasts are small and statistically unresolved.
+5. **Do not overstate cross-campaign consistency.** The separate 2,000-event full-parent baseline reports 68% coverage 0.672, while the same-event 100-replicate parent oracle gives 0.54. They use different parent/event realizations and campaign designs. The discrepancy needs a formal design and sampler reconciliation before a unified calibration claim.
+
+## 5. Required next Paper 1 work
+
+**Priority 1 — reconcile the two full-parent calibration campaigns.**
+- Compare the parent-population generation and event-sampling algorithms in the 100-replicate workflow and the 2,000-event full-parent baseline.
+- Confirm the selected-event conditioning, event-count treatment, parent host weights, H0 prior, numerical grid, and interval calculation are identical.
+- Reproduce both results with one shared implementation and report parent-cluster uncertainty.
+
+**Priority 2 — extend the same-event oracle comparison to the production KDE convention.**
+- Reconstruct full-parent oracle KDE densities with exactly the production redshift grid, reflection, bandwidth, merger-weight placement, and selection-normalization implementation.
+- Compare discrete-parent and KDE-parent oracles to isolate smoothing approximation from inclusion correction.
+
+**Priority 3 — preserve the distinction between fixed-truth coverage and SBC.**
+- This campaign is fixed-truth repeated-sampling coverage, not joint simulation-based calibration.
+- Do not call it SBC or claim posterior calibration.
+
+**Priority 4 — test whether weight diagnostics predict failures.**
+- The NON_EVALUABLE cell combines low ESS, a large maximum normalized weight, and non-converged coefficient quadrature. This is one observed failure, not a validated diagnostic threshold.
+- Use held-out design conditions and a predeclared prediction target before claiming diagnostic predictive value.
+
+## 6. Reproducibility and limitations
+
+- The original 475.7 MB raw experiment artifact remains on GitHub Actions under artifact ID `14485703115`; GitHub currently reports expiry on 2027-02-16. It is not permanently archived by this commit.
+- The full-parent baseline artifact is under ID `14479644393`.
+- The independent reanalysis implementation is saved as `scripts/audit_paper1_same_event_parent_oracle.py`. It accepts the downloaded 100-replicate ZIP and writes replicate-level oracle CSV, paired contrasts, summary JSON, and SHA-256 manifest.
+- The same discrete-oracle calculation was executed in the analysis session on all 100 replicates at 281 and 561 H0 grid points. The committed script is a reproducibility implementation; it has not yet been run as a repository CI job.
+- The artifact's own child auditors independently reconstructed the production shared-node likelihood and selection efficiencies. That verifies their arithmetic and artifact integrity, not the scientific calibration of the posterior.
+- The analysis is synthetic and Euclidean. It does not establish performance on real galaxy catalogues or real gravitational-wave observations.
+
+## Evidence status
+
+| Claim | Status |
+|---|---|
+| Workflow run and job succeeded | REMOTE-VERIFIED |
+| 100-replicate artifact exists and is not expired | REMOTE-VERIFIED |
+| All 14,106 aggregate-manifest hashes match | ARTIFACT-VERIFIED in this audit |
+| 599 SUCCESS + 1 NON_EVALUABLE ledger states | ARTIFACT-VERIFIED |
+| Six-cell metrics recomputed from ledger | INDEPENDENTLY RECONSTRUCTED |
+| 100 same-event parent-oracle posteriors | INDEPENDENTLY RECONSTRUCTED |
+| 281-to-561 grid median sensitivity | INDEPENDENTLY RECONSTRUCTED |
+| Committed audit script passes CI | NOT RUN |
+| Cause of cross-campaign coverage discrepancy | UNRESOLVED |
+| Paper novelty / publication readiness | NOT ASSESSED IN THIS audit |
+
+**Decision:** Continue Paper 1, but do not make a calibration or estimator-superiority claim. The next experiment should reconcile the full-parent oracle baseline before expanding the campaign.
