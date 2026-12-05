@@ -153,7 +153,8 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                   "sample_hessian_condition_number", "sample_whitened_score_norm",
                   "sample_whitened_lipschitz_L_old", "sample_whitened_lipschitz_L",
                   "interval_local_radius", "interval_local_lipschitz_L",
-                  "interval_local_c_mean", "interval_local_critical_hit_count",
+                  "interval_local_c_mean", "interval_local_weighted_c_mean",
+                  "interval_local_w3_mean", "interval_local_critical_hit_count",
                   "interval_local_certificate_lhs", "interval_local_certificate_pass",
                   "sample_whitened_remainder_norm", "interval_local_remainder_bound"]
         writer = csv.DictWriter(f, fieldnames=fields)
@@ -194,6 +195,8 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     interval_local_radius = float("nan")
                     interval_local_lipschitz_L = float("nan")
                     interval_local_c_mean = float("nan")
+                    interval_local_weighted_c_mean = float("nan")
+                    interval_local_w3_mean = float("nan")
                     interval_local_critical_hit_count = 0
                     interval_local_certificate_lhs = float("inf")
                     interval_local_certificate_pass = False
@@ -234,7 +237,12 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     c_interval[hits_peak] = np.maximum(c_interval[hits_peak], c_star)
                     interval_local_critical_hit_count = int(np.count_nonzero(hits_peak))
                     interval_local_c_mean = float(np.mean(c_interval))
+                    interval_local_w3_mean = float(np.mean(w_norm ** 3))
                     interval_local_lipschitz_L = float(np.mean(c_interval * (w_norm ** 3)))
+                    interval_local_weighted_c_mean = (
+                        interval_local_lipschitz_L / interval_local_w3_mean
+                        if interval_local_w3_mean > 0 else 0.0
+                    )
                     interval_local_certificate_lhs = (
                         interval_local_radius * interval_local_lipschitz_L
                     )
@@ -299,6 +307,8 @@ def one_scenario(name: str, config: dict, M: int, replicates: int, root: Path) -
                     "interval_local_radius": interval_local_radius,
                     "interval_local_lipschitz_L": interval_local_lipschitz_L,
                     "interval_local_c_mean": interval_local_c_mean,
+                    "interval_local_weighted_c_mean": interval_local_weighted_c_mean,
+                    "interval_local_w3_mean": interval_local_w3_mean,
                     "interval_local_critical_hit_count": interval_local_critical_hit_count,
                     "interval_local_certificate_lhs": interval_local_certificate_lhs,
                     "interval_local_certificate_pass": int(interval_local_certificate_pass),
