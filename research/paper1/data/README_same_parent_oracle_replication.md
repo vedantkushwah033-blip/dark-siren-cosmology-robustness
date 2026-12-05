@@ -68,3 +68,7 @@ The current versions of both reproducibility runners also write:
 - `parent_summary.csv`, `summary.json`, and `manifest.json`.
 
 The expanded workflow uploads these files for the exact original replay, both four-event follow-ups, and the 8-, 16-, and 32-event sensitivity experiments. These complete raw outputs are retained in GitHub Actions artifacts; the source scripts and derived aggregate summaries are committed on the research branch.
+
+## Event-count sensitivity
+
+The first GitHub Actions event-count sensitivity run is `47488442308`, artifact `15919742396`. It contains the exact original replay, both four-event follow-ups, and 8-, 16-, and 32-event-per-set experiments. The summary table committed at `2026-12-05_event_count_sensitivity_summary.csv` includes parent-cluster bootstrap intervals. The 16-event coverage result (0.62) is being independently replicated with a second event-seed stream before interpretation.
