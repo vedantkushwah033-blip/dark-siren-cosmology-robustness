@@ -1,0 +1,8 @@
+{
+  "bootstrap_reps": 2000,
+  "groups": 48,
+  "interpretation": "Correlations are within gamma/validation strata and describe association only. Their direction can vary by misspecification condition; they are not validated predictive thresholds and do not establish causality.",
+  "seed": 20261700,
+  "source_csv_sha256": "7358053a270ef103cb2764a3c039e07febb04ca85c5f1b2464b4f3ab01353c2b",
+  "status": "EXPLORATORY_DESCRIPTIVE"
+}
