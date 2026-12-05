@@ -489,3 +489,82 @@ The second data set records sample membership fingerprints and Hessian/score com
 The result is reproducible but still low sensitivity: 33 passes in 144,000 draws is far too sparse to present this condition as a practical classifier or to claim general empirical verification of the proposition. The frame-to-frame variability in pass rates also means one six-frame set alone should not drive theoretical choices. Both experiment records are stored in the Paper 2 branch:
 - `research/paper2/execution_record_sample_hessian_certificate_2026-12-05.md`;
 - `research/paper2/execution_record_sample_hessian_certificate_second_seedset_2026-12-05.md`.
+
+
+## 18. Exact sharp global derivative constant for the logistic Hessian
+
+The earlier sample-Hessian certificate used (|q'(t)|\le1/4), where (q(t)=\operatorname{expit}(t)\{1-\operatorname{expit}(t)\}). This is valid but not sharp. We can derive the exact global maximum without any distributional or simulation assumptions.
+
+Write (p=\operatorname{expit}(t)\in(0,1)). Then
+[
+q'(t)=p(1-p)(1-2p).
+]
+By symmetry it suffices to maximize (g(p)=p(1-p)(1-2p)) on (0\le p\le1/2). Differentiation gives
+[
+g'(p)=1-6p+6p^2,
+]
+whose root in this interval is (p_*=(3-\sqrt3)/6). At this point,
+[
+p_*(1-p_*)=\frac16,qquad 1-2p_* = \frac{\sqrt3}{3}.
+]
+Therefore
+[
+oxed{
+\sup_{t\in\mathbb R}|q'(t)|=\frac{\sqrt3}{18}
+\approx0.0962250449.
+}
+	ag{18.1}
+]
+This is the exact global Lipschitz constant for (q), substantially below (1/4). The improvement is analytic, not selected or tuned from simulation output.
+
+### 18.1 Sharpened sample-Hessian certificate
+
+Retain the sample-Hessian-whitened coordinates of Section 15:
+[
+W_i=H_{S,F}^{-1/2}x_i,quad
+v_S=H_{S,F}^{-1/2}\bar u_S,quad
+a_S=\|v_S\|_2.
+]
+Replace the old Lipschitz bound by
+[
+L_S^\sharp=\frac{\sqrt3}{18n}
+\sum_{i\in S}\|W_i\|_2^3.
+	ag{18.2}
+]
+The Hessian then satisfies
+[
+\|J_S(\theta)-J_S(\theta')\|_{op}
+\le L_S^\sharp\|\theta-\theta'\|_2.
+]
+The sufficient condition and remainder result in Section 15 therefore remain valid with (L_S) replaced everywhere by (L_S^\sharp):
+[
+\boxed{4.1L_S^\sharp a_S\le\frac12}
+\quad\Longrightarrow\quad
+\text{finite unique sample MLE},
+]
+and
+[
+\boxed{
+\|\hat\theta_S-v_S\|_2
+\le4L_S^\sharp a_S^2.
+}
+	ag{18.3}
+]
+The proof is identical to Section 15 because (18.1) directly gives the sharper Hessian-Lipschitz inequality. No other step or numerical constant in the proposition changes.
+
+Relative to the previous stored code definition (L_S^{old}=(4n)^{-1}\sum\|W_i\|^3),
+[
+L_S^\sharp=\frac{2\sqrt3}{9}L_S^{old}
+\approx0.3849001795L_S^{old}.
+]
+Thus the certificate's left-hand side and remainder bound shrink by this exact factor, while the underlying score, sample Hessian, MLE, and observed remainder are unchanged.
+
+### 18.2 Validation protocol and anti-tuning safeguard
+
+The constant (\sqrt3/18) is fixed by analytic maximization and is not a free tuning parameter. The archived raw ledgers already retain (a_S), (L_S^{old}), the observed nonlinear remainder, fit status, and sample-Hessian information. This allows a transparent deterministic reclassification of prior draws:
+1. calculate (L_S^\sharp=(2\sqrt3/9)L_S^{old});
+2. recompute the certificate decision using the unchanged threshold (1/2);
+3. recompute the corresponding sharp remainder bound;
+4. verify every newly certified draw has a finite successful MLE and observed remainder below the bound.
+
+This reclassification is a mathematical tightening of a previously derived global inequality, not an empirical choice of threshold. It should be reported as a secondary post-hoc analysis of archived draws. A fresh, separately seeded experiment using the frozen sharp constant is required for independent validation.
