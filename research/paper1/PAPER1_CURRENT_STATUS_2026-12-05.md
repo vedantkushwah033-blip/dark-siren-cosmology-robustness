@@ -118,3 +118,7 @@ The paired interval-width analysis shows the coverage changes are not caused onl
 ## Weight-diagnostic result
 
 Within the paired IPW campaign, minimum catalogue ESS correlates positively with absolute H0 median-bias difference under γ=-1, negatively under γ=+1, and weakly under correctly specified γ=0. The direction reverses with misspecification sign, so ESS alone is not a universal predictor of downstream error. The correlation analysis is exploratory and has no validated diagnostic threshold yet.
+
+## Permanent raw-data archive completed
+
+The raw oracle/event-count artifact and the paired IPW-oracle comparison are now permanently committed under `research/paper1/raw_archive/`. The archive includes parent populations, event observations, replicate-level results, per-directory manifests, selected-event PIT values, and reproducible pooled summaries. The original 475.7 MB IPW campaign artifact remains available on GitHub Actions (90-day retention) because it is too large to commit as ordinary Git files.
