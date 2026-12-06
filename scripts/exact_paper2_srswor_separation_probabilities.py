@@ -230,3 +230,5 @@ def main():
     print(json.dumps(checks,indent=2,sort_keys=True))
 
 if __name__=="__main__": main()
+
+# Reproducibility trigger: exact 1-D fixed-frame SRSWOR audit committed on 2026-12-06.
