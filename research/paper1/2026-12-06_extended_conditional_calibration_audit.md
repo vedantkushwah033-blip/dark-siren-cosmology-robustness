@@ -175,3 +175,42 @@ A nested pilot (50 event sets per H0, ten parents) evaluates 4, 10 and 20 event 
 More detected events suppress the asymptotic tail, especially at H0=230, but the 20-event high-H0 case remains much less separated from the tail than the H0=70 case. These are 50-replicate-per-cell pilot results, not final calibration claims.
 
 **Interpretation:** the present four-event conditional likelihood has a weakly identified high-H0 tail. This is an intrinsic consequence of the selected data model and conditioning, not evidence by itself that the likelihood code is wrong. The main Paper 1 IPW comparison should therefore be anchored in an interior regime such as H0=70, with high-H0 stress tests reported separately. Any attempt to remove the tail by adding event-rate information would require a separately derived point-process likelihood and an explicit merger-rate model; it must not be inserted as an ad hoc correction.
+
+
+## Higher-replication GitHub campaign — superseding confirmation
+
+A separate, larger GitHub Actions campaign has now archived raw replicate-level outputs under `research/paper1/raw_archive/2026-12-06_oracle_calibration/`. This is the stronger fixed-truth calibration reference: 14 H0 values × 10 parent populations × 100 replicates = 14,000 event sets (1,000 per H0), with four detected events per set. It supersedes the 500-per-H0 local sweep above for the H0 grid it covers.
+
+| True H0 | n | Mean median bias | RMSE | 68% coverage | 90% coverage | 95% coverage |
+|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 1,000 | +2.30 | 7.08 | 0.660 | 0.872 | 0.924 |
+| 50 | 1,000 | +4.48 | 13.82 | 0.646 | 0.888 | 0.940 |
+| 70 | 1,000 | +5.98 | 19.83 | 0.670 | 0.872 | 0.929 |
+| 90 | 1,000 | +7.69 | 23.41 | 0.655 | 0.879 | 0.936 |
+| 110 | 1,000 | +12.10 | 30.87 | 0.648 | 0.870 | 0.928 |
+| 130 | 1,000 | +14.44 | 35.53 | 0.651 | 0.868 | 0.936 |
+| 150 | 1,000 | +17.33 | 39.71 | 0.654 | 0.887 | 0.945 |
+| 170 | 1,000 | +18.65 | 41.98 | 0.621 | 0.895 | 0.959 |
+| 190 | 1,000 | +13.08 | 36.50 | 0.719 | 0.965 | 0.992 |
+| 210 | 1,000 | +7.40 | 33.04 | 0.796 | 0.974 | 0.994 |
+| 230 | 1,000 | −1.27 | 29.75 | 0.890 | 0.972 | 0.985 |
+| 250 | 1,000 | −13.25 | 28.15 | 0.900 | 0.979 | 0.992 |
+| 270 | 1,000 | −29.94 | 37.71 | 0.785 | 0.962 | 0.988 |
+| 290 | 1,000 | −45.38 | 49.76 | 0.135 | 0.840 | 0.951 |
+
+The higher-replication result confirms the broad pattern from the local sweep: H0=230–250 is overcovered under the bounded 20–300 prior, while H0=290 has severe 68% undercoverage and a large negative median bias. H0=70's 68% coverage is 0.670 in this campaign, close to nominal, although its posterior-CDF PIT remains non-uniform (mean 0.454; KS p≈8.8×10⁻⁶). This reinforces the need to distinguish interval coverage from full posterior calibration.
+
+The same GitHub campaign contains a 1,000-event-set-per-H0 prior-support comparison at H0=70 and 290:
+
+| True H0 | Prior upper | Mean median bias | 68% coverage | 90% coverage | 95% coverage |
+|---:|---:|---:|---:|---:|---:|
+| 70 | 300 | +5.69 | 0.664 | 0.906 | 0.944 |
+| 70 | 500 | +5.71 | 0.664 | 0.906 | 0.944 |
+| 70 | 1000 | +5.72 | 0.664 | 0.906 | 0.944 |
+| 290 | 300 | −44.09 | 0.126 | 0.853 | 0.957 |
+| 290 | 500 | +36.42 | 0.776 | 0.993 | 0.998 |
+| 290 | 1000 | +158.63 | 0.499 | 0.829 | 0.913 |
+
+This larger paired experiment independently confirms that the upper prior bound barely affects H0=70, but materially changes H0=290. It strengthens the conclusion that high-H0 behaviour is dominated by the non-vanishing likelihood tail and prior support under the current conditional-on-detection model.
+
+**Raw GitHub archive:** `research/paper1/raw_archive/2026-12-06_oracle_calibration/fixed_truth_h0_sweep/` and `research/paper1/raw_archive/2026-12-06_oracle_calibration/prior_upper_bound_sensitivity/`. Each folder includes replicate-level CSVs, parent summaries, design metadata and SHA-256 manifests.
