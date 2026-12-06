@@ -241,3 +241,33 @@ The corresponding Brier-score difference intervals all include zero; so do the l
 **Interpretation:** adding ESS and maximum-weight diagnostics provides some out-of-sample ranking/discrimination for 68% interval noncoverage beyond the known experimental condition labels, with weaker evidence at 90% and 95%. It does not demonstrate reliable probability calibration, and it does not materially improve prediction of absolute median-bias error. Therefore ESS and maximum normalized weight should be presented as warning/triage diagnostics, not as a validated universal failure threshold or a substitute for downstream calibration checks.
 
 **Reproducibility:** `scripts/audit_paper1_weight_diagnostic_cross_validation.py`; raw predictions, metrics, cluster-bootstrap draws, intervals, and design are archived under `research/paper1/raw_archive/2026-12-11_weight_diagnostic_grouped_cv_100rep/`.
+
+
+## Experiment F — gamma-specific diagnostic interactions
+
+The first grouped-CV model assumed the same ESS/maximum-weight relationship across all three curvature regimes. Since the descriptive correlations changed sign with gamma, I ran a more flexible pre-specified comparison on the same 599 successful paired rows: condition-only; condition plus global diagnostics; and condition plus gamma-specific diagnostic slopes. Five-fold grouped CV again held out complete replicate groups, with 2,000 replicate-cluster bootstrap resamples.
+
+| Outcome | Condition only | Global diagnostics | Gamma-interaction diagnostics |
+|---|---:|---:|---:|
+| Noncoverage 68% — AUC | 0.416 | 0.493 | 0.499 |
+| Noncoverage 68% — Brier | 0.2549 | 0.2567 | 0.2565 |
+| Noncoverage 90% — AUC | 0.442 | 0.505 | 0.547 |
+| Noncoverage 90% — Brier | 0.1867 | 0.1872 | 0.1834 |
+| Noncoverage 95% — AUC | 0.481 | 0.448 | 0.475 |
+| Noncoverage 95% — Brier | 0.1358 | 0.1384 | 0.1368 |
+| Absolute median-bias difference — MAE | 2.496 | 2.475 | 2.231 |
+| Absolute median-bias difference — RMSE | 3.191 | 3.189 | 2.855 |
+
+For gamma-interaction diagnostics minus condition-only, replicate-cluster bootstrap 95% intervals were:
+- Absolute median-bias difference MAE: [−0.360, −0.176].
+- Absolute median-bias difference RMSE: [−0.452, −0.228].
+- 68% noncoverage AUC difference: [+0.010, +0.157].
+- 90% noncoverage AUC difference: [+0.024, +0.178].
+- 95% noncoverage AUC difference: [−0.096, +0.079].
+- Brier-score difference intervals include zero for all three coverage levels.
+
+**Interpretation:** the gamma-specific diagnostic model materially improves grouped out-of-sample prediction of absolute IPW-minus-oracle median-bias error and improves ranking of 68%/90% noncoverage risk, while probability calibration (Brier/log-loss) does not show a clear improvement. The global diagnostic model alone does not improve continuous bias-error prediction. This supports the earlier observation that ESS/weight-concentration signals are curvature-dependent rather than governed by a universal monotone threshold.
+
+This is still exploratory: only 100 replicate groups and three simulated curvature values are available, and the model is evaluated within those known regimes. It does not establish transfer to unseen misspecification forms or real catalogues. The 300-replicate campaign should replicate this analysis before the paper makes a strong diagnostic-prediction claim.
+
+**Reproducibility:** `scripts/audit_paper1_weight_diagnostic_interaction_cv.py`; raw predictions, bootstrap draws, intervals and design are archived under `research/paper1/raw_archive/2026-12-13_weight_diagnostic_interaction_cv_100rep/`.
