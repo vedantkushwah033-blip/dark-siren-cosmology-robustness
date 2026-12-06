@@ -1,0 +1,47 @@
+{
+  "status": "exploratory_exact_shared_latent_ppp_pilot",
+  "replicates": 300,
+  "seed": 20261208,
+  "true_H0": 70.0,
+  "n_events": 4,
+  "parent_ppp_rate": 1200.0,
+  "completeness_truth": {
+    "intercept": 0.8,
+    "slope": -1.4
+  },
+  "metrics": {
+    "exact_shared_latent": {
+      "bias": 0.12172752740667905,
+      "rmse": 5.277699548984608,
+      "coverage68": 0.6833333333333333,
+      "coverage95": 0.9566666666666667,
+      "mean_width68": 11.47738170842286,
+      "mean_width95": 22.14369451031628
+    },
+    "independent_intensity_approx": {
+      "bias": 0.12350217272822377,
+      "rmse": 5.278484407900008,
+      "coverage68": 0.6833333333333333,
+      "coverage95": 0.9566666666666667,
+      "mean_width68": 11.472498946475383,
+      "mean_width95": 22.137794648488384
+    }
+  },
+  "shared_catalogue_monte_carlo_check": {
+    "draws": 200000,
+    "exact": 4.112984310221466e-13,
+    "mc_mean": 4.1133402741501486e-13,
+    "mc_standard_error": 7.091852758238871e-17,
+    "z_score": 0.5019336142717434,
+    "relative_difference": 8.654638623297347e-05
+  },
+  "runtime_seconds": 1604.9713351726532,
+  "limitations": [
+    "Synthetic redshift-only model, not real GW data.",
+    "Uniform host probability over the parent galaxy population.",
+    "Fixed parent PPP rate and known parent redshift shape.",
+    "No sky positions, galaxy marks, peculiar velocities or detector selection.",
+    "Finite posterior grids; coverage is pilot-scale.",
+    "The exact likelihood is exact for the stated shared-PPP/uniform-host model only."
+  ]
+}

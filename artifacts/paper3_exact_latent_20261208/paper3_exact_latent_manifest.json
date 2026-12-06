@@ -1,0 +1,10 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "script_sha256": "39cbd068d65d2f3f5c5d2f359471d0164564e3aededf2835304f8cc7cc04afe7",
+  "replicate_csv_sha256": "0e914f757a3f9992154bf5eb258b083d4966aa101a36433917aece1854ab58f7",
+  "summary_sha256": "4ee48f502106c697e3f6548da05b1b20eea15045208002159bcaacb6469d6e5b",
+  "runtime_seconds": 1604.972316980362
+}

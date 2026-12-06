@@ -1,0 +1,174 @@
+{
+  "checks": [
+    {
+      "detail": "artifacts/paper3_exact_latent_20261208",
+      "name": "directory_exists",
+      "passed": true
+    },
+    {
+      "detail": "7 files",
+      "name": "directory_not_empty",
+      "passed": true
+    },
+    {
+      "detail": "missing=",
+      "name": "expected_files_present",
+      "passed": true
+    },
+    {
+      "detail": "2931806 bytes",
+      "name": "nonempty:paper3_exact_latent_galaxies.csv.gz",
+      "passed": true
+    },
+    {
+      "detail": "39564 bytes",
+      "name": "nonempty:paper3_exact_latent_events.csv.gz",
+      "passed": true
+    },
+    {
+      "detail": "59634 bytes",
+      "name": "nonempty:paper3_exact_latent_replicates.csv",
+      "passed": true
+    },
+    {
+      "detail": "18280 bytes",
+      "name": "nonempty:paper3_exact_latent_first_posterior.json",
+      "passed": true
+    },
+    {
+      "detail": "220 bytes",
+      "name": "nonempty:paper3_exact_latent_mc_check.json",
+      "passed": true
+    },
+    {
+      "detail": "1547 bytes",
+      "name": "nonempty:paper3_exact_latent_summary.json",
+      "passed": true
+    },
+    {
+      "detail": "397 bytes",
+      "name": "nonempty:paper3_exact_latent_manifest.json",
+      "passed": true
+    },
+    {
+      "detail": "summary=300 requested=300",
+      "name": "summary_replicates",
+      "passed": true
+    },
+    {
+      "detail": "summary=20261208 requested=20261208",
+      "name": "summary_seed",
+      "passed": true
+    },
+    {
+      "detail": "summary=4 expected=4",
+      "name": "summary_n_events",
+      "passed": true
+    },
+    {
+      "detail": "raw=0e914f757a3f9992154bf5eb258b083d4966aa101a36433917aece1854ab58f7 lf=0e914f757a3f9992154bf5eb258b083d4966aa101a36433917aece1854ab58f7 manifest=0e914f757a3f9992154bf5eb258b083d4966aa101a36433917aece1854ab58f7",
+      "name": "manifest_replicate_csv_sha256",
+      "passed": true
+    },
+    {
+      "detail": "raw=4ee48f502106c697e3f6548da05b1b20eea15045208002159bcaacb6469d6e5b lf=4ee48f502106c697e3f6548da05b1b20eea15045208002159bcaacb6469d6e5b manifest=4ee48f502106c697e3f6548da05b1b20eea15045208002159bcaacb6469d6e5b",
+      "name": "manifest_summary_sha256",
+      "passed": true
+    },
+    {
+      "detail": "rows=300 expected=300",
+      "name": "replicate_rows",
+      "passed": true
+    },
+    {
+      "detail": "min=0 max=299",
+      "name": "replicate_ids_complete",
+      "passed": true
+    },
+    {
+      "detail": "nan_counts={}",
+      "name": "replicate_numeric_finite",
+      "passed": true
+    },
+    {
+      "detail": "n=300",
+      "name": "finite_exact_shared_latent_median",
+      "passed": true
+    },
+    {
+      "detail": "violations=0",
+      "name": "interval_ordered_exact_shared_latent_68",
+      "passed": true
+    },
+    {
+      "detail": "n=300",
+      "name": "finite_independent_intensity_approx_median",
+      "passed": true
+    },
+    {
+      "detail": "violations=0",
+      "name": "interval_ordered_independent_intensity_approx_68",
+      "passed": true
+    },
+    {
+      "detail": "rows=1200 expected=1200",
+      "name": "events_rows",
+      "passed": true
+    },
+    {
+      "detail": "rows=359824",
+      "name": "galaxy_rows_positive",
+      "passed": true
+    },
+    {
+      "detail": "sum=1.0000000000000002",
+      "name": "posterior_normalized_exact_shared_latent",
+      "passed": true
+    },
+    {
+      "detail": "min=0.00018557617689234817",
+      "name": "posterior_nonnegative_exact_shared_latent",
+      "passed": true
+    },
+    {
+      "detail": "sum=1.0000000000000018",
+      "name": "posterior_normalized_independent_intensity_approx",
+      "passed": true
+    },
+    {
+      "detail": "min=0.00018590389560393407",
+      "name": "posterior_nonnegative_independent_intensity_approx",
+      "passed": true
+    },
+    {
+      "detail": "mc=200000 requested=200000",
+      "name": "mc_draws",
+      "passed": true
+    },
+    {
+      "detail": "z=0.5019336142717434",
+      "name": "mc_z_score",
+      "passed": true
+    },
+    {
+      "detail": "rel=8.654638623297347e-05",
+      "name": "mc_relative_difference",
+      "passed": true
+    }
+  ],
+  "checks_passed": 31,
+  "checks_total": 31,
+  "event_rows": 1200,
+  "file_sha256": {
+    "paper3_exact_latent_events.csv.gz": "00edb868193e43c8207e19011e0a93191cf25c05b5991fa5d9170f8e296e9995",
+    "paper3_exact_latent_first_posterior.json": "dbf7265d2868f1bfe55c0c18578b9dabe51385696551939715b4fa95f234e655",
+    "paper3_exact_latent_galaxies.csv.gz": "5d984264d26d1333671e28080a8aed2718eff6b6220eda8bcdd35ec4cfff419f",
+    "paper3_exact_latent_manifest.json": "51ffbbf756566dab60bdce97abbb43ab2b68d6851369d13e399b9a4406447dd5",
+    "paper3_exact_latent_mc_check.json": "76b097dadb6f4cdc903cce774ed68bfb37ed72b549ca415f8dfd7d6053e7629e",
+    "paper3_exact_latent_replicates.csv": "0e914f757a3f9992154bf5eb258b083d4966aa101a36433917aece1854ab58f7",
+    "paper3_exact_latent_summary.json": "4ee48f502106c697e3f6548da05b1b20eea15045208002159bcaacb6469d6e5b"
+  },
+  "galaxy_rows": 359824,
+  "replicate_count": 300,
+  "status": "PASS"
+}
