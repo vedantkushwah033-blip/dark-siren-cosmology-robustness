@@ -1,0 +1,5 @@
+h0_true,n,mean_h0_at_grid_max,median_h0_at_grid_max,mean_delta_max_minus_infinity,median_delta_max_minus_infinity,p90_delta_max_minus_infinity,mean_delta_1000_minus_infinity,mean_logL_1000_minus_logL_300
+70,50,77.64,73.25,106.74250,112.18578,148.06594,13.42778,-34.91760
+150,50,178.84,158.75,19.11535,17.85981,32.12737,4.13834,-9.52690
+230,50,285.01,248.75,5.91901,4.84668,13.04398,1.80124,-3.27847
+290,50,352.74,296.00,3.80082,2.91331,8.84646,1.31183,-2.01246
