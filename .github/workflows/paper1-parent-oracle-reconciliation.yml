@@ -79,3 +79,5 @@ jobs:
           path: results/
           if-no-files-found: error
           retention-days: 90
+
+# Fixed-truth H0 sweep is included in this workflow for conditional-coverage diagnostics.
