@@ -1,0 +1,76 @@
+name: Paper 3 Lambda-completeness identifiability
+
+on:
+  push:
+    branches:
+      - research/paper3-bayesian-missing-galaxies-20261205
+    paths:
+      - scripts/run_paper3_lambda_completeness_identifiability.py
+      - tests/test_paper3_lambda_completeness_identifiability.py
+      - .github/workflows/paper3-lambda-completeness.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper3-lambda-completeness
+  cancel-in-progress: false
+
+jobs:
+  identifiability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout Paper 3 branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper3-bayesian-missing-galaxies-20261205
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=2.0" "pandas>=2.0" "scipy>=1.10" "pytest>=7.4"
+      - name: Test identifiability implementation
+        run: python -m pytest -q tests/test_paper3_lambda_completeness_identifiability.py
+      - name: Run 30-replicate Lambda-completeness study
+        run: |
+          python scripts/run_paper3_lambda_completeness_identifiability.py \
+            --replicates 30 \
+            --seed 20261209 \
+            --output artifacts/paper3_lambda_completeness_20261209
+      - name: Verify summary and complete manifest
+        run: |
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          root=Path("artifacts/paper3_lambda_completeness_20261209")
+          summary=json.loads((root/"lambda_completeness_summary.json").read_text())
+          manifest=json.loads((root/"manifest.json").read_text())
+          assert summary["status"]=="completed_synthetic_lambda_completeness_identifiability"
+          assert summary["replicates"]==30
+          assert len(manifest["files"])==4
+          for name, meta in manifest["files"].items():
+              p=root/name
+              assert p.is_file() and p.stat().st_size==meta["bytes"]
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==meta["sha256"]
+          PY
+      - name: Upload complete raw data
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper3-lambda-completeness-raw-data
+          path: artifacts/paper3_lambda_completeness_20261209/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Commit complete dataset to research branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/paper3_lambda_completeness_20261209/
+          git commit -m "Archive Paper 3 Lambda-completeness identifiability data"
+          git pull --rebase origin research/paper3-bayesian-missing-galaxies-20261205
+          git push origin HEAD:research/paper3-bayesian-missing-galaxies-20261205
