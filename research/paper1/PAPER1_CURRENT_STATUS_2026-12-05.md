@@ -172,3 +172,10 @@ A new 300-replicate paired fixed-truth campaign has been launched in GitHub Acti
 - The workflow is configured to upload all raw replicate artifacts to GitHub Actions and commit compact summaries/manifests to this research branch.
 
 This campaign is intended to improve precision on the already observed directional misspecification effects. Until it completes and pairing/audits pass, no new estimator-performance claim is made. The default/main branch remains untouched.
+
+
+## 2026-12-06 update — grouped validation of weight diagnostics
+
+A five-fold grouped cross-validation was run on the 599 successful rows from the 100-replicate paired IPW/oracle campaign. Entire parent/event replicate groups were held out together. Adding log minimum catalogue Kish ESS and log maximum normalized weight to condition indicators increased out-of-sample AUC for 68% noncoverage by 0.094 (replicate-cluster bootstrap 95% interval [0.012, 0.174]); the 90% AUC gain was 0.081 ([−0.003, 0.168]) and the 95% gain was 0.047 ([−0.033, 0.134]). Brier and log-loss improvements were small and their cluster-bootstrap intervals included zero. Prediction of absolute IPW-minus-oracle median-bias error did not improve materially (MAE difference −0.009, 95% interval [−0.063, 0.044]).
+
+Interpretation: these two diagnostics may help rank 68% interval failure risk, but they are not calibrated risk estimators and do not replace posterior coverage/calibration checks. This is exploratory 100-replicate evidence; the larger 300-replicate campaign should be used for replication. Results and raw grouped-CV predictions are archived under `raw_archive/2026-12-11_weight_diagnostic_grouped_cv_100rep/`.
