@@ -53,3 +53,10 @@ The full-bandwidth density-pilot archive also includes reproducible `weight_diag
 ## Active computation
 
 A fresh 100-replicate host-density reconstruction campaign is running in GitHub Actions (run `47494370392`), covering catalogue floors 0.00, 0.10, and 0.25 with a new seed schedule. Its outputs will be added to the experiment ledger and archived as soon as the run completes.
+
+
+## 2026-12-06 oracle identifiability update
+
+The extended 14,000-replicate fixed-truth H0 sweep and 1,000-replicate-per-H0 prior-support sensitivity outputs are permanently archived under `raw_archive/2026-12-06_oracle_calibration/`. The analytic H0→∞ likelihood limit explains the strong upper-prior sensitivity in the high-H0 regime. See [the extended conditional calibration and asymptote audit](2026-12-06_extended_conditional_calibration_audit.md).
+
+A new 300-replicate, 1,800-cell paired IPW-versus-same-event-oracle campaign is running in GitHub Actions (run `47657482050`). It uses the established H0=70 interior regime, gamma {-1,0,+1}, and validation sizes {100,500}. No new IPW performance claim will be made until the run's cell audits and same-event pairing checks pass.
