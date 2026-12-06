@@ -278,3 +278,40 @@ finishes.
 
 - All new work remains on `research/paper3-bayesian-missing-galaxies-20261205`.
 - `main` last independently verified at `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`.
+
+
+## Session update — 2026-12-06 (replication and Lambda-completeness identifiability)
+
+### Exact shared-latent PPP — 50 replicates archived
+
+- Workflow run `47653042373`: **success**, including commit/push.
+- Archive: `artifacts/paper3_exact_latent_20261206/`; the branch directory was independently listed and its summary, manifest and 50-row replicate CSV fetched.
+- 50 synthetic datasets; seed `20261206`; 30,000 direct shared-catalogue Monte Carlo draws for the first dataset.
+- Exact shared-latent arm: bias -0.1620, RMSE 5.0479, 68% coverage 70%, 95% coverage 94%.
+- Independent-intensity approximation: bias -0.1602, RMSE 5.0488, 68% coverage 70%, 95% coverage 94%.
+- Monte Carlo identity check: z=-0.705, relative difference -2.77e-4.
+- Interpretation: the two inference arms remain practically indistinguishable in this pilot. No performance improvement from exact shared-latent marginalisation is demonstrated.
+
+### Lambda-completeness identifiability — 30 replicates archived
+
+- Workflow run `47653485987`: **success**; tests, 30-replicate computation, checksum/size manifest verification, Actions artifact upload and Git commit all passed.
+- Archive: `artifacts/paper3_lambda_completeness_20261209/`.
+- 30 synthetic datasets; truth `Lambda=1200`, constant completeness `c=0.55`; H0 fixed at 70 to isolate the two-parameter geometry; 31x31 posterior grid.
+- Mean posterior correlation between Lambda and c: **-0.9510**.
+- Lambda median bias 9.21; RMSE 42.18; 68% interval coverage 100%.
+- Completeness median bias -0.0303; RMSE 0.03565; 68% interval coverage 100%.
+- Median posterior boundary mass 4.60%; mean observed catalogue size 659.1.
+- Interpretation: a strong negative Lambda-completeness degeneracy remains. These are pilot-scale results; the finite grid/prior, binned catalogue likelihood, fixed H0 and simplified host model prevent a general identifiability claim.
+
+### Catalogue-only versus catalogue-plus-dark-siren comparison — running
+
+- New script: `scripts/run_paper3_lambda_completeness_comparison.py`.
+- The comparison computes both posterior surfaces for identical synthetic datasets: catalogue-only and catalogue plus exact shared-PPP GW information.
+- 100-replicate run `47653896724` is computing, but it was launched before the archive-path correction and is not treated as a valid archive attempt.
+- Corrected run `47653935767` is queued. It validates the expected summary filename, all five manifest entries, uploads the raw archive, and commits to the Paper 3 branch.
+- The earlier 30-replicate archive remains preserved; the new comparison uses a distinct output directory.
+
+### CI and branch safety
+
+- Routine pushes no longer rerun the same 50-replicate pilot into its existing archive directory; that expensive job is now manual-dispatch only. The standard Python 3.10/3.11/3.12 diagnostics remain push-triggered.
+- `main` last verified at `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`; no Paper 3 changes were made there.
