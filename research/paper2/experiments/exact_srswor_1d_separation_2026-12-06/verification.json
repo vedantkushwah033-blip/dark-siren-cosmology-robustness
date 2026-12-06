@@ -55,7 +55,7 @@
   "mc_groups": 36,
   "numpy": "2.5.5",
   "python": "3.12.16",
-  "runtime_seconds": 5.90797019899999,
+  "runtime_seconds": 9.748022545999987,
   "sample_sizes": [
     100,
     300,
