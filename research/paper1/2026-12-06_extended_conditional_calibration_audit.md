@@ -1,0 +1,119 @@
+# Paper 1 — Extended conditional calibration, prior-support and event-count audit
+
+**Date:** 2026-12-06  
+**Branch target:** `research/paper1-independent-artifact-audit-20261205`  
+**Source:** original H0 100-replicate campaign artifact `14485703115`  
+**Source manifest:** 14,106 entries; all SHA-256 checks passed before analysis.
+
+## Scope and status
+
+This is Paper 1 only. It examines the finite-parent, selection-normalized oracle likelihood before attempting the estimated-inclusion/IPW comparison. It does not develop Paper 2's validation-probability uncertainty method or Paper 3's missing-galaxy hierarchical model.
+
+The source model is synthetic: 1,200 galaxies per parent, four detected events in the original benchmark, Gaussian distance noise 140 Mpc, threshold 250 Mpc, and fixed merger-rate weights. There are ten fixed parent populations. It is not LVK/GWTC data and does not estimate the real Hubble constant.
+
+## Experiment A — expanded fixed-truth H0 sweep
+
+- H0 values: 30, 50, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250, 270, 290 km s⁻¹ Mpc⁻¹.
+- 10 fixed parent populations.
+- 50 independent event realizations per parent and H0 (500 per H0; 7,000 total).
+- Four detected events per realization.
+- Posterior prior Uniform(20,300), 561-point grid, spacing 0.5.
+- The same parent-frame host mixture and exact selected likelihood were used throughout.
+
+| True H0 | Mean posterior-median bias | RMSE | 68% coverage | 90% coverage | 95% coverage | Mean PIT |
+|---:|---:|---:|---:|---:|---:|---:|
+| 30 | +2.10 | 6.39 | 0.664 | 0.876 | 0.938 | 0.440 |
+| 50 | +3.81 | 11.94 | 0.646 | 0.864 | 0.936 | 0.455 |
+| 70 | +5.81 | 17.85 | 0.676 | 0.882 | 0.942 | 0.445 |
+| 90 | +7.40 | 21.78 | 0.646 | 0.900 | 0.962 | 0.439 |
+| 110 | +11.92 | 30.28 | 0.628 | 0.882 | 0.950 | 0.422 |
+| 130 | +16.46 | 38.52 | 0.670 | 0.866 | 0.928 | 0.411 |
+| 150 | +17.13 | 39.11 | 0.656 | 0.886 | 0.936 | 0.408 |
+| 170 | +17.87 | 40.80 | 0.634 | 0.906 | 0.976 | 0.405 |
+| 190 | +15.45 | 37.96 | 0.706 | 0.964 | 0.986 | 0.408 |
+| 210 | +9.08 | 33.37 | 0.782 | 0.978 | 0.990 | 0.434 |
+| 230 | −1.49 | 27.66 | 0.908 | 0.986 | 0.996 | 0.499 |
+| 250 | −15.11 | 28.98 | 0.900 | 0.978 | 0.990 | 0.598 |
+| 270 | −30.12 | 38.39 | 0.798 | 0.954 | 0.980 | 0.728 |
+| 290 | −43.63 | 47.99 | 0.154 | 0.858 | 0.946 | 0.892 |
+
+Parent-cluster bootstrap intervals use ten parent frames and 20,000 resamples. Selected 68% coverage intervals:
+- H0=70: [0.654, 0.698] — includes nominal 0.68.
+- H0=150: [0.612, 0.702] — wide and includes nominal.
+- H0=230: [0.884, 0.932] — pronounced overcoverage under the bounded prior.
+- H0=290: [0.134, 0.174] — pronounced undercoverage near the prior upper edge.
+
+The broad pattern is not monotone: the bounded-prior posterior is overconservative at H0=230–270, then sharply undercovers at H0=290. This is a fixed-truth diagnostic; the global prior-predictive SBC result cannot summarize these conditional differences.
+
+## Experiment B — paired prior upper-bound sensitivity
+
+Identical simulated event sets were re-analysed under Uniform(20,300), Uniform(20,500), and Uniform(20,1000). Four H0 values (70, 150, 230, 290), ten parents, ten event realizations per parent and H0 (100 event sets per H0), four detected events per set: 400 event sets and 1,200 posterior fits.
+
+| H0 | Prior upper | Mean median bias | 68% coverage | 90% coverage | 95% coverage | Mean posterior mass above 300 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 70 | 300 | +7.78 | 0.66 | 0.91 | 0.95 | 0.000 |
+| 70 | 500 | +7.78 | 0.66 | 0.91 | 0.95 | <0.001 |
+| 70 | 1000 | +7.78 | 0.66 | 0.91 | 0.95 | <0.001 |
+| 150 | 300 | +16.94 | 0.61 | 0.90 | 0.95 | 0.000 |
+| 150 | 500 | +24.99 | 0.59 | 0.88 | 0.93 | 0.076 |
+| 150 | 1000 | +33.58 | 0.59 | 0.88 | 0.92 | 0.088 |
+| 230 | 300 | +0.79 | 0.88 | 0.99 | 0.99 | 0.000 |
+| 230 | 500 | +57.69 | 0.57 | 0.88 | 0.94 | 0.440 |
+| 230 | 1000 | +135.00 | 0.47 | 0.70 | 0.82 | 0.525 |
+| 290 | 300 | −43.52 | 0.15 | 0.90 | 0.97 | 0.000 |
+| 290 | 500 | +36.16 | 0.80 | 1.00 | 1.00 | 0.531 |
+| 290 | 1000 | +153.40 | 0.56 | 0.84 | 0.93 | 0.636 |
+
+The paired comparison is decisive as a diagnostic: at H0=70, posterior medians barely change when the upper prior bound is expanded. At H0=230 and 290, they move dramatically, and the wider-prior posterior assigns substantial mass above 300. For H0=230 the mean posterior mass above 300 is about 44% under upper bound 500 and 52% under upper bound 1000; for H0=290 it is about 53% and 64%, respectively. At H0=150 the corresponding mean mass is about 8–9%.
+
+This means the previous severe H0=290 result cannot be described simply as a generic likelihood failure or solely as a small numerical grid issue. The posterior is strongly sensitive to prior support in the high-H0 regime. At H0=230 the apparent overcoverage under the 20–300 prior is also partly a truncation artefact: extending support shifts the posterior and changes coverage sharply.
+
+## Experiment C — event-count versus prior-support pilot
+
+A nested event-count experiment tested H0=70, 230, 290; ten parents; five independent event sets per parent and H0. Each set contained 20 detected events; analyses used nested prefixes of 4, 10 and 20 events. The same event sets were analysed under Uniform(20,300) and Uniform(20,1000). Total: 150 event sets and 900 posterior fits.
+
+| H0 | Events | Prior upper | Mean median bias | 68% coverage | Mean posterior mass >300 |
+|---:|---:|---:|---:|---:|---:|
+| 70 | 4 | 300 | +7.09 | 0.62 | 0.000 |
+| 70 | 10 | 300 | +2.44 | 0.64 | 0.000 |
+| 70 | 20 | 300 | +0.24 | 0.58 | 0.000 |
+| 70 | 20 | 1000 | +0.24 | 0.58 | 0.000 |
+| 230 | 4 | 300 | −5.31 | 0.92 | 0.000 |
+| 230 | 4 | 1000 | +96.75 | 0.64 | 0.426 |
+| 230 | 10 | 300 | −0.66 | 0.70 | 0.000 |
+| 230 | 10 | 1000 | +34.10 | 0.54 | 0.262 |
+| 230 | 20 | 300 | +4.44 | 0.70 | 0.000 |
+| 230 | 20 | 1000 | +12.92 | 0.62 | 0.145 |
+| 290 | 4 | 300 | −50.01 | 0.10 | 0.000 |
+| 290 | 4 | 1000 | +122.35 | 0.50 | 0.622 |
+| 290 | 10 | 300 | −32.99 | 0.30 | 0.000 |
+| 290 | 10 | 1000 | +63.40 | 0.64 | 0.564 |
+| 290 | 20 | 300 | −24.54 | 0.54 | 0.000 |
+| 290 | 20 | 1000 | +33.54 | 0.62 | 0.519 |
+
+This is a small pilot (50 event sets per H0/event-count/prior cell), not a powered coverage study. The direction is nevertheless informative: increasing the event count from 4 to 20 reduces prior sensitivity at H0=230, but does not eliminate it; at H0=290 substantial posterior mass remains above 300 even with 20 events. The 20-event pilot also narrows intervals substantially at H0=70, as expected.
+
+## Scientific interpretation and next steps
+
+1. **Do not yet compare estimated IPW against this oracle as if the oracle baseline were uniformly well-behaved.** First map where the selected likelihood is informative and where prior support dominates.
+2. **The high-H0 regime is weakly identified under the current toy detection model.** Posterior mass above 300 under widened priors is a direct diagnostic; the bounded 20–300 analysis hid this.
+3. **The H0=70 interior regime is comparatively insensitive to the upper prior bound.** It is a better controlled initial setting for the Paper 1 IPW comparison, while a separate high-H0 stress regime should be retained.
+4. **The 4-event setting is intentionally sparse but too weak to support a universal calibration claim.** Event-count effects need larger replication and more parent frames.
+5. **The next critical audit is a likelihood-shape and identifiability analysis:** plot normalized log-likelihoods over H0 for representative parent/event draws; examine the asymptotic H0→∞ limit of the selection-normalized likelihood; verify the numerator/denominator algebra independently; then test 4/10/20/50 events and multiple detection thresholds.
+6. Only after the oracle behaviour is characterized should the finite-validation estimated-inclusion IPW comparison proceed. Keep catalogue inclusion probability, merger-host weighting and GW detection probability distinct.
+
+## Limitations
+
+- Only ten fixed parent populations were used; cluster uncertainty is therefore estimated from a small number of clusters.
+- The expanded sweep has 500 replicates per H0, while the paired prior-support study has only 100 event sets per H0 and the event-count pilot only 50 per H0.
+- These are synthetic low-redshift Euclidean experiments with Gaussian distance errors and a hard detection threshold.
+- No real catalogue, real GW event, realistic sky localization, detector sensitivity curve, or observed H0 measurement is used.
+- These results are preliminary diagnostics, not evidence of a field-level breakthrough.
+
+## Reproducibility
+
+- Source campaign artifact ID: `14485703115`.
+- Source artifact SHA-256: `0d6141e8efda49aacba713f1be77548ae61002680461f8585c8d13cb96aad864`.
+- All 14,106 source manifest entries verified.
+- Raw outputs were generated locally; the reproducible extended workflow and event-count script are committed separately.
+- Main/default branch was not modified.
