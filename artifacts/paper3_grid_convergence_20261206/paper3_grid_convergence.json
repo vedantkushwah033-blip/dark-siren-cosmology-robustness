@@ -1,0 +1,79 @@
+{
+  "status": "completed_grid_resolution_diagnostic",
+  "seed": 20261206,
+  "true_H0": 70.0,
+  "n_observed": 654,
+  "n_parent": 1241,
+  "levels": [
+    {
+      "grid": {
+        "n_h0": 13,
+        "n_alpha": 7,
+        "n_beta": 7,
+        "n_z": 180
+      },
+      "median": 62.47652059826073,
+      "lo68": 57.601090562646036,
+      "hi68": 66.92555455770177,
+      "lo95": 55.0,
+      "hi95": 71.0645398013257,
+      "h0_boundary_mass": 0.05853658916661249,
+      "runtime_seconds": 4.637722969055176,
+      "density_l1_to_finest": 0.018213537699392747,
+      "median_difference_to_finest": -0.961270239542948,
+      "lo68_difference_to_finest": -1.1473029687313172,
+      "hi68_difference_to_finest": -0.8502072292933036
+    },
+    {
+      "grid": {
+        "n_h0": 25,
+        "n_alpha": 13,
+        "n_beta": 13,
+        "n_z": 240
+      },
+      "median": 63.152649274666466,
+      "lo68": 58.38804703278842,
+      "hi68": 67.49902877168385,
+      "lo95": 55.0,
+      "hi95": 71.50844253608912,
+      "h0_boundary_mass": 0.029849639019312646,
+      "runtime_seconds": 30.869357109069824,
+      "density_l1_to_finest": 0.0035800863108714203,
+      "median_difference_to_finest": -0.2851415631372092,
+      "lo68_difference_to_finest": -0.36034649858893175,
+      "hi68_difference_to_finest": -0.27673301531122263
+    },
+    {
+      "grid": {
+        "n_h0": 41,
+        "n_alpha": 21,
+        "n_beta": 21,
+        "n_z": 320
+      },
+      "median": 63.437790837803675,
+      "lo68": 58.74839353137735,
+      "hi68": 67.77576178699508,
+      "lo95": 55.251610850164354,
+      "hi95": 71.76198438938525,
+      "h0_boundary_mass": 0.018012509660893256,
+      "runtime_seconds": 132.029372215271,
+      "density_l1_to_finest": 0.0,
+      "median_difference_to_finest": 0.0,
+      "lo68_difference_to_finest": 0.0,
+      "hi68_difference_to_finest": 0.0
+    }
+  ],
+  "interpretation": "Finest grid is a numerical reference, not ground truth. Check stabilization of quantiles, density L1 distance, and boundary mass.",
+  "limitations": [
+    "One synthetic realization only.",
+    "Grid ranges remain fixed at H0=[55,85], alpha=[-0.2,1.8], beta=[-2.8,0.2].",
+    "No model-misspecification or astrophysical realism is tested."
+  ],
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "script_sha256": "8e7d974781f66c7bc581a517f30baf2329a95a18153a679e347610aa8c7a32c1"
+}
