@@ -1,0 +1,24 @@
+{
+  "events": [
+    4,
+    10,
+    20
+  ],
+  "exact_limit": "As H0->infinity, mu_i=c*z_i/H0->0, so log L_inf=sum_j log Normal(d_j;0,sigma^2)-J*log Phi(-threshold/sigma), because host weights sum to one.",
+  "grid_spacing": 0.5,
+  "h0_grid": [
+    20.0,
+    1000.0
+  ],
+  "h0_values": [
+    70.0,
+    230.0,
+    290.0
+  ],
+  "interpretation": "Analytic likelihood-tail/identifiability audit; synthetic finite-parent model only.",
+  "parents": 10,
+  "posterior_profile_fits": 450,
+  "replicates_per_parent": 5,
+  "status": "COMPLETED",
+  "total_event_datasets": 150
+}

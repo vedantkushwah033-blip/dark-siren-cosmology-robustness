@@ -1,0 +1,27 @@
+{
+  "design": "Fixed-truth repeated-sampling calibration at multiple H0 values; uniform prior on [20,300] used in every posterior.",
+  "events_per_replicate": 4,
+  "h0_grid_points": 561,
+  "h0_grid_spacing": 0.5,
+  "h0_values": [
+    30.0,
+    50.0,
+    70.0,
+    90.0,
+    110.0,
+    130.0,
+    150.0,
+    170.0,
+    190.0,
+    210.0,
+    230.0,
+    250.0,
+    270.0,
+    290.0
+  ],
+  "interpretation": "Conditional fixed-truth coverage and posterior-CDF PIT by H0; complements global prior-predictive SBC and is not itself SBC.",
+  "parents": 10,
+  "replicates_per_parent_per_h0": 50,
+  "status": "COMPLETED",
+  "total_replicates": 7000
+}
