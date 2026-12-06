@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Paper 1: conditional fixed-truth H0 calibration sweep across prior support."""
+"""Paper 1: conditional fixed-truth H0 calibration sweep across prior support.
+
+Extended run: 14 fixed H0 values; 1,000 replicates per value across 10 parent frames.
+"""
 from __future__ import annotations
 import argparse,hashlib,json
 from pathlib import Path
