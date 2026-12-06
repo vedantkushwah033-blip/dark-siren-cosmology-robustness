@@ -196,3 +196,10 @@ A recovery workflow, `.github/workflows/paper1-ipw-pairing-recovery-300rep.yml`,
 - `47658216876`: completed grouped five-fold diagnostic cross-validation on the 100-replicate paired IPW/oracle data; raw predictions, metrics and bootstrap intervals are archived in the research branch.
 
 All work remains confined to `research/paper1-independent-artifact-audit-20261205`; `main` has not been modified.
+
+
+## 2026-12-06 update — gamma-specific diagnostic cross-validation
+
+A second five-fold grouped-CV experiment compared condition-only, global diagnostic, and gamma-specific diagnostic models on the 599 successful paired rows. The gamma-interaction model (allowing ESS/maximum-weight slopes to differ by curvature regime) reduced out-of-sample absolute IPW-minus-oracle median-bias MAE from 2.496 to 2.231 (replicate-cluster bootstrap 95% difference interval [−0.360, −0.176]) and RMSE from 3.191 to 2.855 ([−0.452, −0.228]). It increased noncoverage AUC by 0.083 for 68% intervals and 0.105 for 90% intervals, with bootstrap intervals excluding zero; Brier/log-loss improvements were not conclusive. The 95% noncoverage AUC improvement was not distinguishable from zero.
+
+This suggests that weight diagnostics can be useful when their relationship with calibration error is allowed to depend on the misspecification regime, but no universal ESS/max-weight threshold is supported. Evidence remains exploratory at 100 replicate groups and requires replication on the 300-replicate campaign. Raw predictions and cluster-bootstrap draws are archived under `raw_archive/2026-12-13_weight_diagnostic_interaction_cv_100rep/`.
