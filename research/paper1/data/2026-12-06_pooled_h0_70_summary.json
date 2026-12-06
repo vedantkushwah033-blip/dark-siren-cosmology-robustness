@@ -1,0 +1,18 @@
+{
+  "n": 3000,
+  "h0_true": 70,
+  "mean_median_bias": 6.398101050188911,
+  "rmse": 19.30117388776266,
+  "coverage68": 0.6493333333333333,
+  "coverage68_parent_cluster_se": 0.007532645002968133,
+  "coverage68_cluster_bootstrap95": [0.6356666666666667, 0.6633333333333334],
+  "coverage90": 0.8863333333333333,
+  "coverage90_parent_cluster_se": 0.005675374572943172,
+  "coverage90_cluster_bootstrap95": [0.877, 0.8976666666666666],
+  "coverage95": 0.9343333333333333,
+  "coverage95_parent_cluster_se": 0.0053529730979759585,
+  "coverage95_cluster_bootstrap95": [0.925, 0.9446666666666668],
+  "mean_bias_parent_cluster_se": 0.44827769566462283,
+  "mean_bias_cluster_bootstrap95": [5.568213348505267, 7.232490852346216],
+  "design": "Pooled two independent fixed-H0=70 event streams on the same 10 fixed parent populations: 2,000 prior reconciliation replicates plus 1,000 from the H0 sweep."
+}
