@@ -142,3 +142,33 @@ A fresh 100-replicate host-density reconstruction campaign has started (GitHub A
 ## Current synthesis (provisional)
 
 Across the separate density and H0 synthetic benchmarks, the emerging Paper 1 result is that inverse-probability correction has oracle potential, but estimated inclusion probabilities can introduce substantial reconstruction and inference error when their functional form is misspecified. The direction of the error depends on the misspecification; improved ESS or less concentrated weights do not guarantee better host reconstruction or H0 calibration. The 100-replicate density and H0 campaigns now running are intended to test whether these pilot findings persist with higher Monte Carlo precision.
+
+
+## 2026-12-06 update — extended oracle identifiability audit
+
+A 14,000-replicate fixed-truth sweep has been archived under `research/paper1/raw_archive/2026-12-06_oracle_calibration/fixed_truth_h0_sweep/` (1,000 replicates at each of 14 H0 values, ten fixed parent frames). It confirms that the finite-parent selection-normalized oracle behaves differently across H0:
+- H0=70: 68% coverage 0.670, 90% 0.872, 95% 0.929; mean posterior-median bias +5.98.
+- H0=150: 68% coverage 0.654, mean bias +17.33.
+- H0=230: 68% coverage 0.890 (overcoverage under the bounded prior).
+- H0=290: 68% coverage 0.135, mean bias −45.38.
+
+A 1,000-event-set-per-H0 paired prior-support sensitivity audit at H0=70 and 290 is also archived under `raw_archive/2026-12-06_oracle_calibration/prior_upper_bound_sensitivity/`. Expanding the uniform prior upper bound from 300 to 500 or 1,000 has negligible effect at H0=70, but changes H0=290 coverage from 0.126 to 0.776 and then 0.499. The full audit is in `2026-12-06_extended_conditional_calibration_audit.md`.
+
+The cause is analytically characterized: as H0→∞, the conditional-on-detection likelihood tends to a finite positive constant,
+[
+\log L_\infty=\sum_j\log\mathcal N(d_j;0,\sigma^2)-J\log\Phi(-d_{\rm th}/\sigma).
+]
+Thus an unbounded flat prior would yield an improper posterior under this likelihood; finite upper support materially shapes the high-H0 tail. This is a limitation of the current conditional-on-detection toy model, not automatically a coding error. It does not materially affect the H0=70 anchor, but high-H0 stress tests must be reported separately.
+
+A nested event-count pilot (4/10/20 detections) indicates that more events suppress the asymptotic tail, though the 20-event H0=290 case remains weakly separated. These pilots are exploratory; they are not final calibration claims.
+
+## 2026-12-06 update — expanded Paper 1 IPW replication launched
+
+A new 300-replicate paired fixed-truth campaign has been launched in GitHub Actions:
+- Run: `47657482050`
+- 1,800 planned IPW cells: gamma ∈ {−1, 0, +1} × validation n ∈ {100, 500} × 300 paired parent/event realizations.
+- H0 truth 70; four detected events; prior Uniform(20,300); same-event full-parent oracle replay.
+- Quadrature order ladder 3,5,7,9 with independent child-artifact audits.
+- The workflow is configured to upload all raw replicate artifacts to GitHub Actions and commit compact summaries/manifests to this research branch.
+
+This campaign is intended to improve precision on the already observed directional misspecification effects. Until it completes and pairing/audits pass, no new estimator-performance claim is made. The default/main branch remains untouched.
