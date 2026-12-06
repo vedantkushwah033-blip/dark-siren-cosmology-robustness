@@ -54,7 +54,8 @@ jobs:
         run: |
           python -m py_compile \
             scripts/compare_paper1_ipw_to_same_event_oracle.py \
-            scripts/audit_paper1_weight_diagnostic_cross_validation.py
+            scripts/audit_paper1_weight_diagnostic_cross_validation.py \
+            scripts/audit_paper1_weight_diagnostic_interaction_cv.py
       - name: Recompute same-event pairing for all 1,800 cells
         run: |
           python scripts/compare_paper1_ipw_to_same_event_oracle.py \
@@ -68,6 +69,13 @@ jobs:
             --paired-csv results/recovered_paired_ipw_oracle_300rep/paired_ipw_oracle_cell_results.csv \
             --output-dir results/weight_diagnostic_grouped_cv_300rep \
             --folds 5 --bootstrap-reps 5000 --seed 2026121201
+      - name: Evaluate gamma-specific diagnostic interactions on the 300-replicate campaign
+        run: |
+          python scripts/audit_paper1_weight_diagnostic_interaction_cv.py \
+            --paired-csv results/recovered_paired_ipw_oracle_300rep/paired_ipw_oracle_cell_results.csv \
+            --output-dir results/weight_diagnostic_interaction_cv_300rep \
+            --folds 5 --bootstrap-reps 5000 --seed 2026121301
+
       - name: Copy compact campaign, pairing and diagnostic evidence
         if: always()
         run: |
@@ -92,7 +100,12 @@ jobs:
             results/weight_diagnostic_grouped_cv_300rep/grouped_cv_metrics.csv \
             results/weight_diagnostic_grouped_cv_300rep/grouped_cv_cluster_bootstrap_intervals.csv \
             results/weight_diagnostic_grouped_cv_300rep/design.json \
-            results/weight_diagnostic_grouped_cv_300rep/manifest.json; do
+            results/weight_diagnostic_grouped_cv_300rep/manifest.json \
+            results/weight_diagnostic_interaction_cv_300rep/grouped_cv_predictions.csv \
+            results/weight_diagnostic_interaction_cv_300rep/grouped_cv_metrics.csv \
+            results/weight_diagnostic_interaction_cv_300rep/grouped_cv_cluster_bootstrap_intervals.csv \
+            results/weight_diagnostic_interaction_cv_300rep/design.json \
+            results/weight_diagnostic_interaction_cv_300rep/manifest.json; do
             if [ -f "$f" ]; then cp "$f" results/campaign_archive/; fi
           done
           python - <<'PY'
