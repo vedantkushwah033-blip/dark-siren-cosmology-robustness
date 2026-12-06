@@ -1,0 +1,22 @@
+{
+  "coverage68": 0.642,
+  "coverage68_parent_cluster_se": 0.00757187779440037,
+  "coverage68_wilson95_high": 0.6627201727430061,
+  "coverage68_wilson95_low": 0.620735385829118,
+  "coverage90": 0.8765,
+  "coverage95": 0.9295,
+  "h0_grid_max": 300.0,
+  "h0_grid_min": 20.0,
+  "h0_grid_points": 281,
+  "h0_true": 70.0,
+  "interpretation": "Fixed-parent repeated-sampling diagnostic on 10 parent frames drawn from the 100-replicate campaign; not SBC.",
+  "mean_median_bias": 6.753780042166683,
+  "mean_width68": 23.854697030622987,
+  "median_bias_mcse": 0.42216506982198687,
+  "median_bias_sd": 18.879795876958156,
+  "parents": 10,
+  "replicates_per_parent": 200,
+  "rmse": 20.04699513312151,
+  "status": "COMPLETED",
+  "total_replicates": 2000
+}
