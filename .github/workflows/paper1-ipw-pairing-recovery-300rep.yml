@@ -81,6 +81,7 @@ jobs:
             downloaded_campaign/paper1_oracle_300rep_seed2026121001/summary.json \
             downloaded_campaign/paper1_oracle_300rep_seed2026121001/parent_population.csv \
             downloaded_campaign/paper1_oracle_300rep_seed2026121001/event_observations.csv \
+            downloaded_campaign/paper1_oracle_300rep_seed2026121001/exact_original_300_replicates.csv \
             downloaded_campaign/paper1_oracle_300rep_seed2026121001/exact_original_100_replicates.csv \
             results/recovered_paired_ipw_oracle_300rep/paired_ipw_oracle_cell_results.csv \
             results/recovered_paired_ipw_oracle_300rep/paired_ipw_oracle_group_summary.csv \
