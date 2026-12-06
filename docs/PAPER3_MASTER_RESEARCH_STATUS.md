@@ -37,9 +37,9 @@ the ephemeral CI runner and was discarded.
 
 | # | Task | Status | Evidence |
 |---|---|---|---|
-| 1 | Repair 300-replicate archival workflow | IN PROGRESS | Workflow repaired; verifier added; CI rerun pending archive verification |
-| 2 | Posterior-grid convergence | NOT STARTED | — |
-| 3 | Independent exact-likelihood validation | NOT STARTED | — |
+| 1 | Repair 300-replicate archival workflow | COMPLETED | CI run `47645853997` succeeded; archive commit `4984add1` fetched and verified locally (31/31 checks) |
+| 2 | Posterior-grid convergence | IN PROGRESS | H0-support truncation found; adequate-bound study running |
+| 3 | Independent exact-likelihood validation | VALIDATED | `scripts/validate_paper3_exact_likelihood_independent.py`; max rel. diff 1.19e-11; test 3/3 |
 | 4 | Selection-aware GW likelihood | NOT STARTED | — |
 | 5 | Infer parent galaxy rate Λ | NOT STARTED | — |
 | 6 | Parent redshift-distribution uncertainty | NOT STARTED | — |
@@ -99,12 +99,30 @@ the ephemeral CI runner and was discarded.
 - `tests/test_paper3_archive_verification.py` (new)
 - `docs/PAPER3_MASTER_RESEARCH_STATUS.md` (new)
 
-### Remaining for COMPLETED
+### Close-out — COMPLETED (2026-12-06)
 
-- CI rerun of the 300-replicate experiment with the repaired workflow.
-- Fetch the bot's archive commit and re-run the verifier on the committed `20261208` files.
-- Confirm the files are retrievable from the GitHub branch (not just locally).
-- Cross-check a few replicate rows against a local deterministic replay.
+- Repaired workflow run `47645853997` ("Paper 3 exact shared-latent PPP validation",
+  head `a0740ec4`) completed `success` and produced archive commit
+  `4984add1957cffda18cb29c20b7635fd3a060cbd` ("Archive 300-replicate exact
+  shared-latent Paper 3 data (20261208)").
+- Fetched the commit locally with a fast-forward merge (no history rewrite).
+- The committed archive contains all 9 expected files (7 data files plus
+  `SHA256SUMS.txt` and `paper3_exact_latent_archive_validation.json`).
+- Re-ran `scripts/verify_paper3_exact_latent_archive.py --dir
+  artifacts/paper3_exact_latent_20261208 --replicates 300 --seed 20261208
+  --mc-draws 200000` against the committed files: **STATUS=PASS (31/31 checks)**.
+- Note: the separate `tests` workflow also ran on `a0740ec4` and its
+  `paper3-exact-shared-latent` job failed at the Git-push step due to a push
+  race with the archival workflow (both workflows push to the same branch).
+  This did not affect the archive; the failure is tracked under CI hygiene.
+
+### Residual CI-hygiene issue
+
+The `tests.yml` Paper 3 job regenerates the 50-replicate
+`paper3_exact_latent_20261206` pilot and pushes it, racing the dedicated
+archival workflow. Serialising the two workflows with a shared `concurrency`
+group and rebasing before push fixes the red check without touching research
+data.
 
 ---
 
@@ -131,14 +149,13 @@ the ephemeral CI runner and was discarded.
   This should become an independent deterministic cross-check of the Poisson-series implementation.
 - Registered limitations and next experiments in the audit document. No scientific-performance claim has been upgraded.
 
-### Current CI run
+### CI run outcome
 
-- Workflow run: `47645853997` (Paper 3 exact shared-latent PPP validation).
-- Head commit: `a0740ec4f21ef000445b818198add2692136345b`.
-- Python setup and dependency installation passed.
-- Exact-likelihood and archive-verifier test step passed.
-- 300-replicate experiment is currently running; archive verification, artifact upload and Git commit have not yet completed.
-- Do not mark Task 1 completed until the run finishes, verifier passes, archive is committed, and each archive file is fetched from the branch.
+- Workflow run `47645853997` (Paper 3 exact shared-latent PPP validation),
+  head `a0740ec4f21ef000445b818198add2692136345b`: **success**.
+- The 300-replicate experiment completed, the archive verifier passed, and the
+  bot committed `4984add1957cffda18cb29c20b7635fd3a060cbd`.
+- The archive has been fetched and re-verified locally (Task 1 close-out).
 
 ### Git safety check
 
@@ -160,6 +177,7 @@ the ephemeral CI runner and was discarded.
 - Independent-intensity approximation: bias 0.12350; RMSE 5.27848; same coverage; widths 11.4725 and 22.1378.
 - Monte Carlo identity: exact (4.1129843\times10^{-13}), MC mean (4.1133403\times10^{-13}), MC SE (7.09185\times10^{-17}), z=0.502, relative difference (8.65\times10^{-5}).
 - Interpretation: the approximation is nearly indistinguishable from the exact shared-latent model in this experiment. No performance advantage is established.
+- Local re-verification of the fetched archive: **31/31 checks PASS** (Task 1 close-out).
 
 ### Posterior-grid convergence audit — first run failed, repaired
 
@@ -167,8 +185,61 @@ the ephemeral CI runner and was discarded.
 - No partial result was uploaded or committed.
 - Replaced `np.trapz` with `np.trapezoid` in `scripts/audit_paper3_posterior_grid_convergence.py`.
 - Fix commit: `233b32e7211c37e87bebff792761780983d3fbc2`.
-- The push triggers a fresh run. Do not mark grid convergence validated until the rerun succeeds, artifact uploads, and the committed JSON is fetched and reviewed.
+- Rerun succeeded; the bot committed the result as `443d8f08` (`artifacts/paper3_grid_convergence_20261206/paper3_grid_convergence.json`).
+- **Scope caveat:** this audit holds the H0 support fixed at `[55, 85]`, so it can
+  test resolution *within* that support but cannot detect support truncation.
+  The extended study below addresses that.
 
 ### Main-branch safety
 
 - Re-fetched `main`: `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`; unchanged.
+
+---
+
+## Task 3 — Independent numerical validation of the exact shared-PPP likelihood
+
+**Status: VALIDATED (2026-12-06).**
+
+- Script: `scripts/validate_paper3_exact_likelihood_independent.py`
+- Test: `tests/test_paper3_independent_likelihood_validation.py` (3 passed)
+- Readout: `docs/paper3_independent_likelihood_validation_20261206.md`
+- Artifacts: `artifacts/paper3_likelihood_validation_20261206/`
+
+### Method
+
+The production likelihood marginalises one shared Poisson missing-galaxy
+catalogue with a set-partition expansion whose coefficients `C_r` are subtle.
+The validation uses a structurally independent route: on a small discrete
+redshift grid the shared missing population is a product of independent
+Poisson cell counts, and the marginal likelihood is a brute-force sum over all
+count vectors. It never uses set partitions or `coefficient_C`.
+
+### Result
+
+- Maximum absolute relative difference, production vs brute force: **1.19e-11**
+  (double-precision round-off).
+- Maximum truncated Poisson tail mass: **3.0e-11**.
+- A deliberately wrong variant with the spurious `mu**r` factor is off by
+  4%–324%, growing with `mu`, so the check is sensitive to the historical bug.
+- Independent Monte Carlo over per-cell Poisson counts (200,000 draws) agrees
+  with the enumeration; all `|z| < 1.7`.
+
+### Scope
+
+This validates the discrete shared-PPP marginalisation identity only. It does
+not validate continuous-quadrature convergence (Task 2), astrophysical realism,
+the uniform-host assumption, or interval coverage. Synthetic data only.
+
+---
+
+## Task 2 — Posterior-grid convergence
+
+**Status: IN PROGRESS (2026-12-06).**
+
+Finding so far: the production H0 support `[55, 85]` truncates the posterior.
+Widening the support moves the H0 median by more than 1 km/s/Mpc and leaves
+non-negligible mass on the old lower boundary. The H0 marginal is spiky because
+each GW event may be hosted by any catalogue galaxy along the line of sight, so
+quantile summaries converge more slowly than the evidence. Details, final grid
+recommendation and archived artifacts are added when the adequate-bound study
+finishes.
