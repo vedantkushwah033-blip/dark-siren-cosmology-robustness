@@ -2,7 +2,7 @@
 
 **Paper:** Bayesian Hierarchical Modelling of Missing Galaxy Populations in Dark-Siren Cosmology
 **Branch:** `research/paper3-bayesian-missing-galaxies-20261205`
-**Main SHA (untouched):** `e06b88eb87fc4851105f34f9680de2f9deece7e6`
+**Main SHA (untouched; re-verified 2026-12-06):** `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`
 **Status last updated:** 2026-12-06
 
 This file is the single source of truth for Paper 3 task status. A task is only
@@ -115,3 +115,32 @@ the ephemeral CI runner and was discarded.
 - No novelty is claimed before the literature review.
 - No real GW or galaxy-survey data are used in the current model.
 - Every new likelihood claim must pass an independent numerical check before interpretation.
+
+
+---
+
+## Session update — 2026-12-06
+
+### Literature-gap and mathematical audit
+
+- Added `docs/paper3_literature_gap_and_mathematical_audit_20261206.md`.
+- Reviewed the published/available descriptions and mathematical frameworks of Tagliazucchi et al. (2026, PRD; GP line-of-sight reconstruction), Leyde et al. (2026, JCAP; spatially correlated 3D reconstruction / LIGHT), Borghi et al. (2026, A&A; CHIMERA incompleteness and host weighting), Gray et al. (2026; joint host-population/cosmology inference), and Dalang & Baker (2024; clustering of invisible hosts).
+- Finding: the broad topic is not novel. The candidate distinction is exact marginalisation of one shared latent PPP realisation with the random total-catalogue denominator and repeated-host partitions. Novelty is not established.
+- Derived an independent Gamma-integral representation for the denominator coefficient:
+  `C_r = Gamma(K)^(-1) integral_0^infty t^(K-1) exp[-(n_obs+r)t + mu(exp(-t)-1)] dt`.
+  This should become an independent deterministic cross-check of the Poisson-series implementation.
+- Registered limitations and next experiments in the audit document. No scientific-performance claim has been upgraded.
+
+### Current CI run
+
+- Workflow run: `47645853997` (Paper 3 exact shared-latent PPP validation).
+- Head commit: `a0740ec4f21ef000445b818198add2692136345b`.
+- Python setup and dependency installation passed.
+- Exact-likelihood and archive-verifier test step passed.
+- 300-replicate experiment is currently running; archive verification, artifact upload and Git commit have not yet completed.
+- Do not mark Task 1 completed until the run finishes, verifier passes, archive is committed, and each archive file is fetched from the branch.
+
+### Git safety check
+
+- Paper 3 branch received the literature-audit commit `95d4459a147c21dbd8745a29bd51394a7a3349b1`.
+- Re-fetched `main`: SHA remains `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`. No Paper 3 changes were made to `main`.
