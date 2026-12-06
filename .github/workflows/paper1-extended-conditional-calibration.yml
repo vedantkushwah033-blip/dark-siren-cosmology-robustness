@@ -10,6 +10,7 @@ on:
       - "scripts/run_paper1_fixed_truth_h0_sweep.py"
       - "scripts/audit_paper1_prior_upper_bound_sensitivity.py"
       - "scripts/audit_paper1_event_count_prior_support.py"
+      - "scripts/audit_paper1_likelihood_asymptote.py"
 
 permissions:
   actions: read
@@ -61,6 +62,12 @@ jobs:
           PYTHONPATH: scripts
         run: |
           python scripts/audit_paper1_event_count_prior_support.py source_artifact --output-dir results/event_count_prior_support --h0-values 70 230 290 --events 4 10 20 --parents 10 --replicates-per-parent 5 --seed 2026120900 --grid-spacing 0.5
+
+      - name: Audit exact high-H0 likelihood asymptote
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python scripts/audit_paper1_likelihood_asymptote.py source_artifact --output-dir results/likelihood_asymptote --h0-values 70 230 290 --events 4 10 20 --parents 10 --replicates-per-parent 5 --seed 2026120900 --h0-min 20 --h0-max 1000 --grid-spacing 0.5
 
       - name: Permanently archive all replicate-level outputs in GitHub
         run: |
