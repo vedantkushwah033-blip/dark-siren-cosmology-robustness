@@ -71,3 +71,36 @@ All outputs are committed to the Paper 2 branch:
 - combinatorial derivation and reproduction details: `README.md`.
 
 No main/default branch changes, merges, or pull requests were made.
+
+
+## 8. Independent all-sample-size dynamic-programming extension
+
+A second implementation was added after the first exact run. Rather than summing over unique extreme positive/negative pairs, it uses dynamic programming over the sorted binary outcome sequence to count all subsets whose labels are ordered as positive-then-negative or negative-then-positive. Adding the all-positive and all-negative subsets gives the exact failure count for every sample size.
+
+This independent DP produced **8,994 exact rows**: all (n=2,\ldots,1500) for each of the six finite frames. It exactly matched all six integer count components and denominators at the 36 previously evaluated sample-size groups. It also passed **780 additional brute-force subset comparisons** for small frames and checked monotonicity over 120 small-frame sequences. GitHub Actions run [47647969467](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/47647969467) completed successfully after the audit-counter fix; the full DP step took approximately 2.56 seconds.
+
+### Monotonicity result
+
+For a fixed scalar frame with distinct covariates, finite-MLE existence is hereditary under sample inclusion: if the positive and negative covariate ranges overlap strictly in one sample, adding units can only expand both intervals, so the overlap remains. Coupling SRSWOR samples as prefixes of a uniformly random permutation therefore proves (q_{n+1}(F_M)\le q_n(F_M)) for every (n) in this one-dimensional setting. The six computed all-(n) curves all satisfy this property.
+
+### First validation size below selected conditional risk thresholds
+
+| Frame | (q_n\le0.1) | (q_n\le0.01) | (q_n\le0.001) | (q_n\le10^{-6}) | (q_n\le10^{-9}) | (q_n\le10^{-12}) |
+|---|---:|---:|---:|---:|---:|---:|
+| 6.2% frame (93 events) | 43 | 80 | 115 | 213 | 303 | 386 |
+| 1.60% frame (24 events) | 145 | 269 | 380 | 655 | 862 | 1,018 |
+| 1.87% frame (28 events) | 126 | 238 | 341 | 598 | 796 | 949 |
+| 1.73% frame (26 events) | 132 | 246 | 350 | 614 | 818 | 974 |
+| 1.93% frame (29 events) | 122 | 228 | 325 | 575 | 770 | 923 |
+| 2.07% frame (31 events) | 111 | 209 | 299 | 535 | 724 | 876 |
+
+These are exact conditional results for the six synthetic frames, not universal sample-size recommendations. They demonstrate strong dependence on realized finite-frame geometry, not prevalence alone.
+
+### Additional committed outputs
+
+- `exact_all_n_probability_curve.csv`: 8,994 rows, every (n) from 2 through 1,500, with exact integer failure and total subset counts.
+- `threshold_summary.csv`: wide machine-readable threshold-crossing table.
+- `dp_audit.json`: independent DP agreement, 780 brute-force checks, monotonicity audit, runtime, and SHA-256 values.
+- `scripts/audit_paper2_exact_srswor_dp.py`: independent DP implementation.
+
+The mathematical statement and its proof are recorded in `research/paper2/mathematical_note_exact_srswor_existence_dp_2026-12-06.md`. The scope remains one continuous covariate with distinct values; this is not a multivariate separation result.
