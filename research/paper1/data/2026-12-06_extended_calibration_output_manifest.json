@@ -1,0 +1,16 @@
+{
+  "local_bundle": "paper1_extended_calibration_data.zip",
+  "local_bundle_sha256": "21905b8d2497004365eeb3ff6a7354c728b54ff95409e72ff8d8b6dc7a1479ae",
+  "local_bundle_bytes": 1335573,
+  "local_output_file_count": 29,
+  "source_campaign_artifact_id": 14485703115,
+  "source_campaign_artifact_sha256": "0d6141e8efda49aacba713f1be77548ae61002680461f8585c8d13cb96aad864",
+  "source_manifest_entries_verified": 14106,
+  "local_raw_replicate_counts": {
+    "fixed_truth_sweep": 7000,
+    "prior_support_sensitivity": 1200,
+    "posterior_mass_diagnostics": 1200,
+    "event_count_prior_support": 900
+  },
+  "note": "This manifest records local output checksums. The separate GitHub workflow is configured to regenerate and permanently archive the raw replicate outputs in the research branch."
+}
