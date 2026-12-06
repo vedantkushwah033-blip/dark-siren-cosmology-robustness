@@ -1,0 +1,54 @@
+{
+  "status": "COMPLETED_LOCALLY; REPRODUCIBLE_GITHUB_WORKFLOW_PENDING",
+  "source_artifact_id": 14485703115,
+  "source_artifact_sha256": "0d6141e8efda49aacba713f1be77548ae61002680461f8585c8d13cb96aad864",
+  "source_manifest_entries_verified": 14106,
+  "local_experiments": {
+    "fixed_truth_sweep": {
+      "h0_values": [30,50,70,90,110,130,150,170,190,210,230,250,270,290],
+      "parents": 10,
+      "replicates_per_parent_h0": 50,
+      "total_event_sets": 7000,
+      "events_per_set": 4,
+      "prior": "Uniform(20,300)",
+      "grid_points": 561,
+      "grid_spacing": 0.5,
+      "seed_base": 2026120800
+    },
+    "prior_support_sensitivity": {
+      "h0_values": [70,150,230,290],
+      "parents": 10,
+      "replicates_per_parent_h0": 10,
+      "event_sets_per_h0": 100,
+      "total_event_sets": 400,
+      "events_per_set": 4,
+      "prior_supports": [[20,300],[20,500],[20,1000]],
+      "grid_spacing": 0.5,
+      "seed_base": 2026120811
+    },
+    "event_count_prior_support": {
+      "h0_values": [70,230,290],
+      "parents": 10,
+      "replicates_per_parent_h0": 5,
+      "event_sets": 150,
+      "nested_event_counts": [4,10,20],
+      "prior_supports": [[20,300],[20,1000]],
+      "grid_spacing": 0.5,
+      "seed_base": 2026120900
+    }
+  },
+  "existing_github_archive": {
+    "path": "research/paper1/raw_archive/2026-12-06_oracle_calibration/",
+    "fixed_truth_h0_sweep": "14 H0 values x 10 parents x 100 replicates = 14,000 event sets",
+    "prior_support_sensitivity": "H0 70 and 290 x 10 parents x 100 replicates x 3 prior supports = 2,000 posterior fits"
+  },
+  "new_workflow": ".github/workflows/paper1-extended-conditional-calibration.yml",
+  "new_workflow_run_id": 47655384259,
+  "limitations": [
+    "Synthetic low-redshift Euclidean benchmark only",
+    "Ten fixed parent populations",
+    "Local prior-support and event-count pilots are exploratory",
+    "Not LVK/GWTC data or a real H0 measurement"
+  ],
+  "default_branch_modified": false
+}
