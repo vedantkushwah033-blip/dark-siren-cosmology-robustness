@@ -37,8 +37,8 @@ def main():
         sigma=float(gen["sigma_mpc"]);threshold=float(gen["detection_threshold_mpc"])
         nev=int(gen["n_detected_events"]);host=1.+1.5*(z-zmin)/(zmax-zmin)
         for hi,h0 in enumerate(a.h0_values):
-            # Match the corresponding H0-sweep seed slot when the default [30,70,150,230,290] order is used.
-            sweep_index={30.:0,70.:1,150.:2,230.:3,290.:4}.get(float(h0),hi)
+            # Seed slot follows the explicit H0 order supplied on the command line.
+            sweep_index=hi
             rng=np.random.default_rng(a.seed+rep*100000+sweep_index*10000)
             for sim in range(a.replicates_per_parent):
                 d=draw_detected_distances(rng,z,host,h0,sigma,threshold,nev)
@@ -70,19 +70,21 @@ def main():
        k=int(g[col].sum());l,u2=wilson(k,len(g));row[f"coverage{lev}"]=k/len(g);row[f"coverage{lev}_wilson95_low"]=l;row[f"coverage{lev}_wilson95_high"]=u2
       sums.append(row)
     sdf=pd.DataFrame(sums);sdf.to_csv(out/"prior_upper_bound_sensitivity_summary.csv",index=False)
-    # Paired per-event changes: expanded prior minus original prior.
-    if (20.,300.) in supports and (20.,500.) in supports:
+    # Paired per-event changes for every wider prior support versus the 20-300 baseline.
+    if (20.,300.) in supports:
       x=df[(df.prior_lower==20.)&(df.prior_upper==300.)].set_index(["h0_true","parent_replicate","event_replicate"])
-      y=df[(df.prior_lower==20.)&(df.prior_upper==500.)].set_index(["h0_true","parent_replicate","event_replicate"])
       paired=[]
       for h0 in a.h0_values:
-       xx=x.loc[h0];yy=y.loc[h0]
-       for metric in ["posterior_median","median_bias","width68"]:
-        delta=yy[metric].to_numpy()-xx[metric].to_numpy()
-        paired.append({"h0_true":h0,"metric":metric,"n":len(delta),"mean_expanded_minus_original":float(delta.mean()),
-          "mean_absolute_change":float(np.abs(delta).mean()),"max_absolute_change":float(np.abs(delta).max())})
+       xx=x.loc[h0]
+       for up in [u for lo,u in supports if lo==20. and u!=300.]:
+        yy=df[(df.prior_lower==20.)&(df.prior_upper==up)].set_index(["h0_true","parent_replicate","event_replicate"]).loc[h0]
+        for metric in ["posterior_median","median_bias","width68","posterior_cdf_at_truth"]:
+         delta=yy[metric].to_numpy()-xx[metric].to_numpy()
+         paired.append({"h0_true":h0,"metric":metric,"comparison":f"prior upper {up:g} minus 300","n":len(delta),
+          "mean_expanded_minus_original":float(delta.mean()),"mean_absolute_change":float(np.abs(delta).mean()),
+          "max_absolute_change":float(np.abs(delta).max())})
       pd.DataFrame(paired).to_csv(out/"prior_upper_bound_sensitivity_paired_differences.csv",index=False)
-    design={"status":"COMPLETED","design":"Paired prior-upper-bound sensitivity; identical event draws analysed under Uniform(20,300) and Uniform(20,500).",
+    design={"status":"COMPLETED","design":"Paired prior-upper-bound sensitivity; identical event draws analysed under all requested Uniform(lower,upper) supports.",
       "h0_values":a.h0_values,"parents":a.parents,"replicates_per_parent_per_h0":a.replicates_per_parent,
       "total_event_sets":a.parents*a.replicates_per_parent*len(a.h0_values),"events_per_set":nev,
       "prior_supports":[list(s) for s in supports],"grid_spacing":a.grid_spacing,
