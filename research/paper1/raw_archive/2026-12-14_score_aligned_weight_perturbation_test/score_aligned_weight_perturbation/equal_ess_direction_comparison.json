@@ -1,0 +1,18 @@
+{
+  "aligned": {
+    "absolute_score_alignment": 0.08498965129376171,
+    "exact_loglik_change": 0.08506317578589107,
+    "first_order_score_alignment": 0.08498965129376171,
+    "kish_ess": 79.92806474173243,
+    "max_abs_relative_weight_error": 0.11171050307622488,
+    "weighted_error_norm": 0.029999999999999995
+  },
+  "orthogonal": {
+    "absolute_score_alignment": 8.673617379884035e-19,
+    "exact_loglik_change": -2.519988658189476e-05,
+    "first_order_score_alignment": -8.673617379884035e-19,
+    "kish_ess": 79.92806474173243,
+    "max_abs_relative_weight_error": 0.09438615694825425,
+    "weighted_error_norm": 0.03
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "aligned_perturbation": {
+    "absolute_score_alignment": 0.08498965129376171,
+    "exact_loglik_change": 0.08506317578589107,
+    "first_order_score_alignment": 0.08498965129376171,
+    "kish_ess": 79.92806474173243,
+    "max_abs_relative_weight_error": 0.11171050307622488,
+    "weighted_error_norm": 0.029999999999999995
+  },
+  "aligned_to_orthogonal_abs_loglik_change_ratio": 3375.5380409928507,
+  "first_order_remainder_loglog_slope": 2.0098147662774504,
+  "h0_grid_index": 6,
+  "interpretation": "At equal weighted error norm and equal Kish ESS, perturbations aligned with the event/selection sensitivity profile can change the selected log likelihood substantially more than orthogonal perturbations. ESS is therefore not a sufficient statistic for downstream H0 impact.",
+  "n_events": 4,
+  "n_galaxies": 80,
+  "orthogonal_perturbation": {
+    "absolute_score_alignment": 8.673617379884035e-19,
+    "exact_loglik_change": -2.519988658189476e-05,
+    "first_order_score_alignment": -8.673617379884035e-19,
+    "kish_ess": 79.92806474173243,
+    "max_abs_relative_weight_error": 0.09438615694825425,
+    "weighted_error_norm": 0.03
+  },
+  "same_ess_relative_difference": 0.0,
+  "seed": 2026121401,
+  "status": "PASS",
+  "weighted_mean_sensitivity": -1.3877787807814457e-16
+}
