@@ -1,0 +1,14 @@
+{
+  "git_sha": "a0740ec4f21ef000445b818198add2692136345b",
+  "script_sha256": "327e6fcab5045b474ac7a5f87482384e511440cc325c271ef9d9199e5fe5c251",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "files_sha256": {
+    "paper3_likelihood_validation_config.json": "2cf669996e7366ac50d1713bd239d075f4fd6b7ee2c460f2c4322a625bda5cb0",
+    "paper3_likelihood_validation_results.json": "ef3cdfbd593c63a1d5c7865f139fd4354022d1404e802e14bb48d53dd4d51b7a",
+    "paper3_likelihood_validation_summary.json": "b32ac52e276d8b6965c16e23f627ec7e587eb4526b4a147ee76144f042397429",
+    "paper3_likelihood_validation_table.csv": "af6fa8111324e17c5d5a851377f712921d84f3ea8e01654bf4b2a1ca11a8a688"
+  }
+}

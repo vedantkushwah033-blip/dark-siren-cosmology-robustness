@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": {
+    "all_exact_matches_bruteforce": true,
+    "all_truncation_tails_negligible": true,
+    "wrong_variant_detected": true,
+    "all_mc_consistent": true
+  },
+  "cases_run": 10,
+  "max_abs_relative_difference_vs_bruteforce": 1.1869985108580548e-11,
+  "max_relative_difference_case": "n_events_3_lam3",
+  "max_abs_relative_difference_of_wrong_variant": 3.236137578429132,
+  "max_wrong_relative_difference_case": "n_events_4_lam6",
+  "runtime_seconds": 0.780498743057251,
+  "interpretation": "The production partition-sum likelihood agrees with an independent Poisson-count enumeration to floating-point precision, while the historical mu**r variant is decisively rejected. Synthetic numerical validation only."
+}

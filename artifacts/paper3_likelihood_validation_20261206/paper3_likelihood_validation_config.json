@@ -1,0 +1,171 @@
+{
+  "git_sha": "a0740ec4f21ef000445b818198add2692136345b",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "model_script": "scripts\\run_paper3_exact_shared_latent_ppp.py",
+  "model_script_sha256": "6b4402c9967010e9099d16aa218acad185e5bf56c9afd1df7a35e0a410d5bc86",
+  "cases": [
+    {
+      "name": "n_events_1_lam3",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 1,
+        "h0": 70.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 3.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 101
+      }
+    },
+    {
+      "name": "n_events_2_lam3",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 2,
+        "h0": 70.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 3.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 102
+      }
+    },
+    {
+      "name": "n_events_3_lam3",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 3,
+        "h0": 70.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 3.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 103
+      }
+    },
+    {
+      "name": "n_events_4_lam3",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 4,
+        "h0": 70.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 3.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 104
+      }
+    },
+    {
+      "name": "n_events_4_lam6",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 4,
+        "h0": 70.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 6.0,
+        "n_max": 14,
+        "mc_draws": 200000,
+        "seed": 105
+      }
+    },
+    {
+      "name": "n_events_4_lam1",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 4,
+        "h0": 70.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 1.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 106
+      }
+    },
+    {
+      "name": "n_events_4_h0_60",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 4,
+        "h0": 60.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 3.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 107
+      }
+    },
+    {
+      "name": "n_events_4_h0_80",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 4,
+        "h0": 80.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 3.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 108
+      }
+    },
+    {
+      "name": "n_events_4_eta_alt",
+      "config": {
+        "n_bins": 5,
+        "n_obs": 4,
+        "n_events": 4,
+        "h0": 70.0,
+        "h0_true": 70.0,
+        "alpha": 0.3,
+        "beta": -0.6,
+        "lam": 3.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 109
+      }
+    },
+    {
+      "name": "n_bins_4_lam3",
+      "config": {
+        "n_bins": 4,
+        "n_obs": 3,
+        "n_events": 4,
+        "h0": 70.0,
+        "h0_true": 70.0,
+        "alpha": 0.8,
+        "beta": -1.4,
+        "lam": 3.0,
+        "n_max": 12,
+        "mc_draws": 200000,
+        "seed": 110
+      }
+    }
+  ]
+}
