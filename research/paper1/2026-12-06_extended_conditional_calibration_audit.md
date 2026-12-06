@@ -117,3 +117,61 @@ This is a small pilot (50 event sets per H0/event-count/prior cell), not a power
 - All 14,106 source manifest entries verified.
 - Raw outputs were generated locally; the reproducible extended workflow and event-count script are committed separately.
 - Main/default branch was not modified.
+
+
+## Experiment D — exact high-H0 likelihood asymptote
+
+The selection-normalized likelihood has a finite, non-zero limit as H0 tends to infinity. Writing \(\mu_i(H_0)=c z_i/H_0\), then \(\mu_i\to0\). Because the fixed host weights \(w_i\) sum to one,
+
+\[
+\sum_i w_i\,\mathcal N(d_j;\mu_i(H_0),\sigma^2)
+\longrightarrow \mathcal N(d_j;0,\sigma^2),
+\]
+
+and
+
+\[
+\sum_i w_i\,\Phi\!\left(\frac{\mu_i(H_0)-d_{\rm th}}{\sigma}\right)
+\longrightarrow \Phi\!\left(-\frac{d_{\rm th}}{\sigma}\right).
+\]
+
+Therefore, for J detected events,
+
+\[
+\log L_\infty
+=\sum_{j=1}^{J}\log\mathcal N(d_j;0,\sigma^2)
+-J\log\Phi\!\left(-\frac{d_{\rm th}}{\sigma}\right),
+\]
+
+which is finite and independent of the galaxy redshifts. Thus the conditional-on-detection likelihood does not vanish at arbitrarily high H0. With an unbounded flat prior, the posterior integral would diverge; any finite uniform upper bound is therefore consequential in the weakly identified high-H0 regime.
+
+I evaluated the exact finite-grid profile over H0∈[20,1000] at spacing 0.5 and compared its maximum with this analytic limit, using 50 event realizations at each H0 across ten fixed parent frames.
+
+| True H0 | Mean max-minus-asymptote log likelihood | Mean logL(1000)-logL(300) |
+|---:|---:|---:|
+| 70 | 106.74 | −34.93 |
+| 150 | 19.12 | −9.53 |
+| 230 | 5.92 | −3.28 |
+| 290 | 3.80 | −2.01 |
+
+The asymptotic tail is negligible at H0=70 but increasingly competitive at H0=150–290. This analytically explains why the posterior changes dramatically when the prior upper bound is extended in the high-H0 regime. It is not merely a grid-resolution problem.
+
+### Event-count effect on the asymptotic tail
+
+A nested pilot (50 event sets per H0, ten parents) evaluates 4, 10 and 20 event prefixes from the same 20-event realization. The mean log-likelihood gap between the finite-grid maximum and the H0→∞ limit grows with event count:
+
+| True H0 | Events | Mean max-minus-asymptote log likelihood |
+|---:|---:|---:|
+| 70 | 4 | 103.64 |
+| 70 | 10 | 264.55 |
+| 70 | 20 | 547.54 |
+| 230 | 4 | 6.70 |
+| 230 | 10 | 15.99 |
+| 230 | 20 | 29.20 |
+| 290 | 4 | 4.28 |
+| 290 | 10 | 8.34 |
+| 290 | 20 | 15.85 |
+
+More detected events suppress the asymptotic tail, especially at H0=230, but the 20-event high-H0 case remains much less separated from the tail than the H0=70 case. These are 50-replicate-per-cell pilot results, not final calibration claims.
+
+**Interpretation:** the present four-event conditional likelihood has a weakly identified high-H0 tail. This is an intrinsic consequence of the selected data model and conditioning, not evidence by itself that the likelihood code is wrong. The main Paper 1 IPW comparison should therefore be anchored in an interior regime such as H0=70, with high-H0 stress tests reported separately. Any attempt to remove the tail by adding event-rate information would require a separately derived point-process likelihood and an explicit merger-rate model; it must not be inserted as an ad hoc correction.
