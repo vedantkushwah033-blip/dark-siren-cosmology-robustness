@@ -12,7 +12,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 concurrency:
   group: paper1-parent-oracle-reconciliation
@@ -71,6 +71,28 @@ jobs:
           PYTHONPATH: scripts
         run: |
           python scripts/run_paper1_fixed_truth_h0_sweep.py source_artifact --output-dir results/fixed_truth_h0_sweep --h0-values 30 70 150 230 290 --parents 10 --replicates-per-parent 100 --seed 2026120700 --h0-points 561 --h0-min 20 --h0-max 300
+
+      - name: Permanently archive raw Paper 1 outputs in the research branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/paper1_generated_results
+          cp -a results/. /tmp/paper1_generated_results/
+          git fetch origin "${GITHUB_REF_NAME}"
+          git checkout -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+          mkdir -p research/paper1/raw_archive/2026-12-06_oracle_calibration
+          cp -a /tmp/paper1_generated_results/. research/paper1/raw_archive/2026-12-06_oracle_calibration/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper1/raw_archive/2026-12-06_oracle_calibration
+          if ! git diff --cached --quiet; then
+            git commit -m "Permanently archive Paper 1 oracle calibration raw outputs"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Raw Paper 1 outputs already match the branch archive."
+          fi
+          mkdir -p results
+          cp -a /tmp/paper1_generated_results/. results/
 
       - name: Upload all Paper 1 reconciliation outputs
         uses: actions/upload-artifact@v4
