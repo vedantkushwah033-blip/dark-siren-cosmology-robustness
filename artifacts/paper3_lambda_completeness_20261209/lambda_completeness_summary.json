@@ -1,0 +1,46 @@
+{
+  "status": "completed_synthetic_lambda_completeness_identifiability",
+  "replicates": 30,
+  "seed": 20261209,
+  "truth": {
+    "lambda": 1200.0,
+    "completeness": 0.55,
+    "H0_fixed": 70.0,
+    "n_events": 4
+  },
+  "grid": {
+    "lambda": [
+      450.0,
+      2200.0,
+      31
+    ],
+    "completeness": [
+      0.15,
+      0.95,
+      31
+    ]
+  },
+  "metrics": {
+    "lambda": {
+      "bias": 9.212716139869917,
+      "rmse": 42.18101260660182,
+      "coverage68": 1.0
+    },
+    "completeness": {
+      "bias": -0.03033600815281252,
+      "rmse": 0.03564895420286733,
+      "coverage68": 1.0
+    }
+  },
+  "mean_posterior_correlation": -0.9509651793101846,
+  "median_posterior_boundary_mass": 0.04595889181475207,
+  "mean_n_observed": 659.1333333333333,
+  "runtime_seconds": 52.56401872634888,
+  "limitations": [
+    "Synthetic redshift-only parent PPP.",
+    "H0 is fixed at truth to isolate Lambda-completeness identifiability.",
+    "Uniform host probability; no sky positions, galaxy marks, clustering or detector selection.",
+    "Uniform grid priors over the stated finite parameter ranges.",
+    "Catalogue likelihood is binned; conclusions require bin/grid/prior sensitivity audits."
+  ]
+}
