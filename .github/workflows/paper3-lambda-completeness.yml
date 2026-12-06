@@ -52,7 +52,7 @@ jobs:
           manifest=json.loads((root/"manifest.json").read_text())
           assert summary["status"]=="completed_synthetic_lambda_completeness_identifiability"
           assert summary["replicates"]==30
-          assert len(manifest["files"])==4
+          assert len(manifest["files"])==5
           for name, meta in manifest["files"].items():
               p=root/name
               assert p.is_file() and p.stat().st_size==meta["bytes"]
