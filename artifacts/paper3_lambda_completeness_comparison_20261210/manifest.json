@@ -1,0 +1,30 @@
+{
+  "files": {
+    "lambda_completeness_comparison_events.csv": {
+      "bytes": 39886,
+      "sha256": "5b7f3c3bf8c5c4858c87ca671c420d1fbc2ba32942aeb7c762ceeddf6a4fa4fa"
+    },
+    "lambda_completeness_comparison_galaxies.csv.gz": {
+      "bytes": 1463279,
+      "sha256": "9cf64ad17c7306e01c4ce4463161ae78c70b6fa4ea2533a459f7045fcb2b0b18"
+    },
+    "lambda_completeness_comparison_posterior_grids.csv.gz": {
+      "bytes": 2495455,
+      "sha256": "a7306394aa4fbf1e3ef55f9af5b2a453ce64cdae3e78b3e359e9d56f9866706e"
+    },
+    "lambda_completeness_comparison_replicates.csv": {
+      "bytes": 56574,
+      "sha256": "be8f84644d300b078933e97c06bc039a3c3f480e7a5194c1fd429b9898ae3e32"
+    },
+    "lambda_completeness_comparison_summary.json": {
+      "bytes": 1893,
+      "sha256": "77ea2e10b0d63a339659246d5a9575bb17859918bfce2a7b69b9b858d21a5c57"
+    }
+  },
+  "replicates": 100,
+  "seed": 20261210,
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "script_sha256": "a1be52cb35cb327fd3ac20112b08ead66ac475fbd71778f4d7d9f98300b67523"
+}

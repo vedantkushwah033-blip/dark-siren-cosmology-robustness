@@ -1,0 +1,70 @@
+{
+  "status": "completed_catalogue_only_vs_dark_siren_identifiability",
+  "replicates": 100,
+  "seed": 20261210,
+  "truth": {
+    "lambda": 1200.0,
+    "completeness": 0.55,
+    "H0_fixed": 70.0,
+    "n_events": 4
+  },
+  "grid": {
+    "lambda": [
+      450.0,
+      2200.0,
+      31
+    ],
+    "completeness": [
+      0.15,
+      0.95,
+      31
+    ]
+  },
+  "metrics": {
+    "catalogue_only": {
+      "lambda": {
+        "bias": 7.930581435024653,
+        "rmse": 24.386145402159926,
+        "coverage68": 1.0,
+        "mean_width68": 1017.1056515407232
+      },
+      "completeness": {
+        "bias": -0.028643243800735227,
+        "rmse": 0.030303072701518566,
+        "coverage68": 1.0,
+        "mean_width68": 0.4395972177711305
+      }
+    },
+    "catalogue_plus_dark_sirens": {
+      "lambda": {
+        "bias": 6.127569232849496,
+        "rmse": 31.951918269820727,
+        "coverage68": 1.0,
+        "mean_width68": 1015.4288300648448
+      },
+      "completeness": {
+        "bias": -0.027696173257686172,
+        "rmse": 0.031010409730833275,
+        "coverage68": 1.0,
+        "mean_width68": 0.4395492041434682
+      }
+    }
+  },
+  "mean_posterior_correlation": {
+    "catalogue_only": -0.9512173227581799,
+    "catalogue_plus_dark_sirens": -0.9512058766872553
+  },
+  "median_posterior_boundary_mass": {
+    "catalogue_only": 0.045829115803414124,
+    "catalogue_plus_dark_sirens": 0.04612864315639235
+  },
+  "mean_n_observed": 661.05,
+  "runtime_seconds": 276.1982820034027,
+  "limitations": [
+    "Synthetic redshift-only parent PPP.",
+    "H0 fixed at truth to isolate Lambda-completeness geometry.",
+    "Uniform host probability; no sky positions, galaxy marks, clustering or detector selection.",
+    "Uniform priors over finite Lambda and completeness grids.",
+    "Binned catalogue likelihood; sensitivity to bin count, grid and prior bounds remains to be audited."
+  ]
+}
