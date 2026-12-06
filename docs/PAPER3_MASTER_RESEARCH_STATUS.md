@@ -315,3 +315,11 @@ finishes.
 
 - Routine pushes no longer rerun the same 50-replicate pilot into its existing archive directory; that expensive job is now manual-dispatch only. The standard Python 3.10/3.11/3.12 diagnostics remain push-triggered.
 - `main` last verified at `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`; no Paper 3 changes were made there.
+
+
+### Follow-up execution correction — 2026-12-06
+
+- The first 100-replicate comparison run `47653896724` completed all 100 simulations but failed the archive-verification step because the workflow referenced the previous summary filename. It did **not** upload or commit its output; its log summary is not treated as a saved result.
+- Corrected workflow now checks `lambda_completeness_comparison_summary.json`, validates all five manifest entries, uploads the comparison directory and commits that same unique directory.
+- Corrected run `47653935767`: implementation tests passed; 100-replicate computation is currently running. No archive-completion claim until verification, upload, commit and branch retrieval all pass.
+- The duplicate 50-replicate workflow run `47653485960` subsequently completed successfully, including its archive commit. Future routine pushes no longer rerun that pilot automatically.
