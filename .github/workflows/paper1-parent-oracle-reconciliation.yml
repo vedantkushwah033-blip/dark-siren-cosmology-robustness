@@ -8,6 +8,11 @@ on:
     paths:
       - "scripts/run_paper1_parent_oracle_reconciliation.py"
       - "scripts/audit_paper1_same_event_parent_oracle.py"
+      - "scripts/run_paper1_fixed_truth_h0_sweep.py"
+      - "scripts/run_paper1_joint_sbc_oracle.py"
+      - "scripts/audit_paper1_prior_upper_bound_sensitivity.py"
+      - "scripts/audit_paper1_grid_resolution_2000.py"
+      - "scripts/audit_paper1_conditional_mixture_pit_2000.py"
       - ".github/workflows/paper1-parent-oracle-reconciliation.yml"
 
 permissions:
