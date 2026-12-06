@@ -1,0 +1,25 @@
+{
+  "bootstrap_reps": 2000,
+  "diagnostics": [
+    "log minimum catalogue Kish ESS",
+    "log maximum normalized weight"
+  ],
+  "folds": 5,
+  "gamma_values": [
+    -1,
+    0,
+    1
+  ],
+  "interactions": "Diagnostic slopes may differ by gamma category; all replicate rows are held out together.",
+  "interpretation": "Grouped out-of-sample prediction only; no causal interpretation or universal threshold.",
+  "models": [
+    "condition_only",
+    "condition_plus_global_diagnostics",
+    "condition_plus_gamma_interactions"
+  ],
+  "replicate_groups": 100,
+  "rows": 599,
+  "seed": 2026121301,
+  "source_csv_sha256": "7358053a270ef103cb2764a3c039e07febb04ca85c5f1b2464b4f3ab01353c2b",
+  "status": "COMPLETED"
+}

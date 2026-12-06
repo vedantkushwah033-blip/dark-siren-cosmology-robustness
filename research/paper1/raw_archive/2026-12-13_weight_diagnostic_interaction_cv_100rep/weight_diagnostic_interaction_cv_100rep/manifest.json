@@ -1,0 +1,7 @@
+{
+  "design.json": "37df5a6059854fa20e6b6a28c63aab5034955a4ba22fa5b1046324eb03babfed",
+  "grouped_cv_cluster_bootstrap.csv": "dc6ddb6de6b3888f3d7f9ab0e42b50e29abb60e9ed8b672fe2fbfce6f0e8d484",
+  "grouped_cv_cluster_bootstrap_intervals.csv": "42bc7dc7590a09cba5417475dfd8b2a26dc79bcae6e07843020508db8b302663",
+  "grouped_cv_metrics.csv": "af864e3645caba6187b4811b7b4f6084ba583729dc0a3347bb28a4faf1c6c1cc",
+  "grouped_cv_predictions.csv": "2fe2a6afdb7167d13ea9dd3277a34b5555da7589e81707a273676688cb458c37"
+}

@@ -1,0 +1,13 @@
+outcome,model,n,mae,rmse,brier,auc,logloss
+absolute_median_bias_difference,condition_only,599,2.49625283799,3.19129908085,,,
+absolute_median_bias_difference,condition_plus_gamma_interactions,599,2.23082438187,2.85453531982,,,
+absolute_median_bias_difference,condition_plus_global_diagnostics,599,2.47547043107,3.18899590729,,,
+noncoverage68,condition_only,599,,,0.254872587797,0.415799718102,0.702943396142
+noncoverage68,condition_plus_gamma_interactions,599,,,0.256536816908,0.498926102423,0.707351177639
+noncoverage68,condition_plus_global_diagnostics,599,,,0.256675692047,0.492628140591,0.707233379883
+noncoverage90,condition_only,599,,,0.186689317783,0.441824622746,0.562901723829
+noncoverage90,condition_plus_gamma_interactions,599,,,0.183351003818,0.547141455036,0.55819360928
+noncoverage90,condition_plus_global_diagnostics,599,,,0.187174996597,0.504723346829,0.567044192408
+noncoverage95,condition_only,599,,,0.135755559084,0.481150793651,0.445863496927
+noncoverage95,condition_plus_gamma_interactions,599,,,0.136812828632,0.475229741019,0.456200154177
+noncoverage95,condition_plus_global_diagnostics,599,,,0.138445984825,0.447848788638,0.4589229142

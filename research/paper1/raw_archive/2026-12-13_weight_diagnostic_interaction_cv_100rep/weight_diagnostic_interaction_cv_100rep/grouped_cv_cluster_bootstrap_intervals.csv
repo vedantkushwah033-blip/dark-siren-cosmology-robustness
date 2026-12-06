@@ -1,0 +1,13 @@
+outcome,comparison,bootstrap_reps,mae_difference_low,mae_difference_high,rmse_difference_low,rmse_difference_high,brier_difference_low,brier_difference_high,auc_difference_low,auc_difference_high,logloss_difference_low,logloss_difference_high
+absolute_median_bias_difference,condition_plus_gamma_interactions minus condition_only,2000,-0.359507886108,-0.176046538028,-0.451879946467,-0.227780865757,,,,,,
+absolute_median_bias_difference,condition_plus_gamma_interactions minus condition_plus_global_diagnostics,2000,-0.335901950032,-0.152663327835,-0.441172207621,-0.234755153161,,,,,,
+absolute_median_bias_difference,condition_plus_global_diagnostics minus condition_only,2000,-0.0683297078509,0.0252998988764,-0.0559460188092,0.0526793621111,,,,,,
+noncoverage68,condition_plus_gamma_interactions minus condition_only,2000,,,,,-0.00786240333624,0.0115994653191,0.00960625558003,0.156964771151,-0.0155905483092,0.0253851246968
+noncoverage68,condition_plus_gamma_interactions minus condition_plus_global_diagnostics,2000,,,,,-0.00395154597838,0.00338527984451,-0.0254935592842,0.0393919066344,-0.00773040285064,0.00729701471573
+noncoverage68,condition_plus_global_diagnostics minus condition_only,2000,,,,,-0.00726005840371,0.0118271677211,0.00210805765315,0.149936123181,-0.0144271110239,0.0250690575476
+noncoverage90,condition_plus_gamma_interactions minus condition_only,2000,,,,,-0.0115716676257,0.00508953575792,0.0244068606901,0.178134472731,-0.0265215509095,0.0193425515038
+noncoverage90,condition_plus_gamma_interactions minus condition_plus_global_diagnostics,2000,,,,,-0.00836662014562,0.000595907154287,-0.00153772917553,0.0889288018231,-0.0225083324517,0.00493185366772
+noncoverage90,condition_plus_global_diagnostics minus condition_only,2000,,,,,-0.00772009619993,0.00882368366923,-0.0231945093329,0.140096719887,-0.018014869247,0.0280651376464
+noncoverage95,condition_plus_gamma_interactions minus condition_only,2000,,,,,-0.00454689379807,0.00645604570298,-0.095658491649,0.0785751180193,-0.00865846502115,0.0304784379269
+noncoverage95,condition_plus_gamma_interactions minus condition_plus_global_diagnostics,2000,,,,,-0.00405959951913,0.000512148128306,-0.0178302215598,0.0794284705783,-0.0124312614678,0.0068186461839
+noncoverage95,condition_plus_global_diagnostics minus condition_only,2000,,,,,-0.00178860433349,0.00742799971741,-0.119676392195,0.0500885640316,-0.00400419134707,0.0329318567635
