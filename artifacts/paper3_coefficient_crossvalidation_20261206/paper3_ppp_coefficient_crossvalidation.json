@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "cases": 512,
+  "max_relative_difference": 1.945597037287566e-13,
+  "median_relative_difference": 2.734850235503579e-15,
+  "cases_relative_difference_gt_1e-9": 0,
+  "parameter_grid": {
+    "mu": [
+      0.01,
+      0.1,
+      1,
+      10,
+      20,
+      100,
+      500,
+      1200
+    ],
+    "n_obs": [
+      1,
+      5,
+      50,
+      500
+    ],
+    "K": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "r": [
+      0,
+      1,
+      2,
+      4
+    ]
+  },
+  "method": "Poisson-series expectation versus Gamma-integral representation after u=(mu+n_obs+r)t scaling",
+  "scope": "Validates the scalar coefficient C_r only, not the full likelihood or posterior.",
+  "numerical_note": "Scaling prevents adaptive quadrature from missing the narrow near-zero peak at large mu."
+}
