@@ -1,6 +1,11 @@
 name: Paper 1 2,000-replicate H0 grid-resolution audit
 
 on:
+  workflow_run:
+    workflows: ["Paper 1 parent-oracle reconciliation"]
+    types: [completed]
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
   workflow_dispatch:
   push:
     branches:
