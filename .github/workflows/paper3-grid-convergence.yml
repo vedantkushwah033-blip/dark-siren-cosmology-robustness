@@ -1,0 +1,58 @@
+name: Paper 3 posterior-grid convergence audit
+
+on:
+  push:
+    branches:
+      - research/paper3-bayesian-missing-galaxies-20261205
+    paths:
+      - scripts/audit_paper3_posterior_grid_convergence.py
+      - .github/workflows/paper3-grid-convergence.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper3-grid-convergence
+  cancel-in-progress: false
+
+jobs:
+  grid-convergence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout Paper 3 branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper3-bayesian-missing-galaxies-20261205
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas scipy
+      - name: Run deterministic posterior-grid convergence audit
+        run: |
+          python scripts/audit_paper3_posterior_grid_convergence.py \
+            --seed 20261206 \
+            --output artifacts/paper3_grid_convergence_20261206
+      - name: Verify result exists and is valid JSON
+        run: |
+          test -s artifacts/paper3_grid_convergence_20261206/paper3_grid_convergence.json
+          python -c "import json; p='artifacts/paper3_grid_convergence_20261206/paper3_grid_convergence.json'; d=json.load(open(p)); assert d['status']=='completed_grid_resolution_diagnostic'; assert len(d['levels']) >= 3"
+      - name: Upload complete convergence result
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper3-grid-convergence-raw-data
+          path: artifacts/paper3_grid_convergence_20261206/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Commit verified result to Paper 3 branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/paper3_grid_convergence_20261206/
+          git diff --cached --quiet && { echo "No new archive changes"; exit 0; }
+          git commit -m "Archive Paper 3 posterior-grid convergence audit"
+          git pull --rebase origin research/paper3-bayesian-missing-galaxies-20261205
+          git push origin HEAD:research/paper3-bayesian-missing-galaxies-20261205
