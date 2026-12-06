@@ -7,6 +7,9 @@ on:
       - research/paper1-independent-artifact-audit-20261205
     paths:
       - ".github/workflows/paper1-extended-conditional-calibration.yml"
+      - "scripts/run_paper1_fixed_truth_h0_sweep.py"
+      - "scripts/audit_paper1_prior_upper_bound_sensitivity.py"
+      - "scripts/audit_paper1_event_count_prior_support.py"
 
 permissions:
   actions: read
@@ -41,7 +44,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: source_artifact
 
-      - name: Run extended fixed-truth H0 sweep (14 values x 10 parents x 100 replicates)
+      - name: Run extended fixed-truth H0 sweep (14 values x 10 parents x 50 replicates)
         env:
           PYTHONPATH: scripts
         run: |
