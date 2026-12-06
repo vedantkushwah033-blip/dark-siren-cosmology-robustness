@@ -1,5 +1,5 @@
 {
-  "design": "Paired prior-upper-bound sensitivity; identical event draws analysed under Uniform(20,300) and Uniform(20,500).",
+  "design": "Paired prior-upper-bound sensitivity; identical event draws analysed under all requested Uniform(lower,upper) supports.",
   "events_per_set": 4,
   "grid_spacing": 0.5,
   "h0_values": [
