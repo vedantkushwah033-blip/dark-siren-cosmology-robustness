@@ -48,6 +48,12 @@ jobs:
         run: |
           python scripts/run_paper1_parent_oracle_reconciliation.py source_artifact --output-dir results/fixed_parent_reconciliation --parents 10 --replicates-per-parent 200 --seed 990000 --h0-points 281
 
+      - name: Run paired 281-versus-561 H0 grid-resolution audit
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python scripts/audit_paper1_grid_resolution_2000.py source_artifact --output-dir results/grid_resolution --parents 10 --replicates-per-parent 200 --seed 990000 --coarse-points 281 --fine-points 561
+
       - name: Upload all Paper 1 reconciliation outputs
         uses: actions/upload-artifact@v4
         with:
