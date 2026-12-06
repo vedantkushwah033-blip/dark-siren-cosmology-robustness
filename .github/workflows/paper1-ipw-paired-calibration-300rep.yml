@@ -1,0 +1,164 @@
+name: Paper 1 paired IPW calibration — 300 replicates
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - ".github/workflows/paper1-ipw-paired-calibration-300rep.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: paper1-ipw-paired-calibration-300rep
+  cancel-in-progress: false
+
+jobs:
+  paired-ipw-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Compile Paper 1 runners and run orchestration regressions
+        run: |
+          python -m py_compile \
+            scripts/run_quadratic_logit_h0_calibration_pilot.py \
+            scripts/audit_quadratic_logit_h0_calibration_pilot.py \
+            scripts/replay_paper1_original_parent_oracle.py \
+            scripts/compare_paper1_ipw_to_same_event_oracle.py
+          python -m pytest -q tests/test_quadratic_logit_h0_calibration_pilot_audit.py
+      - name: Run 300-replicate paired fixed-truth IPW campaign (1,800 cells)
+        run: |
+          python scripts/run_quadratic_logit_h0_calibration_pilot.py \
+            --replicates 300 \
+            --seed 2026121001 \
+            --gammas=-1,0,1 \
+            --validation-sizes 100,500 \
+            --n-validation-frame 500 \
+            --n-parent 1200 \
+            --n-detected 4 \
+            --h0-true 70 \
+            --h0-points 281 \
+            --prior-min 20 \
+            --prior-max 300 \
+            --orders 3,5,7,9 \
+            --density-tolerance 0.001 \
+            --quantile-tolerance 0.05 \
+            --consecutive-passes 2 \
+            --output-dir artifacts/paper1_ipw_300rep_seed2026121001
+      - name: Build same-event full-parent oracle for the identical 300 seeds
+        run: |
+          python scripts/replay_paper1_original_parent_oracle.py \
+            --output-dir artifacts/paper1_oracle_300rep_seed2026121001 \
+            --replicates 300 \
+            --master-seed 2026121001 \
+            --n-parent 1200 \
+            --n-detected 4 \
+            --h0-true 70 \
+            --sigma-mpc 140 \
+            --threshold-mpc 250 \
+            --grid-min 20 \
+            --grid-max 300 \
+            --grid-points 281 \
+            --refined-grid-points 561
+      - name: Verify all 1,800 IPW cells against the same-event oracle
+        run: |
+          python scripts/compare_paper1_ipw_to_same_event_oracle.py \
+            --ipw-dir artifacts/paper1_ipw_300rep_seed2026121001 \
+            --oracle-dir artifacts/paper1_oracle_300rep_seed2026121001 \
+            --output-dir artifacts/paper1_ipw_oracle_paired_seed2026121001 \
+            --master-seed 2026121001 \
+            --bootstrap-reps 20000
+      - name: Independently audit every IPW cell and child artifact
+        if: always()
+        run: |
+          if [ -f artifacts/paper1_ipw_300rep_seed2026121001/replicate_ledger.csv ]; then
+            python scripts/audit_quadratic_logit_h0_calibration_pilot.py \
+              artifacts/paper1_ipw_300rep_seed2026121001 \
+              --output artifacts/paper1_ipw_300rep_seed2026121001/independent_orchestration_audit.json
+          fi
+      - name: Refresh all output manifests
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          for name in (
+              "paper1_ipw_300rep_seed2026121001",
+              "paper1_oracle_300rep_seed2026121001",
+              "paper1_ipw_oracle_paired_seed2026121001",
+          ):
+              root=Path("artifacts")/name
+              if root.exists():
+                  manifest={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
+                            for p in sorted(root.rglob("*")) if p.is_file() and p.name!="manifest.json"}
+                  (root/"manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True))
+          PY
+      - name: Assert complete run and verified pairing
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          root=Path("artifacts/paper1_ipw_300rep_seed2026121001")
+          if not (root/"replicate_ledger.csv").exists():
+              raise SystemExit("IPW ledger missing")
+          ledger=pd.read_csv(root/"replicate_ledger.csv")
+          audit=json.loads((root/"independent_orchestration_audit.json").read_text())
+          pair_path=Path("artifacts/paper1_ipw_oracle_paired_seed2026121001/pairing_validation.json")
+          if pair_path.exists():
+              pairing=json.loads(pair_path.read_text())
+              assert pairing["status"]=="PASS", pairing
+              assert pairing["paired_cells_verified"]==1800
+              assert pairing["parent_redshift_mismatches"]==0
+              assert pairing["event_distance_mismatches"]==0
+          else:
+              raise SystemExit("pairing validation missing")
+          assert len(ledger)==1800, len(ledger)
+          assert audit["status"]=="PASS", audit
+          assert audit["planned_cells"]==1800
+          assert audit["status_counts"].get("NOT_RUN",0)==0
+          print(json.dumps({"orchestration_audit":audit,"pairing_validation":pairing},indent=2))
+          print(ledger.status.value_counts().to_string())
+          PY
+      - name: Commit compact summaries and manifests to the Paper 1 research branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git checkout -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+          mkdir -p research/paper1/raw_archive/2026-12-10_ipw_300rep_seed2026121001
+          for source in \
+            artifacts/paper1_ipw_300rep_seed2026121001/replicate_ledger.csv \
+            artifacts/paper1_ipw_300rep_seed2026121001/calibration_summary.csv \
+            artifacts/paper1_ipw_300rep_seed2026121001/pilot_summary.json \
+            artifacts/paper1_ipw_300rep_seed2026121001/manifest.json \
+            artifacts/paper1_ipw_oracle_paired_seed2026121001/paired_ipw_oracle_group_summary.csv \
+            artifacts/paper1_ipw_oracle_paired_seed2026121001/pairing_validation.json \
+            artifacts/paper1_ipw_oracle_paired_seed2026121001/source_artifacts.json \
+            artifacts/paper1_ipw_oracle_paired_seed2026121001/manifest.json; do
+            if [ -f "$source" ]; then cp "$source" research/paper1/raw_archive/2026-12-10_ipw_300rep_seed2026121001/; fi
+          done
+          git add research/paper1/raw_archive/2026-12-10_ipw_300rep_seed2026121001
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Paper 1 300-replicate paired IPW summaries and manifests"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Upload all raw paired IPW and oracle outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-ipw-paired-calibration-300rep-seed2026121001
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 90
