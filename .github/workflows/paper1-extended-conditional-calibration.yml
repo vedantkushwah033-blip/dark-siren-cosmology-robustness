@@ -70,19 +70,29 @@ jobs:
           python scripts/audit_paper1_likelihood_asymptote.py source_artifact --output-dir results/likelihood_asymptote --h0-values 70 230 290 --events 4 10 20 --parents 10 --replicates-per-parent 5 --seed 2026120900 --h0-min 20 --h0-max 1000 --grid-spacing 0.5
 
       - name: Permanently archive all replicate-level outputs in GitHub
+        if: always()
         run: |
+          mkdir -p /tmp/paper1_extended_generated
+          cp -a results/. /tmp/paper1_extended_generated/
+          git fetch origin "${GITHUB_REF_NAME}"
+          git checkout -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
           mkdir -p research/paper1/raw_archive/2026-12-08_extended_conditional_calibration
-          cp -a results/. research/paper1/raw_archive/2026-12-08_extended_conditional_calibration/
+          cp -a /tmp/paper1_extended_generated/. research/paper1/raw_archive/2026-12-08_extended_conditional_calibration/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/paper1/raw_archive/2026-12-08_extended_conditional_calibration
-          git commit -m "Archive extended Paper 1 conditional calibration raw outputs"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive extended Paper 1 conditional calibration raw outputs"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Paper 1 extended raw outputs already match the branch archive."
+          fi
 
       - name: Upload reproducibility bundle
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: paper1-extended-conditional-calibration-2026-12-08
-          path: research/paper1/raw_archive/2026-12-08_extended_conditional_calibration/
-          if-no-files-found: error
+          path: results/
+          if-no-files-found: warn
           retention-days: 90
