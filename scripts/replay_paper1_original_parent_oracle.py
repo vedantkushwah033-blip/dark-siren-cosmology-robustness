@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact replay of the original 100 parent/GW event streams for Paper 1 oracle audit."""
+"""Exact replay of paired parent/GW event streams for a Paper 1 oracle audit."""
 from __future__ import annotations
 import argparse, hashlib, json, math
 from pathlib import Path
@@ -91,7 +91,9 @@ def main():
         gridrows.append({"replicate":rep,"median_281":float(q1[1]),
                          "median_561":float(q2[1]),
                          "absolute_median_shift":float(abs(q1[1]-q2[1]))})
-    df=pd.DataFrame(rows); df.to_csv(out/"exact_original_100_replicates.csv",index=False,float_format="%.10g")
+    df=pd.DataFrame(rows); df.to_csv(out/f"exact_original_{a.replicates}_replicates.csv",index=False,float_format="%.10g")
+    if a.replicates==100:
+        df.to_csv(out/"exact_original_100_replicates.csv",index=False,float_format="%.10g")
     gd=pd.DataFrame(gridrows); gd.to_csv(out/"grid_refinement.csv",index=False,float_format="%.10g")
     pd.DataFrame(parent_rows).to_csv(out/"parent_population.csv",index=False,float_format="%.10g")
     pd.DataFrame(event_rows).to_csv(out/"event_observations.csv",index=False,float_format="%.10g")
@@ -106,7 +108,7 @@ def main():
         "coverage95":float(df.covered95.mean()),
         "max_absolute_median_grid_shift":float(gd.absolute_median_shift.max()),
         "mean_absolute_median_grid_shift":float(gd.absolute_median_shift.mean()),
-        "interpretation":"Regenerates the exact parent and detected-event random streams from the original 100-replicate pilot seed mapping; oracle posterior uses the full finite parent and declared selected likelihood."}
+        "interpretation":"Regenerates the exact parent and detected-event random streams from the declared master-seed mapping for the requested replicate count; oracle posterior uses the full finite parent and declared selected likelihood."}
     (out/"summary.json").write_text(json.dumps(summary,indent=2,sort_keys=True)+"\n")
     manifest={str(x.relative_to(out)):hashlib.sha256(x.read_bytes()).hexdigest()
         for x in sorted(out.rglob("*")) if x.is_file() and x.name!="manifest.json"}
