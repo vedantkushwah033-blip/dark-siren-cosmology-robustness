@@ -1,5 +1,11 @@
 name: Paper 3 exact shared-latent PPP validation
 
+# Repaired 2026-12-06: the 300-replicate run previously wrote to
+# artifacts/paper3_exact_latent_20261208 while the upload and commit steps
+# referenced artifacts/paper3_exact_latent_20261207, so the new archive was
+# never persisted.  Every step now derives from the single OUTPUT_DIR env var,
+# and an explicit verifier fails the job if the archive is incomplete.
+
 on:
   push:
     branches:
@@ -7,7 +13,9 @@ on:
     paths:
       - .github/workflows/paper3-exact-shared-latent.yml
       - scripts/run_paper3_exact_shared_latent_ppp.py
+      - scripts/verify_paper3_exact_latent_archive.py
       - tests/test_paper3_exact_shared_latent_ppp.py
+      - tests/test_paper3_archive_verification.py
 
 permissions:
   contents: write
@@ -16,10 +24,17 @@ concurrency:
   group: paper3-exact-shared-latent
   cancel-in-progress: false
 
+env:
+  OUTPUT_DIR: artifacts/paper3_exact_latent_20261208
+  REPLICATES: "300"
+  SEED: "20261208"
+  MC_DRAWS: "200000"
+  BRANCH_NAME: research/paper3-bayesian-missing-galaxies-20261205
+
 jobs:
   exact-shared-ppp:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - name: Checkout Paper 3 research branch
         uses: actions/checkout@v4
@@ -39,29 +54,78 @@ jobs:
           python -m pip install "numpy>=2.0" "pandas>=2.0" "scipy>=1.10" "pytest>=7.4"
 
       - name: Run exact-likelihood tests, including independent Monte Carlo identity check
-        run: python -m pytest -q tests/test_paper3_exact_shared_latent_ppp.py
+        run: |
+          python -m pytest -q \
+            tests/test_paper3_exact_shared_latent_ppp.py \
+            tests/test_paper3_archive_verification.py
 
       - name: Run 300 repeated synthetic datasets with shared-latent marginalization
         run: |
+          set -euo pipefail
           python scripts/run_paper3_exact_shared_latent_ppp.py \
-            --replicates 300 \
-            --seed 20261208 \
-            --mc-draws 200000 \
-            --output artifacts/paper3_exact_latent_20261208
+            --replicates "$REPLICATES" \
+            --seed "$SEED" \
+            --mc-draws "$MC_DRAWS" \
+            --output "$OUTPUT_DIR"
+
+      - name: Fail if the expected output directory is missing or empty
+        run: |
+          set -euo pipefail
+          if [ ! -d "$OUTPUT_DIR" ]; then
+            echo "ERROR: output directory '$OUTPUT_DIR' was not created."
+            exit 1
+          fi
+          n_files=$(find "$OUTPUT_DIR" -maxdepth 1 -type f | wc -l)
+          echo "Archive contains $n_files file(s) in $OUTPUT_DIR"
+          if [ "$n_files" -lt 7 ]; then
+            echo "ERROR: expected at least 7 archive files, found $n_files."
+            ls -la "$OUTPUT_DIR"
+            exit 1
+          fi
+
+      - name: Verify archive completeness, manifest checksums, and Monte Carlo identity
+        run: |
+          set -euo pipefail
+          python scripts/verify_paper3_exact_latent_archive.py \
+            --dir "$OUTPUT_DIR" \
+            --replicates "$REPLICATES" \
+            --seed "$SEED" \
+            --mc-draws "$MC_DRAWS"
 
       - name: Upload complete raw Paper 3 dataset as a durable GitHub Actions artifact
         uses: actions/upload-artifact@v4
         with:
-          name: paper3-exact-shared-latent-raw-data
-          path: artifacts/paper3_exact_latent_20261207/
+          name: paper3-exact-shared-latent-raw-data-20261208
+          path: ${{ env.OUTPUT_DIR }}/
           if-no-files-found: error
           retention-days: 90
 
-      - name: Commit all summaries and raw synthetic data to this research branch
+      - name: Commit the verified archive to this research branch
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add artifacts/paper3_exact_latent_20261207/
-          git commit -m "Archive 200-replicate exact shared-latent Paper 3 data" || echo "No artifact changes"
-          git pull --rebase origin research/paper3-bayesian-missing-galaxies-20261205
-          git push origin "HEAD:research/paper3-bayesian-missing-galaxies-20261205"
+
+          git add "$OUTPUT_DIR/"
+          tracked_before=$(git ls-files "$OUTPUT_DIR" | wc -l)
+
+          if git diff --cached --quiet; then
+            echo "No new archive bytes staged (content already present)."
+            if [ "$tracked_before" -lt 7 ]; then
+              echo "ERROR: nothing staged and fewer than 7 tracked archive files."
+              exit 1
+            fi
+          else
+            git commit -m "Archive 300-replicate exact shared-latent Paper 3 data (20261208)"
+            git pull --rebase origin "$BRANCH_NAME"
+            git push origin "HEAD:$BRANCH_NAME"
+          fi
+
+          tracked_after=$(git ls-files "$OUTPUT_DIR" | wc -l)
+          echo "Tracked archive files: $tracked_after"
+          if [ "$tracked_after" -lt 7 ]; then
+            echo "ERROR: expected at least 7 tracked archive files."
+            exit 1
+          fi
+          git ls-files "$OUTPUT_DIR"
+          git log -1 --stat
