@@ -48,7 +48,7 @@ jobs:
           import json, hashlib
           from pathlib import Path
           root=Path("artifacts/paper3_lambda_completeness_comparison_20261210")
-          summary=json.loads((root/"lambda_completeness_summary.json").read_text())
+          summary=json.loads((root/"lambda_completeness_comparison_summary.json").read_text())
           manifest=json.loads((root/"manifest.json").read_text())
           assert summary["status"]=="completed_catalogue_only_vs_dark_siren_identifiability"
           assert summary["replicates"]==100
@@ -62,7 +62,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: paper3-lambda-completeness-comparison-raw-data
-          path: artifacts/paper3_lambda_completeness_20261209/
+          path: artifacts/paper3_lambda_completeness_comparison_20261210/
           if-no-files-found: error
           retention-days: 90
       - name: Commit complete dataset to research branch
@@ -70,7 +70,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add artifacts/paper3_lambda_completeness_20261209/
+          git add artifacts/paper3_lambda_completeness_comparison_20261210/
           git commit -m "Archive Paper 3 catalogue-only versus dark-siren identifiability comparison"
           git pull --rebase origin research/paper3-bayesian-missing-galaxies-20261205
           git push origin HEAD:research/paper3-bayesian-missing-galaxies-20261205
