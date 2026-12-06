@@ -1,0 +1,97 @@
+{
+  "M": 1500,
+  "all_mc_pointwise_wilson95_include_exact": true,
+  "all_status_totals_reconcile": true,
+  "counting_identity": "For each separated sample, count its unique selected maximum of one class and minimum of the other; the other n-2 units can only be same-class units beyond those extremes. Sum binomial counts over the extreme pair, both orientations, plus one-class samples.",
+  "date": "2026-12-06",
+  "exact_probability_groups": 36,
+  "experiment": "paper2_exact_conditional_srswor_1d_logistic_mle_nonexistence",
+  "frame_event_counts": {
+    "rare_1_5pct": 24,
+    "rare_1_5pct_seed2": 28,
+    "rare_1_5pct_seed3": 26,
+    "rare_1_5pct_seed4": 29,
+    "rare_1_5pct_seed5": 31,
+    "rare_6pct": 93
+  },
+  "frame_manifest_checks": [
+    {
+      "M_match": true,
+      "frame_events_match": true,
+      "scenario": "rare_6pct",
+      "seed_match": true
+    },
+    {
+      "M_match": true,
+      "frame_events_match": true,
+      "scenario": "rare_1_5pct",
+      "seed_match": true
+    },
+    {
+      "M_match": true,
+      "frame_events_match": true,
+      "scenario": "rare_1_5pct_seed2",
+      "seed_match": true
+    },
+    {
+      "M_match": true,
+      "frame_events_match": true,
+      "scenario": "rare_1_5pct_seed3",
+      "seed_match": true
+    },
+    {
+      "M_match": true,
+      "frame_events_match": true,
+      "scenario": "rare_1_5pct_seed4",
+      "seed_match": true
+    },
+    {
+      "M_match": true,
+      "frame_events_match": true,
+      "scenario": "rare_1_5pct_seed5",
+      "seed_match": true
+    }
+  ],
+  "limitations": "Not a multivariate result; ties are rejected; does not make nonlinear MLE covariance exact or establish unconditional regenerated-frame inference.",
+  "mc_attempts_reviewed": 360000,
+  "mc_groups": 36,
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "runtime_seconds": 5.90797019899999,
+  "sample_sizes": [
+    100,
+    300,
+    600,
+    1000,
+    1200,
+    1350
+  ],
+  "scenarios": [
+    "rare_6pct",
+    "rare_1_5pct",
+    "rare_1_5pct_seed2",
+    "rare_1_5pct_seed3",
+    "rare_1_5pct_seed4",
+    "rare_1_5pct_seed5"
+  ],
+  "scope": "Exact conditional SRSWOR design probability for an intercept-plus-one-continuous-covariate finite frame with distinct covariates.",
+  "script": "scripts/exact_paper2_srswor_separation_probabilities.py",
+  "sha256": {
+    "exact_mle_failure_probabilities.csv": "cd640bdd0d4df26c487daa5f7811ba552a545f7414a560218ba4e32c3b35ab55",
+    "finite_frames.csv": "6e624fc616102c6be22e1a297f1a2b98b0a454f569d9816ab9fb96bcce57d957",
+    "frame_summary.csv": "ba3a67845ff8f25ba0634efaffa4fe658c72b4d39a9dae44442ad56a7df1ae03",
+    "monte_carlo_crosscheck.csv": "f62617d25e1ac44dfe9cb92cca6de4f183747d86577f7438d41c3d9dae8cbd55",
+    "observed_status_counts.csv": "5fc4af4b01ddb3496964d6b4dfc981e1220e6f91eb4206beac744e9a883705b5"
+  },
+  "small_frame_brute_force": {
+    "brute_force_comparisons": 660,
+    "checks_passed": true,
+    "tied_covariate_rejection": true
+  },
+  "source_reconciliation": {
+    "passed": true,
+    "source_files_checked": 24,
+    "source_group_rows_checked": 36
+  },
+  "status": "completed"
+}
