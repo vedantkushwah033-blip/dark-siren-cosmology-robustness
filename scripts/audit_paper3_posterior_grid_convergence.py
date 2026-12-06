@@ -17,7 +17,7 @@ def density_on_common_grid(prob, n):
     x=np.linspace(55.0,85.0,len(prob))
     target=np.linspace(55.0,85.0,n)
     y=np.interp(target,x,np.asarray(prob,dtype=float))
-    area=np.trapz(y,target)
+    area=np.trapezoid(y,target)
     return target, y/area if area>0 else y
 
 def main():
@@ -46,7 +46,7 @@ def main():
     xref,pref=density_on_common_grid(ref["posterior_h0"],301)
     for row in levels:
         x,q=density_on_common_grid(row["posterior_h0"],301)
-        row["density_l1_to_finest"]=float(np.trapz(np.abs(q-pref),x))
+        row["density_l1_to_finest"]=float(np.trapezoid(np.abs(q-pref),x))
         row["median_difference_to_finest"]=float(row["median"]-ref["median"])
         row["lo68_difference_to_finest"]=float(row["lo68"]-ref["lo68"])
         row["hi68_difference_to_finest"]=float(row["hi68"]-ref["hi68"])
