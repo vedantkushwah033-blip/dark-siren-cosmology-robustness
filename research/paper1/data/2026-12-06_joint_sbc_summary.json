@@ -1,0 +1,35 @@
+{
+  "coverage": {
+    "68": {"covered": 1333, "n": 2000, "rate": 0.6665, "wilson95": [0.6455357435111079, 0.6868258797442349]},
+    "90": {"covered": 1785, "n": 2000, "rate": 0.8925, "wilson95": [0.8781646699770789, 0.9053304479071373]},
+    "95": {"covered": 1879, "n": 2000, "rate": 0.9395, "wilson95": [0.9281849047504186, 0.94913001068936]}
+  },
+  "coverage68_parent_cluster_se": 0.006542595475463505,
+  "design": "Joint prior-predictive simulation-based calibration; H0 drawn from the same uniform prior used in inference.",
+  "events_per_replicate": 4,
+  "h0_grid_points": 561,
+  "h0_grid_spacing": 0.5,
+  "h0_prior": "Uniform(20,300) km s^-1 Mpc^-1",
+  "mean_posterior_median_bias": 1.1689915851314692,
+  "parents": 10,
+  "posterior_cdf_pit_ks_pvalue": 0.8278984060377715,
+  "posterior_cdf_pit_ks_statistic": 0.013918674159351982,
+  "posterior_cdf_pit_mean": 0.5009555336082429,
+  "posterior_cdf_pit_variance": 0.08526651822964271,
+  "replicates_per_parent": 200,
+  "rmse_posterior_median": 34.46658893316558,
+  "status": "COMPLETED",
+  "total_replicates": 2000,
+  "parent_cluster_bootstrap_95": {
+    "coverage68": [0.6545, 0.679],
+    "coverage90": [0.878, 0.907],
+    "coverage95": [0.9275, 0.951],
+    "pit_mean": [0.4939108, 0.50818868]
+  },
+  "parent_cluster_se": {
+    "coverage68": 0.006542595475463505,
+    "coverage90": 0.007826237921249271,
+    "coverage95": 0.006300352723811922,
+    "pit_mean": 0.003864252888871608
+  }
+}
