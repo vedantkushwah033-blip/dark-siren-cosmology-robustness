@@ -68,7 +68,7 @@ def pattern_is_ordered(labels,first_label):
     return True
 
 def small_frame_tests():
-    rng=random.Random(20261206); comparisons=0
+    rng=random.Random(20261206); comparisons=0; monotonicity_sequences=0
     for m in range(5,11):
         for _ in range(20):
             z=list(range(m)); rng.shuffle(z); y=[rng.randrange(2) for _ in range(m)]
