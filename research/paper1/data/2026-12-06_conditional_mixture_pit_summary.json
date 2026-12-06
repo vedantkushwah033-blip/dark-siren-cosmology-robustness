@@ -1,0 +1,24 @@
+{
+  "all_parent_ks_pvalues": [0.9176881385724383, 0.6650554856704882, 0.23625677711280213, 0.12012593700842067, 0.7236981946633989, 0.10635954316936624, 0.902265924716752, 0.6837107121537529, 0.27983291467833904, 0.010157182926647848],
+  "events_per_replicate": 4,
+  "interpretation": "Conditional-mixture PIT diagnostic for generated detected distances under the exact finite-parent likelihood at true H0; not posterior SBC.",
+  "ks_pvalue": 0.6788931469092113,
+  "ks_statistic": 0.008021426500766121,
+  "parent_ks_pvalues_max": 0.9176881385724383,
+  "parent_ks_pvalues_min": 0.010157182926647848,
+  "parents": 10,
+  "pit_mean": 0.4981592613202414,
+  "pit_quantiles": {
+    "0.01": 0.009299326696569825,
+    "0.05": 0.04884027888690771,
+    "0.16": 0.15852111365267493,
+    "0.5": 0.4998376508377965,
+    "0.84": 0.8354215256409071,
+    "0.95": 0.9484562602386498,
+    "0.99": 0.9906286064398063
+  },
+  "pit_variance": 0.08296175857973502,
+  "replicates_per_parent": 200,
+  "status": "COMPLETED",
+  "total_event_distances": 8000
+}
