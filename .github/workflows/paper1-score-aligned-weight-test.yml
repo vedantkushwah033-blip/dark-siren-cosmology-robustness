@@ -1,0 +1,51 @@
+name: Paper 1 score-aligned host-weight perturbation sanity check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - ".github/workflows/paper1-score-aligned-weight-test.yml"
+      - "scripts/test_paper1_score_aligned_weight_perturbation.py"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-derivation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install --upgrade numpy pandas
+      - name: Verify first-order expansion and equal-ESS counterexample
+        run: python scripts/test_paper1_score_aligned_weight_perturbation.py --output-dir results/score_aligned_weight_perturbation --seed 2026121401
+      - name: Archive derivation test output
+        if: always()
+        run: |
+          mkdir -p /tmp/paper1_score_alignment
+          cp -a results/. /tmp/paper1_score_alignment/
+          git fetch origin "${GITHUB_REF_NAME}"
+          git checkout -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+          mkdir -p research/paper1/raw_archive/2026-12-14_score_aligned_weight_perturbation_test
+          cp -a /tmp/paper1_score_alignment/. research/paper1/raw_archive/2026-12-14_score_aligned_weight_perturbation_test/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper1/raw_archive/2026-12-14_score_aligned_weight_perturbation_test
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Paper 1 score-aligned weight perturbation sanity check"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Upload numerical derivation check
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-score-aligned-weight-perturbation-check
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
