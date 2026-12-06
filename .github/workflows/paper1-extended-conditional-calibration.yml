@@ -45,13 +45,19 @@ jobs:
         env:
           PYTHONPATH: scripts
         run: |
-          python scripts/run_paper1_fixed_truth_h0_sweep.py source_artifact --output-dir results/extended_fixed_truth_h0_sweep --h0-values 30 50 70 90 110 130 150 170 190 210 230 250 270 290 --parents 10 --replicates-per-parent 100 --seed 2026120800 --h0-points 561 --h0-min 20 --h0-max 300
+          python scripts/run_paper1_fixed_truth_h0_sweep.py source_artifact --output-dir results/extended_fixed_truth_h0_sweep --h0-values 30 50 70 90 110 130 150 170 190 210 230 250 270 290 --parents 10 --replicates-per-parent 50 --seed 2026120800 --h0-points 561 --h0-min 20 --h0-max 300
 
       - name: Run paired prior-support sensitivity (three upper bounds)
         env:
           PYTHONPATH: scripts
         run: |
-          python scripts/audit_paper1_prior_upper_bound_sensitivity.py source_artifact --output-dir results/extended_prior_sensitivity --h0-values 70 150 230 290 --parents 10 --replicates-per-parent 100 --seed 2026120800 --prior-supports 20 300 20 500 20 1000 --grid-spacing 0.5
+          python scripts/audit_paper1_prior_upper_bound_sensitivity.py source_artifact --output-dir results/extended_prior_sensitivity --h0-values 70 150 230 290 --parents 10 --replicates-per-parent 10 --seed 2026120811 --prior-supports 20 300 20 500 20 1000 --grid-spacing 0.5
+
+      - name: Run nested event-count and prior-support pilot
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python scripts/audit_paper1_event_count_prior_support.py source_artifact --output-dir results/event_count_prior_support --h0-values 70 230 290 --events 4 10 20 --parents 10 --replicates-per-parent 5 --seed 2026120900 --grid-spacing 0.5
 
       - name: Permanently archive all replicate-level outputs in GitHub
         run: |
