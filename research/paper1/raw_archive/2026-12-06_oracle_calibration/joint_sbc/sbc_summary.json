@@ -35,7 +35,7 @@
   "h0_grid_spacing": 0.5,
   "h0_prior": "Uniform(20,300) km s^-1 Mpc^-1",
   "interpretation": "SBC PIT is evaluated by the posterior CDF at each prior-drawn true H0. This is distinct from fixed-truth frequentist coverage.",
-  "mean_posterior_median_bias": 1.168991585131469,
+  "mean_posterior_median_bias": 1.1689915851314692,
   "parents": 10,
   "posterior_cdf_pit_ks_pvalue": 0.8278984060377715,
   "posterior_cdf_pit_ks_statistic": 0.013918674159351982,
