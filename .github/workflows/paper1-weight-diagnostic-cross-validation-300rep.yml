@@ -1,0 +1,82 @@
+name: Paper 1 weight-diagnostic grouped CV — 300 replicate campaign
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - "research/paper1/analysis_triggers/run_300rep_weight_diagnostic_cv.txt"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: paper1-weight-diagnostic-cross-validation-300rep
+  cancel-in-progress: false
+
+jobs:
+  grouped-cv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find latest successful 300-replicate IPW campaign
+        id: latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUN_ID=$(gh run list --workflow paper1-ipw-paired-calibration-300rep.yml \
+            --branch "${GITHUB_REF_NAME}" --status completed --limit 10 \
+            --json databaseId,conclusion \
+            | jq -r '[.[] | select(.conclusion=="success")][0].databaseId // empty')
+          if [ -z "$RUN_ID" ]; then
+            echo "No successful 300-replicate paired IPW campaign is available."
+            exit 1
+          fi
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "Using completed campaign run $RUN_ID"
+      - name: Download complete paired IPW and oracle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: paper1-ipw-paired-calibration-300rep-seed2026121001
+          repository: vedantkushwah033-blip/dark-siren-cosmology-robustness
+          run-id: ${{ steps.latest.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: downloaded_campaign
+      - name: Compile grouped diagnostic audit
+        run: python -m py_compile scripts/audit_paper1_weight_diagnostic_cross_validation.py
+      - name: Evaluate grouped cross-validated diagnostic value
+        run: |
+          python scripts/audit_paper1_weight_diagnostic_cross_validation.py \
+            --paired-csv downloaded_campaign/paper1_ipw_oracle_paired_seed2026121001/paired_ipw_oracle_cell_results.csv \
+            --output-dir results/weight_diagnostic_grouped_cv_300rep \
+            --folds 5 --bootstrap-reps 5000 --seed 2026121201
+      - name: Archive diagnostic predictions and bootstrap outputs
+        if: always()
+        run: |
+          mkdir -p /tmp/paper1_weight_diagnostic_cv_300rep
+          cp -a results/. /tmp/paper1_weight_diagnostic_cv_300rep/
+          git fetch origin "${GITHUB_REF_NAME}"
+          git checkout -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+          mkdir -p research/paper1/raw_archive/2026-12-12_weight_diagnostic_grouped_cv_300rep
+          cp -a /tmp/paper1_weight_diagnostic_cv_300rep/. research/paper1/raw_archive/2026-12-12_weight_diagnostic_grouped_cv_300rep/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper1/raw_archive/2026-12-12_weight_diagnostic_grouped_cv_300rep
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive 300-replicate Paper 1 weight-diagnostic CV"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Upload 300-replicate diagnostic CV bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-weight-diagnostic-grouped-cv-300rep
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
