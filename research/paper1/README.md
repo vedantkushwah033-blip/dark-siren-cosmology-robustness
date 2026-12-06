@@ -65,3 +65,8 @@ A new 300-replicate, 1,800-cell paired IPW-versus-same-event-oracle campaign is 
 ## Weight-diagnostic validation (2026-12-06)
 
 The 100-replicate paired IPW/oracle data have now been evaluated using five-fold grouped cross-validation, holding out complete parent/event replicate groups. ESS and maximum normalized weight add some discrimination for 68% noncoverage (AUC gain 0.094; cluster-bootstrap 95% CI [0.012, 0.174]), but Brier/log-loss gains are not conclusive and prediction of absolute median-bias error does not materially improve. Treat these metrics as exploratory warning signals, not universal thresholds. Full details and raw outputs: `raw_archive/2026-12-11_weight_diagnostic_grouped_cv_100rep/`.
+
+
+## Curvature-dependent diagnostic model (2026-12-06)
+
+A second grouped-CV analysis allowing ESS and maximum-weight diagnostic slopes to vary by gamma curvature improved prediction of absolute IPW-minus-oracle median-bias error (MAE 2.496 → 2.231; replicate-cluster 95% interval for the change [−0.360, −0.176]) and increased 68%/90% noncoverage AUC. Brier/log-loss calibration remained inconclusive and 95% noncoverage discrimination did not improve clearly. This is promising but exploratory at 100 replicate groups; the 300-replicate campaign must replicate it before any strong claim. See `raw_archive/2026-12-13_weight_diagnostic_interaction_cv_100rep/`.
