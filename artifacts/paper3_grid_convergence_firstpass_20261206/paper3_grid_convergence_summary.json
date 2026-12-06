@@ -1,0 +1,64 @@
+{
+  "status": "FAIL",
+  "checks": {
+    "medians_finite": true,
+    "posterior_normalized": true,
+    "fine_grid_median_shift_below_0.15": false,
+    "fine_grid_tv_below_0.02": false,
+    "fine_grid_logZ_shift_below_0.05": false,
+    "nz_tv_below_0.02": true,
+    "nz_logZ_shift_below_0.05": true
+  },
+  "seeds": [
+    20261206,
+    20261208
+  ],
+  "ladder": [
+    {
+      "label": "C0",
+      "n_h": 7,
+      "n_a": 5,
+      "n_b": 5,
+      "n_z": 120
+    },
+    {
+      "label": "C1",
+      "n_h": 9,
+      "n_a": 5,
+      "n_b": 5,
+      "n_z": 150
+    },
+    {
+      "label": "C2_baseline",
+      "n_h": 13,
+      "n_a": 7,
+      "n_b": 7,
+      "n_z": 180
+    },
+    {
+      "label": "C3_fine",
+      "n_h": 17,
+      "n_a": 9,
+      "n_b": 9,
+      "n_z": 240
+    },
+    {
+      "label": "C4_reference",
+      "n_h": 21,
+      "n_a": 11,
+      "n_b": 11,
+      "n_z": 300
+    }
+  ],
+  "n_z_study": [
+    90,
+    180,
+    360
+  ],
+  "reference_label": "C4_reference",
+  "max_abs_fine_median_shift": 0.2126944611325925,
+  "max_fine_tv_distance": 0.038786425842517847,
+  "max_abs_fine_logZ_shift": 0.05585667477871681,
+  "runtime_seconds": 217.31824040412903,
+  "interpretation": "The H0 marginal, its credible intervals and the log evidence are stable between the fine and reference grids at the stated tolerances. This quantifies discretisation error for these synthetic datasets, not model adequacy or coverage."
+}

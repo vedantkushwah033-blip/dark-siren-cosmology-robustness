@@ -1,0 +1,18 @@
+{
+  "git_sha": "a0740ec4f21ef000445b818198add2692136345b",
+  "script_sha256": "7290c1d32a031ea441e360bc47734d0741c5c10a9667535f7dd942a6d63ec294",
+  "model_script_sha256": "6b4402c9967010e9099d16aa218acad185e5bf56c9afd1df7a35e0a410d5bc86",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "files_sha256": {
+    "paper3_grid_convergence_config.json": "2e96760b5b6796bd878fc0700d1161111560b249507066c21e2f48374c656967",
+    "paper3_grid_convergence_summary.json": "2dcaac4b81f125230dba86c5769317885df24a27e36840753d2dffcfeb392824",
+    "paper3_grid_convergence_runs.csv": "ef5beb31f78c5249aa139f81bfbc937b2ee103b33025fbad1a16b4199c2988e7",
+    "paper3_grid_convergence_comparison.csv": "43c374be740b38ee84dba3eb0a722a83ffd1788826874a6b16e0dcc690b32836",
+    "paper3_grid_convergence_nz_runs.csv": "30b63e5c11cccef4a774cbce3ece150761ce35dad960903953844321b9472889",
+    "paper3_grid_convergence_nz_comparison.csv": "ea2aba46e99d66296954a8ac90e6c6cbaf222bf297bcfc76a80ca2cbfd778a6d",
+    "paper3_grid_convergence.png": "bdb45306a6662a2997fbb62de983ef8833164206ee7a7f1862be142e64d96157"
+  }
+}

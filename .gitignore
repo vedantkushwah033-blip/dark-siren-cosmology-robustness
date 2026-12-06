@@ -1,0 +1,8 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Scratch run logs (per-experiment logs live inside their artifact directories)
+/paper3_*.log

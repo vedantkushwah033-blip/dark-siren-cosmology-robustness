@@ -33,6 +33,12 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
       - name: Run focused grid-convergence regression tests
         run: python -m pytest tests/test_targeted_grid_convergence.py tests/test_grid_refinement_audit.py -q
+      - name: Run Paper 3 grid-convergence, artifact-integrity and likelihood-validation tests
+        run: >-
+          python -m pytest -q
+          tests/test_paper3_grid_convergence.py
+          tests/test_paper3_grid_convergence_artifact.py
+          tests/test_paper3_independent_likelihood_validation.py
       - name: Run posterior-grid stability diagnostic
         run: python scripts/run_posterior_grid_stability.py --output artifacts/posterior_grid_stability.csv
       - name: Run targeted upper-tail convergence diagnostic

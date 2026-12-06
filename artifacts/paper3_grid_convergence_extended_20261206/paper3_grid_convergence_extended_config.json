@@ -1,0 +1,29 @@
+{
+  "git_sha": "1f11dfdcfb3eb3e4b4a001cd090999667731c96f",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "model_script": "scripts\\run_paper3_exact_shared_latent_ppp.py",
+  "model_script_sha256": "39cbd068d65d2f3f5c5d2f359471d0164564e3aededf2835304f8cc7cc04afe7",
+  "bounds": {
+    "H0": [
+      10.0,
+      120.0
+    ],
+    "alpha": [
+      -0.2,
+      1.8
+    ],
+    "beta": [
+      -2.8,
+      0.2
+    ]
+  },
+  "h0_fine_grid": 221,
+  "seeds": [
+    20261206,
+    20261208
+  ]
+}

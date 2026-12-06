@@ -1,0 +1,93 @@
+{
+  "status": "completed_grid_diagnostic",
+  "checks": {
+    "support_55_85_truncates_lower_edge": true,
+    "support_55_85_upper_edge_not_truncated": true,
+    "h0_n111_vs_n221_median_below_0.15": false,
+    "h0_n111_vs_n221_tv_below_0.02": false,
+    "nz_90_vs_180_median_below_0.02": true,
+    "nz_90_vs_180_logZ_below_0.02": true,
+    "ab_5_vs_9_median_below_0.05": false
+  },
+  "seeds": [
+    20261206,
+    20261208
+  ],
+  "h0_support_tested": [
+    [
+      55.0,
+      85.0
+    ],
+    [
+      20.0,
+      100.0
+    ],
+    [
+      10.0,
+      120.0
+    ]
+  ],
+  "max_median_shift_truncated_vs_wide": 0.6216816524857123,
+  "max_lo68_shift_truncated_vs_wide": 2.0374175457774015,
+  "max_lo95_shift_truncated_vs_wide": 6.811517657494576,
+  "max_tv_distance_truncated_vs_wide": 0.0972234063324969,
+  "max_lower_boundary_mass_truncated": 0.011998882201205142,
+  "max_upper_boundary_mass_truncated": 3.725275707047369e-05,
+  "h0_reference_n_h": 221,
+  "h0_ladder_n_h": [
+    21,
+    45,
+    111,
+    221
+  ],
+  "nz_ladder": [
+    45,
+    90,
+    180
+  ],
+  "ab_ladder": [
+    3,
+    5,
+    9
+  ],
+  "residual_at_n_h_111": {
+    "max_abs_median_shift": 0.2536853520721678,
+    "max_tv_distance": 0.08627740662623874,
+    "max_abs_logZ_shift": 1.6931522850427427e-10
+  },
+  "nz_90_residual": {
+    "max_abs_median_shift": 0.004393151993134836,
+    "max_abs_logZ_shift": 0.00038688312186963003
+  },
+  "recommended_production_grid": {
+    "H0_bounds": [
+      10.0,
+      120.0
+    ],
+    "n_h": 221,
+    "n_alpha": 9,
+    "n_beta": 9,
+    "n_z": 90,
+    "spacing_h0": 0.5,
+    "why": "Wide H0 support removes the lower-edge truncation and a 9x9 completeness grid is needed for the evidence; the grid uses the finest tested resolution, spacing 0.5 in H0 and n_z=90.",
+    "cheaper_numerically_equivalent": {
+      "H0_bounds": [
+        20.0,
+        100.0
+      ],
+      "n_h": 161,
+      "note": "[20,100] leaves at most 2.2e-8 lower-boundary mass and matches [10,120] to <1e-4 in the median and 95% quantiles at spacing 0.5."
+    },
+    "not_adequate": {
+      "production_13_point_[55,85]": "Lower-edge truncation shifts the 95% lower bound by ~6.5 km/s/Mpc and distorts the marginal.",
+      "n_h_111_spacing_1": "Median still moves by 0.25 and the TVD reaches 0.086; insufficient for publication quantiles."
+    }
+  },
+  "runtime_seconds": 891.473935842514,
+  "interpretation": "The production H0 support [55,85] truncates the posterior. At the same fine resolution, widening to [10,120] shifts the median by 0.62 km/s/Mpc and the 95% lower bound by 6.8 km/s/Mpc, leaves up to 1.2% of the marginal mass on the old lower edge, and changes the H0 marginal by a total-variation distance of 0.10. The upper edge is not truncating. On the wide support the H0 marginal is spiky because each event may be hosted by several catalogue galaxies, so the evidence converges much faster than the quantiles: logZ is stable to <1e-6 across the H0 ladder, while at spacing 1 the median still moves by 0.25 and the TVD reaches 0.086. Redshift quadrature is adequate at n_z=90 and the completeness grid needs 9x9 for the evidence. Numeric diagnostic only.",
+  "limitations": [
+    "One or few synthetic realisations; not a population-level convergence proof.",
+    "Grid convergence is not model adequacy or interval coverage.",
+    "The wide uniform H0 prior is a numerical device, not a physical prior."
+  ]
+}

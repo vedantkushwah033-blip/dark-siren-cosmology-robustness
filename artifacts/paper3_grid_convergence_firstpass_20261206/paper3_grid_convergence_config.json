@@ -1,0 +1,71 @@
+{
+  "git_sha": "a0740ec4f21ef000445b818198add2692136345b",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "model_script": "scripts\\run_paper3_exact_shared_latent_ppp.py",
+  "model_script_sha256": "6b4402c9967010e9099d16aa218acad185e5bf56c9afd1df7a35e0a410d5bc86",
+  "grid_bounds": {
+    "H0": [
+      55.0,
+      85.0
+    ],
+    "alpha": [
+      -0.2,
+      1.8
+    ],
+    "beta": [
+      -2.8,
+      0.2
+    ]
+  },
+  "ladder": [
+    {
+      "label": "C0",
+      "n_h": 7,
+      "n_a": 5,
+      "n_b": 5,
+      "n_z": 120
+    },
+    {
+      "label": "C1",
+      "n_h": 9,
+      "n_a": 5,
+      "n_b": 5,
+      "n_z": 150
+    },
+    {
+      "label": "C2_baseline",
+      "n_h": 13,
+      "n_a": 7,
+      "n_b": 7,
+      "n_z": 180
+    },
+    {
+      "label": "C3_fine",
+      "n_h": 17,
+      "n_a": 9,
+      "n_b": 9,
+      "n_z": 240
+    },
+    {
+      "label": "C4_reference",
+      "n_h": 21,
+      "n_a": 11,
+      "n_b": 11,
+      "n_z": 300
+    }
+  ],
+  "n_z_study": [
+    90,
+    180,
+    360
+  ],
+  "seeds": [
+    20261206,
+    20261208
+  ],
+  "common_h0_bins": 170
+}
