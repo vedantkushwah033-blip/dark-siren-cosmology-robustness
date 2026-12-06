@@ -1,0 +1,146 @@
+{
+  "M": 1500,
+  "all_six_curves_monotone_nonincreasing": true,
+  "brute_force_validation": {
+    "brute_force_comparisons": 780,
+    "checks_passed": true
+  },
+  "checks_passed": true,
+  "exact_probability_rows": 8994,
+  "method": "independent dynamic programming over sorted binary outcome sequences",
+  "n_range": [
+    2,
+    1500
+  ],
+  "per_frame_thresholds": [
+    {
+      "M": 1500,
+      "first_n_at_or_below_threshold": {
+        "1e-01": 43,
+        "1e-02": 80,
+        "1e-03": 115,
+        "1e-04": 148,
+        "1e-06": 213,
+        "1e-09": 303,
+        "1e-12": 386
+      },
+      "frame_events": 93,
+      "frame_prevalence": 0.062,
+      "monotone_nonincreasing_on_all_n": true,
+      "sample_sizes_evaluated": 1499,
+      "scenario": "rare_6pct",
+      "seed": 20261206,
+      "upward_steps": 0
+    },
+    {
+      "M": 1500,
+      "first_n_at_or_below_threshold": {
+        "1e-01": 145,
+        "1e-02": 269,
+        "1e-03": 380,
+        "1e-04": 480,
+        "1e-06": 655,
+        "1e-09": 862,
+        "1e-12": 1018
+      },
+      "frame_events": 24,
+      "frame_prevalence": 0.016,
+      "monotone_nonincreasing_on_all_n": true,
+      "sample_sizes_evaluated": 1499,
+      "scenario": "rare_1_5pct",
+      "seed": 20261207,
+      "upward_steps": 0
+    },
+    {
+      "M": 1500,
+      "first_n_at_or_below_threshold": {
+        "1e-01": 126,
+        "1e-02": 238,
+        "1e-03": 341,
+        "1e-04": 435,
+        "1e-06": 598,
+        "1e-09": 796,
+        "1e-12": 949
+      },
+      "frame_events": 28,
+      "frame_prevalence": 0.018666666666666668,
+      "monotone_nonincreasing_on_all_n": true,
+      "sample_sizes_evaluated": 1499,
+      "scenario": "rare_1_5pct_seed2",
+      "seed": 20261208,
+      "upward_steps": 0
+    },
+    {
+      "M": 1500,
+      "first_n_at_or_below_threshold": {
+        "1e-01": 132,
+        "1e-02": 246,
+        "1e-03": 350,
+        "1e-04": 446,
+        "1e-06": 614,
+        "1e-09": 818,
+        "1e-12": 974
+      },
+      "frame_events": 26,
+      "frame_prevalence": 0.017333333333333333,
+      "monotone_nonincreasing_on_all_n": true,
+      "sample_sizes_evaluated": 1499,
+      "scenario": "rare_1_5pct_seed3",
+      "seed": 20261209,
+      "upward_steps": 0
+    },
+    {
+      "M": 1500,
+      "first_n_at_or_below_threshold": {
+        "1e-01": 122,
+        "1e-02": 228,
+        "1e-03": 325,
+        "1e-04": 415,
+        "1e-06": 575,
+        "1e-09": 770,
+        "1e-12": 923
+      },
+      "frame_events": 29,
+      "frame_prevalence": 0.019333333333333334,
+      "monotone_nonincreasing_on_all_n": true,
+      "sample_sizes_evaluated": 1499,
+      "scenario": "rare_1_5pct_seed4",
+      "seed": 20261210,
+      "upward_steps": 0
+    },
+    {
+      "M": 1500,
+      "first_n_at_or_below_threshold": {
+        "1e-01": 111,
+        "1e-02": 209,
+        "1e-03": 299,
+        "1e-04": 383,
+        "1e-06": 535,
+        "1e-09": 724,
+        "1e-12": 876
+      },
+      "frame_events": 31,
+      "frame_prevalence": 0.020666666666666667,
+      "monotone_nonincreasing_on_all_n": true,
+      "sample_sizes_evaluated": 1499,
+      "scenario": "rare_1_5pct_seed5",
+      "seed": 20261211,
+      "upward_steps": 0
+    }
+  ],
+  "runtime_seconds": 2.057507524000002,
+  "scenarios": 6,
+  "scope": "Exact conditional SRSWOR non-existence probability for an intercept and one continuous covariate with distinct z values.",
+  "selected_size_pair_formula_comparison": {
+    "checks_passed": true,
+    "selected_size_groups_compared": 36
+  },
+  "sha256": {
+    "exact_all_n_probability_curve.csv": "5836c7a28a1728d4406dc2cc7256b5a1ce6e706569f5811b66e028205bb5d704",
+    "exact_mle_failure_probabilities.csv": "cd640bdd0d4df26c487daa5f7811ba552a545f7414a560218ba4e32c3b35ab55",
+    "finite_frames.csv": "6e624fc616102c6be22e1a297f1a2b98b0a454f569d9816ab9fb96bcce57d957",
+    "frame_summary.csv": "ba3a67845ff8f25ba0634efaffa4fe658c72b4d39a9dae44442ad56a7df1ae03",
+    "threshold_summary.csv": "fe55306502c1d66e46547153e74c43786bff359bf4c0d6425d90450c989d2f5e"
+  },
+  "status": "completed"
+}
