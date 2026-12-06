@@ -62,10 +62,11 @@ The six frames are synthetic. The result does not establish unconditional frame-
 
 ## Reproduction
 
-Run from repository root on the Paper 2 branch with Python 3.12 and NumPy 2.5.5:
+Run both programs from repository root on the Paper 2 branch with Python 3.12 and NumPy 2.5.5:
 
 ```bash
 python scripts/exact_paper2_srswor_separation_probabilities.py
+python scripts/audit_paper2_exact_srswor_dp.py
 ```
 
-The dedicated GitHub Actions workflow executes the program and commits all generated data and integrity records to this same branch. No main/default-branch changes, merges, or pull requests are part of this work.
+The dedicated GitHub Actions workflow executes both programs and commits all generated data and integrity records to this same branch. No main/default-branch changes, merges, or pull requests are part of this work.
