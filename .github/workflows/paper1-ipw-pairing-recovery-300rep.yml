@@ -1,0 +1,127 @@
+name: Recover and verify 300-replicate Paper 1 IPW-oracle pairing
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - "research/paper1/analysis_triggers/run_300rep_pairing_recovery.txt"
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: paper1-ipw-pairing-recovery-300rep
+  cancel-in-progress: false
+
+jobs:
+  recover-pairing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas scipy
+      - name: Find latest completed 300-replicate campaign
+        id: latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUN_ID=$(gh run list --workflow paper1-ipw-paired-calibration-300rep.yml \
+            --branch "${GITHUB_REF_NAME}" --status completed --limit 10 \
+            --json databaseId \
+            | jq -r '.[0].databaseId // empty')
+          if [ -z "$RUN_ID" ]; then
+            echo "No completed 300-replicate campaign is available."
+            exit 1
+          fi
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "Downloading campaign artifact from run $RUN_ID"
+      - name: Download full 300-replicate IPW and oracle campaign
+        uses: actions/download-artifact@v4
+        with:
+          name: paper1-ipw-paired-calibration-300rep-seed2026121001
+          repository: vedantkushwah033-blip/dark-siren-cosmology-robustness
+          run-id: ${{ steps.latest.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: downloaded_campaign
+      - name: Compile pairing and diagnostic scripts
+        run: |
+          python -m py_compile \
+            scripts/compare_paper1_ipw_to_same_event_oracle.py \
+            scripts/audit_paper1_weight_diagnostic_cross_validation.py
+      - name: Recompute same-event pairing for all 1,800 cells
+        run: |
+          python scripts/compare_paper1_ipw_to_same_event_oracle.py \
+            --ipw-dir downloaded_campaign/paper1_ipw_300rep_seed2026121001 \
+            --oracle-dir downloaded_campaign/paper1_oracle_300rep_seed2026121001 \
+            --output-dir results/recovered_paired_ipw_oracle_300rep \
+            --master-seed 2026121001 --bootstrap-reps 20000
+      - name: Run grouped cross-validation of ESS and maximum-weight diagnostics
+        run: |
+          python scripts/audit_paper1_weight_diagnostic_cross_validation.py \
+            --paired-csv results/recovered_paired_ipw_oracle_300rep/paired_ipw_oracle_cell_results.csv \
+            --output-dir results/weight_diagnostic_grouped_cv_300rep \
+            --folds 5 --bootstrap-reps 5000 --seed 2026121201
+      - name: Copy compact campaign, pairing and diagnostic evidence
+        if: always()
+        run: |
+          mkdir -p results/campaign_archive
+          for f in \
+            downloaded_campaign/paper1_ipw_300rep_seed2026121001/replicate_ledger.csv \
+            downloaded_campaign/paper1_ipw_300rep_seed2026121001/calibration_summary.csv \
+            downloaded_campaign/paper1_ipw_300rep_seed2026121001/pilot_summary.json \
+            downloaded_campaign/paper1_ipw_300rep_seed2026121001/independent_orchestration_audit.json \
+            downloaded_campaign/paper1_ipw_300rep_seed2026121001/manifest.json \
+            downloaded_campaign/paper1_oracle_300rep_seed2026121001/summary.json \
+            downloaded_campaign/paper1_oracle_300rep_seed2026121001/parent_population.csv \
+            downloaded_campaign/paper1_oracle_300rep_seed2026121001/event_observations.csv \
+            downloaded_campaign/paper1_oracle_300rep_seed2026121001/exact_original_100_replicates.csv \
+            results/recovered_paired_ipw_oracle_300rep/paired_ipw_oracle_cell_results.csv \
+            results/recovered_paired_ipw_oracle_300rep/paired_ipw_oracle_group_summary.csv \
+            results/recovered_paired_ipw_oracle_300rep/pairing_validation.json \
+            results/recovered_paired_ipw_oracle_300rep/verified_analysis_seeds.csv \
+            results/recovered_paired_ipw_oracle_300rep/manifest.json \
+            results/weight_diagnostic_grouped_cv_300rep/grouped_cv_predictions.csv \
+            results/weight_diagnostic_grouped_cv_300rep/grouped_cv_metrics.csv \
+            results/weight_diagnostic_grouped_cv_300rep/grouped_cv_cluster_bootstrap_intervals.csv \
+            results/weight_diagnostic_grouped_cv_300rep/design.json \
+            results/weight_diagnostic_grouped_cv_300rep/manifest.json; do
+            if [ -f "$f" ]; then cp "$f" results/campaign_archive/; fi
+          done
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path("results/campaign_archive")
+          manifest={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.iterdir()) if p.is_file() and p.name!="manifest.json"}
+          (root/"manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
+          PY
+      - name: Permanently archive paired 300-replicate evidence in GitHub
+        if: always()
+        run: |
+          mkdir -p /tmp/paper1_ipw_300rep_recovered
+          cp -a results/campaign_archive/. /tmp/paper1_ipw_300rep_recovered/
+          git fetch origin "${GITHUB_REF_NAME}"
+          git checkout -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+          mkdir -p research/paper1/raw_archive/2026-12-12_ipw_300rep_recovered
+          cp -a /tmp/paper1_ipw_300rep_recovered/. research/paper1/raw_archive/2026-12-12_ipw_300rep_recovered/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper1/raw_archive/2026-12-12_ipw_300rep_recovered
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive recovered 300-replicate Paper 1 paired IPW evidence"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Upload recovered paired evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-ipw-paired-300rep-recovered
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
