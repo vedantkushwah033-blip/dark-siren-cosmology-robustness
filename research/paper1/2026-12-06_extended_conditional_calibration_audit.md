@@ -214,3 +214,30 @@ The same GitHub campaign contains a 1,000-event-set-per-H0 prior-support compari
 This larger paired experiment independently confirms that the upper prior bound barely affects H0=70, but materially changes H0=290. It strengthens the conclusion that high-H0 behaviour is dominated by the non-vanishing likelihood tail and prior support under the current conditional-on-detection model.
 
 **Raw GitHub archive:** `research/paper1/raw_archive/2026-12-06_oracle_calibration/fixed_truth_h0_sweep/` and `research/paper1/raw_archive/2026-12-06_oracle_calibration/prior_upper_bound_sensitivity/`. Each folder includes replicate-level CSVs, parent summaries, design metadata and SHA-256 manifests.
+
+
+## Experiment E — grouped out-of-sample predictive value of ESS and maximum weight
+
+I ran a five-fold grouped cross-validation on the 599 successful rows from the 100-replicate paired IPW/oracle campaign. All six condition rows belonging to a parent/event replicate were kept in the same fold. The baseline model used only the six known gamma × validation-size condition indicators. The augmented model added two weight diagnostics: log minimum catalogue Kish ESS and log maximum normalized weight, standardized using training-fold data only. Cluster bootstrap resampling was performed over the 100 replicate groups (2,000 resamples).
+
+| Outcome | Baseline | With diagnostics | Difference |
+|---|---:|---:|---:|
+| Noncoverage 68% — Brier | 0.2531 | 0.2495 | −0.0036 |
+| Noncoverage 68% — AUC | 0.4383 | 0.5325 | +0.0942 |
+| Noncoverage 90% — Brier | 0.1827 | 0.1782 | −0.0045 |
+| Noncoverage 90% — AUC | 0.5138 | 0.5953 | +0.0815 |
+| Noncoverage 95% — Brier | 0.1340 | 0.1319 | −0.0021 |
+| Noncoverage 95% — AUC | 0.5110 | 0.5579 | +0.0470 |
+| Absolute IPW-minus-oracle median-bias difference — MAE | 2.4553 | 2.4461 | −0.0093 |
+| Absolute IPW-minus-oracle median-bias difference — RMSE | 3.1461 | 3.1463 | +0.0002 |
+
+Replicate-cluster bootstrap 95% intervals for the AUC improvements:
+- 68% noncoverage: [0.0122, 0.1741] (positive).
+- 90% noncoverage: [−0.0031, 0.1681] (includes zero).
+- 95% noncoverage: [−0.0331, 0.1339] (includes zero).
+
+The corresponding Brier-score difference intervals all include zero; so do the log-loss difference intervals. The MAE difference for absolute median-bias error is −0.0093 with 95% interval [−0.0626, 0.0441], and the RMSE difference interval is [−0.0549, 0.0561].
+
+**Interpretation:** adding ESS and maximum-weight diagnostics provides some out-of-sample ranking/discrimination for 68% interval noncoverage beyond the known experimental condition labels, with weaker evidence at 90% and 95%. It does not demonstrate reliable probability calibration, and it does not materially improve prediction of absolute median-bias error. Therefore ESS and maximum normalized weight should be presented as warning/triage diagnostics, not as a validated universal failure threshold or a substitute for downstream calibration checks.
+
+**Reproducibility:** `scripts/audit_paper1_weight_diagnostic_cross_validation.py`; raw predictions, metrics, cluster-bootstrap draws, intervals, and design are archived under `research/paper1/raw_archive/2026-12-11_weight_diagnostic_grouped_cv_100rep/`.
