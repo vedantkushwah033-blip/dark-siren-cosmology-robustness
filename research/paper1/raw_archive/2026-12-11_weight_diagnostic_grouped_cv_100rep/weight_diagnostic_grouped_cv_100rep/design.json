@@ -1,0 +1,12 @@
+{
+  "bootstrap_reps": 2000,
+  "features": "Six condition-cell indicators; augmented model adds standardized log(min catalogue Kish ESS) and log(max normalized weight), standardized within training fold.",
+  "folds": 5,
+  "interpretation": "Incremental out-of-sample predictive value of two diagnostics over known condition labels. Predictive association only; not causal and not a universal diagnostic threshold.",
+  "replicate_groups": 100,
+  "rows": 599,
+  "seed": 2026121101,
+  "source_csv_sha256": "7358053a270ef103cb2764a3c039e07febb04ca85c5f1b2464b4f3ab01353c2b",
+  "status": "COMPLETED",
+  "validation": "Grouped cross-validation: all rows sharing a parent/event replicate are assigned to one fold; group bootstrap preserves replicate clusters."
+}
