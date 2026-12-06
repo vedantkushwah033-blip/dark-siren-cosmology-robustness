@@ -60,3 +60,8 @@ A fresh 100-replicate host-density reconstruction campaign is running in GitHub 
 The extended 14,000-replicate fixed-truth H0 sweep and 1,000-replicate-per-H0 prior-support sensitivity outputs are permanently archived under `raw_archive/2026-12-06_oracle_calibration/`. The analytic H0→∞ likelihood limit explains the strong upper-prior sensitivity in the high-H0 regime. See [the extended conditional calibration and asymptote audit](2026-12-06_extended_conditional_calibration_audit.md).
 
 A new 300-replicate, 1,800-cell paired IPW-versus-same-event-oracle campaign is running in GitHub Actions (run `47657482050`). It uses the established H0=70 interior regime, gamma {-1,0,+1}, and validation sizes {100,500}. No new IPW performance claim will be made until the run's cell audits and same-event pairing checks pass.
+
+
+## Weight-diagnostic validation (2026-12-06)
+
+The 100-replicate paired IPW/oracle data have now been evaluated using five-fold grouped cross-validation, holding out complete parent/event replicate groups. ESS and maximum normalized weight add some discrimination for 68% noncoverage (AUC gain 0.094; cluster-bootstrap 95% CI [0.012, 0.174]), but Brier/log-loss gains are not conclusive and prediction of absolute median-bias error does not materially improve. Treat these metrics as exploratory warning signals, not universal thresholds. Full details and raw outputs: `raw_archive/2026-12-11_weight_diagnostic_grouped_cv_100rep/`.
