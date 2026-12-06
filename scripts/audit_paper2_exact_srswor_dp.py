@@ -75,6 +75,7 @@ def small_frame_tests():
             order=sorted(range(m),key=lambda i:z[i]); labels=[y[i] for i in order]
             dp10=ordered_mixed_subsequence_counts(labels,1); dp01=ordered_mixed_subsequence_counts(labels,0)
             p=sum(labels); q=m-p
+            previous_probability=1.0
             for n in range(2,m+1):
                 dp=(math.comb(p,n) if p>=n else 0)+(math.comb(q,n) if q>=n else 0)+dp10[n]+dp01[n]
                 brute=0
@@ -84,8 +85,14 @@ def small_frame_tests():
                     separated=pattern_is_ordered(sample,1) or pattern_is_ordered(sample,0)
                     brute+=int(pure or separated)
                 if dp!=brute: raise AssertionError((m,n,dp,brute,labels))
+                probability=dp/math.comb(m,n)
+                if probability>previous_probability+1e-14:
+                    raise AssertionError(("non-monotone finite-frame failure probability",m,n,previous_probability,probability))
+                previous_probability=probability
                 comparisons+=1
-    return {"checks_passed":True,"brute_force_comparisons":comparisons}
+            monotonicity_sequences+=1
+    return {"checks_passed":True,"brute_force_comparisons":comparisons,
+      "monotonicity_sequences_checked":monotonicity_sequences,"monotonicity_checks_passed":True}
 
 def verify_selected(curves,root):
     path=root/"exact_mle_failure_probabilities.csv"; expected={}
@@ -134,18 +141,21 @@ def main():
             previous=row["p_mle_nonexistence_exact"]
             out_rows.append({"scenario":name,"seed":summary["seed"],"M":1500,"frame_events":events,**row})
         thresholds={}
+        threshold_columns={0.1:"0_1",0.01:"0_01",0.001:"0_001",1e-4:"1e_04",1e-6:"1e_06",1e-9:"1e_09",1e-12:"1e_12"}
         for eps in THRESHOLDS:
-            thresholds[f"{eps:.0e}"]=next((r["n"] for r in rows if r["p_mle_nonexistence_exact"]<=eps),None)
+            thresholds[f"n_at_or_below_{threshold_columns[eps]}"]=next((r["n"] for r in rows if r["p_mle_nonexistence_exact"]<=eps),None)
         frame_audits.append({"scenario":name,"seed":int(summary["seed"]),"M":1500,
           "frame_events":events,"frame_prevalence":events/1500,"sample_sizes_evaluated":len(rows),
           "monotone_nonincreasing_on_all_n":upward==0,"upward_steps":upward,
-          "first_n_at_or_below_threshold":thresholds})
+          **thresholds,"first_n_at_or_below_threshold":thresholds})
     small=small_frame_tests(); selected=verify_selected(curves,root)
     curve_path=root/"exact_all_n_probability_curve.csv"; threshold_path=root/"threshold_summary.csv"
     audit_path=root/"dp_audit.json"
-    write_csv(curve_path,out_rows); write_csv(threshold_path,frame_audits)
+    write_csv(curve_path,out_rows)
+    write_csv(threshold_path,[{k:v for k,v in row.items() if k!="first_n_at_or_below_threshold"} for row in frame_audits])
     audit={"status":"completed","method":"independent dynamic programming over sorted binary outcome sequences",
       "scope":"Exact conditional SRSWOR non-existence probability for an intercept and one continuous covariate with distinct z values.",
+      "monotonicity_result":"For a fixed scalar frame with distinct covariates, finite-MLE existence is hereditary under sample inclusion because both outcome-class covariate intervals can only expand. Coupling SRSWOR samples as prefixes of a random permutation therefore makes the non-existence probability nonincreasing in n.",
       "scenarios":len(SCENARIOS),"M":1500,"n_range":[2,1500],"exact_probability_rows":len(out_rows),
       "brute_force_validation":small,"selected_size_pair_formula_comparison":selected,
       "all_six_curves_monotone_nonincreasing":all(x["monotone_nonincreasing_on_all_n"] for x in frame_audits),
