@@ -186,3 +186,13 @@ Interpretation: these two diagnostics may help rank 68% interval failure risk, b
 During preparation of the 300-replicate campaign, I found that the existing same-event comparator had hard-coded assumptions of 100 oracle replicates and 600 IPW cells. The 300-replicate workflow was already running when this was identified, so its in-flight pairing step may fail on that old assumption even if both simulations complete. I have now generalized `compare_paper1_ipw_to_same_event_oracle.py` to infer the replicate count and expected cell count from the ledger, and generalized the oracle replay filename for future runs.
 
 A recovery workflow, `.github/workflows/paper1-ipw-pairing-recovery-300rep.yml`, is prepared to download the completed 300-replicate run artifact, perform the corrected 1,800-cell pairing, run grouped diagnostic cross-validation, and archive compact paired evidence. The 300-replicate result will not be treated as validated until this recovery workflow reports PASS with zero parent/event mismatches.
+
+
+## Live GitHub Actions runs (2026-12-06)
+
+- `47655344872`: high-replication oracle campaign; currently running the paired prior-upper-bound sensitivity after completing the 14,000-replicate H0 sweep and the SBC/grid/PIT checks.
+- `47657901884`: extended conditional calibration run; currently running the 7,000-replicate H0 sweep, followed by prior-support, event-count and exact likelihood-asymptote audits. Its archival step was corrected to rebase against the latest research branch and upload artifacts even if archival fails.
+- `47657482050`: 300-replicate paired IPW/oracle campaign (1,800 cells); currently running the IPW simulation campaign. Its original pairing comparator had a 100-replicate hard-code, now fixed in the branch; a separate recovery workflow will verify pairing from the uploaded campaign artifact.
+- `47658216876`: completed grouped five-fold diagnostic cross-validation on the 100-replicate paired IPW/oracle data; raw predictions, metrics and bootstrap intervals are archived in the research branch.
+
+All work remains confined to `research/paper1-independent-artifact-audit-20261205`; `main` has not been modified.
