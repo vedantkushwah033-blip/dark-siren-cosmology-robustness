@@ -99,9 +99,12 @@ def main():
     byrep={int(k):g for k,g in pred.groupby("replicate")};ids=np.array(sorted(byrep))
     rng=np.random.default_rng(a.seed+1);bootrows=[]
     for b in range(a.bootstrap_reps):
-        sample=pd.concat([byrep[int(k)] for k in rng.choice(ids,size=len(ids),replace=True)],ignore_index=True)
+        parts=[]
+        for draw_index,k in enumerate(rng.choice(ids,size=len(ids),replace=True)):
+            part=byrep[int(k)].copy();part["bootstrap_instance"]=draw_index;parts.append(part)
+        sample=pd.concat(parts,ignore_index=True)
         for outcome,g in sample.groupby("outcome"):
-            piv=g.pivot_table(index=["replicate","gamma","n_validation","observed"],columns="model",values="prediction").reset_index()
+            piv=g.pivot_table(index=["bootstrap_instance","gamma","n_validation","observed"],columns="model",values="prediction").reset_index()
             y=piv.observed.to_numpy(float)
             for m0,m1 in [("condition_only","condition_plus_global_diagnostics"),
                           ("condition_only","condition_plus_gamma_interactions"),
