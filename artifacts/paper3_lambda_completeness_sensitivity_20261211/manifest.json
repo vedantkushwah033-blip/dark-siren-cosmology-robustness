@@ -1,0 +1,30 @@
+{
+  "files": {
+    "lambda_completeness_sensitivity_events.csv": {
+      "bytes": 8061,
+      "sha256": "70975e1806becbff2b4444113f675f956707e1d11dba54257d3f387544734935"
+    },
+    "lambda_completeness_sensitivity_galaxies.csv.gz": {
+      "bytes": 291592,
+      "sha256": "dd9977ff4124d332594906a7de54a1fd8c02afb5d73fe7630cbaaf4d42b5462e"
+    },
+    "lambda_completeness_sensitivity_posterior_grids.csv.gz": {
+      "bytes": 2863269,
+      "sha256": "ec6aa51fcd9f1ba4a1213020a41db92d62aca7bff28f3cc1dcb2758daefa2bd9"
+    },
+    "lambda_completeness_sensitivity_replicates.csv": {
+      "bytes": 63826,
+      "sha256": "6a98f3dbf91913d5d7f946b9ec248aa174f99830831a1d278962eb6e81d6674f"
+    },
+    "lambda_completeness_sensitivity_summary.json": {
+      "bytes": 6907,
+      "sha256": "a5266f2f2138fac81a9243b3a7ba5d7c2257a20772d235baf3fdcca89f8e8782"
+    }
+  },
+  "replicates": 20,
+  "seed": 20261211,
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "script_sha256": "a72ded74c65757f09292d13f36d58bd015c7897f4fec11198750dc6f123012b2"
+}

@@ -1,0 +1,257 @@
+{
+  "status": "completed_prior_grid_binning_sensitivity",
+  "replicates": 20,
+  "seed": 20261211,
+  "truth": {
+    "lambda": 1200.0,
+    "completeness": 0.55,
+    "H0_fixed": 70.0,
+    "n_events": 4
+  },
+  "configurations": {
+    "baseline": {
+      "lambda": [
+        450.0,
+        2200.0,
+        31
+      ],
+      "completeness": [
+        0.15,
+        0.95,
+        31
+      ],
+      "bins": 8
+    },
+    "wide_prior": {
+      "lambda": [
+        200.0,
+        3000.0,
+        41
+      ],
+      "completeness": [
+        0.05,
+        0.99,
+        41
+      ],
+      "bins": 8
+    },
+    "narrow_prior": {
+      "lambda": [
+        700.0,
+        1800.0,
+        31
+      ],
+      "completeness": [
+        0.3,
+        0.8,
+        31
+      ],
+      "bins": 8
+    },
+    "coarse_bins": {
+      "lambda": [
+        450.0,
+        2200.0,
+        31
+      ],
+      "completeness": [
+        0.15,
+        0.95,
+        31
+      ],
+      "bins": 4
+    },
+    "fine_bins": {
+      "lambda": [
+        450.0,
+        2200.0,
+        31
+      ],
+      "completeness": [
+        0.15,
+        0.95,
+        31
+      ],
+      "bins": 16
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "catalogue_only": {
+        "lambda": {
+          "bias": 0.7218637708984943,
+          "rmse": 24.254065934352116,
+          "coverage68": 1.0,
+          "mean_width68": 1021.8036869388183
+        },
+        "completeness": {
+          "bias": -0.03180067340959712,
+          "rmse": 0.03353901200853597,
+          "coverage68": 1.0,
+          "mean_width68": 0.4415866571747557
+        },
+        "mean_posterior_correlation": -0.9504065035572937,
+        "median_boundary_mass": 0.04553655082697082
+      },
+      "catalogue_plus_dark_sirens": {
+        "lambda": {
+          "bias": 2.893475495533778,
+          "rmse": 26.186606552447458,
+          "coverage68": 1.0,
+          "mean_width68": 1021.9064536673029
+        },
+        "completeness": {
+          "bias": -0.03263977464252166,
+          "rmse": 0.035293173050386366,
+          "coverage68": 1.0,
+          "mean_width68": 0.44075794811510605
+        },
+        "mean_posterior_correlation": -0.9503875373329587,
+        "median_boundary_mass": 0.04546791047564261
+      }
+    },
+    "wide_prior": {
+      "catalogue_only": {
+        "lambda": {
+          "bias": 172.74950711812576,
+          "rmse": 174.99762217635526,
+          "coverage68": 1.0,
+          "mean_width68": 1539.0305684375257
+        },
+        "completeness": {
+          "bias": -0.0973649396799673,
+          "rmse": 0.09780990302252145,
+          "coverage68": 1.0,
+          "mean_width68": 0.5076419699843133
+        },
+        "mean_posterior_correlation": -0.9242402022095261,
+        "median_boundary_mass": 0.030585149984911394
+      },
+      "catalogue_plus_dark_sirens": {
+        "lambda": {
+          "bias": 176.12597649724614,
+          "rmse": 179.3390151140219,
+          "coverage68": 1.0,
+          "mean_width68": 1539.3391289744527
+        },
+        "completeness": {
+          "bias": -0.09832486996144489,
+          "rmse": 0.09925032926087532,
+          "coverage68": 1.0,
+          "mean_width68": 0.5063046909964559
+        },
+        "mean_posterior_correlation": -0.9242123555971486,
+        "median_boundary_mass": 0.03044708699822867
+      }
+    },
+    "narrow_prior": {
+      "catalogue_only": {
+        "lambda": {
+          "bias": -5.740130448870002,
+          "rmse": 24.77584536866148,
+          "coverage68": 1.0,
+          "mean_width68": 676.4080385359118
+        },
+        "completeness": {
+          "bias": -0.01928782428319435,
+          "rmse": 0.02206456030248163,
+          "coverage68": 1.0,
+          "mean_width68": 0.30069514338783443
+        },
+        "mean_posterior_correlation": -0.9678307502723458,
+        "median_boundary_mass": 0.05083297441037024
+      },
+      "catalogue_plus_dark_sirens": {
+        "lambda": {
+          "bias": -4.764427669758163,
+          "rmse": 24.336479324137862,
+          "coverage68": 1.0,
+          "mean_width68": 676.4721534179716
+        },
+        "completeness": {
+          "bias": -0.019712906665816026,
+          "rmse": 0.022893811742134583,
+          "coverage68": 1.0,
+          "mean_width68": 0.30043198690002926
+        },
+        "mean_posterior_correlation": -0.9678210750255735,
+        "median_boundary_mass": 0.050614223416696136
+      }
+    },
+    "coarse_bins": {
+      "catalogue_only": {
+        "lambda": {
+          "bias": 0.7218637709254722,
+          "rmse": 24.254065934354763,
+          "coverage68": 1.0,
+          "mean_width68": 1021.8036869388046
+        },
+        "completeness": {
+          "bias": -0.03180067340960885,
+          "rmse": 0.03353901200854637,
+          "coverage68": 1.0,
+          "mean_width68": 0.4415866571747422
+        },
+        "mean_posterior_correlation": -0.9504065035572925,
+        "median_boundary_mass": 0.04553655082696631
+      },
+      "catalogue_plus_dark_sirens": {
+        "lambda": {
+          "bias": 2.893475495560608,
+          "rmse": 26.186606552451654,
+          "coverage68": 1.0,
+          "mean_width68": 1021.9064536672897
+        },
+        "completeness": {
+          "bias": -0.0326397746425329,
+          "rmse": 0.03529317305039588,
+          "coverage68": 1.0,
+          "mean_width68": 0.4407579481150927
+        },
+        "mean_posterior_correlation": -0.9503875373329576,
+        "median_boundary_mass": 0.045467910475638286
+      }
+    },
+    "fine_bins": {
+      "catalogue_only": {
+        "lambda": {
+          "bias": 0.7218637709065205,
+          "rmse": 24.254065934346137,
+          "coverage68": 1.0,
+          "mean_width68": 1021.8036869388059
+        },
+        "completeness": {
+          "bias": -0.031800673409601,
+          "rmse": 0.033539012008540287,
+          "coverage68": 1.0,
+          "mean_width68": 0.44158665717474826
+        },
+        "mean_posterior_correlation": -0.9504065035572931,
+        "median_boundary_mass": 0.045536550826967365
+      },
+      "catalogue_plus_dark_sirens": {
+        "lambda": {
+          "bias": 2.893475495542236,
+          "rmse": 26.186606552442388,
+          "coverage68": 1.0,
+          "mean_width68": 1021.9064536672911
+        },
+        "completeness": {
+          "bias": -0.032639774642525585,
+          "rmse": 0.03529317305039058,
+          "coverage68": 1.0,
+          "mean_width68": 0.4407579481150986
+        },
+        "mean_posterior_correlation": -0.950387537332958,
+        "median_boundary_mass": 0.04546791047563776
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic redshift-only parent PPP.",
+    "H0 fixed at truth; uniform host probability; no sky positions, marks, clustering or detector selection.",
+    "Uniform finite-grid priors and binned catalogue likelihood.",
+    "Finite pilot replicate count; sensitivity results are conditional on this simulator."
+  ],
+  "runtime_seconds": 200.88294768333435
+}
