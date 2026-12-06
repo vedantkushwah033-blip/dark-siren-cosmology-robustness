@@ -382,3 +382,35 @@ calibrated interval statements. Point estimates are less affected (median shift
 - Corrected workflow now checks `lambda_completeness_comparison_summary.json`, validates all five manifest entries, uploads the comparison directory and commits that same unique directory.
 - Corrected run `47653935767`: implementation tests passed; 100-replicate computation is currently running. No archive-completion claim until verification, upload, commit and branch retrieval all pass.
 - The duplicate 50-replicate workflow run `47653485960` subsequently completed successfully, including its archive commit. Future routine pushes no longer rerun that pilot automatically.
+
+
+## Session update — 2026-12-06 (100-replicate Lambda-completeness comparison archived)
+
+### Catalogue-only versus catalogue-plus-dark-siren comparison — verified and committed
+
+- Corrected workflow run `47653935767`: **success**. The test step, 100-replicate computation, summary/manifest verification, Actions artifact upload and Git commit all completed successfully.
+- Archive directory: `artifacts/paper3_lambda_completeness_comparison_20261210/`.
+- Independently fetched the branch directory and all six entries: five data products plus `manifest.json`. The replicate CSV contains 100 rows (plus header); both compressed CSV files, event table, summary and manifest are present in Git.
+- Actions artifact `paper3-lambda-completeness-comparison-raw-data`: ID `15989862602`, 4,004,848 bytes, SHA-256 `9fbfa7012108a09973ca9a26d676806cc73a54e48b6f15e12ec86db445169a3a`, expires 2027-03-06. The Git-committed files are the durable archive; the Actions artifact is supplementary.
+
+### Main result (synthetic pilot; not an astrophysical-data result)
+
+- 100 paired synthetic catalogues; seed `20261210`; truth `Lambda=1200`, completeness `c=0.55`; four GW events per dataset; H0 fixed at 70; 31x31 Lambda-completeness posterior grid.
+- Mean posterior correlation: catalogue-only **-0.951217**; catalogue plus dark sirens **-0.951206**. The degeneracy is effectively unchanged.
+- Lambda median RMSE: catalogue-only **24.386**; joint **31.952**. Completeness median RMSE: catalogue-only **0.03030**; joint **0.03101**.
+- Mean 68% interval widths are extremely broad: Lambda 1017.11 (catalogue-only) vs 1015.43 (joint); completeness 0.43960 vs 0.43955. Both arms report 100% 68% coverage in this finite-grid experiment, which together with the broad widths is not evidence of sharp identification.
+- Median posterior boundary mass: 4.583% vs 4.613%. The joint likelihood makes no material change to the Lambda-completeness posterior geometry in this setup and slightly worsens the reported RMSEs.
+- Mean observed catalogue size: 661.05. Runtime: 276.20 seconds.
+- Interpretation: **no evidence here that four redshift-only dark-siren events break the Lambda-completeness degeneracy**. This is a controlled synthetic test, not a claim about real GW catalogues.
+
+### Limitations and next validation
+
+- Synthetic redshift-only parent PPP; H0 fixed at truth; uniform host probability; no sky positions, galaxy marks, clustering or detector selection.
+- Uniform priors on finite Lambda/completeness grids; binned catalogue likelihood. Prior-bound, grid-resolution, bin-count and event-count sensitivity remain untested.
+- Do not claim general non-identifiability. Next: run prior/grid/bin sensitivity and vary event count before considering a more realistic host model.
+- The exact shared-PPP method remains a simplified benchmark; no practical accuracy gain over the independent-intensity approximation has yet been demonstrated in the pilots.
+
+### Branch safety
+
+- All Paper 3 work remains on `research/paper3-bayesian-missing-galaxies-20261205`.
+- `main` was independently checked after this run and remains `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`.
