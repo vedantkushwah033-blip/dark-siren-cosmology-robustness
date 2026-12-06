@@ -72,6 +72,12 @@ jobs:
         run: |
           python scripts/run_paper1_fixed_truth_h0_sweep.py source_artifact --output-dir results/fixed_truth_h0_sweep --h0-values 30 70 150 230 290 --parents 10 --replicates-per-parent 100 --seed 2026120700 --h0-points 561 --h0-min 20 --h0-max 300
 
+      - name: Run paired prior-upper-bound sensitivity at H0=70 and H0=290
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python scripts/audit_paper1_prior_upper_bound_sensitivity.py source_artifact --output-dir results/prior_upper_bound_sensitivity --h0-values 70 290 --parents 10 --replicates-per-parent 100 --seed 2026120700 --prior-supports 20 300 20 500 --grid-spacing 0.5
+
       - name: Permanently archive raw Paper 1 outputs in the research branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
