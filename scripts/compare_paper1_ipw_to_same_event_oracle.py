@@ -37,16 +37,26 @@ def main() -> None:
     ipw=a.ipw_dir.resolve(); oracle=a.oracle_dir.resolve(); out=a.output_dir.resolve()
     out.mkdir(parents=True,exist_ok=True)
     ledger=pd.read_csv(ipw/"replicate_ledger.csv")
-    odf=pd.read_csv(oracle/"exact_original_100_replicates.csv")
+    replicate_ids=sorted(ledger.replicate.astype(int).unique().tolist())
+    n_replicates=len(replicate_ids)
+    if replicate_ids!=list(range(n_replicates)):
+        raise AssertionError("IPW replicate identifiers must be contiguous from zero")
+    oracle_candidates=[oracle/f"exact_original_{n_replicates}_replicates.csv",
+                       oracle/"exact_original_100_replicates.csv"]
+    oracle_csv=next((x for x in oracle_candidates if x.is_file()),None)
+    if oracle_csv is None:
+        raise FileNotFoundError(f"no oracle replicate CSV found for n={n_replicates}")
+    odf=pd.read_csv(oracle_csv)
     oracle_summary=json.loads((oracle/"summary.json").read_text())
     parent=pd.read_csv(oracle/"parent_population.csv")
     events=pd.read_csv(oracle/"event_observations.csv")
-    if len(ledger)!=600:
-        raise AssertionError(f"expected 600 planned cells, found {len(ledger)}")
+    expected_cells=n_replicates*6
+    if len(ledger)!=expected_cells:
+        raise AssertionError(f"expected {expected_cells} planned cells for {n_replicates} replicates, found {len(ledger)}")
     if ledger.cell_id.duplicated().any():
         raise AssertionError("duplicate cell_id in IPW ledger")
-    if odf.replicate.nunique()!=100 or odf.replicate.duplicated().any():
-        raise AssertionError("oracle replay must contain exactly 100 unique replicates")
+    if odf.replicate.nunique()!=n_replicates or odf.replicate.duplicated().any():
+        raise AssertionError(f"oracle replay must contain exactly {n_replicates} unique replicates")
     if set(ledger.status)-{"SUCCESS","NON_EVALUABLE","FAILED","NOT_RUN"}:
         raise AssertionError("unknown IPW cell status")
     if set(np.round(ledger.gamma.astype(float),8))!={-1.0,0.0,1.0}:
@@ -70,8 +80,8 @@ def main() -> None:
                    for k,g in parent.groupby("parent_replicate")}
     event_groups={int(k):g.sort_values("event_index").distance_mpc.to_numpy(float)
                   for k,g in events.groupby("parent_replicate")}
-    if len(parent_groups)!=100 or len(event_groups)!=100:
-        raise AssertionError("oracle raw parent/event tables must contain 100 groups")
+    if len(parent_groups)!=n_replicates or len(event_groups)!=n_replicates:
+        raise AssertionError(f"oracle raw parent/event tables must contain {n_replicates} groups")
     if any(len(z)!=1200 for z in parent_groups.values()):
         raise AssertionError("oracle parent tables must contain 1,200 galaxies each")
     if any(len(d)!=4 for d in event_groups.values()):
@@ -83,7 +93,7 @@ def main() -> None:
     max_event_abs_diff=0.0
     parent_atol=5e-10
     event_atol=1e-6
-    for rep in range(100):
+    for rep in replicate_ids:
         group=ledger[ledger.replicate==rep]
         if len(group)!=6:
             raise AssertionError(f"replicate {rep}: expected six IPW cells, got {len(group)}")
@@ -144,7 +154,7 @@ def main() -> None:
         n=len(ok)
         row={"gamma":float(gamma),"n_validation":int(nval),"planned":len(g),
              "success":n,"non_evaluable":int((g.status=="NON_EVALUABLE").sum()),
-             "failed":int((g.status=="FAILED").sum()),"oracle_replicates":100}
+             "failed":int((g.status=="FAILED").sum()),"oracle_replicates":n_replicates}
         if n:
             bias=ok.bias_difference_ipw_minus_oracle.to_numpy(float)
             mean=float(bias.mean()); se=float(bias.std(ddof=1)/np.sqrt(n))
