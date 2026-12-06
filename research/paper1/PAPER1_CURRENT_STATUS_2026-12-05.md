@@ -155,9 +155,9 @@ A 14,000-replicate fixed-truth sweep has been archived under `research/paper1/ra
 A 1,000-event-set-per-H0 paired prior-support sensitivity audit at H0=70 and 290 is also archived under `raw_archive/2026-12-06_oracle_calibration/prior_upper_bound_sensitivity/`. Expanding the uniform prior upper bound from 300 to 500 or 1,000 has negligible effect at H0=70, but changes H0=290 coverage from 0.126 to 0.776 and then 0.499. The full audit is in `2026-12-06_extended_conditional_calibration_audit.md`.
 
 The cause is analytically characterized: as H0→∞, the conditional-on-detection likelihood tends to a finite positive constant,
-[
-\log L_\infty=\sum_j\log\mathcal N(d_j;0,\sigma^2)-J\log\Phi(-d_{\rm th}/\sigma).
-]
+\\[
+\\log L_\\infty=\\sum_j\\log\\mathcal N(d_j;0,\\sigma^2)-J\\log\\Phi(-d_{\\rm th}/\\sigma).
+\\]
 Thus an unbounded flat prior would yield an improper posterior under this likelihood; finite upper support materially shapes the high-H0 tail. This is a limitation of the current conditional-on-detection toy model, not automatically a coding error. It does not materially affect the H0=70 anchor, but high-H0 stress tests must be reported separately.
 
 A nested event-count pilot (4/10/20 detections) indicates that more events suppress the asymptotic tail, though the 20-event H0=290 case remains weakly separated. These pilots are exploratory; they are not final calibration claims.
