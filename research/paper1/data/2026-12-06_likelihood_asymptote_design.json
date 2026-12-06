@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETED_LOCALLY",
+  "h0_values": [70,150,230,290],
+  "parents": 10,
+  "replicates_per_parent": 5,
+  "total_event_sets": 200,
+  "events_per_set": 4,
+  "h0_grid": [20,1000],
+  "grid_spacing": 0.5,
+  "seed_base": 2026120811,
+  "exact_asymptotic_limit": "As H0->infinity, mu_i=c*z_i/H0->0. With normalized host weights summing to one, each numerator mixture tends to Normal(d_j;0,sigma^2) and the detection normalization tends to Phi(-threshold/sigma). Thus log L_inf = sum_j log Normal(d_j;0,sigma^2) - J log Phi(-threshold/sigma), a finite constant.",
+  "event_count_pilot": {
+    "h0_values": [70,230,290],
+    "parents": 10,
+    "replicates_per_parent": 5,
+    "nested_event_counts": [4,10,20],
+    "event_datasets": 150,
+    "profile_fits": 450,
+    "seed_base": 2026120900
+  },
+  "interpretation": "Exploratory finite-parent likelihood-tail/identifiability audit, not an IPW or missing-host model."
+}
