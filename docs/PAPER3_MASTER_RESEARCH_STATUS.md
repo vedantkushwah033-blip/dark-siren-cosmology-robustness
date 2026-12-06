@@ -282,6 +282,21 @@ so `coverage95` and `mean_width95` from those archives cannot be interpreted as
 calibrated interval statements. Point estimates are less affected (median shift
 ~0.6 km s^-1 Mpc^-1).
 
+### Verification (2026-12-06)
+
+- Local tests: 17 passed across `tests/test_paper3_grid_convergence.py`,
+  `tests/test_paper3_grid_convergence_artifact.py`,
+  `tests/test_paper3_independent_likelihood_validation.py` and
+  `tests/test_paper3_archive_verification.py`.
+- Manifest: 11/11 file hashes recomputed with zero mismatches (LF-normalised
+  text hashing, so Windows and Linux agree).
+- CI run `47658338626`: **success** on Python 3.10, 3.11 and 3.12; the step
+  `Run Paper 3 grid-convergence, artifact-integrity and likelihood-validation
+  tests` passed on all three.
+- Commits: `0ffbd007` (study, artifacts, tests, CI step), `75b0a93b` (status),
+  `f819ca21` (UTF-8 run log). Remote head `f819ca21`; `main` remains
+  `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`.
+
 
 ## Session update — 2026-12-06 (grid audit and archival repair)
 
