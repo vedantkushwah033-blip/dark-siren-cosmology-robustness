@@ -144,3 +144,31 @@ the ephemeral CI runner and was discarded.
 
 - Paper 3 branch received the literature-audit commit `95d4459a147c21dbd8745a29bd51394a7a3349b1`.
 - Re-fetched `main`: SHA remains `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`. No Paper 3 changes were made to `main`.
+
+
+## Session update — 2026-12-06 (continued)
+
+### 300-replicate shared-latent experiment — VERIFIED
+
+- GitHub Actions run: `47645853997` — **success**.
+- 300 replicates, seed `20261208`, 200,000 direct shared-catalogue Monte Carlo draws.
+- All experiment, output-directory, archive-verification, artifact-upload and commit steps passed.
+- Committed archive directory: `artifacts/paper3_exact_latent_20261208/`.
+- Independently fetched from the Paper 3 branch: replicate CSV, summary JSON and manifest JSON.
+- GitHub Actions artifact ID `15986948321`, 3,009,615 bytes, SHA-256 `c86fb5bd766e2b7470b4b3c10a5f987684c79119e31429a638567ecc4ecf60bf`, expires 2027-03-06.
+- Exact shared-latent metrics: bias 0.12173; RMSE 5.27770; 68% coverage 68.33%; 95% coverage 95.67%; mean interval widths 11.4774 and 22.1437.
+- Independent-intensity approximation: bias 0.12350; RMSE 5.27848; same coverage; widths 11.4725 and 22.1378.
+- Monte Carlo identity: exact (4.1129843\times10^{-13}), MC mean (4.1133403\times10^{-13}), MC SE (7.09185\times10^{-17}), z=0.502, relative difference (8.65\times10^{-5}).
+- Interpretation: the approximation is nearly indistinguishable from the exact shared-latent model in this experiment. No performance advantage is established.
+
+### Posterior-grid convergence audit — first run failed, repaired
+
+- Initial run `47647241188` computed all three grid levels but failed in final diagnostics because NumPy 2.5 removed `np.trapz`.
+- No partial result was uploaded or committed.
+- Replaced `np.trapz` with `np.trapezoid` in `scripts/audit_paper3_posterior_grid_convergence.py`.
+- Fix commit: `233b32e7211c37e87bebff792761780983d3fbc2`.
+- The push triggers a fresh run. Do not mark grid convergence validated until the rerun succeeds, artifact uploads, and the committed JSON is fetched and reviewed.
+
+### Main-branch safety
+
+- Re-fetched `main`: `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`; unchanged.
