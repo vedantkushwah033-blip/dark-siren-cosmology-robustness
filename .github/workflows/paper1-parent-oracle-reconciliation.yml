@@ -60,6 +60,12 @@ jobs:
         run: |
           python scripts/audit_paper1_conditional_mixture_pit_2000.py source_artifact --output-dir results/conditional_mixture_pit --parents 10 --replicates-per-parent 200 --seed 990000
 
+      - name: Run joint prior-predictive SBC on selected H0 oracle
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python scripts/run_paper1_joint_sbc_oracle.py source_artifact --output-dir results/joint_sbc --parents 10 --replicates-per-parent 200 --seed 2026120600 --h0-points 561 --h0-min 20 --h0-max 300
+
       - name: Upload all Paper 1 reconciliation outputs
         uses: actions/upload-artifact@v4
         with:
