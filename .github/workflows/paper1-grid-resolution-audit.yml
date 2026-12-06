@@ -1,0 +1,57 @@
+name: Paper 1 2,000-replicate H0 grid-resolution audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - "scripts/audit_paper1_grid_resolution_2000.py"
+      - ".github/workflows/paper1-grid-resolution-audit.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: paper1-grid-resolution-audit
+  cancel-in-progress: false
+
+jobs:
+  grid-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout Paper 1 branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install scientific dependencies
+        run: python -m pip install --upgrade numpy pandas scipy
+
+      - name: Download original fixed-parent truth artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: h0-100rep-calibration-precision-py3.12
+          repository: vedantkushwah033-blip/dark-siren-cosmology-robustness
+          run-id: 44411667480
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source_artifact
+
+      - name: Run paired 281-versus-561 grid audit
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python scripts/audit_paper1_grid_resolution_2000.py source_artifact --output-dir results/grid_resolution --parents 10 --replicates-per-parent 200 --seed 990000 --coarse-points 281 --fine-points 561
+
+      - name: Upload all grid-resolution outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-grid-resolution-audit-2026-12-06
+          path: results/
+          if-no-files-found: error
+          retention-days: 90
