@@ -1,0 +1,62 @@
+name: Paper 1 gamma-interaction weight-diagnostic grouped CV
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/paper1-independent-artifact-audit-20261205
+    paths:
+      - ".github/workflows/paper1-weight-diagnostic-interaction-cv.yml"
+      - "scripts/audit_paper1_weight_diagnostic_interaction_cv.py"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: paper1-weight-diagnostic-interaction-cv
+  cancel-in-progress: false
+
+jobs:
+  grouped-cv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas scipy
+      - name: Compile interaction CV script
+        run: python -m py_compile scripts/audit_paper1_weight_diagnostic_interaction_cv.py
+      - name: Evaluate gamma-specific diagnostic effects on paired 100-replicate campaign
+        run: |
+          python scripts/audit_paper1_weight_diagnostic_interaction_cv.py \
+            --paired-csv research/paper1/raw_archive/workflow_run_47492103132/paired_ipw_oracle_cell_results.csv \
+            --output-dir results/weight_diagnostic_interaction_cv_100rep \
+            --folds 5 --bootstrap-reps 2000 --seed 2026121301
+      - name: Archive interaction CV outputs in the Paper 1 research branch
+        if: always()
+        run: |
+          mkdir -p /tmp/paper1_weight_diag_interaction
+          cp -a results/. /tmp/paper1_weight_diag_interaction/
+          git fetch origin "${GITHUB_REF_NAME}"
+          git checkout -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+          mkdir -p research/paper1/raw_archive/2026-12-13_weight_diagnostic_interaction_cv_100rep
+          cp -a /tmp/paper1_weight_diag_interaction/. research/paper1/raw_archive/2026-12-13_weight_diagnostic_interaction_cv_100rep/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/paper1/raw_archive/2026-12-13_weight_diagnostic_interaction_cv_100rep
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Paper 1 gamma-interaction diagnostic CV"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Upload gamma-interaction CV results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-weight-diagnostic-interaction-cv-100rep
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
