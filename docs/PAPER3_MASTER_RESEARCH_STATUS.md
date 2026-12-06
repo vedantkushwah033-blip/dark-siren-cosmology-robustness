@@ -38,7 +38,7 @@ the ephemeral CI runner and was discarded.
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | 1 | Repair 300-replicate archival workflow | COMPLETED | CI run `47645853997` succeeded; archive commit `4984add1` fetched and verified locally (31/31 checks) |
-| 2 | Posterior-grid convergence | IN PROGRESS | H0-support truncation found; adequate-bound study running |
+| 2 | Posterior-grid convergence | COMPLETED | Extended study (`docs/paper3_grid_convergence_extended_20261206.md`): `[55,85]` truncates; evidence converges fast, quantiles do not; recommended grid documented. Corrected-grid 300-rep rerun blocked on cost |
 | 3 | Independent exact-likelihood validation | VALIDATED | `scripts/validate_paper3_exact_likelihood_independent.py`; max rel. diff 1.19e-11; test 3/3 |
 | 4 | Selection-aware GW likelihood | NOT STARTED | — |
 | 5 | Infer parent galaxy rate Λ | NOT STARTED | — |
@@ -234,15 +234,53 @@ the uniform-host assumption, or interval coverage. Synthetic data only.
 
 ## Task 2 — Posterior-grid convergence
 
-**Status: IN PROGRESS (2026-12-06).**
+**Status: COMPLETED (2026-12-06).** Numerical diagnostic only; synthetic data.
+See `docs/paper3_grid_convergence_extended_20261206.md` for the full readout.
 
-Finding so far: the production H0 support `[55, 85]` truncates the posterior.
-Widening the support moves the H0 median by more than 1 km/s/Mpc and leaves
-non-negligible mass on the old lower boundary. The H0 marginal is spiky because
-each GW event may be hosted by any catalogue galaxy along the line of sight, so
-quantile summaries converge more slowly than the evidence. Details, final grid
-recommendation and archived artifacts are added when the adequate-bound study
-finishes.
+- Script: `scripts/run_paper3_grid_convergence.py`
+- Artifacts: `artifacts/paper3_grid_convergence_extended_20261206/`
+- Tests: `tests/test_paper3_grid_convergence.py` (6 helper tests) and
+  `tests/test_paper3_grid_convergence_artifact.py` (committed-artifact integrity).
+- Seeds `20261206`, `20261208`; nested H0 grids over `[10, 120]`.
+
+### Findings
+
+- **Support truncation confirmed.** At the same fine resolution, widening the H0
+  support from `[55, 85]` to `[10, 120]` shifts the median by 0.57–0.62
+  km s^-1 Mpc^-1 and the 95% lower bound by 6.4–6.8 km s^-1 Mpc^-1, with
+  1.0%–1.2% of the marginal mass on the old lower edge and a TVD of 0.081–0.097.
+  The upper edge is not truncating. `[20, 100]` is already adequate
+  (lower-edge mass < 2.2e-8) and matches `[10, 120]` to <1e-4.
+- **Evidence converges far faster than quantiles.** `logZ` is stable to <1e-6
+  across the whole H0 ladder, while at spacing 1.0 (`n_h = 111`) the median
+  still moves by ~0.25 km s^-1 Mpc^-1 and the TVD reaches 0.086. The H0
+  marginal is spiky because each GW event may be hosted by several catalogue
+  galaxies, so thin spikes move quantiles without moving the normalisation.
+- **`n_z = 90` is adequate** (residual median shift < 0.005, logZ shift < 4e-4
+  versus `n_z = 180`).
+- **9x9 completeness is required for the evidence**: 3x3 is off by 0.8–1.5 log
+  units and 5x5 by 0.28–0.54, even though the H0 median is insensitive.
+
+### Recommendation and blocker
+
+- Use H0 `[20, 100]` (or conservatively `[10, 120]`) with spacing 0.5
+  (`n_h = 161` / `221`), `n_alpha = n_beta = 9`, `n_z = 90`.
+- The production 13-point `[55, 85]` grid is **not adequate**.
+- **Blocker (cost):** the reference grid took 258–287 s per synthetic dataset in
+  the final run (494–514 s under heavier load); a 300-replicate corrected-grid
+  run would take roughly a day single-threaded (≈23 h at 280 s/dataset, up to
+  ~42 h under the earlier timing), far beyond the 120-minute CI limit. The
+  corrected-grid 300-replicate production experiment is therefore **NOT STARTED**
+  and must be a separate, explicitly labelled experiment after vectorisation or
+  parallelisation. The historical `20261208` archive is preserved unchanged.
+
+### Archived 300-replicate corroboration
+
+In the committed `20261207` and `20261208` archives the 95% lower bound sits
+exactly on the old support edge for 29.5% and 29.0% of replicates respectively,
+so `coverage95` and `mean_width95` from those archives cannot be interpreted as
+calibrated interval statements. Point estimates are less affected (median shift
+~0.6 km s^-1 Mpc^-1).
 
 
 ## Session update — 2026-12-06 (grid audit and archival repair)
@@ -259,6 +297,12 @@ finishes.
   - 41 / 21 / 21 / 320: median 63.438; reference level; lower 95% quantile 55.252.
 - H0 median moves by about 0.96 km/s/Mpc from coarsest to finest. The 95% lower quantile remains close to the lower edge. This is evidence that the previous grid was too coarse and the fixed [55,85] support may still be truncating posterior mass. This is one realization, not a coverage result.
 - Finest-grid runtime: 132.03 seconds.
+- **Scope note (added 2026-12-06):** this audit held H0 fixed at `[55, 85]`, so
+  it can test resolution *inside* that support but cannot detect support
+  truncation. The extended Task 2 study (`artifacts/paper3_grid_convergence_extended_20261206/`)
+  supersedes it numerically and shows that `[55, 85]` does truncate the lower
+  tail. This archived JSON is retained as historical evidence of the fixed-support
+  audit.
 
 ### 50-replicate rerun — COMPUTATION COMPLETE, ARCHIVE PUSH FAILED
 
