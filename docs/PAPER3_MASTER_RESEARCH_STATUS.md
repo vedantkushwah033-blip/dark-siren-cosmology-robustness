@@ -243,3 +243,38 @@ each GW event may be hosted by any catalogue galaxy along the line of sight, so
 quantile summaries converge more slowly than the evidence. Details, final grid
 recommendation and archived artifacts are added when the adequate-bound study
 finishes.
+
+
+## Session update — 2026-12-06 (grid audit and archival repair)
+
+### Posterior-grid convergence — COMPLETE AND COMMITTED
+
+- Workflow run `47651723050`: **success**.
+- Archive: `artifacts/paper3_grid_convergence_20261206/paper3_grid_convergence.json`.
+- Result was fetched from the branch after the workflow completed; the workflow also uploaded artifact `15988752692` (SHA-256 `8415c22f4d792c6be17a5733f6b933a27b387cd4189875a4fb6555118c7dc69d`).
+- One synthetic dataset: 1,241 parent galaxies, 654 observed.
+- Grid levels (H0 / completeness intercept / completeness slope / redshift):
+  - 13 / 7 / 7 / 180: H0 median 62.477; density L1 to finest 0.01821; lower 95% quantile at H0=55.
+  - 25 / 13 / 13 / 240: median 63.153; density L1 0.00358; lower 95% quantile at H0=55.
+  - 41 / 21 / 21 / 320: median 63.438; reference level; lower 95% quantile 55.252.
+- H0 median moves by about 0.96 km/s/Mpc from coarsest to finest. The 95% lower quantile remains close to the lower edge. This is evidence that the previous grid was too coarse and the fixed [55,85] support may still be truncating posterior mass. This is one realization, not a coverage result.
+- Finest-grid runtime: 132.03 seconds.
+
+### 50-replicate rerun — COMPUTATION COMPLETE, ARCHIVE PUSH FAILED
+
+- Workflow run `47651723028`: the exact-likelihood tests passed (5/5) and all 50 simulations completed in 313.52 seconds.
+- Pilot metrics: exact shared-latent bias -0.1620; RMSE 5.0479; 68% coverage 70%; 95% coverage 94%. Independent-intensity approximation bias -0.1602; RMSE 5.0488; coverage 70% / 94%.
+- Direct Monte Carlo identity check: 30,000 draws; z-score -0.705; relative difference -2.77e-4.
+- **The archive did not reach GitHub.** The commit was created in the ephemeral runner, but its push was rejected as non-fast-forward because the branch advanced concurrently. No claim of archival is made.
+- The workflow file now includes a rebase-before-push step and a concurrency group. A fresh run is required to regenerate and persist the 50-replicate data. The prior runner's generated raw files were lost with the runner; the printed summary is retained here only as a log readout.
+
+### Current scientific interpretation
+
+- The exact shared-PPP identity is numerically supported by the existing independent discrete-enumeration test, but this does not establish a practical advantage over the independent-intensity approximation.
+- The grid audit exposes a material numerical issue: posterior summaries are resolution-sensitive and H0 support needs a wider-boundary audit before interpreting coverage.
+- Next experiment priority: widen H0 support and assess `Lambda)-completeness identifiability with prior sensitivity and simulation-based calibration. Keep the parent-rate assumptions explicit; catalogue intensity alone principally identifies the product `Lambda*c`.
+
+### Repository safety
+
+- All new work remains on `research/paper3-bayesian-missing-galaxies-20261205`.
+- `main` last independently verified at `c0b2e83fdee072a5a26c56985d3b50d2c47e4069`.
