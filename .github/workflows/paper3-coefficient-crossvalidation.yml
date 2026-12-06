@@ -1,0 +1,69 @@
+name: Paper 3 PPP coefficient independent cross-validation
+
+on:
+  push:
+    branches:
+      - research/paper3-bayesian-missing-galaxies-20261205
+    paths:
+      - .github/workflows/paper3-coefficient-crossvalidation.yml
+      - scripts/validate_paper3_ppp_coefficient.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper3-coefficient-crossvalidation
+  cancel-in-progress: false
+
+jobs:
+  coefficient-crossvalidation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Paper 3 branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/paper3-bayesian-missing-galaxies-20261205
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install numerical dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=2.0" "pandas>=2.0" "scipy>=1.10"
+      - name: Run deterministic self-tests and 512-case cross-validation
+        run: |
+          set -euo pipefail
+          python scripts/validate_paper3_ppp_coefficient.py --self-test \
+            --output-dir artifacts/paper3_coefficient_crossvalidation_20261206
+      - name: Check generated outputs
+        run: |
+          set -euo pipefail
+          test -s artifacts/paper3_coefficient_crossvalidation_20261206/paper3_ppp_coefficient_crossvalidation.csv
+          test -s artifacts/paper3_coefficient_crossvalidation_20261206/paper3_ppp_coefficient_crossvalidation.json
+      - name: Upload coefficient validation data
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper3-ppp-coefficient-crossvalidation-20261206
+          path: artifacts/paper3_coefficient_crossvalidation_20261206/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Commit all coefficient validation outputs to Paper 3 branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/paper3_coefficient_crossvalidation_20261206/
+          if git diff --cached --quiet; then
+            echo "No new coefficient validation outputs."
+          else
+            git commit -m "Archive Paper 3 PPP coefficient cross-validation data"
+            git pull --rebase origin research/paper3-bayesian-missing-galaxies-20261205
+            git push origin HEAD:research/paper3-bayesian-missing-galaxies-20261205
+          fi
+          test "$(git ls-files artifacts/paper3_coefficient_crossvalidation_20261206/ | wc -l)" -ge 2
+          git ls-files artifacts/paper3_coefficient_crossvalidation_20261206/
+          git log -1 --oneline
