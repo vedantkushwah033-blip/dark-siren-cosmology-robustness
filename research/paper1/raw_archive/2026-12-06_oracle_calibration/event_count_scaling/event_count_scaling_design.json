@@ -1,0 +1,26 @@
+{
+  "design": "Paired nested-prefix fixed-truth event-count scaling in the exact finite-parent oracle model.",
+  "event_counts": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "event_sets": 2000,
+  "h0_grid_points": 561,
+  "h0_grid_spacing": 0.5,
+  "h0_prior": "Uniform(20,300)",
+  "h0_values": [
+    70.0,
+    150.0
+  ],
+  "maximum_events_drawn_per_set": 32,
+  "pairing": "For each parent/H0/replicate, every event-count analysis uses the first n events of the same maximum-length detected sample.",
+  "parents": 10,
+  "posterior_evaluations": 12000,
+  "replicates_per_parent_per_h0": 100,
+  "scope_warning": "Oracle parent-frame experiment; does not evaluate estimated catalogue inclusion probabilities or real survey catalogues.",
+  "status": "COMPLETED"
+}
