@@ -1,0 +1,1 @@
+Props 1,2,4,5(a),5(b deterministic, d=1),7 verified numerically/exactly (ISS-004,005). Prop 5(b) probability bound vacuous at realistic n (ISS-003). Lemma 4 remainder rate not confirmed (ISS-008). Prop 3, 6, 8 and Lemma 1 not independently tested here. Not a proof audit.
