@@ -11,6 +11,7 @@ on:
       - "scripts/run_paper1_fixed_truth_h0_sweep.py"
       - "scripts/run_paper1_joint_sbc_oracle.py"
       - "scripts/audit_paper1_prior_upper_bound_sensitivity.py"
+      - "scripts/audit_paper1_event_count_scaling.py"
       - "scripts/audit_paper1_grid_resolution_2000.py"
       - "scripts/audit_paper1_conditional_mixture_pit_2000.py"
       - ".github/workflows/paper1-parent-oracle-reconciliation.yml"
@@ -82,6 +83,12 @@ jobs:
           PYTHONPATH: scripts
         run: |
           python scripts/audit_paper1_prior_upper_bound_sensitivity.py source_artifact --output-dir results/prior_upper_bound_sensitivity --h0-values 70 290 --parents 10 --replicates-per-parent 100 --seed 2026120700 --prior-supports 20 300 20 500 20 1000 --grid-spacing 0.5
+
+      - name: Run paired nested event-count scaling audit
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python scripts/audit_paper1_event_count_scaling.py source_artifact --output-dir results/event_count_scaling --h0-values 70 150 --event-counts 1 2 4 8 16 32 --parents 10 --replicates-per-parent 100 --seed 2026120800 --h0-points 561 --h0-min 20 --h0-max 300 --bootstrap-draws 20000
 
       - name: Permanently archive raw Paper 1 outputs in the research branch
         env:
