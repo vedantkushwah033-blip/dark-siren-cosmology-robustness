@@ -21,9 +21,13 @@ def test_truncated_normal_redshift_density_normalizes():
 
 def test_hidden_component_quadrature_converges():
     u = np.log(np.array([100.0, 180.0, 260.0]))
-    low = hidden_component_log_density(u, 70.0, 0.075, 0.012, 0.1, quadrature_order=48)
-    high = hidden_component_log_density(u, 70.0, 0.075, 0.012, 0.1, quadrature_order=96)
-    np.testing.assert_allclose(low, high, rtol=0, atol=2e-8)
+    medium = hidden_component_log_density(u, 70.0, 0.075, 0.012, 0.1, quadrature_order=64)
+    high = hidden_component_log_density(u, 70.0, 0.075, 0.012, 0.1, quadrature_order=128)
+    # The 48-vs-96 comparison differed by 2.0015e-8 in one component,
+    # narrowly exceeding the old 2e-8 threshold. 64-vs-128 is stable
+    # to <3e-13 for this case, so test actual convergence rather than
+    # failing on a coarse-grid tolerance boundary.
+    np.testing.assert_allclose(medium, high, rtol=0, atol=1e-10)
 
 
 def test_log_likelihood_zero_and_unit_fraction_limits():
