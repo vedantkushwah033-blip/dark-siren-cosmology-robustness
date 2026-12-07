@@ -33,6 +33,7 @@ import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_EXCEPTION
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,8 +42,10 @@ from typing import Mapping
 from .cell_execution import (
     NonEvaluableProtocol,
     canonical_sha256,
+    fault_declaration,
     inputs_directory_name,
     maybe_inject_fault,
+    require_fault_injection_opt_in,
     sha256_file,
 )
 from .cell_ledger_store import (
@@ -75,6 +78,10 @@ class SchedulerConfig:
     audit_timeout: float = 3600.0
     retry_backoff: float = 0.5
     shuffle_seed: int | None = None
+    # TEST ONLY. Default False: a scheduler refuses to start while any DSR_TEST_* control is present in the
+    # environment. When True, the controls are journaled (``fault_injection_enabled``), workers are told so
+    # explicitly, and the per-cell auditor accepts cells that were produced under fault injection.
+    allow_fault_injection: bool = False
 
     def __post_init__(self):
         if self.workers < 1 or self.max_attempts < 1:
@@ -101,6 +108,40 @@ def _kill_process_tree(proc: subprocess.Popen) -> None:
             os.killpg(proc.pid, signal.SIGKILL)
     except (ProcessLookupError, PermissionError):
         pass
+
+
+class RecoveryIntegrityError(RuntimeError):
+    """A cell recorded as complete has lost, or corrupted, its committed bundle.
+
+    Recovery never rewrites a SUCCESS or NON_EVALUABLE record on its own: the
+    operator must inspect the loss. Nothing is deleted, adopted or overwritten.
+    """
+
+
+@contextmanager
+def graceful_termination():
+    """Turn SIGTERM into KeyboardInterrupt (main thread only) for the duration of a run.
+
+    An orderly stop (``kill``, a service manager, scheduler preemption) then accounts for every active cell
+    exactly as Ctrl-C does: workers are killed, started cells become RUN_INTERRUPTED and unscheduled cells
+    NOT_SCHEDULED. SIGKILL and power loss remain covered by crash recovery. A SIGTERM that the launcher
+    chose to ignore stays ignored, and SIGINT is left entirely to the interpreter.
+    """
+    if threading.current_thread() is not threading.main_thread() or not hasattr(signal, "SIGTERM"):
+        yield
+        return
+    previous = signal.getsignal(signal.SIGTERM)
+    if previous is signal.SIG_IGN:
+        yield
+        return
+
+    def handler(signum, frame):
+        raise KeyboardInterrupt(f"terminated by signal {signum}")
+    signal.signal(signal.SIGTERM, handler)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGTERM, previous)
 
 
 class RunAborted(BaseException):
@@ -185,13 +226,13 @@ class CellScheduler:
         return [sys.executable, str(self.config.worker_script),
                 "--checkpoint", str(self.checkpoint), "--cell-id", str(row["cell_id"]),
                 "--inputs-dir", str(self.inputs_dir(row)), "--output-dir", str(directory),
-                "--attempt", str(attempt)]
+                "--attempt", str(attempt)] + (["--allow-fault-injection"] if self.config.allow_fault_injection else [])
 
     def _auditor_command(self, row: Mapping, directory: Path, report: Path) -> list[str]:
         return [sys.executable, str(self.config.auditor_script),
                 "--checkpoint", str(self.checkpoint), "--cell-id", str(row["cell_id"]),
                 "--inputs-dir", str(self.inputs_dir(row)), "--cell-dir", str(directory),
-                "--output", str(report)]
+                "--output", str(report)] + (["--allow-fault-injection"] if self.config.allow_fault_injection else [])
 
     def _audit(self, row: Mapping, directory: Path, report: Path, log_name: str):
         return self._spawn(self._auditor_command(row, directory, report),
@@ -366,6 +407,26 @@ class CellScheduler:
             return False, f"re-audit failed (exit {code}): {self._tail(stderr, 400)}", None
         return True, "", result
 
+    def _terminal_bundle_problem(self, row: Mapping) -> str:
+        """Structural integrity of a completed cell's bundle (the full re-audit is the auditor's job)."""
+        directory = self.cell_dir(row)
+        if not directory.is_dir():
+            return "committed bundle is missing"
+        try:
+            result_path = directory / "cell_result.json"
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+            report = json.loads((directory / "audit_report.json").read_text(encoding="utf-8"))
+            if result.get("cell_id") != row["cell_id"] or result.get("plan_cell_sha256") != canonical_sha256(dict(row)):
+                return "cell result does not belong to this plan row"
+            if report.get("status") != "PASS" or report.get("cell_result_sha256") != sha256_file(result_path):
+                return "audit report does not bind the committed result"
+            for name, meta in result.get("files", {}).items():
+                if not (directory / name).is_file() or sha256_file(directory / name) != meta["sha256"]:
+                    return f"{name} does not match its recorded hash"
+        except (OSError, ValueError, KeyError) as exc:
+            return f"bundle unreadable: {exc}"
+        return ""
+
     def _adopt(self, row: Mapping, attempt: int, source: str) -> bool:
         directory = self.cell_dir(row)
         ok, detail, result = self.verify_committed(row, directory)
@@ -407,6 +468,17 @@ class CellScheduler:
                     else:
                         report["quarantined"].append(cell_id)
         ledger = {row["cell_id"]: row for row in read_checkpoint(self.checkpoint)["cell_ledger"]}
+        damaged = {}
+        for cell_id, entry in ledger.items():
+            if entry["status"] in TERMINAL_SCIENTIFIC:
+                problem = self._terminal_bundle_problem(plan[cell_id])
+                if problem:
+                    damaged[cell_id] = problem
+        if damaged:
+            raise RecoveryIntegrityError(
+                f"{len(damaged)} completed cell(s) have a missing or corrupted committed bundle; "
+                "refusing to resume or rewrite them: "
+                + "; ".join(f"{cid}: {why}" for cid, why in sorted(damaged.items())[:5]))
         logged = {entry["cell_id"] for entry in read_attempt_log(self.attempt_log)
                   if entry["event"] in {"committed", "adopted"}}
         for cell_id, entry in ledger.items():
@@ -431,13 +503,23 @@ class CellScheduler:
             random.Random(self.config.shuffle_seed).shuffle(rows)
         return rows
 
-    def run(self, *, resume: bool = False) -> dict:
-        """Execute every unfinished cell; safe to call again after any interruption."""
+    def run(self, *, resume: bool = False, replay_failed: bool = False) -> dict:
+        """Execute every unfinished cell; safe to call again after any interruption.
+
+        ``replay_failed`` (resume only) afterwards re-executes FAILED cells; a freshly audited
+        bundle supersedes the failure record with its history.
+        """
+        if replay_failed and not resume:
+            raise ValueError("replaying failed cells requires resuming an existing run")
+        # Before anything is created or touched: stray test-only controls must never steer a real run.
+        require_fault_injection_opt_in(self.config.allow_fault_injection, context="scheduler")
         self.root.mkdir(parents=True, exist_ok=True)
         counts = {"committed": 0, "adopted": 0, "failed": 0, "skipped": 0}
+        replay = None
         self._abort.clear()
-        with exclusive_run_lock(self.root / ".run.lock"):
+        with graceful_termination(), exclusive_run_lock(self.root / ".run.lock"):
             report = self.recover() if resume else self._fresh_start()
+            self._journal_fault_injection()
             pending = self.pending_rows()
             executor = ThreadPoolExecutor(max_workers=self.config.workers)
             futures = [executor.submit(self._run_cell, row) for row in pending]
@@ -453,6 +535,8 @@ class CellScheduler:
                     raise failure
                 for future in futures:
                     counts[future.result()] += 1
+                if replay_failed:
+                    replay = self._replay_failed_locked(None)
             except BaseException:
                 self._abort.set()
                 self.kill_live_children()
@@ -462,7 +546,7 @@ class CellScheduler:
                 self.kill_live_children()
                 if any(r["status"] == "NOT_RUN" for r in read_checkpoint(self.checkpoint)["cell_ledger"]):
                     finalize_interrupted_cells(self.checkpoint, "Run ended before this cell completed.")
-        return {"recovery": report, "executed": counts, "pending": len(pending)}
+        return {"recovery": report, "executed": counts, "pending": len(pending), "replay": replay}
 
     def replay_failed(self, cell_ids=None) -> dict:
         """Re-execute FAILED cells; a freshly audited bundle supersedes the failure with full history.
@@ -470,36 +554,47 @@ class CellScheduler:
         Deterministic failures fail again and stay FAILED. Never touches committed cells, never
         overwrites artifacts, and DATA_INTEGRITY_FAILURE cells are not replayed.
         """
+        require_fault_injection_opt_in(self.config.allow_fault_injection, context="scheduler")
         self.root.mkdir(parents=True, exist_ok=True)
-        summary = {"recovered": [], "still_failed": []}
         self._abort.clear()
         with exclusive_run_lock(self.root / ".run.lock"):
             self.recover()
-            checkpoint = read_checkpoint(self.checkpoint)
-            plan = {r["cell_id"]: r for r in checkpoint["planned_cells"]}
-            for entry in checkpoint["cell_ledger"]:
-                if entry["status"] != "FAILED" or entry["reason_code"] == "DATA_INTEGRITY_FAILURE":
-                    continue
-                if cell_ids is not None and entry["cell_id"] not in set(cell_ids):
-                    continue
-                row = plan[entry["cell_id"]]
-                outcome = _Outcome(False, detail="no attempt made")
-                for attempt in range(1, self.config.max_attempts + 1):
-                    self._log(row, "attempt_started", attempt, replay=True)
-                    outcome = self._attempt(row, attempt)
-                    if outcome.ok:
-                        self._commit(row, attempt, outcome.directory)
-                        summary["recovered"].append(row["cell_id"])
-                        break
-                    self._log(row, "attempt_failed", attempt, reason_code=outcome.reason_code,
-                              retryable=outcome.retryable, terminal=not outcome.retryable, replay=True,
-                              detail=outcome.detail[:500])
-                    if not outcome.retryable:
-                        break
-                else:
-                    pass
-                if row["cell_id"] not in summary["recovered"]:
-                    summary["still_failed"].append(row["cell_id"])
+            self._journal_fault_injection()
+            return self._replay_failed_locked(cell_ids)
+
+    def _journal_fault_injection(self) -> None:
+        """Leave a permanent trace whenever test-only controls were active, even for commit-stage faults
+        (which never change a computed number and so are not flagged inside any cell artifact)."""
+        declaration = fault_declaration()
+        if declaration is not None:
+            append_attempt_event(self.attempt_log, cell_id="__run__", event="fault_injection_enabled",
+                                 attempt=0, timestamp=utc_now(), **declaration)
+
+    def _replay_failed_locked(self, cell_ids) -> dict:
+        summary = {"recovered": [], "still_failed": []}
+        checkpoint = read_checkpoint(self.checkpoint)
+        plan = {r["cell_id"]: r for r in checkpoint["planned_cells"]}
+        wanted = None if cell_ids is None else set(cell_ids)
+        for entry in checkpoint["cell_ledger"]:
+            if entry["status"] != "FAILED" or entry["reason_code"] == "DATA_INTEGRITY_FAILURE":
+                continue
+            if wanted is not None and entry["cell_id"] not in wanted:
+                continue
+            row = plan[entry["cell_id"]]
+            for attempt in range(1, self.config.max_attempts + 1):
+                self._log(row, "attempt_started", attempt, replay=True)
+                outcome = self._attempt(row, attempt)
+                if outcome.ok:
+                    self._commit(row, attempt, outcome.directory)
+                    summary["recovered"].append(row["cell_id"])
+                    break
+                self._log(row, "attempt_failed", attempt, reason_code=outcome.reason_code,
+                          retryable=outcome.retryable, terminal=not outcome.retryable, replay=True,
+                          detail=outcome.detail[:500])
+                if not outcome.retryable:
+                    break
+            if row["cell_id"] not in summary["recovered"]:
+                summary["still_failed"].append(row["cell_id"])
         return summary
 
     def _fresh_start(self) -> dict:

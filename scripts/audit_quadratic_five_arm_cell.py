@@ -9,6 +9,19 @@ and recomputes the arm's weights, host density, selected likelihood, posterior
 quantiles, bandwidths and weight diagnostics. It also re-derives the cell's
 lifecycle classification from the frozen NON_EVALUABLE protocol.
 
+What is verified, and how (the report's ``array_verification`` lists this per stored array; an array
+without a declared verification method fails the audit, so the claims cannot silently drift):
+
+* RECONSTRUCTED from raw inputs by this file's own implementation: both grids, every host density
+  (independent reflected weighted KDE, bandwidth, normalisation), the selected-likelihood curves, Arm E node
+  likelihoods and detection efficiencies, the inclusion-posterior mode/nodes/weights, posterior quantiles,
+  bandwidths, weight diagnostics and the frozen-protocol lifecycle classification.
+* DECLARATION CHECK only: ``merger_weight_grid`` must be exactly the declared flat merger-rate weight (all
+  ones). That is a check against the declared model, not a physical derivation of a merger rate.
+* DIAGNOSTIC ONLY (reported, never a pass/fail gate): the analytic ``target_density``, lambda(z) w(z)
+  normalised on the grid, recomputed here from the data-generating constants. The worker does not store it;
+  the integrated absolute error of each KDE against it measures density accuracy, which is not H0 calibration.
+
 Exit codes: 0 PASS, 3 audit failure (never retried), 5 transient I/O error.
 """
 from __future__ import annotations
@@ -171,8 +184,7 @@ def audit_shared_inputs(inputs_dir: Path, row: dict) -> dict:
     alpha, beta, gamma = (float(calibration[k]) for k in ("alpha", "beta", "gamma"))
     x2_center = float(calibration["x2_center"])
     z_cal = np.linspace(Z_MIN, Z_MAX, 20001)
-    intensity = (1.0 + 2.2 * np.exp(-0.5 * ((z_cal - 0.105) / 0.025) ** 2)
-                 + 1.6 * np.exp(-0.5 * ((z_cal - 0.275) / 0.040) ** 2))
+    intensity = latent_intensity(z_cal)
     x_cal = (z_cal - CENTER) / SCALE
     norm = float(trapezoid(intensity, z_cal))
     _smoke._assert_close(x2_center, float(trapezoid(intensity * x_cal ** 2, z_cal) / norm),
@@ -210,6 +222,43 @@ def audit_shared_inputs(inputs_dir: Path, row: dict) -> dict:
     return {"parent": parent, "catalogue_z": catalogue_z, "true_probability": true_probability,
             "distances": events["distance_mpc"].to_numpy(float), "calibration": calibration,
             "sigma": sigma, "threshold": threshold, "h0_true": h0_true, "digest": digest}
+
+
+def latent_intensity(z: np.ndarray) -> np.ndarray:
+    """Latent parent galaxy intensity lambda(z): flat floor plus two Gaussian over-densities."""
+    return (1.0 + 2.2 * np.exp(-0.5 * ((z - 0.105) / 0.025) ** 2)
+            + 1.6 * np.exp(-0.5 * ((z - 0.275) / 0.040) ** 2))
+
+
+def analytic_target_density(z_grid: np.ndarray) -> np.ndarray:
+    """Host density every correct arm estimates: lambda(z) times the base host weight, normalised on the grid."""
+    target = latent_intensity(z_grid) * (1.0 + 1.5 * (z_grid - Z_MIN) / (Z_MAX - Z_MIN))
+    return target / float(trapezoid(target, z_grid))
+
+
+def check_density(stored: np.ndarray, z_grid: np.ndarray, target: np.ndarray, label: str) -> float:
+    """Hard gates (finite, positive, unit mass) and the diagnostic IAE against the analytic target."""
+    stored = np.asarray(stored, dtype=float)
+    _require(stored.shape == z_grid.shape, f"{label}: density has the wrong shape")
+    _require(bool(np.all(np.isfinite(stored))) and bool(np.all(stored > 0)), f"{label}: density is not finite and positive")
+    mass = float(trapezoid(stored, z_grid))
+    _require(abs(mass - 1.0) <= 1e-9, f"{label}: density is not normalised on the redshift grid (mass {mass!r})")
+    return float(trapezoid(np.abs(stored - target), z_grid))
+
+
+ARRAY_VERIFICATION = {
+    "H0_grid": "reconstructed",
+    "redshift_grid": "reconstructed",
+    "merger_weight_grid": "declaration_check_only: exactly the declared flat merger-rate weight (all ones)",
+    "log_likelihood": "reconstructed",
+    "density": "reconstructed (independent KDE) + normalisation gate; IAE vs analytic target is diagnostic only",
+    "density_nodes": "reconstructed (independent KDE per node) + normalisation gate",
+    "node_log_likelihood": "reconstructed",
+    "node_log_efficiency": "reconstructed",
+    "posterior_nodes": "reconstructed (independent damped-Newton inclusion posterior)",
+    "posterior_mode": "reconstructed (independent damped-Newton inclusion posterior)",
+    "posterior_weights": "reconstructed (independent damped-Newton inclusion posterior)",
+}
 
 
 def _diagnostics(weights: np.ndarray) -> dict:
@@ -293,6 +342,12 @@ def audit_cell(row: dict, inputs_dir: Path, cell_dir: Path, *, allow_fault_injec
     _smoke._assert_close(archive["H0_grid"], h0_grid, "H0 grid")
     _smoke._assert_close(archive["redshift_grid"], z_grid, "redshift grid")
     _smoke._assert_close(archive["merger_weight_grid"], rate, "merger weight grid")
+    _require(np.array_equal(archive["merger_weight_grid"], np.ones(Z_POINTS)),
+             "merger_weight_grid is not exactly the declared flat merger-rate weight")
+    unverified = sorted(set(archive.files) - set(ARRAY_VERIFICATION))
+    _require(not unverified, f"stored arrays without a declared verification method: {unverified}")
+    target = analytic_target_density(z_grid)
+    density_iae = {}
 
     parent_z = parent["redshift"].to_numpy(float)
     parent_base = 1.0 + 1.5 * (parent_z - 0.01) / 0.39
@@ -334,6 +389,7 @@ def audit_cell(row: dict, inputs_dir: Path, cell_dir: Path, *, allow_fault_injec
             sample, weights = catalogue_z, catalogue_base / p_map
         density = host_density(sample, weights)
         _smoke._assert_close(archive["density"], density, f"{arm} independently reconstructed KDE")
+        density_iae["density"] = check_density(archive["density"], z_grid, target, f"{arm} density")
         reference, _ = _smoke._selected_kde_log_likelihood(h0_grid, z_grid, density, distances, sigma, threshold)
         expected_bandwidths[-1] = bandwidth(sample, weights)
         diag.update(_diagnostics(weights))
@@ -355,6 +411,11 @@ def audit_cell(row: dict, inputs_dir: Path, cell_dir: Path, *, allow_fault_injec
         # Joint-likelihood integration BEFORE H0 normalisation (never an average of posteriors).
         reference = logsumexp(node_ll[positive] + np.log(q[positive, None]), axis=0)
         _smoke._assert_close(archive["density_nodes"], np.asarray(densities), "E node KDEs")
+        node_iae = [check_density(row_, z_grid, target, f"E node {i} density")
+                    for i, row_ in enumerate(archive["density_nodes"])]
+        density_iae["density_nodes_mean"] = float(np.mean(node_iae))
+        density_iae["density_nodes_max"] = float(np.max(node_iae))
+        density_iae["density_nodes_posterior_weighted"] = float(np.sum(q * np.asarray(node_iae)))
         _smoke._assert_close(archive["node_log_likelihood"], node_ll, "E node likelihoods")
         _smoke._assert_close(archive["node_log_efficiency"], node_eff, "E node detection efficiencies")
         diag.update({"quadrature_ess": float(1.0 / np.sum(q * q)),
@@ -406,6 +467,8 @@ def audit_cell(row: dict, inputs_dir: Path, cell_dir: Path, *, allow_fault_injec
             "log_likelihood_sha256": meta["log_likelihood.npz"]["sha256"],
             "inputs_sha256": shared["digest"], "plan_cell_sha256": result["plan_cell_sha256"],
             "maximum_log_likelihood_absolute_difference": max_difference,
+            "array_verification": {name: ARRAY_VERIFICATION[name] for name in sorted(archive.files)},
+            "density_iae_vs_analytic_target_diagnostic_only": density_iae,
             "scope": "Independent raw-input reconstruction of this one cell; the frozen NON_EVALUABLE "
                      "protocol is re-applied. Lifecycle state of other cells is not consulted."}
 
@@ -420,7 +483,13 @@ def main() -> int:
     parser.add_argument("--allow-fault-injection", action="store_true")
     args = parser.parse_args()
     import os
-    if args.cell_id in os.environ.get("DSR_TEST_AUDITOR_TRANSIENT_CELLS", "").split(","):
+    hook = os.environ.get("DSR_TEST_AUDITOR_TRANSIENT_CELLS", "")
+    if hook and not args.allow_fault_injection:
+        # Fail closed: a stray test-only variable must not be able to steer (or silence) a real audit.
+        print(json.dumps({"kind": "audit_failure", "message": "test-only DSR_TEST_AUDITOR_TRANSIENT_CELLS is set "
+                          "but --allow-fault-injection was not given; refusing to audit"}), file=sys.stderr)
+        return 3
+    if args.cell_id in hook.split(","):
         # Test-only hook: simulates an auditor *process* failure (never a PASS), for lifecycle tests.
         print(json.dumps({"kind": "transient", "message": "injected auditor process failure"}), file=sys.stderr)
         return 5

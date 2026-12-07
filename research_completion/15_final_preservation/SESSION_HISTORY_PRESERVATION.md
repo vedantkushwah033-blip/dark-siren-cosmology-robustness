@@ -1,0 +1,4 @@
+# Session history preservation
+**Status: FAIL for the requested artifact; PARTIAL substitute.**
+- The Windows path `C:\Users\vedant\.copilot\session-state\4033116e-…` is **not accessible** from this Linux cloud container (no `/mnt/c`, no `.copilot`; `find` for events.jsonl, session.db, workspace.yaml found nothing). The raw `events.jsonl` is therefore **not preserved**. Fix: run the copy on the user's computer, or link it via the desktop app.
+- Not a substitute for it: the transcript of *this* Claude session (a different session; it covers only the later part of the work) was copied byte-for-byte to `session_copy/528af2a1-7524-573b-9ff1-dd2b97925754.jsonl`, size 723150 bytes, SHA256 18114d15d09ee9991fce36317a1bcd3c817bc26db5c9eb2dd30340e14efa7f3e. Original left untouched at `/root/.claude/projects/-home-claude/`.

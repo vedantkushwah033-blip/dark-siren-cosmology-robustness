@@ -139,6 +139,48 @@ def set_cell_outcome(
     return result
 
 
+HISTORY_FIELDS = ("status", "reason_code", "reason_detail", "audit_status", "started_at", "completed_at",
+                  "superseded_at", "evidence")
+
+
+def _validate_state_specific_fields(status, reason, row, started_at, completed_at, audit_path) -> None:
+    """Invariants that tie timestamps, reason codes and audit paths to the lifecycle state."""
+    if status == "NOT_RUN":
+        if completed_at:
+            raise ValueError("NOT_RUN cell has a completion timestamp")
+        if audit_path:
+            raise ValueError("NOT_RUN cell has an audit report path")
+        if reason == "RUN_INTERRUPTED" and not started_at:
+            raise ValueError("RUN_INTERRUPTED cell has no start timestamp")
+        if reason == "NOT_SCHEDULED" and started_at:
+            raise ValueError("NOT_SCHEDULED cell has a start timestamp")
+    if status == "FAILED" and not str(row.get("reason_detail") or "").strip():
+        raise ValueError("FAILED cell must retain its error detail")
+    history = row.get("history") or []
+    if history and status not in {"SUCCESS", "NON_EVALUABLE"}:
+        raise ValueError("only a recovered SUCCESS or NON_EVALUABLE cell may carry a failure history")
+    previous_completed = None
+    for record in history:
+        missing = [field for field in HISTORY_FIELDS if field not in record]
+        if missing:
+            raise ValueError(f"history record is missing fields: {missing}")
+        if record["status"] != "FAILED" or record["audit_status"] == "PASS":
+            raise ValueError("only a superseded FAILED record may appear in history")
+        if record["reason_code"] not in REASONS_BY_STATUS["FAILED"]:
+            raise ValueError(f"history record has invalid failure reason {record['reason_code']!r}")
+        if record["started_at"] != started_at:
+            raise ValueError("history record start timestamp differs from the cell's first start")
+        failed_at = _parse_timestamp(record["completed_at"], "history completed_at")
+        superseded_at = _parse_timestamp(record["superseded_at"], "history superseded_at")
+        if superseded_at < failed_at:
+            raise ValueError("failure superseded before it completed")
+        if previous_completed is not None and failed_at < previous_completed:
+            raise ValueError("history records are not in chronological order")
+        previous_completed = superseded_at
+    if history and completed_at and _parse_timestamp(completed_at, "completed_at") < previous_completed:
+        raise ValueError("cell completed before its last failure was superseded")
+
+
 def validate_ledger(planned_rows: Iterable[Mapping], ledger_rows: Iterable[Mapping]) -> dict:
     """Validate exact plan/ledger key coverage and all lifecycle invariants."""
     planned = list(planned_rows)
@@ -189,6 +231,7 @@ def validate_ledger(planned_rows: Iterable[Mapping], ledger_rows: Iterable[Mappi
         completed_dt = _parse_timestamp(completed_at, "completed_at")
         if started_dt is not None and completed_dt is not None and completed_dt < started_dt:
             raise ValueError("completed_at cannot precede started_at")
+        _validate_state_specific_fields(status, reason, row, started_at, completed_at, audit_path)
         counts[status] += 1
     return {"status": "PASS", "planned_cells": len(planned), "ledger_cells": len(ledger),
             "status_counts": counts}

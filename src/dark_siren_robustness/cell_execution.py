@@ -64,6 +64,8 @@ COORDINATE_CENTER, COORDINATE_SCALE = 0.205, 0.195
 CELL_RESULT_SCHEMA_VERSION = 1
 INPUTS_SCHEMA_VERSION = 1
 FAULT_ENV = "DSR_TEST_FAULT_INJECTION"
+AUDITOR_TRANSIENT_ENV = "DSR_TEST_AUDITOR_TRANSIENT_CELLS"
+TEST_ENV_PREFIX = "DSR_TEST_"
 
 # Rules that may be frozen into a protocol. PREDECLARED_WEIGHT_INSTABILITY is
 # deliberately absent: weight concentration is diagnostic, not an exclusion rule.
@@ -183,6 +185,46 @@ def fault_injection_active() -> bool:
         return any(spec.get("stage") in WORKER_FAULT_STAGES for spec in _fault_specs())
     except (ValueError, AttributeError, TypeError):
         return True
+
+
+class FaultInjectionNotAllowed(RuntimeError):
+    """Test-only machinery is configured in the environment but was not explicitly opted into."""
+
+
+def fault_environment() -> dict[str, str]:
+    """Every non-empty ``DSR_TEST_*`` variable in the environment (all of them are test-only controls)."""
+    return {name: value for name, value in sorted(os.environ.items())
+            if name.startswith(TEST_ENV_PREFIX) and value != ""}
+
+
+def require_fault_injection_opt_in(allowed: bool, *, context: str) -> dict[str, str]:
+    """Refuse to start when test-only controls are present without an explicit opt-in.
+
+    A production shell with a stray ``DSR_TEST_*`` export must never silently produce a run whose
+    behaviour is being manipulated. Returns the present controls so callers can journal them.
+    """
+    present = fault_environment()
+    if present and not allowed:
+        raise FaultInjectionNotAllowed(
+            f"{context}: test-only environment variable(s) {sorted(present)} are set but fault injection "
+            "was not explicitly allowed (--allow-fault-injection). Unset them for a real run.")
+    return present
+
+
+def fault_declaration() -> dict | None:
+    """Journal-ready description (names, hashes and stages, never raw values) of the active test controls."""
+    present = fault_environment()
+    if not present:
+        return None
+    stages: list[str] = []
+    try:
+        stages = sorted({str(spec.get("stage")) for spec in _fault_specs()})
+    except (ValueError, AttributeError, TypeError):
+        stages = ["<malformed specification>"]
+    return {"variables": sorted(present),
+            "value_sha256": {name: hashlib.sha256(value.encode("utf-8")).hexdigest()
+                             for name, value in present.items()},
+            "fault_stages": stages}
 
 
 def fault_spec_sha256() -> str | None:
@@ -365,6 +407,14 @@ def verify_shared_inputs(directory: Path) -> str:
                 or sha256_file(path) != meta["sha256"]:
             raise DataIntegrityError(f"shared-input file mismatch: {relative}")
         hashes[relative] = meta["sha256"]
+    # The bundle is exactly its manifest: an unlisted file or any symbolic link is tampering, never ignored.
+    links = sorted(str(p.relative_to(directory)) for p in [directory, *directory.rglob("*")] if p.is_symlink())
+    if links:
+        raise DataIntegrityError(f"shared-input directory contains symbolic link(s): {links[:3]}")
+    on_disk = {str(p.relative_to(directory)).replace("\\", "/") for p in directory.rglob("*") if p.is_file()}
+    unexpected = sorted(on_disk - {"inputs_manifest.json"} - set(hashes))
+    if unexpected:
+        raise DataIntegrityError(f"shared-input directory contains unmanifested file(s): {unexpected[:3]}")
     digest = _inputs_digest(hashes)
     if digest != manifest.get("inputs_sha256"):
         raise DataIntegrityError("shared-input digest does not match its manifest")

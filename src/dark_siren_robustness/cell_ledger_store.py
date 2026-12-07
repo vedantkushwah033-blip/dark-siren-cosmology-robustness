@@ -140,11 +140,35 @@ def read_checkpoint(path: str | Path) -> dict:
         for field, value in expected.items():
             if row.get(field) != value:
                 raise ValueError(f"planned provenance mismatch for {field!r}")
+    _check_declared_non_evaluable(plan_by_key, ledger)
     return checkpoint
+
+
+def _check_declared_non_evaluable(plan_by_key: Mapping, ledger: Iterable[Mapping]) -> None:
+    for row in ledger:
+        if row["status"] == "NON_EVALUABLE":
+            _require_declared_non_evaluable_reason(row, plan_by_key[_cell_key(row)])
+
+
+def _require_declared_non_evaluable_reason(row: Mapping, planned: Mapping) -> None:
+    """NON_EVALUABLE is legal only for a reason frozen into the immutable plan row."""
+    declared = planned.get("non_evaluable_protocol_json")
+    if declared is None:
+        if planned.get("execution_mode") == "cell":
+            raise ValueError("NON_EVALUABLE cell has no frozen NON_EVALUABLE protocol in its plan")
+        return  # legacy plan rows carry no protocol; the generic reason vocabulary applies
+    rules = json.loads(declared).get("enabled_rules", [])
+    if row.get("reason_code") not in rules:
+        raise ValueError(
+            f"NON_EVALUABLE reason {row.get('reason_code')!r} is not declared in the frozen protocol {rules}")
 
 
 def _write_updated(path: str | Path, checkpoint: dict) -> dict:
     validate_ledger(checkpoint["planned_cells"], checkpoint["cell_ledger"])
+    # Enforced at write time as well, so an undeclared NON_EVALUABLE can never be persisted and then
+    # make every later read of the checkpoint fail.
+    _check_declared_non_evaluable({_cell_key(r): r for r in checkpoint["planned_cells"]},
+                                  checkpoint["cell_ledger"])
     atomic_write_json(path, checkpoint)
     return checkpoint
 
@@ -304,6 +328,7 @@ ATTEMPT_GENESIS = "0" * 64
 ATTEMPT_EVENTS = frozenset({
     "attempt_started", "attempt_failed", "retry_scheduled", "attempt_succeeded",
     "committed", "adopted", "quarantined", "run_recovered", "recovered_after_failure",
+    "fault_injection_enabled",
 })
 
 

@@ -1,0 +1,3 @@
+# Independent verification of the 787-entry inventory
+**Status: NOT COMPLETE — 0 of 787 verified.** `research_completion/14_session_preservation/` (including `COMPLETE_ARTIFACT_INVENTORY.csv` and `PRESERVATION_VERIFICATION_REPORT.md`) does not exist in this repository or anywhere in this container; the earlier preservation pass seems to have run on the user's Windows machine. All 787 entries are unresolved (INSUFFICIENT_EVIDENCE) because the list itself is unavailable. Supply that folder (or run on the machine that has it).
+Substitute: the 809-file hash audit of the backup (SOURCE_ARCHIVE_HASH_AUDIT) is independent of any earlier record, but covers different files. The CSV file for this task contains one row stating this.

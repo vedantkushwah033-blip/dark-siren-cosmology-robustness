@@ -20,10 +20,11 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import tempfile
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import numpy as np
 import pandas as pd
@@ -45,7 +46,7 @@ REASONS={
 }
 ATTEMPT_GENESIS="0"*64
 ATTEMPT_EVENTS=frozenset({"attempt_started","attempt_failed","retry_scheduled","attempt_succeeded","committed",
-    "adopted","quarantined","run_recovered","recovered_after_failure"})
+    "adopted","quarantined","run_recovered","recovered_after_failure","fault_injection_enabled"})
 
 
 def _sha(path: Path) -> str:
@@ -86,8 +87,8 @@ def _expected_contrasts(summaries: pd.DataFrame) -> pd.DataFrame:
         for arm in ARMS[1:]:
             for ref in REFERENCE_ARMS:
                 # A pair needs only its two participating arms, both SUCCESS and audited.
-                if not all(a in by_arm and by_arm[a].status=="SUCCESS" and by_arm[a].audit_status=="PASS"
-                           for a in (arm,ref)):
+                if not all(a in by_arm and by_arm[a].status=="SUCCESS"
+                           and getattr(by_arm[a],"audit_status","PASS")=="PASS" for a in (arm,ref)):
                     continue
                 x,y=by_arm[arm],by_arm[ref]
                 rows.append({"replicate":int(rep),"gamma":float(gamma),"validation_size":int(nval),
@@ -238,6 +239,49 @@ def _timestamp(value, label: str):
     return parsed
 
 
+def _reject_symlinks(root: Path) -> None:
+    """A run is a closed directory tree: no link may point anywhere, least of all outside it."""
+    for directory, directories, files in os.walk(root, followlinks=False):
+        for name in directories + files:
+            path=Path(directory)/name
+            if path.is_symlink():
+                _fail(f"run directory contains a symbolic link, which is never produced by a run: "
+                      f"{path.relative_to(root)}")
+
+
+def _require_inside(root: Path, relative) -> Path:
+    """Resolve a manifest-listed path, refusing absolute paths, parent references and escapes."""
+    if not isinstance(relative,str) or not relative or "\\" in relative \
+            or PurePosixPath(relative).is_absolute() or ".." in PurePosixPath(relative).parts:
+        _fail(f"aggregate manifest lists a path outside the run directory: {relative!r}")
+    path=root/PurePosixPath(relative)
+    resolved=path.resolve()
+    if resolved!=root and root not in resolved.parents:
+        _fail(f"aggregate manifest lists a path outside the run directory: {relative!r}")
+    return path
+
+
+def _read_anchor_file(path: Path, root: Path) -> tuple:
+    """Read the plan/design hashes from an anchor file that must live OUTSIDE the audited run."""
+    path=Path(path)
+    if path.is_symlink() or not path.is_file():
+        _fail(f"external anchor file is missing or not a regular file: {path}")
+    resolved=path.resolve()
+    if resolved==root or root in resolved.parents:
+        _fail("the external anchor file lies inside the audited run directory, so it is not external")
+    try:
+        record=json.loads(path.read_text(encoding="utf-8"))
+    except (OSError,ValueError) as exc:
+        _fail(f"external anchor file is not valid JSON: {exc}")
+    values=[]
+    for key in ("plan_sha256","design_sha256"):
+        value=record.get(key) if isinstance(record,dict) else None
+        if not isinstance(value,str) or len(value)!=64 or any(c not in "0123456789abcdef" for c in value):
+            _fail(f"external anchor file lacks a valid {key}")
+        values.append(value)
+    return tuple(values)
+
+
 def _check_lifecycle_rows(ledger: list, declared_rules: frozenset, mode: str) -> dict:
     """Four-state invariants, implemented independently of the ledger library."""
     counts={"SUCCESS":0,"NON_EVALUABLE":0,"FAILED":0,"NOT_RUN":0}
@@ -306,13 +350,69 @@ def _read_attempt_log(path: Path, mode: str) -> list:
     return entries
 
 
-def _check_attempt_history(entries: list, ledger: list) -> dict:
+BOUND_REPORT_FIELDS=("status","schema_version","cell_id","result_status","reason_code","cell_result_sha256",
+    "log_likelihood_sha256","inputs_sha256","plan_cell_sha256")
+
+
+def _report_matches(stored: dict, fresh: dict) -> bool:
+    """A stored per-cell report must bind to exactly what a fresh independent audit finds.
+
+    Identity and hash fields must be equal; the numerical-difference field is compared with a tolerance so a
+    last-ulp difference between machines is not a false alarm. Newer diagnostic-only fields are not compared.
+    """
+    if any(stored.get(k)!=fresh.get(k) for k in BOUND_REPORT_FIELDS):
+        return False
+    a=float(stored.get("maximum_log_likelihood_absolute_difference",float("nan")))
+    b=float(fresh["maximum_log_likelihood_absolute_difference"])
+    return abs(a-b)<=1e-9*max(abs(a),abs(b))+1e-12
+
+
+def _check_attempt_sequences(by_cell: dict) -> None:
+    """Attempt numbering, retry announcements and commit attribution must be internally consistent.
+
+    A new segment starts whenever attempt 1 starts again (a resume after an interruption, or a replay).
+    Within a segment attempts are consecutive, every retry is announced by a retryable failure of the previous
+    attempt, and a failure or commit is attributed to the attempt that actually ran.
+    """
+    for cid,events in by_cell.items():
+        if cid=="__run__":
+            continue
+        segment=[]; expect_retry=None; announced=None
+        for e in events:
+            kind,att=e["event"],int(e["attempt"])
+            if kind=="attempt_started":
+                if att==1:
+                    segment=[1]
+                else:
+                    if not segment or att!=segment[-1]+1:
+                        _fail(f"{cid}: attempt {att} started out of sequence")
+                    if announced!=att:
+                        _fail(f"{cid}: attempt {att} started without a scheduled retry")
+                    segment.append(att)
+                expect_retry=None; announced=None
+            elif kind=="attempt_failed":
+                if not segment or att!=segment[-1]:
+                    _fail(f"{cid}: failure attributed to attempt {att}, which was not the running attempt")
+                expect_retry=None if e["detail"].get("terminal") else att+1
+            elif kind=="retry_scheduled":
+                if expect_retry!=att:
+                    _fail(f"{cid}: retry {att} scheduled without a preceding retryable failure")
+                announced=att; expect_retry=None
+            elif kind=="committed":
+                if not segment or att!=segment[-1]:
+                    _fail(f"{cid}: commit attributed to attempt {att}, which was not the running attempt")
+            if expect_retry is not None and kind not in {"attempt_failed","quarantined"}:
+                _fail(f"{cid}: a retryable failure of attempt {expect_retry-1} was not followed by a retry")
+
+
+def _check_attempt_history(entries: list, ledger: list, mode: str = "final") -> dict:
     by_cell={}
     for entry in entries:
         by_cell.setdefault(entry["cell_id"],[]).append(entry)
+    _check_attempt_sequences(by_cell)
     code_changes=[e["detail"]["code_change"]["current"] for e in entries
         if e["event"]=="run_recovered" and "code_change" in e["detail"]]
-    recovered=[]
+    recovered=[]; unwitnessed=[]
     for row in ledger:
         cid,status=row["cell_id"],row["status"]
         events=by_cell.get(cid,[])
@@ -322,7 +422,12 @@ def _check_attempt_history(entries: list, ledger: list) -> dict:
             if "attempt_started" not in names and "adopted" not in names:
                 _fail(f"{cid}: terminal cell has no attempt in the journal")
             if witnesses<1:
-                _fail(f"{cid}: terminal cell has no commit/adoption record in the attempt log")
+                # A crash between the ledger write and the journal "committed" event is a legitimate
+                # interruption state that the next recovery pass repairs; it is never acceptable in a
+                # final run, and a snapshot containing it is reported as not complete.
+                if mode!="snapshot":
+                    _fail(f"{cid}: terminal cell has no commit/adoption record in the attempt log")
+                unwitnessed.append(cid)
         elif status=="FAILED":
             if "attempt_started" not in names:
                 _fail(f"{cid}: FAILED cell has no attempt in the journal")
@@ -340,7 +445,8 @@ def _check_attempt_history(entries: list, ledger: list) -> dict:
     unknown=set(by_cell)-{r["cell_id"] for r in ledger}-{"__run__"}
     if unknown-{c for c in unknown if all(e["event"]=="quarantined" for e in by_cell[c])}:
         _fail("attempt log references cells that are not in the plan")
-    return {"entries":len(entries),"recovered_after_failure":sorted(recovered),"code_changes":code_changes}
+    return {"entries":len(entries),"recovered_after_failure":sorted(recovered),"code_changes":code_changes,
+            "unwitnessed_terminal":sorted(unwitnessed)}
 
 
 def _pairs_expected(summaries: pd.DataFrame) -> pd.DataFrame:
@@ -387,7 +493,7 @@ def _compare_frames(left: pd.DataFrame, right: pd.DataFrame, keys: list, label: 
 def _audit_cell_mode(root: Path, *, mode: str, trust_cell_reports: bool, regenerate_inputs: bool,
         allow_fault_injection: bool, allow_mixed_code: bool, reexecute_failed: bool,
         expected_plan_sha256: str|None, expected_design_sha256: str|None,
-        require_external_anchor: bool) -> dict:
+        require_external_anchor: bool, expected_journal_head_sha256: str|None=None) -> dict:
     cell_auditor=_load_cell_auditor()
     warnings=[]
     # --- trust anchors and the frozen design --------------------------------------------------
@@ -412,6 +518,9 @@ def _audit_cell_mode(root: Path, *, mode: str, trust_cell_reports: bool, regener
             "plan" if expected_plan_sha256 else "design" if expected_design_sha256 else "none")
     if require_external_anchor and anchor=="none":
         _fail("an external trust anchor (--expected-plan-sha256 or --expected-design-sha256) is required")
+    if anchor=="none":
+        warnings.append("no external trust anchor supplied: a self-consistent rewrite of the design, plan, "
+            "checkpoint and provenance together cannot be detected by this audit")
     config_path=root/"config.json"
     if config_path.is_file():
         config=json.loads(config_path.read_text())
@@ -447,7 +556,18 @@ def _audit_cell_mode(root: Path, *, mode: str, trust_cell_reports: bool, regener
                 _fail(f"ledger row {row['cell_id']} differs from its plan at {field!r}")
     counts=_check_lifecycle_rows(ledger,frozenset(rules),mode)
     entries=_read_attempt_log(root/"attempt_log.jsonl",mode)
-    history=_check_attempt_history(entries,ledger)
+    journal_head=entries[-1]["entry_sha256"] if entries else ATTEMPT_GENESIS
+    if expected_journal_head_sha256 is not None and journal_head!=expected_journal_head_sha256:
+        _fail("attempt log head does not match the externally recorded journal head: the failure history was "
+              "rewritten, truncated or extended after it was recorded")
+    declared_faults=[e for e in entries if e["event"]=="fault_injection_enabled"]
+    if declared_faults and not allow_fault_injection:
+        _fail("the attempt log records that test-only fault injection was enabled during this run "
+              f"({len(declared_faults)} declaration(s)); it cannot be audited as a genuine run")
+    history=_check_attempt_history(entries,ledger,mode)
+    if history["unwitnessed_terminal"]:
+        warnings.append(f"{len(history['unwitnessed_terminal'])} terminal cell(s) have no commit record in the "
+                        "attempt log (an interrupted run awaits recovery)")
     # --- on-disk state ---------------------------------------------------------------------------
     committed={r["cell_id"] for r in ledger if r["status"] in {"SUCCESS","NON_EVALUABLE"}}
     cell_dirs={p.name for p in (root/"cells").iterdir()} if (root/"cells").is_dir() else set()
@@ -496,7 +616,7 @@ def _audit_cell_mode(root: Path, *, mode: str, trust_cell_reports: bool, regener
                 _assert_frame_equal(a,b,f"validation IDs/redshifts n={n}")
     # --- every committed cell, independently re-audited ------------------------------------------------
     frozen_code=provenance["code_sha256"]; allowed_code={frozen_code,*history["code_changes"]}
-    results={}; reaudited=0
+    results={}; reaudited=0; fault_flagged=[]
     for row in plan:
         cid=row["cell_id"]
         if cid not in committed:
@@ -510,6 +630,10 @@ def _audit_cell_mode(root: Path, *, mode: str, trust_cell_reports: bool, regener
             _fail(f"{cid}: stored audit report does not bind the committed cell result")
         if result["status"]!=next(r["status"] for r in ledger if r["cell_id"]==cid):
             _fail(f"{cid}: cell artifact status disagrees with the lifecycle ledger")
+        if result.get("fault_injection_active"):
+            if not allow_fault_injection:
+                _fail(f"{cid}: cell was produced with test fault injection active")
+            fault_flagged.append(cid)
         code=result["provenance"]["code_sha256"]
         if code not in allowed_code and not allow_mixed_code:
             _fail(f"{cid}: produced by source code that was never declared for this run")
@@ -517,12 +641,24 @@ def _audit_cell_mode(root: Path, *, mode: str, trust_cell_reports: bool, regener
             _fail(f"{cid}: code provenance differs from the frozen run code")
         if not trust_cell_reports:
             key=(int(row["replicate"]),float(row["gamma"]))
-            fresh=cell_auditor.audit_cell(dict(row,_design_sizes=sizes),root/"inputs"/_inputs_dir_name(*key),directory,
-                allow_fault_injection=allow_fault_injection,shared=shared_by_block[key])
-            if fresh!=stored:
+            try:
+                fresh=cell_auditor.audit_cell(dict(row,_design_sizes=sizes),root/"inputs"/_inputs_dir_name(*key),directory,
+                    allow_fault_injection=allow_fault_injection,shared=shared_by_block[key])
+            except AssertionError as exc:  # AuditFailure and the shared reference checks: name the cell
+                _fail(f"{cid}: independent re-audit rejected the committed cell: {exc}")
+            except Exception as exc:  # damaged artifacts (truncated npz, missing keys, ...) are rejections too
+                _fail(f"{cid}: independent re-audit could not process the committed cell: "
+                      f"{type(exc).__name__}: {exc}")
+            if not _report_matches(stored,fresh):
                 _fail(f"{cid}: stored audit report differs from a fresh independent audit")
             reaudited+=1
         results[cid]=result
+    if fault_flagged and not declared_faults:
+        _fail("cells were produced under test fault injection that the attempt log never declared: "
+              f"{sorted(fault_flagged)[:5]}")
+    fault_injected=bool(declared_faults or fault_flagged)
+    if fault_injected:
+        warnings.append("this run used test-only fault injection: it is NOT eligible as confirmatory evidence")
     # --- FAILED cells: optional independent replay --------------------------------------------------
     replay={}
     if reexecute_failed:
@@ -548,7 +684,7 @@ def _audit_cell_mode(root: Path, *, mode: str, trust_cell_reports: bool, regener
     if manifest_path.is_file():
         manifest=json.loads(manifest_path.read_text()); checked=0
         for rel,meta in manifest["files"].items():
-            path=root/rel
+            path=_require_inside(root,rel)
             if not path.is_file() or path.stat().st_size!=int(meta["bytes"]) or _sha(path)!=meta["sha256"]:
                 _fail(f"aggregate manifest mismatch: {rel}")
             checked+=1
@@ -618,13 +754,23 @@ def _audit_cell_mode(root: Path, *, mode: str, trust_cell_reports: bool, regener
     elif mode=="final":
         _fail("final run lacks its aggregate manifest and exported tables")
     return {"status":"PASS","mode":mode,"execution_mode":"cell","artifact_integrity":"PASS",
-        "lifecycle_complete":counts["NOT_RUN"]==0,"scientifically_complete":counts["SUCCESS"]==len(plan),
+        "lifecycle_complete":counts["NOT_RUN"]==0 and not history["unwitnessed_terminal"],
+        "scientifically_complete":counts["SUCCESS"]==len(plan) and not history["unwitnessed_terminal"],
         "planned_cells":len(plan),"status_counts":{k:v for k,v in counts.items() if v},
         "external_anchor":anchor,"plan_sha256":checkpoint["plan_sha256"],"design_sha256":provenance["design_sha256"],
         "plan_reconstructed_cells":len(expected),"input_blocks_verified":inputs_checked,"input_blocks_regenerated":regenerated,
         "cells_reaudited":reaudited,"cells_trusted_without_reaudit":len(results)-reaudited,
         "attempt_log_entries":history["entries"],"recovered_after_failure":history["recovered_after_failure"],
         "code_changes_declared":len(history["code_changes"]),"pending_adoption":pending_adoption,
+        "unwitnessed_terminal_cells":history["unwitnessed_terminal"],
+        "attempt_log":{"entries":len(entries),"head_sha256":journal_head,
+            "head_anchored_externally":expected_journal_head_sha256 is not None},
+        "fault_injection":{"declared_in_attempt_log":len(declared_faults),"flagged_cells":sorted(fault_flagged),
+            "run_is_fault_injected":fault_injected,"audited_only_because_allowed":bool(fault_injected and allow_fault_injection)},
+        # Necessary conditions this audit can check; confirmatory use additionally requires the numerical
+        # validation gates, which are outside the scope of an artifact audit.
+        "confirmatory_audit_conditions_met":bool(mode=="final" and anchor=="plan+design" and not fault_injected
+            and not history["unwitnessed_terminal"] and counts["NOT_RUN"]==0),
         "exports_verified":exports_verified,"failed_cell_replay":replay,"warnings":warnings,
         "interpretation":"Artifact integrity, lifecycle accounting, pairing and independent numerical reconstruction "
             "only; not calibration evidence. NON_EVALUABLE cells pass the artifact audit and carry no posterior row."}
@@ -636,7 +782,7 @@ def _audit_block_mode(root: Path) -> dict:
     manifest=json.loads((root/"manifest.json").read_text())
     checked=0
     for rel,meta in manifest["files"].items():
-        path=root/rel
+        path=_require_inside(root,rel)
         if not path.is_file() or path.stat().st_size!=int(meta["bytes"]) or _sha(path)!=meta["sha256"]:
             raise AssertionError(f"aggregate manifest mismatch: {rel}")
         checked+=1
@@ -909,17 +1055,37 @@ def audit(root: Path, *, mode: str = "final", trust_cell_reports: bool = False,
           regenerate_inputs: bool = True, allow_fault_injection: bool = False,
           allow_mixed_code: bool = False, reexecute_failed: bool = False,
           expected_plan_sha256: str | None = None, expected_design_sha256: str | None = None,
-          require_external_anchor: bool = False) -> dict:
+          require_external_anchor: bool = False, anchor_file: Path | None = None,
+          expected_journal_head_sha256: str | None = None) -> dict:
     """Audit a run. ``final`` is strict; ``snapshot`` accepts an incomplete run but never calls it complete."""
     if mode not in ("final","snapshot"):
         raise ValueError("audit mode must be 'final' or 'snapshot'")
     root=Path(root).resolve()
+    if anchor_file is not None:
+        file_plan,file_design=_read_anchor_file(anchor_file,root)
+        if expected_plan_sha256 not in (None,file_plan):
+            _fail("external anchor file contradicts the explicitly supplied plan hash")
+        if expected_design_sha256 not in (None,file_design):
+            _fail("external anchor file contradicts the explicitly supplied design hash")
+        expected_plan_sha256,expected_design_sha256=file_plan,file_design
+    if allow_fault_injection and (require_external_anchor or expected_plan_sha256 or expected_design_sha256):
+        # An anchored audit is a confirmatory-grade audit; fault-injected runs can never be one.
+        raise AssertionError("--allow-fault-injection cannot be combined with an external trust anchor "
+                             "(confirmatory audits reject fault-injected runs unconditionally)")
+    _reject_symlinks(root)
+    checkpoint_file=root/"cell_lifecycle_checkpoint.json"
+    if not (root/"run_provenance.json").is_file() and checkpoint_file.is_file():
+        planned=json.loads(checkpoint_file.read_text()).get("planned_cells") or [{}]
+        if planned[0].get("execution_mode")=="cell":
+            raise AssertionError("cell-mode checkpoint lacks run_provenance.json: an audit downgrade to "
+                                 "the block-mode checks is refused")
     if (root/"run_provenance.json").is_file():
         return _audit_cell_mode(root,mode=mode,trust_cell_reports=trust_cell_reports,
             regenerate_inputs=regenerate_inputs,allow_fault_injection=allow_fault_injection,
             allow_mixed_code=allow_mixed_code,reexecute_failed=reexecute_failed,
             expected_plan_sha256=expected_plan_sha256,expected_design_sha256=expected_design_sha256,
-            require_external_anchor=require_external_anchor)
+            require_external_anchor=require_external_anchor,
+            expected_journal_head_sha256=expected_journal_head_sha256)
     if (root/"manifest.json").is_file() and json.loads((root/"manifest.json").read_text()).get("execution_mode")=="cell":
         raise AssertionError("cell-mode run lacks run_provenance.json")
     if expected_plan_sha256 or expected_design_sha256 or require_external_anchor:
@@ -953,6 +1119,9 @@ def main():
     p.add_argument("--expected-plan-sha256",help="externally recorded plan hash (trust anchor)")
     p.add_argument("--expected-design-sha256",help="externally recorded design hash (trust anchor)")
     p.add_argument("--require-external-anchor",action="store_true")
+    p.add_argument("--anchor-file",type=Path,help="anchor file (plan_sha256, design_sha256) stored OUTSIDE the run")
+    p.add_argument("--expected-journal-head-sha256",
+        help="externally recorded head of the attempt log (detects a rewritten or truncated failure history)")
     p.add_argument("--trust-cell-reports",action="store_true",help="skip per-cell re-audit (structural checks only)")
     p.add_argument("--skip-input-regeneration",action="store_true")
     p.add_argument("--allow-fault-injection",action="store_true")
@@ -963,7 +1132,8 @@ def main():
         regenerate_inputs=not a.skip_input_regeneration,allow_fault_injection=a.allow_fault_injection,
         allow_mixed_code=a.allow_mixed_code,reexecute_failed=a.reexecute_failed,
         expected_plan_sha256=a.expected_plan_sha256,expected_design_sha256=a.expected_design_sha256,
-        require_external_anchor=a.require_external_anchor)
+        require_external_anchor=a.require_external_anchor,anchor_file=a.anchor_file,
+        expected_journal_head_sha256=a.expected_journal_head_sha256)
     rendered=json.dumps(result,indent=2,sort_keys=True)+"\n"
     if a.output: a.output.write_text(rendered)
     print(rendered)

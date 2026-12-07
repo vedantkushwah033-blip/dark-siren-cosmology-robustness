@@ -28,11 +28,13 @@ import numpy as np
 import pandas as pd
 
 from dark_siren_robustness.cell_execution import (
+    DataIntegrityError,
     NonEvaluableProtocol,
     canonical_sha256,
     code_provenance,
     generation_parameters,
     inputs_directory_name,
+    require_fault_injection_opt_in,
     write_shared_inputs,
 )
 from dark_siren_robustness.cell_scheduler import CellScheduler, SchedulerConfig
@@ -42,6 +44,7 @@ from dark_siren_robustness.cell_ledger_store import (
     finalize_interrupted_cells,
     initialize_checkpoint,
     mark_cell_started,
+    read_attempt_log,
     read_checkpoint,
     record_cell_outcomes,
 )
@@ -94,7 +97,8 @@ def _paired_contrasts(summaries: pd.DataFrame) -> pd.DataFrame:
         for arm in ARMS[1:]:
             for reference in REFERENCE_ARMS:
                 if not all(a in by_arm and by_arm[a].status == "SUCCESS"
-                           and by_arm[a].audit_status == "PASS" for a in (arm, reference)):
+                           and getattr(by_arm[a], "audit_status", "PASS") == "PASS"
+                           for a in (arm, reference)):
                     continue
                 x, y = by_arm[arm], by_arm[reference]
                 rows.append({
@@ -245,18 +249,53 @@ def _collect_cell_outputs(out: Path, checkpoint: dict) -> dict:
     }
 
 
+def _handle_external_anchor(args, out: Path, plan_sha256: str, design_sha256: str, resume: bool) -> None:
+    """Record, or check, the plan/design hashes in a file stored OUTSIDE the run directory.
+
+    A fresh run creates the anchor (never overwriting one). A resumed run refuses to continue unless the
+    checkpoint still matches it, so a coordinated rewrite of plan, design and provenance is caught here.
+    """
+    anchor = getattr(args, "anchor_file", None)
+    if anchor is None:
+        return
+    anchor = Path(anchor).resolve()
+    if out == anchor or out in anchor.parents:
+        raise ValueError("the external anchor must be stored outside the run directory")
+    record = {"schema_version": 1, "plan_sha256": plan_sha256, "design_sha256": design_sha256}
+    if not resume:
+        atomic_create_json(anchor, {**record, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+        return
+    if not anchor.is_file():
+        raise ValueError("--anchor-file does not exist; refusing to resume without the recorded trust anchor")
+    recorded = json.loads(anchor.read_text(encoding="utf-8"))
+    if recorded.get("plan_sha256") != plan_sha256 or recorded.get("design_sha256") != design_sha256:
+        raise ValueError("the checkpoint plan or frozen design no longer matches the external anchor")
+
+
 def _run_cell_mode(args, out: Path, planned: list, h0_schedule: dict, resume: bool, max_abs_error: float,
                    max_interval_width: float, inclusion_degree: int, prior_min: float, prior_max: float,
                    prior_predictive: bool) -> dict:
     checkpoint_path = out / "cell_lifecycle_checkpoint.json"
     protocol = NonEvaluableProtocol(enabled_rules=tuple(
         r for r in str(getattr(args, "non_evaluable_rules", "")).split(",") if r))
+    if resume:
+        # Validate the requested design against the immutable plan BEFORE any shared-input directory
+        # is read or created: a mismatching resume must be refused without touching the run.
+        frozen_plan = read_checkpoint(checkpoint_path)["planned_cells"]
+        if len(planned) != len(frozen_plan) or any(
+                any(frozen.get(field) != value for field, value in row.items())
+                for row, frozen in zip(planned, frozen_plan)):
+            raise ValueError("resume design differs from immutable checkpoint plan")
     digests = {}
     for row in planned:  # shared inputs: generated once per replicate x gamma, hash-verified thereafter
         key = (row["replicate"], row["gamma"])
         if key not in digests:
+            directory = out / "inputs" / inputs_directory_name(*key)
+            if resume and not directory.is_dir():
+                # Inputs are part of the committed state: never silently regenerate lost data.
+                raise DataIntegrityError(f"shared-input block is missing from the run being resumed: {directory}")
             params = generation_parameters(row, args.validation_sizes)
-            digests[key] = write_shared_inputs(out / "inputs" / inputs_directory_name(*key), params)
+            digests[key] = write_shared_inputs(directory, params)
     plan = [dict(row, shared_inputs_sha256=digests[(row["replicate"], row["gamma"])],
                  non_evaluable_protocol_json=protocol.to_json(), execution_mode="cell") for row in planned]
     design = _design_block(args, prior_min, prior_max, prior_predictive, inclusion_degree, protocol)
@@ -283,14 +322,16 @@ def _run_cell_mode(args, out: Path, planned: list, h0_schedule: dict, resume: bo
             "design_sha256": canonical_sha256(design), "design": design,
             "code_sha256": current_code["code_sha256"], "environment": current_code["environment"],
             "code_files": current_code["files"]})
+    _handle_external_anchor(args, out, checkpoint["plan_sha256"], canonical_sha256(design), resume)
     scripts = Path(__file__).resolve().parent
     scheduler = CellScheduler(out, SchedulerConfig(
         worker_script=scripts / "run_quadratic_five_arm_cell.py",
         auditor_script=scripts / "audit_quadratic_five_arm_cell.py",
         workers=int(args.workers), max_attempts=int(args.max_attempts), cell_timeout=float(args.cell_timeout),
         audit_timeout=float(args.cell_timeout), retry_backoff=float(args.retry_backoff),
-        shuffle_seed=getattr(args, "shuffle_seed", None)))
-    execution = scheduler.run(resume=resume)
+        shuffle_seed=getattr(args, "shuffle_seed", None),
+        allow_fault_injection=bool(getattr(args, "allow_fault_injection", False))))
+    execution = scheduler.run(resume=resume, replay_failed=bool(getattr(args, "replay_failed", False)))
     return _export_cell_outputs(out, args, design, protocol, h0_schedule, max_abs_error, max_interval_width,
                                 inclusion_degree, prior_min, prior_max, prior_predictive, execution)
 
@@ -346,14 +387,31 @@ def _export_cell_outputs(out, args, design, protocol, h0_schedule, max_abs_error
         "file_count": len(files), "files": {str(p.relative_to(out)): {"bytes": p.stat().st_size, "sha256": _sha256(p)}
             for p in files}}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    journal = read_attempt_log(out / "attempt_log.jsonl")
     return {"status": run_status, "execution_mode": "cell", "planned_cells": len(ledger_df),
         "status_counts": counts, "plan_sha256": checkpoint["plan_sha256"],
         "design_sha256": canonical_sha256(design), "posterior_summary_rows": len(summaries),
+        # Record these outside the run (with the anchor) to detect any later rewrite of the failure history.
+        "attempt_log_head_sha256": journal[-1]["entry_sha256"] if journal else "0" * 64,
+        "attempt_log_entries": len(journal),
         "execution": {k: v for k, v in execution.items() if k != "recovery"}, "output_dir": str(out)}
 
 
 
+def _guard_fault_injection(args: argparse.Namespace) -> None:
+    """Test-only machinery is default-off and can never reach a real (anchored) run by accident."""
+    allowed = bool(getattr(args, "allow_fault_injection", False))
+    # Refuse before anything is created: a stray DSR_TEST_* export must not steer a production run.
+    require_fault_injection_opt_in(allowed, context="runner")
+    if allowed and str(getattr(args, "execution_mode", "block")) != "cell":
+        raise ValueError("--allow-fault-injection is only meaningful in cell mode")
+    if allowed and getattr(args, "anchor_file", None) is not None:
+        raise ValueError("--allow-fault-injection cannot be combined with --anchor-file: a fault-injection "
+                         "experiment must never produce a confirmatory trust anchor")
+
+
 def run(args: argparse.Namespace) -> dict:
+    _guard_fault_injection(args)
     out = args.output_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
     checkpoint_path = out / "cell_lifecycle_checkpoint.json"
@@ -656,6 +714,15 @@ def main():
     p.add_argument("--shuffle-seed",type=int,default=None,help="cell mode: shuffle execution order (determinism checks)")
     p.add_argument("--non-evaluable-rules",default="",
         help="cell mode: comma-separated frozen NON_EVALUABLE rules (only SUPPORT_BOUNDARY_MODE is supported); default none")
+    p.add_argument("--replay-failed",action="store_true",
+        help="cell mode, with --resume: re-execute FAILED cells; a freshly audited result supersedes the failure "
+             "(history kept, artifacts never overwritten)")
+    p.add_argument("--anchor-file",type=Path,default=None,
+        help="cell mode: file OUTSIDE the run directory that records the plan/design hashes (created on a fresh "
+             "run, verified on --resume)")
+    p.add_argument("--allow-fault-injection",action="store_true",
+        help="TEST ONLY, cell mode: let the per-cell auditor accept cells produced while DSR_TEST_FAULT_INJECTION "
+             "was configured. A final aggregate audit still needs its own --allow-fault-injection.")
     p.add_argument("--allow-code-change",action="store_true",
         help="cell mode: allow resuming after the source code changed (the change is journaled)")
     a=p.parse_args()

@@ -1,0 +1,3 @@
+# Temporary worktree audit
+**Status: PARTIAL.** Scope limited to this container: `/tmp`, `/home/claude/dark-siren-audit-2026-11-28`, `/root/.claude` (30,274 files hashed; per-file classification in the CSV). Windows locations (%TEMP%, OpenCode worktrees, Copilot dirs) are not accessible.
+Counts: DUPLICATE_CONTENT 13,029; NOT_RELEVANT 8,873; REQUIRES_MANUAL_REVIEW 8,371 (keyword match in text files — mostly tool/session logs, not individually reviewed); INACCESSIBLE 1. No file was copied or archived by this audit (so ARCHIVED/ALREADY_ARCHIVED were not assigned); the keyword filter is itself heuristic, not exhaustive.

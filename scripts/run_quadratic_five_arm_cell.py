@@ -18,8 +18,10 @@ from pathlib import Path
 
 from dark_siren_robustness.cell_execution import (
     DataIntegrityError,
+    FaultInjectionNotAllowed,
     NonEvaluableProtocol,
     execute_cell_to_directory,
+    require_fault_injection_opt_in,
 )
 from dark_siren_robustness.cell_ledger_store import read_checkpoint
 
@@ -38,7 +40,14 @@ def main() -> int:
     parser.add_argument("--inputs-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--attempt", type=int, default=1)
+    parser.add_argument("--allow-fault-injection", action="store_true",
+                        help="TEST ONLY: permit DSR_TEST_* controls to be present in the environment")
     args = parser.parse_args()
+    try:
+        require_fault_injection_opt_in(args.allow_fault_injection, context="worker")
+    except FaultInjectionNotAllowed as exc:
+        _emit("data_integrity", exc)
+        return INTEGRITY
     try:
         try:
             checkpoint = read_checkpoint(args.checkpoint)  # verifies the immutable plan hash
