@@ -1,0 +1,14 @@
+issue_id,description,severity,evidence,status
+BMC-001,"Independent check V10 first failed because my acceptance threshold was wrong (truncation error at eps=1e-4 is 0.13, not <0.05); the mathematics was right",LOW,verification log; threshold rewritten from the analytic log-divergence rate,VERIFIED RESOLVED
+BMC-002,Task text for Phases 7-8 states that Phases 4-6 are completed and verified; they have not been issued or done. Phases 7-8 cannot proceed on that premise,HIGH,this session,OPEN - needs user decision
+BMC-003,No frequentist-coverage theorem for cut vs joint is proved; only exploratory exact enumeration at chosen parameters,HIGH,docs/02 section 5,OPEN
+BMC-004,Originality not established; results are elementary conjugate calculus,HIGH,docs/02 section 7,OPEN (Phase 7)
+BMC-005,"Model is a single-stratum count model with Bernoulli selection; no logistic covariates, no continuous outcome or Hajek ratio, no H0 likelihood",HIGH,docs/02 section 5,OPEN
+BMC-006,"Infinite posterior mean when alpha<=1 (e.g. Beta(1,1) prior with zero validation hits); variance infinite when alpha<=2",MEDIUM,"Theorem 3, check V10",ACCEPTED LIMITATION (documented)
+BMC-007,Tail-mass estimate for heavy-tailed pmfs is heuristic,LOW,model.py _normalise_with_tail,OPEN
+BMC-008,Exact calibration tables truncated (table mass 0.9999997 reported); only 3 prior settings; K=1,MEDIUM,exact_calibration_results.json,ACCEPTED LIMITATION
+BMC-009,Full pytest suite of the repository still not completed (carry-over ISS-017),MEDIUM,earlier audit,OPEN
+BMC-010,Experiment A unrecoverable (carry-over ISS-001),CRITICAL,earlier audit,BLOCKED
+BMC-011,Only a sample of 223 branches and ~41 modules was reviewed in Phase 1,MEDIUM,docs/01 section 1,OPEN
+BMC-012,"Existing quadrature posterior verified only for d=1, one dataset; d=2 and misspecified priors untested by me",LOW,docs/01 section 2,OPEN
+BMC-013,Paper 3 / Paper 2 reported numbers not re-executed,MEDIUM,docs/01 section 3,OPEN
