@@ -26,3 +26,6 @@ BMC-024,"Implemented H0 posterior is the joint (pseudo-model) marginal sum_k w_k
 BMC-025,"Gate A NO-GO: Prop P corollary; direction B closed by code; C standard; D known",HIGH,docs/12,OPEN
 BMC-026,"Phase I page-level reading blocked: PDFs unavailable; request user to attach PDFs",HIGH,docs/12 s1,OPEN - needs PDFs
 BMC-027,"Phase I blocked by network policy (arxiv.org 403, Free plan) and tool limits (summaries only, no page numbers/verbatim statements); not completable without PDFs",HIGH,docs/14,OPEN - researcher action
+BMC-028,"Phase I page-level audit completed for 7 supplied PDFs (docs/15); Wang-Kim-Yang paper+supplement still missing",MEDIUM,docs/15,OPEN - needs Wang-Kim-Yang
+BMC-029,"Earlier docs described Plummer file as a 2015 talk; it is the Stat Comput 2015 paper",LOW,docs/15 s0,CORRECTED in docs/15 (docs/14 not edited)
+BMC-030,"Prop P restricted: Pompe Sec 2.4 (eq.14) already gives the independent-sample cut variance; PBMI Thm 3 gives nominal coverage",HIGH,docs/15 s2-3,OPEN - informs Direction C

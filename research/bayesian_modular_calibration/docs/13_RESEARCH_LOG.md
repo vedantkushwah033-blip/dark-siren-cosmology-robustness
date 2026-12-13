@@ -13,3 +13,6 @@
 ESTABLISHED = proved in a cited source and checked against the source text; VERIFIED = checked by me against code, exact arithmetic or independent computation; CONJECTURE = stated, unproved; UNRESOLVED = open question; REPORTED = stated by a source I could not check.
 | 2026-12-14 | Attempted automatic retrieval of all eight papers | shell: arxiv.org 403; WebFetch only | Phase I cannot be completed to page-level; summary-level reads of unread portions done; see docs/14 |
 | 2026-12-14 | New REPORTED findings | docs/14 s3 | Pompe Sec 5: cut Laplace lacks coverage, only asymptotic theory, finite-sample results only for WLB; Williams-Savitsky Thm 2 is an upper bound; Plummer is computational |
+| 2026-12-14 | Phase I page-level reading of 7 supplied PDFs | docs/15 | ESTABLISHED: Pompe v4 Thm 1 + Sec 2.4 eq.(14) covers independent-sample regime (parametric, iid); PBMI (Thm 3) gives nominal coverage; Prop P is a corollary |
+| 2026-12-14 | Correction | docs/15 s0 | Plummer file is the Stat Comput 2015 paper, not a talk. Wang-Kim-Yang still missing |
+| 2026-12-14 | UNRESOLVED lead for Direction C | docs/15 s3 | Pompe p.14 lists semi/nonparametric as future work; Tan-Nott-Frazier 2025 (arXiv:2509.18708) unread |
