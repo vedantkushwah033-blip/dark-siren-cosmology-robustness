@@ -22,3 +22,6 @@ BMC-020,"Pre-registered Track B simulation (docs/09 section 6) is unrun; needs a
 BMC-021,"Correction: Pompe Thm 1/2 concern posterior-bootstrap draws (Sigma, Sigma-tilde); cut asymptotics are Sigma_B; Pompe report cut intervals lack coverage in general. docs/07-09 wording 'BvM for the cut (Thm 1)' imprecise",MEDIUM,docs/10 section 1,OPEN - fix by erratum
 BMC-022,"Gate 1: Proposition P (conditional on H1-H3) shows catalogue-noise coverage law is a corollary of existing theory; no Pompe assumption shown to fail; theoretical direction must change or stop",HIGH,docs/10 sections 3-5,OPEN - researcher decision
 BMC-023,"Erratum: E and C conditionally independent given U if hosts drawn independently of R (unchecked in code); candidate (b) in docs/10 s5 likely reduces to a standard FPC; not an open problem",MEDIUM,docs/10 s6,OPEN
+BMC-024,"Implemented H0 posterior is the joint (pseudo-model) marginal sum_k w_k L_k, not a cut; design doc and my docs/08-09 mislabelled it; true cut needs per-node normalisation",HIGH,docs/11 s4; shared_inclusion_likelihood.py L146,OPEN - researcher decision
+BMC-025,"Gate A NO-GO: Prop P corollary; direction B closed by code; C standard; D known",HIGH,docs/12,OPEN
+BMC-026,"Phase I page-level reading blocked: PDFs unavailable; request user to attach PDFs",HIGH,docs/12 s1,OPEN - needs PDFs

@@ -1,0 +1,8 @@
+# Research log
+| Date | Investigation | Sources / evidence | Result |
+|---|---|---|---|
+| 2026-12-13 | Phase 1-3 audit; Track A theory; verifier | repo branches, 11 checks, 14 tests | Track A results known/direct consequences (docs/07) |
+| 2026-12-13 | Phase 7 literature; Track B feasibility; Pompe via ar5iv (chars 0-500k of 562k) | summarising fetch tool | No gap shown; Thm 1/2 concern bootstrap (docs/10) |
+| 2026-12-14 | Code inspection of generator and likelihood | generative_selection.py, shared_inclusion_likelihood.py | Conditional independence given frame; hosts with replacement; repo posterior is joint, not cut (docs/11) |
+| 2026-12-14 | One smoke dataset (22 s) and offline cut re-normalisation | trackb_diagnostic/ | cut vs repo posterior differ (mean 73.27 vs 73.79; TV of theta-weights 0.117) |
+| 2026-12-14 | Gate A | docs/12 | NO-GO; Phase I page-level reading still blocked; no PDFs available |
