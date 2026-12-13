@@ -11,3 +11,5 @@
 
 ## Status vocabulary used from now on
 ESTABLISHED = proved in a cited source and checked against the source text; VERIFIED = checked by me against code, exact arithmetic or independent computation; CONJECTURE = stated, unproved; UNRESOLVED = open question; REPORTED = stated by a source I could not check.
+| 2026-12-14 | Attempted automatic retrieval of all eight papers | shell: arxiv.org 403; WebFetch only | Phase I cannot be completed to page-level; summary-level reads of unread portions done; see docs/14 |
+| 2026-12-14 | New REPORTED findings | docs/14 s3 | Pompe Sec 5: cut Laplace lacks coverage, only asymptotic theory, finite-sample results only for WLB; Williams-Savitsky Thm 2 is an upper bound; Plummer is computational |
