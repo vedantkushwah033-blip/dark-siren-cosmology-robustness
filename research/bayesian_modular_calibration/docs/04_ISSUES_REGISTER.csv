@@ -13,3 +13,4 @@ BMC-011,Only a sample of 223 branches and ~41 modules was reviewed in Phase 1,ME
 BMC-012,"Existing quadrature posterior verified only for d=1, one dataset; d=2 and misspecified priors untested by me",LOW,docs/01 section 2,OPEN
 BMC-013,Paper 3 / Paper 2 reported numbers not re-executed,MEDIUM,docs/01 section 3,OPEN
 BMC-014,"Validation design in existing code (disjoint SRSWOR split of the parent frame, dependent on the catalogue) differs from the independent-validation model of docs/02; theorems do not transfer",HIGH,"validation_design.py on strict-inclusion-posterior-mode-20261120; docs/06",OPEN - needs user decision
+BMC-015,"Phase 7: claims A-D judged KNOWN or direct consequences of established results; originality not supported; NO-GO for Track A toward Bayesian Analysis",HIGH,docs/07,OPEN - researcher decision
