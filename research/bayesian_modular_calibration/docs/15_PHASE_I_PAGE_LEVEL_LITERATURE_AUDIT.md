@@ -81,3 +81,19 @@ Jacob et al. (abstract p. 1): criteria to choose between modular and full-model 
 - Morikawa's simulation numbers earlier recorded (coverage about 70 percent) were not re-checked here; they stay REPORTED.
 - Wang-Kim-Yang is not read. Statements about it in earlier docs remain REPORTED/summary-level.
 - No originality claim is made. Phase I is complete for the seven supplied papers at the depth listed in s0, and NOT complete for Wang-Kim-Yang.
+
+## 5. Addendum (2026-12-14, 01:53 IST): Wang-Kim-Yang supplement received
+
+File: asx073_supp.pdf, Biometrika (2017) xx, pp. 1-5 (5 pages). This is the SUPPLEMENT only; the main paper (Biometrika 105(1):91-102) is still NOT supplied.
+
+What pp. 1-4 contain (read in full):
+- S1: adaptive rejection Metropolis sampling within Gibbs (computational).
+- S2 (p. 2-4): a "sketch of the proof of Theorem 1" (the theorem itself is in the unsupplied main paper). Assumptions: finite populations drawn from a superpopulation with finite fourth moments (Isaki-Fuller); ball B_n of radius r_n ~ n^(tau-1/2), 0<tau<1/2. (C1) asymptotic normality of theta-hat and of the estimating function U-hat(theta) on B_n; (C2) prior positive and Lipschitz; (C3) consistent design-variance estimation of var{U-hat(theta)}; (C4) the same for var(theta-hat | theta), with a sufficient set under SRS (Lipschitz Fisher information). Conclusion (S9)-(S10): the "approximate posterior" built from the normal sampling density of U-hat(theta) (or theta-hat) times the prior is asymptotically Normal(theta-hat, V-hat(theta-hat)) in probability.
+- S3 (p. 4-5): calibration-estimation example (not read in detail).
+
+Consequences (ESTABLISHED for what is in the supplement; the theorem statement and simulations are NOT verified):
+1. The framework treats the design as known and conditions on a design-consistent variance estimator V-hat; it does not involve a separate validation sample whose sampling variability feeds a second module. It is a frequentist-calibrated "approximate Bayes" posterior via the sampling distribution of an estimator, closer to a confidence-distribution construction than to a cut posterior.
+2. The proof is explicitly a sketch; it uses "o(1)" replacements with an informal step "roughly speaking" for (S10). I make no judgement of correctness beyond noting it is a sketch.
+3. Phase I is therefore still incomplete for this paper (main text needed). Earlier summary-level statements about it remain REPORTED.
+
+Also attached in the same message, not yet processed: ASA_AIG_COMPLETE_RESEARCH_HANDOVER (6,580 lines, the earlier FPC handover dossier) and COMPLEX_MATHS.pdf (13 pages, "Finite-Population Corrections under Independent Validation Sampling", v2, 1 Dec 2026). These are the project owner's own earlier material (the FPC / dark-siren study, a different project from the ISBA work); I have only read the title page of the latter. No claim is made about them here.
