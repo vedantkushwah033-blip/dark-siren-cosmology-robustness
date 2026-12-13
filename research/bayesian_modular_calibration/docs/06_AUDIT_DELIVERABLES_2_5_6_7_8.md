@@ -1,3 +1,5 @@
+> **Erratum (2026-12-13):** the "KEY FINDING" below applies to `validation_design.py` and the frequentist benchmark module only. The Bayesian inclusion pipeline generates validation data from an independently seeded frame; see docs/08 section 1.
+
 # Phase 1-3 audit: genealogy, compatibility, decisions, readiness, next steps (2026-12-13)
 
 Supplements docs/01-05. Method: `git log`, `merge-base --is-ancestor`, `git ls-tree` against `origin/research/*` (read-only); one new test run (below).
