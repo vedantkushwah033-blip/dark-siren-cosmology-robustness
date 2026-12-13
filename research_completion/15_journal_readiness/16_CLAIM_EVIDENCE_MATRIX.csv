@@ -9,8 +9,8 @@ C07,"Fixed-frame linearisation and Var(ℓ|F) (Prop 5a,b)",PROVED,written proof
 C08,Variance-level convergence (Prop 5c),CONJECTURED,unproved
 C09,FPC on sandwich rather than inverse Hessian,PARTIALLY VALIDATED,algebra + Exp A (misspecification mild)
 C10,Hájek with fitted weights variance decomposition (Thm 7),PROVED,"proof, no simulation; relies on independence assumption"
-C11,Exp A: H1a/H1b supported,NUMERICALLY VALIDATED,"frozen results, not re-run here"
-C12,"Exp A: H2,H3a,H3b",UNSUPPORTED,not supported by frozen verdict
+C11,Exp A: H1a/H1b supported,REPORTED - NOT REPRODUCED,"reported results; raw data unavailable; not re-run"
+C12,"Exp A: H2,H3a,H3b",UNSUPPORTED,not supported by the reported verdict
 C13,Gaussian heuristic explains n=100 deficit,PARTIALLY VALIDATED,"recomputed 0.920–0.925, heuristic only"
 C14,Design I (parent) coefficient FPC,CONJECTURED,untested
 C15,Penalised MAP under finite-frame sampling,ASSUMED,no simulation

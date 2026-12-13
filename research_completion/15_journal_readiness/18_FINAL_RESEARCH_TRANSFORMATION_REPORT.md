@@ -3,7 +3,7 @@
 (For JSSAM, JOS, Survey Methodology and SRM alike; not ready for submission now.)
 ## Part XIII answers
 1. **What is proven?** Exact FPC identities, nested covariance, regenerated-frame total variance, two-phase FPC, Lemma 4, Prop 5(a,b), Theorem 7 (on paper).
-2. **What is numerically validated?** H1a/H1b of frozen Experiment A (36 cells, R=10,000; not re-run here).
+2. **What is numerically validated?** H1a/H1b of the REPORTED (not reproduced) Experiment A (36 cells, R=10,000; raw data unavailable; nothing is numerically validated by it).
 3. **What failed?** H2 (20/27), H3a (32/36), H3b (26/27); the earlier 0.899–0.911 heuristic.
 4. **What is assumed?** Independent validation data, bounded design, finite-frame penalised behaviour.
 5. **What is conjectural?** Prop 5(c); Design I coefficient FPC.

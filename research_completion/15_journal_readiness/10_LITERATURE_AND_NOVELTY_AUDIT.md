@@ -12,6 +12,6 @@
 | Estimated vs oracle weights efficiency | Robins–Rotnitzky–Zhao 1994; Hirano–Imbens–Ridder 2003 | opposite sign of the effect under independence | memory/listing | Potentially useful extension (needs verification) |
 | Penalised-MAP moments/bias/sandwich expansion under bounded design | general M-estimation/ridge-logistic theory | explicit constants-free bound, written proof | my proof | Novelty not established |
 | Non-vanishing cross term in Hájek variance | none found | — | my derivation | Plausibly novel but unverified; likely minor |
-| Frozen confirmatory coverage study | none found | — | Exp A | Not a theoretical novelty |
+| Reported (not reproduced) coverage study | none found | — | Exp A | Not a theoretical novelty |
 
 **Most serious novelty risk:** a referee in survey statistics will see the manuscript as a restatement of classical FPC and sandwich results plus a variance-propagation formula that resembles the estimated-propensity literature. Dependence on the independence of validation data and catalogue indicators is what differentiates it, and that needs motivation from a real design.

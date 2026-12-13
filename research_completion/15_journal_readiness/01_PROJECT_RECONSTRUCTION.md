@@ -12,7 +12,7 @@ Date: 2026-12-03. Scope: record R3 only (the finite-population-correction paper)
 8. **Subsequently estimated.** A Hájek weighted mean with weights 1/π̂ (theory only, Theorem 7; not simulated).
 9. **Propagated.** Coefficient (validation) uncertainty and catalogue sampling in Theorem 7.
 10. **Ignored.** Event-level (GW) uncertainty; parent-population uncertainty; dependence between validation data and catalogue indicators; weight-model misspecification beyond one mild quadratic case; calibration/model-assisted corrections.
-11. **Independent computational support.** Exact enumerations of sample-mean identities (re-run by me, byte-identical); Experiment A (frozen, 36 cells, 360,000 fits) — **not independently re-executed** from raw files. Nothing supports Theorem 7 or Lemma 4 computationally.
+11. **Independent computational support.** Exact enumerations of sample-mean identities (re-run by me, byte-identical); Experiment A (36 cells, 360,000 fits; REPORTED, NOT REPRODUCED: no raw replicate files or generator found; must not be cited as evidence) — **not independently re-executed** from raw files. Nothing supports Theorem 7 or Lemma 4 computationally.
 12. **Proofs.** Theorems 1–2, Proposition 3 (standard); Lemma 4, Prop 5(a,b), Prop 6, Theorem 7 (my derivations, unrefereed). Prop 5(c) unproved.
 13. **Assumptions.** Bounded features; positive-definite information; independence of validation data and catalogue; i.i.d. units in Lemma 4; Gaussian approximations in closed-form coverages.
 14. **Unverified.** Experiment A raw-file integrity and hashes; fitted-weight decomposition; Design I; penalised-MAP behaviour under SRSWOR; fixed-frame variance-level convergence; novelty (see file 10).
