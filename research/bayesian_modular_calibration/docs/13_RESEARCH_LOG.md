@@ -6,3 +6,8 @@
 | 2026-12-14 | Code inspection of generator and likelihood | generative_selection.py, shared_inclusion_likelihood.py | Conditional independence given frame; hosts with replacement; repo posterior is joint, not cut (docs/11) |
 | 2026-12-14 | One smoke dataset (22 s) and offline cut re-normalisation | trackb_diagnostic/ | cut vs repo posterior differ (mean 73.27 vs 73.79; TV of theta-weights 0.117) |
 | 2026-12-14 | Gate A | docs/12 | NO-GO; Phase I page-level reading still blocked; no PDFs available |
+| 2026-12-14 | Researcher decision (01:41 IST) | message | Gate A NO-GO accepted. Phase I to be completed from researcher-supplied PDFs. Direction C to be reassessed **after** Phase I, starting with a comprehensive literature search, before any theorem or originality claim. No simulations, manuscript or submission until the literature audit is complete. All branches preserved. |
+| 2026-12-14 | Upload check | /mnt/user-data (attachments, uploads) | None of the eight PDFs present yet (only earlier CV, FPC and ASA files). Phase I remains **blocked pending upload**. |
+
+## Status vocabulary used from now on
+ESTABLISHED = proved in a cited source and checked against the source text; VERIFIED = checked by me against code, exact arithmetic or independent computation; CONJECTURE = stated, unproved; UNRESOLVED = open question; REPORTED = stated by a source I could not check.
