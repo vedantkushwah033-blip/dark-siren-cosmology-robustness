@@ -33,7 +33,7 @@ With constant p (S_p^2 = 0): Corr = sqrt(f). Values at the simulated vector (N =
 Consequence for the naive joint (product of both module likelihoods as though independent): the overlapping n units are counted twice (section 5).
 
 ## 4. The degeneracy (DERIVED)
-Because Cov(A - B, B) = 0 (L4), for any unbiased linear estimator a A + (1-a) B of pbar, Var = a^2 Var A + (1-a)^2 Var B + 2a(1-a) Cov = (1-a)^2 m/N ... computed with L1-L3 the minimum over a is at a = 0, i.e. the estimator B = M/N. Hence:
+Because Cov(A - B, B) = 0 (L4), any unbiased linear estimator a A + (1-a) B of pbar equals B + a D with D = A - B. Since Cov(D, B) = 0, Var = m/N + a^2 Var D = m/N + a^2 (1-f)(m + S_p^2)/n, which is minimised at a = 0, i.e. at the estimator B = M/N. Hence:
  - If N and M are known, B = Rbar_N is observed exactly: the secondary target has no uncertainty for an analyst who sees the catalogue size, and for the primary target the best linear unbiased combination of these two statistics is M/N with exact variance m_N/N, ignoring A.
  - This is a statement about linear combinations of these two statistics only; it does not exclude gains from the covariate information in the validation sample when stratum sizes N_k are unknown.
 The problem is non-degenerate only if (a) N (or the stratum sizes N_k) is unknown to the analyst, so M/N is not computable, or (b) the target involves unretained units' covariates, or (c) module 2 is not the catalogue count. In the simulations below N_k and M_k are treated as known, which is exactly the degenerate case: it is used because it makes the cut/joint comparison exactly computable, not because it is the realistic case. DECISION NEEDED (section 9).
