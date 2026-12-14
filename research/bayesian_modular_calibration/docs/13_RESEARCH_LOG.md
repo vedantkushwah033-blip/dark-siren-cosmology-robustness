@@ -16,3 +16,5 @@ ESTABLISHED = proved in a cited source and checked against the source text; VERI
 | 2026-12-14 | Phase I page-level reading of 7 supplied PDFs | docs/15 | ESTABLISHED: Pompe v4 Thm 1 + Sec 2.4 eq.(14) covers independent-sample regime (parametric, iid); PBMI (Thm 3) gives nominal coverage; Prop P is a corollary |
 | 2026-12-14 | Correction | docs/15 s0 | Plummer file is the Stat Comput 2015 paper, not a talk. Wang-Kim-Yang still missing |
 | 2026-12-14 | UNRESOLVED lead for Direction C | docs/15 s3 | Pompe p.14 lists semi/nonparametric as future work; Tan-Nott-Frazier 2025 (arXiv:2509.18708) unread |
+| 2026-12-14 | Gate 7 completed for the known-stratum-size K=3 baseline | docs/16, gate7/ | VERIFIED-EXACT/MC: moment formulas; DERIVED: same-frame Corr=sqrt(f); degeneracy when N and M known |
+| 2026-12-14 | Gate 8 specification (unknown N_k) | docs/17, gate8/ | PROVED P1-P3 (finite model), VERIFIED-EXACT P4; K=1 problem is classical capture-recapture (CLASSICAL, citations unverified) |
