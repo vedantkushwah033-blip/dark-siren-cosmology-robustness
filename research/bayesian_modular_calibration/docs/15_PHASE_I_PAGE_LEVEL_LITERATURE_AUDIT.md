@@ -97,3 +97,12 @@ Consequences (ESTABLISHED for what is in the supplement; the theorem statement a
 3. Phase I is therefore still incomplete for this paper (main text needed). Earlier summary-level statements about it remain REPORTED.
 
 Also attached in the same message, not yet processed: ASA_AIG_COMPLETE_RESEARCH_HANDOVER (6,580 lines, the earlier FPC handover dossier) and COMPLEX_MATHS.pdf (13 pages, "Finite-Population Corrections under Independent Validation Sampling", v2, 1 Dec 2026). These are the project owner's own earlier material (the FPC / dark-siren study, a different project from the ISBA work); I have only read the title page of the latter. No claim is made about them here.
+
+## 6. Direction C, first pass (2026-12-14 08:45 IST): WEB-FETCH SUMMARY LEVEL ONLY
+
+Neither paper below was read as a PDF by me; WebFetch returns summaries, not page-level statements. Status: REPORTED.
+
+- Tan, Nott & Frazier (arXiv:2509.18708): cut posterior defined by a variational optimisation with Renyi-divergence regulariser, modules with parametric and nonparametric parts. Reported results (Sec. 4): PAC-Bayes-type concentration (Lemmas 2-3, Corollaries 1-2) under Assumptions 1-4 (loss existence, exponential-moment bounds, prior-mass-type rates). No BvM and no coverage theorem seen; coverage only in simulations. Sec. 4 assumes iid pairs with n1=n2; Sec. 5 uses separate samples with n1 >> n2 in simulation. No finite-population framework seen. Text beyond ~100,000 of 132,267 characters (incl. appendices/proofs) not seen.
+- Frazier & Nott (arXiv:2202.09968v4), "Cutting feedback and modularized analyses in generalized Bayesian inference": abstract reports a large-sample result for one module's parameters conditional on the others (justifying conditional Laplace approximations), plus diagnostics and a semi-modular posterior. Theorem statements, assumptions and any coverage content NOT seen.
+
+Gate status correction (the plan pasted by the project owner marks gates 2 and 3 "Started"): that is accurate only for abstract/summary level. Gates 2-4 require the PDFs.
