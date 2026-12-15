@@ -1,0 +1,14 @@
+# Oracle-arm discrepancy: why the corrected code reproduces the 26-Oct table marked superseded (15 Dec 2026)
+
+**Observation.** Regenerating the surface experiment (seed 20261029, 200 replicates) at source revision `ecb26088` reproduces the equal-cell table in `docs/host_misspecification_sensitivity_surface_results_2026-10-26.md`, including the `hidden_host_modelled` (oracle) arm, although that file carries a supersession notice (added in commit 36bf51a2, 2026-10-27 04:27 +0530) saying it predates the correction of the missing-host mixture likelihood.
+
+**Evidence (all reproducible; nothing was altered or removed):**
+1. Git history of `src/dark_siren_robustness/hardened_inference.py`: the extra `np.log1p(-miss_fraction)` factor (catalogue mass applied twice) was introduced in commit `f492784f` (2026-10-27 04:18:02 +0530, "Evaluate host-mixture posterior in log space") and removed in `bf0d14fc` (2026-10-27 04:18:17), a window of 15 seconds. The ancestor revision `baefef9a` (2026-10-26 11:19) and later pre-log-space code did not contain it.
+2. The surface results file names runner revision `cbcca369` and raw artifact 12632197386 (SHA-256 452cc37b…bd67). `cbcca369` predates `f492784f`.
+3. `usresp_darksiren/old_vs_new.py` loads the three versions of the module and compares `posterior_h0` on 400 random cells with f ∈ {0.15,0.30,0.45}: current (ecb26088) vs `cbcca369`: max absolute density difference 2.2e-16; current vs transient `f492784f`: 0.095 (i.e. the transient bug did change posteriors).
+4. The independent reimplementation (`hh_model.py`) matches the current code to 2.8e-16, and exact quadrature matches the simulated oracle arm (z-scores within chance), so the current oracle numbers are correct under the stated model.
+
+**Conclusion (supported by the above, not proven beyond it):** the 26-Oct surface results were produced by code that never contained the double-counting bug, which existed only in an intermediate commit. The supersession notice is over-broad for this experiment. The repo's own impact audit (`docs/missing_host_mixture_likelihood_impact_audit_2026-10-27.md`) already reached the same conclusion for the host-misspecification audit, but does not mention the surface experiment.
+**Not established:** (a) that the archived raw artifact 12632197386 equals the regenerated data byte-for-byte (not downloadable here, HTTP 403); (b) that the other four hidden-host experiments (assumption sensitivity, prior-support factorial, paired, audit) are unaffected — their source revisions were not checked here; (c) that `cbcca369` is the revision that actually ran the workflow (taken from the doc text).
+**Action taken:** none on the existing doc; the notice remains. A reader should treat this file as a documented explanation, and the notice should be amended only by the project owner.
+Note: `old_vs_new.py` expects extracted old sources in `../oldsrc/<rev>/src` (created with `git archive`); those copies live in the scratchpad.
