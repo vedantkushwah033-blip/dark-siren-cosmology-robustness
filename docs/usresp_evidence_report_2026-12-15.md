@@ -43,7 +43,7 @@ Caveat: in the repo generator sigma depends on the true H0, so the analysed mode
 
 ## 4. Literature (text-extracted, grep plus selected passages, not page-by-page)
 None of the five papers appears to test fixed-truth credible-interval coverage against marginal calibration under hidden-host omission. This is "not found", not proof of absence.
-- 2305.10488 (Mastrogiovanni et al., "Joint Population and cosmological properties inference with gravitational waves standard sirens and galaxy surveys"): completeness correction; wrong Schechter modelling flagged as a bias source; no coverage test. (The earlier assessment doc gave the wrong title.)
+- 2305.10488 (Mastrogiovanni et al., "A novel approach to infer population and cosmological properties with gravitational waves standard sirens and galaxy surveys"): completeness correction; wrong Schechter modelling flagged as a bias source; no coverage test. (The earlier assessment doc gave the wrong title.)
 - 2308.02281 (Gray et al.): pixelated incompleteness, empty-catalogue scenario; no coverage or SBC analysis found.
 - 2503.18887 (Alfradique et al.): closest partial analogue. Single-event posterior peaks offset by up to ~40 km/s/Mpc under wrong weighting; its "PP plot" compares posterior CDFs under correct vs incorrect weighting (30 realisations × 100 events), which is not fixed-truth coverage.
 - 2511.04786 (VanWyngarden et al.): states H0 is unbiased only if the GW redshift distribution matches the galaxy distribution (pseudo-true-type statement, not named).
