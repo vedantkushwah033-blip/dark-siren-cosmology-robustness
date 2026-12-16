@@ -9,7 +9,7 @@ All cells: truth H0=70, hidden host z=0.035, f=0.30 (and f=0 controls), noise 5%
 ## 2. Coverage-collapse relation
 Setting: one-parameter misspecified model, n i.i.d. events. Let H0† be the pseudo-true value, delta = H0† - H0*, I = -E_g l''(H0†), J = E_g l'(H0†)^2 (per event; g = true mixture). Under the usual regularity conditions (Kleijn & van der Vaart 2012; White 1982; not re-proved here): the maximum-likelihood estimate is asymptotically N(H0†, J/(n I^2)) and the posterior is asymptotically N(estimate, 1/(n I)). Hence the nominal 100(1-alpha)% central interval (z = z_{1-alpha/2}) covers H0* with probability
 
-  cov(n) -> Phi(z r - tau) - Phi(-z r - tau),  r = sqrt(I/J)... precisely r^2 = V_post/V_sand = I/J,  tau = sqrt(n) * delta * I / sqrt(J).
+  cov(n) -> Phi(z r - tau) - Phi(-z r - tau),  r = sqrt(I/J) (the ratio of posterior to sandwich standard deviation, since V_post = 1/(nI) and V_sand = J/(n I^2)),  tau = sqrt(n) * delta * I / sqrt(J).
 
 Coverage therefore depends on (z, r, tau) only; tau grows like sqrt(n), so coverage -> 0 for delta != 0 and the decay is exponential in n. The relation is asymptotic: it assumes the posterior is near-Gaussian and ignores the prior boundary [50,90] and the truncation of d at 0.
 Per-event constants from quadrature (`asymp.py`):
@@ -18,7 +18,7 @@ Per-event constants from quadrature (`asymp.py`):
 | 5% | 74.40 | 4.40 | 0.0719 | 0.2452 | 0.54 | 1.43 / 2.02 / 3.50 / 6.39 |
 | 10% | 74.15 | 4.15 | 0.0163 | 0.0262 | 0.79 | 0.93 / 1.32 / 2.28 / 4.16 |
 
-(In the table r = sqrt(I/J)... computed as sqrt(I^2/(J I)); tau uses sigma_s = sqrt(J)/I.) Check of the score at H0†: E_g l' = 8e-4 and 4e-4, i.e. the stationarity condition holds to quadrature accuracy.
+(In the table r = sqrt(I/J) and tau uses sigma_s = sqrt(J)/I.) Check of the score at H0†: E_g l' = 8e-4 and 4e-4, i.e. the stationarity condition holds to quadrature accuracy.
 
 Prediction vs 2,000-replicate Monte Carlo (standard posterior of the omitted arm, coverage of the true H0):
 | noise | n | MC 68% | formula 68% | MC 95% (se) | formula 95% |
