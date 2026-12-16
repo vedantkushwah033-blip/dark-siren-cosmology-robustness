@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  16 DEC 2026 14:05
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  16 DEC 2026 19:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -632,7 +632,11 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 (./tables_auto.tex) (./tables_auto2.tex)
 \c@proposition=\count312
 \c@remark=\count313
- (./main.aux)
+ (./main.aux
+
+LaTeX Warning: Label `sec:limits' multiply defined.
+
+)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
@@ -742,84 +746,87 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 ] [2] [3] [4]
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 113.
+(Font)              scaled to size 10.00107pt on input line 134.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 113.
+(Font)              scaled to size 7.00075pt on input line 134.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 113.
+(Font)              scaled to size 5.00053pt on input line 134.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 113.
+(Font)              scaled to size 9.99893pt on input line 134.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 113.
+(Font)              scaled to size 6.99925pt on input line 134.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 113.
+(Font)              scaled to size 4.99947pt on input line 134.
 
-Overfull \hbox (7.5658pt too wide) in paragraph at lines 113--125
+Overfull \hbox (7.5658pt too wide) in paragraph at lines 134--146
  [][] 
  []
 
 [5]
-File: figures/fig3_exact_one_event_cells.pdf Graphic file (type pdf)
-<use figures/fig3_exact_one_event_cells.pdf>
+File: figures_bw/fig3_exact_one_event_cells.pdf Graphic file (type pdf)
+<use figures_bw/fig3_exact_one_event_cells.pdf>
  [6]
-File: figures/fig1_fixed_truth_vs_prior_average.pdf Graphic file (type pdf)
-<use figures/fig1_fixed_truth_vs_prior_average.pdf>
- [7]
+File: figures_bw/fig1_fixed_truth_vs_prior_average.pdf Graphic file (type pdf)
+<use figures_bw/fig1_fixed_truth_vs_prior_average.pdf>
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 12.00128pt on input line 189.
+(Font)              scaled to size 12.00128pt on input line 214.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 8.00085pt on input line 189.
+(Font)              scaled to size 8.00085pt on input line 214.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 6.00064pt on input line 189.
+(Font)              scaled to size 6.00064pt on input line 214.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 11.99872pt on input line 189.
+(Font)              scaled to size 11.99872pt on input line 214.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 189.
+(Font)              scaled to size 7.99915pt on input line 214.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 189.
+(Font)              scaled to size 5.99936pt on input line 214.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 189.
+(hyperref)                removing `math shift' on input line 214.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 189.
+(hyperref)                removing `subscript' on input line 214.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 189.
+(hyperref)                removing `math shift' on input line 214.
 
-[8]
-File: figures/fig4_remedies_free_f.pdf Graphic file (type pdf)
-<use figures/fig4_remedies_free_f.pdf>
-File: figures/fig2_coverage_vs_events.pdf Graphic file (type pdf)
-<use figures/fig2_coverage_vs_events.pdf>
+[7] [8]
+File: figures_bw/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
+<use figures_bw/fig5_detection_vs_coverage.pdf>
  [9]
-File: figures/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
-<use figures/fig5_detection_vs_coverage.pdf>
- [10] [11] [12] [13] [14]
-Underfull \hbox (badness 3138) in paragraph at lines 337--338
+File: figures_bw/fig4_remedies_free_f.pdf Graphic file (type pdf)
+<use figures_bw/fig4_remedies_free_f.pdf>
+File: figures_bw/fig2_coverage_vs_events.pdf Graphic file (type pdf)
+<use figures_bw/fig2_coverage_vs_events.pdf>
+ [10] [11] [12] [13] [14] [15]
+Underfull \hbox (badness 3138) in paragraph at lines 367--368
 []\TU/LiberationSans(0)/m/n/10 A. P. Dawid. The well-calibrated Bayesian. \TU/L
 iberationSans(0)/m/it/10 Journal of the American Statistical Association\TU/Lib
 erationSans(0)/m/n/10 ,
  []
 
-[15] [16] (./main.aux)
+[16] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 713B12D9D38E47E168B3CC36742AD636;5235.
+(rerunfilecheck)             Checksum: 761DACCE688CED6D8BF63DA49E7DD779;6133.
  ) 
 Here is how much of TeX's memory you used:
- 18501 strings out of 476846
- 340162 string characters out of 5803823
- 1966627 words of memory out of 5000000
- 40174 multiletter control sequences out of 15000+600000
+ 18507 strings out of 476846
+ 340348 string characters out of 5803823
+ 1971627 words of memory out of 5000000
+ 40180 multiletter control sequences out of 15000+600000
  566583 words of font info for 126 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 79i,11n,114p,2957b,481s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,11n,114p,1611b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on main.pdf (16 pages).
