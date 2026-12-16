@@ -1,0 +1,322 @@
+% USRESP manuscript (blinded). Build with: xelatex main.tex (twice). Font: Liberation Sans (metric-compatible with Arial).
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage{graphicx,booktabs,setspace,caption,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\singlespacing
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified}
+\setlist{nosep,leftmargin=1.4em}
+\input{tables_auto.tex}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\Hz}{H_0}
+\newcommand{\Hdag}{H_0^{\dagger}}
+\newcommand{\Hstar}{H_0^{*}}
+\hypersetup{pdftitle={Fixed-truth coverage under hidden-host omission},pdfauthor={}}
+\begin{document}
+
+\section{Background and significance}
+
+\subsection{The scientific problem}
+A merging pair of black holes or neutron stars emits gravitational waves whose amplitude reveals the \emph{luminosity distance} $d$ to the source, but not its redshift. At low redshift the Hubble law $d \approx cz/H_0$ links the two, so a measured distance plus a redshift would give the Hubble constant $H_0$, the present expansion rate of the universe \cite{Gray2020}. When the source has no visible counterpart (a ``dark siren''), its redshift is inferred statistically: galaxies in the sky region are listed from a catalogue, and each is treated as a possible host. The resulting posterior for $H_0$ is a mixture over candidate hosts \cite{Gray2020,Gair2023}.
+
+Catalogues are incomplete: some hosts are missing. Analyses therefore add a term for the missing galaxies, whose form depends on modelling assumptions about the galaxy population \cite{Gray2020,Gair2023,Mastrogiovanni2023,Gray2023}. Because the true host population is unknowable for real data, simulation studies are the main tool for checking such analyses. The standard logic, stated clearly by Gair et al.\ \cite{Gair2023}, is that biases cannot arise when the analysis model and the data-generating process agree; so one varies the data-generating process, leaves the analysis unchanged, and sees what goes wrong. A common calibration check is a probability--probability plot: repeat the analysis many times, each time with a true $H_0$ drawn from the prior, and test whether the true value falls inside $X\%$ credible intervals about $X\%$ of the time \cite{Gair2023}. Recent work has examined wrong host-weighting assumptions and catalogue incompleteness on mock data \cite{Alfradique2025,VanWyngarden2025,Gray2026} (see Section~\ref{sec:lit}).
+
+\subsection{The statistical question}
+A $95\%$ credible interval is a statement about the posterior. A scientist reading it usually hears a statement about repeated experiments: ``intervals built this way contain the true $H_0$ about $95\%$ of the time.'' These are different claims. The first is guaranteed by Bayes' theorem under the analyst's own model. The second --- \emph{coverage at a fixed true value} --- is a frequentist property that holds in general only if the model is correct, and even then can vary with the true value. The prior-averaged version of coverage (what a probability--probability plot with prior-drawn truths estimates) can look perfect while fixed-truth coverage does not.
+
+We study this gap in the smallest model that still contains the key mechanism: a catalogue that omits one host. We ask how large the gap is, how it grows as events accumulate, whether standard remedies close it, and whether the analyst could detect the problem from the data.
+
+\subsection{What is already known}\label{sec:lit}
+Four results are established and are \emph{not} claimed here.
+\begin{itemize}
+\item \textbf{Misspecified posteriors.} If the model is wrong, the posterior concentrates at the parameter value minimising Kullback--Leibler divergence to the truth (the \emph{pseudo-true} value), is asymptotically normal with a variance determined by the second derivative of that divergence, and therefore generally has the wrong width: ``Bayesian credible sets are not valid confidence sets if the model is misspecified'' \cite{Kleijn2012}. Their Example~2.1 shows coverage that can approach 0 or 1.
+\item \textbf{Sandwich correction.} The maximum-likelihood estimator is asymptotically normal around the pseudo-true value with the ``sandwich'' covariance; replacing the posterior by a normal centred at the estimator with that covariance lowers frequentist risk \emph{for the pseudo-true value} \cite{Mueller2013}. Tempering the likelihood is a related repair \cite{Grunwald2017}.
+\item \textbf{Prior-averaged calibration.} Posterior quantiles are uniform when truths are drawn from the prior used in the analysis \cite{Cook2006,Talts2018,Dawid1982}, which is the basis of probability--probability checks such as those in \cite{Gair2023}.
+\item \textbf{Bias grows with events.} Gray et al.\ note that with only 249 events they ``are unable to conclude whether an incorrect assumption would lead to a biased result'' and that ``with enough events of comparable nature the bias would be detected'' \cite{Gray2020}.
+\end{itemize}
+What we add is narrower: a \emph{quantitative, exactly computed case study} of hidden-host omission. We could not find, in the dark-siren papers we examined (most only partly, see Section~\ref{sec:limits}), a calculation of fixed-truth coverage versus number of events for this problem; that is an absence in what we read, not a proof of absence.
+
+\subsection{Research questions}
+\begin{enumerate}[label=\textbf{RQ\arabic*.}]
+\item How far does fixed-truth coverage of a nominal $68\%$ and $95\%$ interval for $H_0$ fall below nominal when a hidden host is omitted, for one event, computed exactly?
+\item How does fixed-truth coverage change with the number of events $n$, and can the change be predicted from the pseudo-true value and the interval width?
+\item Do sandwich and tempering corrections, or a free missing-fraction model, restore coverage of the true $H_0$?
+\item Can the omission be detected from the observed distances, and how does detection compare with the loss of coverage?
+\end{enumerate}
+We hypothesise that bias from omission stays fixed while interval width shrinks like $n^{-1/2}$, so coverage should fall toward zero as $n$ grows, and that corrections targeting the pseudo-true value cannot repair it.
+
+\section{Methods}
+
+\subsection{Data-generating model}
+This is a simulation study; the ``data collection'' is the following generative model, implemented in the study's code base. Let $c=299{,}792.458$ km\,s$^{-1}$. The truth is $\Hstar\in\{60,70,80\}$ km\,s$^{-1}$Mpc$^{-1}$. Two \emph{listed} hosts have redshifts $z_1=0.02$ and $z_2=0.04$. A \emph{hidden} host at $z_h\in\{0.025,0.03,0.035\}$ is absent from the catalogue and hosts a fraction $f\in\{0,0.15,0.30,0.45\}$ of events; the listed hosts share the rest with weights $v=(0.7,0.3)$. For an event in host $k$ the observed distance is
+\begin{equation}
+d\mid k \sim \mathcal N\!\big(\mu_k,\sigma^2\big)\ \text{truncated to } d>0,\qquad \mu_k=\frac{c z_k}{\Hstar},\qquad \sigma=\nu\,\frac{0.03\,c}{\Hstar},
+\label{eq:gen}
+\end{equation}
+where $\nu\in\{0.05,0.10,0.20\}$ is the distance-noise fraction. The noise $\sigma$ is known to the analyst. Events are independent. The design crosses $3\times3\times4\times3=108$ cells (for $f=0$ the hidden redshift has no effect).
+
+\subsection{Analysis models}
+For host $j$ the truncated normal density is $g_j(d;H)=\varphi\!\big((d-\mu_j(H))/\sigma\big)\big/\big(\sigma\,\Phi(\mu_j(H)/\sigma)\big)$ with $\mu_j(H)=cz_j/H$. The prior is uniform on $[50,90]$. Two analyses are compared.
+\begin{itemize}
+\item \textbf{Omitted-host analysis}: $L(H;d)=\sum_{j=1}^{2} v_j\,g_j(d;H)$. This is what a catalogue-only analysis computes.
+\item \textbf{Oracle analysis}: $L_o(H;d)=(1-f)\sum_{j=1}^{2}v_j g_j(d;H)+f\,g_h(d;H)$, which knows $f$ and $z_h$. It is an upper bound, not a usable method.
+\end{itemize}
+With $n$ events the posterior is $\pi(H\mid d_{1:n})\propto \mathbf 1_{[50,90]}(H)\prod_i L(H;d_i)$, evaluated on a grid of step $0.025$. Reported intervals are equal-tailed ($16$--$84\%$ and $2.5$--$97.5\%$ quantiles of the trapezoid-rule cumulative distribution). Two further arms of the original experiment (reversed and equal host weights) are not analysed here.
+
+\subsection{Coverage}
+Write $I(D)$ for the interval. The \emph{fixed-truth coverage} at truth $\theta$ is $c(\theta)=P_\theta(\theta\in I(D))$. The \emph{prior-averaged} coverage is $\int c(\theta)\,\pi(\theta)\,d\theta$.
+\begin{proposition}[known; \cite{Cook2006,Talts2018,Dawid1982}]\label{prop:identity}
+Suppose $\theta\sim\pi$, $D\mid\theta\sim p(\cdot\mid\theta)$ and $I(D)$ is a posterior credible set of content $a$ computed from the same $\pi$ and $p$. Then $\int c\,d\pi=a$. Consequently $\pi\{c<a-\delta\}\le(1-a)/\delta$ for every $\delta>0$.
+\end{proposition}
+\emph{Proof.} The joint probability of $\theta\in I(D)$ is $E[P(\theta\in I(D)\mid D)]=a$ by definition of a credible set, and equals $\int c\,d\pi$ by Fubini's theorem. Because $E[c-a]=0$, $E[(a-c)_+]=E[(c-a)_+]\le 1-a$, and Markov's inequality gives the bound. $\square$
+
+The proposition requires the analysis model to equal the generator and, for our model, a fixed $\sigma$ (in Eq.~\eqref{eq:gen} $\sigma$ depends on $\Hstar$; we use a fixed $\sigma$ whenever we check the identity).
+
+\subsection{Pseudo-true value and asymptotic coverage}
+Let $g$ be the true event density (including the hidden host) and $\ell(H;d)=\log L(H;d)$. The pseudo-true value is $\Hdag=\arg\max_H E_g[\ell(H;D)]$, the Kullback--Leibler projection \cite{Kleijn2012}. We obtain it numerically by quadrature. A heuristic closed form follows if $\sigma$ is small compared with the host spacing: each hidden-host event is then attributed to its nearest listed host $j$; with $u=1/H$ and $Z=\sum_k v_k z_k^2$,
+\begin{equation}
+\Hdag\approx \Hstar\,\frac{(1-f)Z+f z_j^2}{(1-f)Z+f z_j z_h},\qquad j=1\ (z_h<0.03),\quad j=2\ (z_h>0.03).
+\label{eq:pseudo}
+\end{equation}
+This is an approximation with no error bound; we test it numerically and report where it fails.
+
+Define the per-event constants $I=-E_g[\ell''(\Hdag)]$ and $J=E_g[\ell'(\Hdag)^2]$. Under the regularity conditions of \cite{Kleijn2012} (we did not verify them for this truncated, boundary-constrained model), the posterior of $n$ events is approximately $\mathcal N(\hat H,(nI)^{-1})$ and $\hat H\approx\mathcal N(\Hdag,J/(nI^2))$. A central interval of nominal level $1-\alpha$ (with $z=z_{1-\alpha/2}$) then covers the \emph{true} value with probability
+\begin{equation}
+\mathrm{cov}_n\;\approx\;\Phi(z r-\tau_n)-\Phi(-z r-\tau_n),\qquad r=\sqrt{I/J},\quad \tau_n=\sqrt n\,\frac{(\Hdag-\Hstar)\,I}{\sqrt J}.
+\label{eq:collapse}
+\end{equation}
+Here $r$ is the ratio of posterior to sandwich standard deviation (the width mismatch of \cite{Kleijn2012}), and $\tau_n$ is the bias in units of the sampling standard deviation, which grows like $\sqrt n$. Equation~\eqref{eq:collapse} is a direct consequence of the cited results, not a new theorem; its value here is to be tested against exact and simulated coverage.
+
+\subsection{Computation}
+\textbf{Exact coverage by quadrature.} For one event, $c(\theta)=\sum_k w_k\int \mathbf 1\{\theta\in I(d)\}\,g_k(d;\theta)\,dd$, evaluated on a fine distance grid with the study's interval rule; for $n=2,3$ the same sum runs over a grid in each event's distance. Quadrature error is assessed by halving the step. \textbf{Monte Carlo.} Event pools of 100 are simulated per replicate and the first $n$ events are used for $n\in\{5,10,30,100\}$ (same data for both analyses); $2{,}000$ replicates per cell (standard error $\le0.011$), and $200{,}000$ replicates for $n\le3$ validation. \textbf{Remedies.} The \emph{sandwich interval} is $\hat H\pm z\sqrt{\sum_i s_i^2}/|\ell''(\hat H)|$ with finite-difference scores $s_i$ and curvature at the posterior mode \cite{Mueller2013}. The \emph{tempered posterior} is proportional to $\exp\{\eta\sum_i\ell_i\}$ with $\eta=\min\{1,|\ell''|/\sum_i s_i^2\}$ estimated from the data; this is a simple width-matching device, not the SafeBayes procedure of \cite{Grunwald2017}. \textbf{Free missing fraction.} The analyst adds a component for hidden hosts with fraction $f\sim U[0,0.6]$ and marginalises $f$ and $H_0$ on a grid; the missing component is either (a) a point host at the true $z_h$ or (b) hosts spread over $z\in[0.005,0.06]$ with weights $\propto z^2$ (volume-uniform), which has the wrong shape. \textbf{Detection.} Let $\hat H$ be the posterior mode of the omitted model and $F$ its predictive cumulative distribution function. The statistic is the Kolmogorov--Smirnov distance of $F(d_i;\hat H)$ from uniform; its $95\%$ critical value is the $95$th percentile of the statistic in $f=0$ replicates at the same noise (calibrated by simulation at the true parameters, which an analyst cannot do exactly).
+
+\subsection{Verification and reproducibility}
+All experiment code is version-controlled; the experiment archives were produced by an automated workflow at one recorded source revision. We (i) matched archive file hashes with the digests recorded in the repository, (ii) rebuilt every summary row from the raw rows, (iii) recomputed posteriors for random rows with a separate implementation of the likelihood written for this study, (iv) regenerated the whole surface experiment from its seed, and (v) ran the repository's test suite (Section~\ref{sec:verify}). Software: Python 3.13, NumPy 2.5, SciPy 1.18, pandas 3.0, matplotlib 3.11, pytest 9.1.
+
+\section{Results}
+
+\subsection{Verification of the existing results}\label{sec:verify}
+\begin{table}[ht]
+\centering\small
+\caption{Verification of archived results. ``Independent'' means recomputed with a likelihood implementation written separately from the study code. Only the surface experiment was regenerated from its seed.}
+\label{tab:verify}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Surface & Prior-support & Assumptions\\
+\midrule
+Archive hash equals recorded digest & yes & yes & yes\\
+Raw rows / summary rows & 86,400 / 432 & 86,400 / 432 & 105,600 / 528\\
+Summary rows matching rebuild & 432 / 432 & 432 / 432 & 528 / 528\\
+Random rows reproduced independently & 3,000 & 3,000 & 3,000\\
+\quad max difference (limits, Mpc units) & $2.6{\times}10^{-12}$ & $1.7{\times}10^{-10}$ & $5.9{\times}10^{-12}$\\
+Seeded regeneration of all rows & 86,400 rows, max diff $5.7{\times}10^{-14}$ & not done & not done\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:verify} shows that the three archives are the recorded ones, that their summary tables follow from their raw rows, and that sampled posteriors are reproduced to numerical precision. The surface experiment's 86,400 rows are reproduced in full by the seeded code (maximum absolute difference in any numeric column $5.7\times10^{-14}$; all host indices and coverage indicators identical). The repository's test suite (656 tests) gave 655 passes and one failure, caused by the package not being installed in the test environment (a metadata lookup raises an error); no test logic failed. A fourth, paired experiment is not used here. The independent likelihood matches the study code to $<10^{-15}$ in density on 1,200 random draws. In the exact-versus-Monte-Carlo check of Section~\ref{sec:multi}, the largest difference over 16 cases was $0.0056$.
+
+\subsection{One event: exact fixed-truth coverage}
+\begin{table}[ht]
+\centering
+\caption{Single-event coverage (68\% / 95\%), averaged with equal weight over the 27 noise--truth--hidden-redshift cells at each $f$. ``Exact'' is by quadrature; ``200 reps'' is the mean of 200-replicate simulated cell coverages in the verified archive.}
+\label{tab:exactone}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Omitted host} & \multicolumn{2}{c}{Oracle}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$f$ & Exact & 200 reps & Exact & 200 reps\\
+\midrule
+\tabExactOne
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:exactone} gives the equal-cell averages. With a hidden host the omitted analysis falls below nominal ($0.864$ at $95\%$ for $f=0.45$), while the oracle \emph{over}covers (about $0.987$), and even with no hidden host the interval over-covers ($0.788/0.980$), an effect of the hard prior bounds and truncation rather than of omission. Individual cells vary far more than the averages: the worst omitted-host cell has coverage \minBaseSixtyEight{} at $68\%$ and \minBaseNinetyFive{} at $95\%$, while oracle cells lie between \minOracleNinetyFive{} and \maxOracleNinetyFive{} at $95\%$ (Figure~\ref{fig:cells}).
+
+Simulation and quadrature agree. Over the 216 cell--arm pairs for the two analyses, the standard deviation of the simulated-minus-exact standardised difference is \zsdSixtyEight{} (68\%) and \zsdNinetyFive{} (95\%); \nzOver{} of the 432 comparisons exceed $|z|=3$ (about 1 expected by chance; the observations are shared between the two arms, so the comparisons are not independent). The single-event simulations therefore add no information beyond the exact calculation.
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{figures/fig3_exact_one_event_cells.pdf}
+\caption{Exact single-event 95\% coverage in each of the 108 design cells, by hidden fraction (offset horizontally for visibility). The omitted-host analysis (squares) loses coverage as $f$ grows and varies widely between cells, whereas the oracle (circles) stays at or above nominal. The black line marks $0.95$. Scientific meaning: even for one event, averages hide cell-to-cell differences of tens of percentage points.}
+\label{fig:cells}
+\end{figure}
+
+\subsection{Prior-averaged versus fixed-truth coverage}
+\begin{table}[ht]
+\centering
+\caption{Prior-averaged coverage (68\% / 95\%) for one event with $\sigma$ held fixed (value for $\Hstar=70$), $f=0.30$, $z_h=0.035$, truth drawn uniformly from $[50,90]$ (80 midpoints). The last column gives the range of oracle fixed-truth 95\% coverage across those truths.}
+\label{tab:identity}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Noise & Oracle (prior average) & Omitted (prior average) & Oracle fixed-truth range\\
+\midrule
+\tabIdentity
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:identity} confirms Proposition~\ref{prop:identity} numerically: the oracle's prior-averaged coverage equals nominal ($0.680/0.951$) at every noise level, and the omitted analysis falls short ($0.511/0.750$ at $5\%$ noise). At $20\%$ noise the omitted analysis has prior-averaged coverage $0.670/0.948$, close to nominal, so a prior-averaged check would miss the omission there. Figure~\ref{fig:fixedtruth} shows what the average conceals for the oracle at $10\%$ noise: fixed-truth $95\%$ coverage lies between \oracleMinInterior{} and \oracleMaxInterior{} for truths from $55$ to $85$ but drops toward zero at the edges of the prior, and the average is \oracleMargFig{}. A probability--probability plot with prior-drawn truths sees only the average.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\textwidth]{figures/fig1_fixed_truth_vs_prior_average.pdf}
+\caption{Exact fixed-truth 95\% coverage versus true $H_0$ for one event (fixed $\sigma$, $f=0.30$, $z_h=0.035$, $10\%$ noise). Dotted horizontal lines are the prior averages (oracle \oracleMargFig{}, omitted \baseMargFig{}). Scientific meaning: a prior-averaged calibration check can report near-perfect calibration while coverage at particular true values is far from nominal, here especially near the prior boundaries.}
+\label{fig:fixedtruth}
+\end{figure}
+
+\subsection{More events}\label{sec:multi}
+\begin{table}[ht]
+\centering
+\caption{95\% coverage of the true $\Hstar=70$ versus number of events $n$. $n\le3$: exact by quadrature (accurate to about $\pm0.005$ for $n=3$; independently confirmed by 200,000 replicates, largest difference $0.0056$). $n\ge5$: 2,000 replicates (standard error $\le0.011$). Hidden host $z_h=0.035$.}
+\label{tab:multi}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Noise & Analysis & 1 & 2 & 3 & 5 & 10 & 30 & 100\\
+\midrule
+\tabMulti
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:multi} answers RQ2 for these cells. With $f=0.30$ the omitted analysis loses coverage steadily: at $5\%$ noise, $0.69\to0.55\to0.46$ for $n=1,2,3$ and $0.34,\,0.14,\,0.005,\,0.000$ for $n=5,10,30,100$. The oracle stays within Monte Carlo error of $0.95$ at every $n$ ($0.941$--$0.958$ for $n\ge5$), and with no hidden host the omitted analysis is also nominal. At $n=100$ the omitted analysis has mean error $+4.4$ (5\% noise) and $+4.2$ km\,s$^{-1}$Mpc$^{-1}$ (10\%), while the $95\%$ interval is only $1.5$ and $3.1$ wide: the bias does not shrink but the interval does. At $10\%$ noise a single event over-covers ($0.994$), and omission becomes visible only as events accumulate. Figure~\ref{fig:fig2} plots these coverages with Monte Carlo error bars.
+
+\subsection{The pseudo-true value and the collapse formula}
+\begin{table}[ht]
+\centering
+\caption{Pseudo-true $\Hdag$ for $\Hstar=70$, $f=0.30$: separated-host approximation, Eq.~\eqref{eq:pseudo}, and numerical maximisation of $E_g[\ell]$ (grid step $0.05$). The tie case $z_h=0.03$ has no closed form.}
+\label{tab:pseudo}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Noise & $z_h$ & Eq.~\eqref{eq:pseudo} & Numerical\\
+\midrule
+\tabPseudo
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:pseudo} separates three regimes. At $5\%$ noise the approximation is accurate (over the non-tie cells the largest absolute difference is $0.021$); at $10\%$ it is off by up to $0.30$; at $20\%$ noise it fails (differences up to $6.0$, and the predicted shift is several times the true one) because $\sigma$ is comparable to the host spacing. The tie case $z_h=0.03$ gives a much larger shift (e.g.\ $79.3$ at $5\%$ noise) that we do not explain; for $\Hstar=80$ the unconstrained maximiser lies beyond the prior bound $90$ in some tie cells, so the posterior is pushed against the prior edge. The approximation should not be used outside its stated regime.
+
+\begin{table}[ht]
+\centering
+\caption{Collapse formula, Eq.~\eqref{eq:collapse}, versus 2,000-replicate simulation for the omitted analysis ($f=0.30$, $z_h=0.035$; a second run with different seeds, so values differ from Table~\ref{tab:multi} by Monte Carlo error). Constants at 5\% noise: $I=\collI$, $J=\collJ$, $r=\collr$; at 10\%: $I=\collIb$, $J=\collJb$, $r=\collrb$.}
+\label{tab:collapse}
+\begin{tabular}{@{}lccccc c@{}}
+\toprule
+Noise & $n$ & $\tau_n$ & Sim.\ 95\% & Formula 95\% & Sim.\ 68\% & Formula 68\%\\
+\midrule
+\tabCollapse
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:collapse} compares Eq.~\eqref{eq:collapse}, which has no fitted parameter, with simulation. The formula tracks the simulations within $0.031$ in every case; the largest gap ($0.031$) is at $10\%$ noise, $n=30$ ($0.199$ simulated versus $0.230$). Agreement is best at small bias-to-width ratio and where the posterior is nearly normal. We did not test the formula at $20\%$ noise or in the tie case, where the pseudo-true value is poorly approximated.
+
+\subsection{Remedies and a free missing fraction}
+\begin{table}[ht]
+\centering
+\caption{95\% coverage of the true $\Hstar$ for the omitted-host data ($f=0.30$), and at $n=100$ coverage of the pseudo-true $\Hdag$ and mean interval width (km\,s$^{-1}$Mpc$^{-1}$). 2,000 replicates (same second run as Table~\ref{tab:collapse}).}
+\label{tab:remedies}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Noise & Interval & $n{=}10$ & $n{=}30$ & $n{=}100$ & covers $\Hdag$, $n{=}100$ & width, $n{=}100$\\
+\midrule
+\tabRemedies
+\bottomrule
+\end{tabular}
+\end{table}
+Sandwich intervals and tempered posteriors are wider and restore coverage of $\Hdag$ (about $0.945$ at $n=100$, against $0.71$--$0.88$ for the standard posterior), but coverage of the true $H_0$ remains at $0.000$--$0.013$ at $n=100$ (Table~\ref{tab:remedies}, Figure~\ref{fig:cov-n}). This is the expected outcome, since these methods target $\Hdag$ \cite{Mueller2013,Kleijn2012}, not a failure of implementation. They also cost coverage when the model is right: with $f=0$ the sandwich interval covers only $0.83$ at $n=5$ (5\% noise; Table~\ref{tab:remnull}).
+\begin{table}[ht]
+\centering
+\caption{Control with no hidden host ($f=0$): 95\% coverage of $H_0=70$ by interval type and number of events.}
+\label{tab:remnull}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Noise & Interval & $n{=}5$ & $n{=}10$ & $n{=}30$ & $n{=}100$\\
+\midrule
+\tabRemediesNull
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{95\% coverage of the true $H_0$ with a free missing fraction $f\sim U[0,0.6]$ (2,000 replicates). ``Point host'' places the missing component at the true $z_h$ (information an analyst would not have); ``volume-uniform'' spreads it over $z\in[0.005,0.06]$ with weight $\propto z^2$.}
+\label{tab:freef}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+True $f$ & Noise & Missing component & $n{=}5$ & $n{=}10$ & $n{=}30$ & $n{=}100$\\
+\midrule
+\tabFreeF
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:freef} addresses RQ3. If the missing component has the right shape and location, a free fraction restores nominal coverage at every $n$ ($0.948$--$0.957$ at $f=0.30$) and recovers $f$ (posterior mean about $0.30$), at the price of slightly wider intervals (mean $95\%$ width $1.71$ versus $1.66$ for the oracle at $n=100$, $5\%$ noise). If the missing component is spread over redshift while the truth is one host, coverage still collapses ($0.07$ at $5\%$ noise and $0.003$ at $10\%$ noise at $n=100$). With $f=0$ both free-fraction analyses remain close to nominal ($0.94$--$0.98$). We tested one mis-shaped alternative only; it is our simplified stand-in, not an implementation used in dark-siren software.
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{figures/fig4_remedies_free_f.pdf}
+\caption{95\% coverage of the true $H_0$ versus number of events for the omitted-host analysis, its sandwich and tempered corrections, the closed-form prediction (dotted), and two free-fraction analyses ($f=0.30$, 2,000 replicates per point). Scientific meaning: corrections that target the pseudo-true value do not rescue coverage of the true value; a flexible missing fraction works only if its shape is right.}
+\label{fig:cov-n}
+\end{figure}
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{figures/fig2_coverage_vs_events.pdf}
+\caption{Coverage of the true $H_0=70$ versus number of events: omitted host (squares), oracle (circles) and no hidden host (triangles). Points at $n=1$--$3$ come from 200,000 replicates; $n=5$--$100$ from 2,000. Bars are 95\% Monte Carlo intervals. Scientific meaning: omission produces coverage that decays with $n$, while the oracle stays near nominal.}
+\label{fig:fig2}
+\end{figure}
+
+\subsection{Can the omission be detected?}
+\begin{table}[ht]
+\centering
+\caption{Power of the Kolmogorov--Smirnov test on predictive probability-integral-transform values ($f=0.30$ versus the $f=0$ null at the same noise), compared with the 95\% coverage of the standard omitted-host interval at the same $n$.}
+\label{tab:detect}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Noise & Quantity & $n{=}5$ & $n{=}10$ & $n{=}30$ & $n{=}100$\\
+\midrule
+\tabDetect
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:detect} addresses RQ4. At $n=10$ the interval already covers only $0.14$ ($5\%$ noise) or $0.53$ ($10\%$) of the time, while the test detects the omission in $58\%$ and $38\%$ of data sets. Power reaches $0.95$ at $n=30$ for $5\%$ noise and $0.77$ for $10\%$ noise, and about $1.00$ at $n=100$, by which time coverage has largely collapsed. The test is one statistic, and its null was calibrated using knowledge of the true parameters, so these powers are optimistic for an analyst.
+
+\section{Discussion and conclusions}
+
+\subsection{Answers to the research questions}
+\textbf{RQ1.} For one event, omission lowers fixed-truth coverage modestly on average ($0.864$ at $95\%$ for $f=0.45$) but very unevenly across cells (worst cell \minBaseNinetyFive{}); averages hide this. \textbf{RQ2.} Coverage decays with $n$ because bias is fixed while width shrinks; Eq.~\eqref{eq:collapse}, built on known misspecification theory, reproduces the simulated decay without fitting in the cells tested. \textbf{RQ3.} Sandwich and tempering correct the width for $\Hdag$ but cannot remove the bias; a free missing fraction restores coverage only when the shape of the missing population is right. \textbf{RQ4.} In the one test examined, detection lags the damage.
+
+\subsection{Relation to the literature}
+Our findings are quantitative instances of results already in the literature: credible sets are not confidence sets under misspecification and may under-cover to extreme degrees \cite{Kleijn2012}; the sandwich correction targets the pseudo-true value \cite{Mueller2013}; and calibrations averaged over the prior hold for consistent models \cite{Cook2006,Talts2018}. Gray et al.\ anticipate qualitatively that bias becomes visible as events accumulate \cite{Gray2020}, and Gair et al.\ explain why simulation studies should vary the data-generating process \cite{Gair2023}; their probability--probability check, as we read it, averages over a prior-drawn $H_0$. What we contribute is a small, fully computed case study of how large the fixed-truth failure is for hidden-host omission, how fast it grows, why standard repairs do not address it, and how the behaviour depends on the shape of the missing population. Entries marked ``full-text verification pending'' in the reference list were only partly read.
+
+\subsection{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Toy model.} Three hosts, one event per host draw, known Gaussian distance noise proportional to $1/\Hstar$, a uniform prior on $[50,90]$, and no gravitational-wave selection effects, sky localisation, galaxy luminosity weighting or real catalogue. Results do not quantify any real dark-siren measurement.
+\item \textbf{Few conditions.} Multi-event results are for truth $70$, hidden host $z_h=0.035$, noise $5\%$ and $10\%$, $f\in\{0,0.30\}$. Other truths, hosts, $20\%$ noise and the tie case were examined only for one event (and the pseudo-true value).
+\item \textbf{Asymptotics.} Eq.~\eqref{eq:collapse} was tested only in the cells listed, and its regularity conditions were not verified for this truncated model with prior boundaries.
+\item \textbf{Remedies.} Our tempering is a simple width-matching device, not SafeBayes; no bootstrap interval was tried; the sandwich interval undercovers at small $n$.
+\item \textbf{Free fraction.} One mis-shaped alternative, designed by us; the known-location variant uses information an analyst lacks.
+\item \textbf{Detection.} One statistic, with a null calibrated at the true parameters.
+\item \textbf{Verification scope.} Only the surface experiment was regenerated from its seed in full; the other two archives were checked by hashes, summary rebuilds and 3,000 random rows each. Monte Carlo results for $n\ge5$ come from a single seed per cell.
+\item \textbf{Literature.} The supplied papers by Kleijn and van der Vaart, M\"uller, Gr\"unwald and van Ommen, Gray et al.\ and Gair et al.\ were read in the passages cited, not in full; five other dark-siren papers were read only partly. The absence of an identical study in these papers does not establish novelty.
+\end{itemize}
+
+\subsection{Future work}
+The most useful extensions are: realistic hidden-host distributions over redshift and several hidden hosts; unknown noise and selection effects; other truths and hosts for the multi-event runs; full SafeBayes and bootstrap comparators; a parametric-bootstrap version of the detection test; and checking whether Eq.~\eqref{eq:collapse} holds in the high-noise and tie regimes.
+
+\subsection{Conclusion}
+In a transparent model where a catalogue omits a host carrying $30\%$ of events, a nominal $95\%$ interval for $H_0$ covers the true value $0.34$ of the time after five events and essentially never after thirty (at $5\%$ distance noise), although a prior-averaged calibration check can look acceptable and the effect is hardly visible for a single event. The decay follows from a fixed bias and a shrinking width, is predicted by an asymptotic formula that rests on known theory, is not repaired by sandwich or tempering corrections, and is avoided by a free missing fraction only when the missing population's shape is right. These conclusions are for a toy model and should be read as a warning about what simple calibration checks can miss, not as a measurement of real-data bias.
+
+\bibliographystyle{plain}
+\begin{thebibliography}{99}\small
+\bibitem{Gray2020} R.~Gray, I.~Maga\~na Hernandez, H.~Qi, A.~Sur, et al. Cosmological inference using gravitational wave standard sirens: a mock data analysis. arXiv:1908.06050 (v4, 2020).
+\bibitem{Gair2023} J.~R. Gair, A.~Ghosh, R.~Gray, D.~E. Holz, S.~Mastrogiovanni, S.~Mukherjee, et al. The Hitchhiker's guide to the galaxy catalog approach for dark siren gravitational-wave cosmology. arXiv:2212.08694 (v1, 2022).
+\bibitem{Kleijn2012} B.~J.~K. Kleijn and A.~W. van der Vaart. The Bernstein--von Mises theorem under misspecification. \emph{Electronic Journal of Statistics}, 6:354--381, 2012. doi:10.1214/12-EJS675.
+\bibitem{Mueller2013} U.~K. M\"uller. Risk of Bayesian inference in misspecified models, and the sandwich covariance matrix. \emph{Econometrica}, 81(5):1805--1849, 2013. doi:10.3982/ECTA9097.
+\bibitem{Grunwald2017} P.~Gr\"unwald and T.~van Ommen. Inconsistency of Bayesian inference for misspecified linear models, and a proposal for repairing it. \emph{Bayesian Analysis}, 12(4), 2017; arXiv:1412.3730.
+\bibitem{Cook2006} S.~R. Cook, A.~Gelman, and D.~B. Rubin. Validation of software for Bayesian models using posterior quantiles. \emph{Journal of Computational and Graphical Statistics}, 15(3):675--692, 2006. [details from memory; not yet checked against the source]
+\bibitem{Talts2018} S.~Talts, M.~Betancourt, D.~Simpson, A.~Vehtari, and A.~Gelman. Validating Bayesian inference algorithms with simulation-based calibration. arXiv:1804.06788, 2018. [details from memory; not yet checked against the source]
+\bibitem{Dawid1982} A.~P. Dawid. The well-calibrated Bayesian. \emph{Journal of the American Statistical Association}, 77(379):605--610, 1982. [details from memory; not yet checked against the source]
+\bibitem{Mastrogiovanni2023} S.~Mastrogiovanni, D.~Laghi, R.~Gray, et al. Joint population and cosmological properties inference with gravitational waves standard sirens and galaxy surveys. arXiv:2305.10488 (v2, 2023). [full-text verification pending]
+\bibitem{Gray2023} R.~Gray, F.~Beirnaert, C.~Karathanasis, et al. Joint cosmological and gravitational-wave population inference using dark sirens and galaxy catalogues. arXiv:2308.02281 (v2). [full-text verification pending]
+\bibitem{Alfradique2025} V.~Alfradique, C.~R. Bom, T.~Castro, et al. Systematic bias in dark siren statistical methods and its impact on Hubble constant measurement. arXiv:2503.18887 (v2, 2025). [full-text verification pending]
+\bibitem{VanWyngarden2025} N.~VanWyngarden, M.~Fishbach, A.~Vijaykumar, et al. How low can you go: constraining the effects of catalog incompleteness on dark siren cosmology. arXiv:2511.04786 (v1). [full-text verification pending]
+\bibitem{Gray2026} R.~Gray, et al. Expanding the scope of dark siren cosmology: inferring the population properties of gravitational wave-hosting galaxies. arXiv:2609.04991 (v1, 2026). [full-text verification pending]
+\end{thebibliography}
+
+\end{document}

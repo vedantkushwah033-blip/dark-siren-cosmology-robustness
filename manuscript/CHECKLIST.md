@@ -1,0 +1,19 @@
+# USRESP compliance and readiness checklist (status 2026-12-16; paper NOT declared submission-ready)
+
+## Satisfied (checked)
+- Main text 13 pages including all tables/figures and references (limit 20 excluding references); every section and subsection headed; 11 pt, single spacing, 1-inch margins; PDF output.
+- Separate title page with title and abstract only (139 words, limit 150); no author, sponsor or institution names in text; PDF author metadata empty; no repository URL.
+- Results come from repository result files; numeric values in tables are generated from them (`make_figures_tables.py`); statements in the text were checked against the JSON results (widths, power, free-fraction ranges corrected after audit).
+- Verified vs not-regenerated distinction stated (Table 1, Sec. 3.1, Limitations).
+- Draft AI disclosure written (`AI_USE_DISCLOSURE_DRAFT.md`), clearly marked draft.
+
+## Unresolved / needs the author
+- Faculty sponsor name and email, submission time zone, exact deadline (17 Dec 2026 is as stated by the author; not in the rules text), eligibility and research dates: placeholders only, nothing invented.
+- AI disclosure must be reviewed and completed by the author.
+- Font: Liberation Sans used because Arial is not installed; figures use DejaVu Sans, and table digits use a math font. If the competition inspects fonts, rebuild with Arial.
+- Literature: Gray 2020, Gair 2023, Kleijn–van der Vaart, Müller, Grünwald–van Ommen read in passages only; five other dark-siren papers only partly (marked "full-text verification pending"). Cook–Gelman–Rubin, Talts et al., Dawid references are from memory and not checked. Journal details for Gray and Gair unverified (arXiv cited). Novelty is not established.
+- Regularity conditions for the asymptotic formula not checked; formula untested at 20% noise and tie case.
+- Multi-event results only for truth 70, z_h=0.035, 5%/10% noise; single seed per cell for n>=5.
+- Test suite: 1 failure (environment, see REPRODUCE.md).
+- Independent full audit (second reader/agent) of the manuscript not yet done; the abstract's "essentially zero" and other claims should be re-read by the author.
+- Blind-review check of PDF metadata/figure text by the author before upload.
