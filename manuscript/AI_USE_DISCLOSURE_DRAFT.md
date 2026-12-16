@@ -10,3 +10,5 @@ Generative AI was used in this project. The author used Claude (Anthropic; model
 - draft the manuscript text, tables, figures and captions, and audit numbers against result files.
 
 The author [DESCRIBE: chose the research question and scope; supplied the repository and archives; decided which experiments to run; reviewed the code, results and text; checked citations against the sources — AUTHOR TO CONFIRM WHICH OF THESE IS TRUE]. The author is responsible for the content. [Confirm that no confidential or identifying data were entered other than as listed.]
+
+Addendum (draft): the assistant also designed and ran the later experiments (bootstrap detection, generality runs, prior-averaged coverage) after the author approved them, read the supplied papers (Rubin; Syring and Martin; Bissiri et al.; Gelman et al.; Frazier et al.), and revised the manuscript accordingly. [AUTHOR: confirm your own role in each step.]

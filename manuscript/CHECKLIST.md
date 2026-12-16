@@ -17,3 +17,10 @@
 - Test suite: 1 failure (environment, see REPRODUCE.md).
 - Independent full audit (second reader/agent) of the manuscript not yet done; the abstract's "essentially zero" and other claims should be re-read by the author.
 - Blind-review check of PDF metadata/figure text by the author before upload.
+
+---
+## Update 2026-12-17 (after Experiments A-D; manuscript revised)
+Main text now 16 pages including references (limit 20 excluding references). Title and abstract rewritten from the new findings (132 words).
+New evidence (all single seed per cell, not independently re-implemented): A (bootstrap detection, 2,000 reps, B=200; truth 70, z_h=0.035), B (truths 60/80, z_h=0.025), C/D (prior-averaged coverage, priors [50,90] and [40,100]). Results in docs/usresp_exp_AB_results_2026-12-16.md and docs/usresp_exp_ACD_status_2026-12-16.md.
+Corrections made: the earlier claim that prior-averaged checks look fine under omission was removed (they collapse too at 5-10% noise); oracle fixed-truth variation is a small-n boundary effect, with lowest binned values (0.87-0.89) at 20% noise, n=10 in the outermost bins.
+Still unresolved: sponsor details, deadline/time zone, AI disclosure review, Arial font, Lilliefors and Bayarri-Berger not read (Lilliefors cited from a secondary source; Bayarri-Berger not cited), Cook/Talts/Dawid from memory, Gray/Gair journal details, five dark-siren papers only partly read, Frazier volume/pages from search record, full independent audit by a second reader NOT done, pytest not re-run after adding new files (no existing file changed; last run 655 passed/1 environment failure at ecb26088).
