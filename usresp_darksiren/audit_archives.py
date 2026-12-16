@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 from hh_model import *
 d,kind=sys.argv[1],sys.argv[2]
 pr=pd.read_csv(f'{d}/per_run.csv'); su=pd.read_csv(f'{d}/summary.csv')
-fcol='hidden_fraction' if kind=='ps' else 'true_hidden_fraction'; zcol='hidden_redshift' if kind=='ps' else 'true_hidden_redshift'
+fcol='hidden_fraction' if kind in('ps','sf') else 'true_hidden_fraction'; zcol='hidden_redshift' if kind in('ps','sf') else 'true_hidden_redshift'
 keys=['true_H0','noise_fraction',fcol,zcol]+(['prior_min','prior_max'] if kind=='ps' else [])+['inference_arm']
 print('per_run rows',len(pr),'arms',sorted(pr.inference_arm.unique()))
 g=pr.groupby(keys).agg(replicates=('replicate','size'),mean_error=('median_error','mean'),rmse_error=('median_error',lambda x:np.sqrt((x**2).mean())),coverage_68=('covered_68','mean'),coverage_95=('covered_95','mean'),mean_width_68=('width_68','mean'),mean_width_95=('width_95','mean')).reset_index()
