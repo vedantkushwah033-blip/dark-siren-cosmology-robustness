@@ -1,7 +1,7 @@
 % Journal-style (IEEE-like two-column) rendering of the USRESP manuscript. Blinded. Build: xelatex journal.tex (twice).
-\documentclass[11pt,twocolumn]{article}
+\documentclass[10pt,twocolumn]{article}
 \usepackage[letterpaper,margin=1in,columnsep=0.25in]{geometry}
-\usepackage{fontspec}\setmainfont{Liberation Sans}[Scale=1.0]
+\usepackage{fontspec}\setmainfont{TeX Gyre Termes}
 \usepackage{amsmath,amssymb,amsthm}\usepackage{unicode-math}\setmathfont{Latin Modern Math}
 \usepackage{graphicx,booktabs,setspace,caption,enumitem,xcolor,microtype}
 \usepackage[hidelinks]{hyperref}
@@ -10,14 +10,14 @@
 \makeatletter
 \def\p@subsection{\thesection.}
 \def\@seccntformat#1{\csname the#1\endcsname.\hspace{0.6em}}
-\renewcommand\section{\@startsection{section}{1}{0pt}{2.2ex plus .4ex}{1.2ex}{\centering\normalfont\small\bfseries\MakeUppercase}}
+\renewcommand\section{\@startsection{section}{1}{0pt}{2.2ex plus .4ex}{1.2ex}{\centering\normalfont\small\scshape}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{1.6ex plus .3ex}{0.8ex}{\normalfont\itshape}}
 \renewcommand\refname{References}
 \makeatother
 \renewcommand\thetable{\Roman{table}}
 \captionsetup{font=footnotesize}
 \captionsetup[figure]{name=Fig.,labelsep=colon,justification=justified}
-\captionsetup[table]{name=TABLE,labelsep=newline,justification=centering,textfont=normalfont,labelfont=bf,skip=4pt}
+\captionsetup[table]{name=TABLE,labelsep=newline,justification=centering,textfont=sc,skip=4pt}
 \setlist{nosep,leftmargin=1.2em}
 \input{tables_auto.tex}\input{tables_auto2.tex}
 \newtheorem{proposition}{Proposition}\theoremstyle{remark}\newtheorem{remark}{Remark}
@@ -27,7 +27,7 @@
 
 \begin{document}
 \twocolumn[\begin{center}
-{\fontsize{22}{27}\selectfont\bfseries When Does a Dark-Siren Catalogue Omission Become Detectable? A Simulation Study of Bayesian Coverage and Bootstrap Diagnostics\par}
+{\fontsize{24}{29}\selectfont When Does a Dark-Siren Catalogue Omission Become Detectable? A Simulation Study of Bayesian Coverage and Bootstrap Diagnostics\par}
 \vspace{16pt}\end{center}]
 \noindent\textbf{\textit{Abstract}---When a galaxy catalogue omits a host, Bayesian credible intervals for the Hubble constant are misspecified. Can they become unreliable before a practical diagnostic warns us? In a toy dark-siren model we compute fixed-truth coverage exactly (one to three events) and by simulation (up to 100 events), and test a fitted-null bootstrap Kolmogorov--Smirnov diagnostic (2,000 replicates per cell). With one omitted host carrying 30\% of events and 5\% distance noise, nominal 95\% intervals cover the true value with probability 0.69, about 0.15 and under 0.01 at 1, 10 and 30 events. The test has correct size, but at ten events it rejects only 55\% of data sets; in 32\% the interval misses the truth without warning. Sandwich and tempering corrections recover the pseudo-true value, not the truth. Results concern a synthetic model, not real gravitational-wave data.}
 \vspace{4pt}
@@ -50,7 +50,7 @@ We study this gap in the smallest model that still contains the key mechanism: a
 
 \subsection{What is already known}
 \label{sec:lit}
-Four results are established and are \emph{not} claimed here.
+Five results are established and are \emph{not} claimed here.
 \begin{itemize}
 \item \textbf{Misspecified posteriors.} If the model is wrong, the posterior concentrates at the parameter value minimising Kullback--Leibler divergence to the truth (the \emph{pseudo-true} value), is asymptotically normal with a variance determined by the second derivative of that divergence, and therefore generally has the wrong width: ``Bayesian credible sets are not valid confidence sets if the model is misspecified'' \cite{Kleijn2012}. Their Example~2.1 shows coverage that can approach 0 or 1.
 \item \textbf{Sandwich correction.} The maximum-likelihood estimator is asymptotically normal around the pseudo-true value with the ``sandwich'' covariance; replacing the posterior by a normal centred at the estimator with that covariance lowers frequentist risk \emph{for the pseudo-true value} \cite{Mueller2013}. Tempering the likelihood is a related repair \cite{Grunwald2017,Bissiri2016}. Syring and Martin \cite{Syring2019} choose the tempering scale by a bootstrap so that credible regions reach nominal coverage of the risk-minimising parameter $\theta(P)$ (they replace $\theta(P)$ by the sample value $\theta(P_n)$), and note that a scaling approach ``cannot correct a misspecified shape''; hence it also targets the pseudo-true value.
@@ -58,6 +58,7 @@ Four results are established and are \emph{not} claimed here.
 \item \textbf{Checking model fit.} Posterior predictive checks use realised discrepancies and averaged $p$-values \cite{Gelman1996}; Frazier et al.\ \cite{Frazier2020} state that for likelihood-based Bayes ``credible sets are not generally valid confidence sets if the model is misspecified'' and propose simulation-calibrated diagnostics in the approximate-Bayesian-computation setting.
 \item \textbf{Bias grows with events.} Gray et al.\ note that with only 249 events they ``are unable to conclude whether an incorrect assumption would lead to a biased result'' and that ``with enough events of comparable nature the bias would be detected'' \cite{Gray2020}.
 \end{itemize}
+Table~\ref{tab:related} summarises how recent dark-siren studies relate to this work.
 \begin{table*}[t]
 \centering\footnotesize
 \caption{Related dark-siren work and its overlap with this study. ``None found'' means not found in the abstracts, introductions and keyword-targeted passages that were read (Section~\ref{sec:limits}); it does not show that the topic is absent.}
@@ -176,7 +177,7 @@ Seeded regeneration of all rows & 86,400 rows, max diff $5.7{\times}10^{-14}$ & 
 \bottomrule
 \end{tabular}
 \end{table*}
-Table~\ref{tab:verify} shows that the three archives are the recorded ones, that their summary tables follow from their raw rows, and that sampled posteriors are reproduced to numerical precision. The surface experiment's 86,400 rows are reproduced in full by the seeded code (maximum absolute difference in any numeric column $5.7\times10^{-14}$; all host indices and coverage indicators identical). The repository's test suite (656 tests) gave 655 passes and one failure, caused by the package not being installed in the test environment (a metadata lookup raises an error); no test logic failed. A fourth, paired experiment is not used here. Experiments A--D were also re-implemented in a separate inference stack (likelihood, posterior quantiles, probability-integral transforms, Kolmogorov--Smirnov and Cram\'er--von Mises statistics, bootstrap refits and bookkeeping) that does not import or call the original code, and run with the recorded seeds. It reproduces all cells of B, C and D, and the first 300 of the 2,000 replicates in each of the six cells of A, with no differing coverage indicator, test statistic, estimate or bootstrap $p$-value; the largest numerical differences were $1.4\times10^{-14}$ (B), $7.1\times10^{-15}$ (C), $2.5\times10^{-14}$ (D) and $5.7\times10^{-13}$ (A subset). The re-implementation shares the model definitions, grids and random-number protocol with the original, so it verifies the implementation, not the experimental design or model choices, and it is not reproduction by another researcher. The remaining 1,700 replicates per A cell were not independently reproduced. The independent likelihood matches the study code to $<10^{-15}$ in density on 1,200 random draws. In the exact-versus-Monte-Carlo check of Section~\ref{sec:multi}, the largest difference over 16 cases was $0.0056$.
+Table~\ref{tab:status} lists the reproduction status of each group of results. Table~\ref{tab:verify} shows that the three archives are the recorded ones, that their summary tables follow from their raw rows, and that sampled posteriors are reproduced to numerical precision. The surface experiment's 86,400 rows are reproduced in full by the seeded code (maximum absolute difference in any numeric column $5.7\times10^{-14}$; all host indices and coverage indicators identical). The repository's test suite (656 tests) gave 655 passes and one failure, caused by the package not being installed in the test environment (a metadata lookup raises an error); no test logic failed. A fourth, paired experiment is not used here. Experiments A--D were also re-implemented in a separate inference stack (likelihood, posterior quantiles, probability-integral transforms, Kolmogorov--Smirnov and Cram\'er--von Mises statistics, bootstrap refits and bookkeeping) that does not import or call the original code, and run with the recorded seeds. It reproduces all cells of B, C and D, and the first 300 of the 2,000 replicates in each of the six cells of A, with no differing coverage indicator, test statistic, estimate or bootstrap $p$-value; the largest numerical differences were $1.4\times10^{-14}$ (B), $7.1\times10^{-15}$ (C), $2.5\times10^{-14}$ (D) and $5.7\times10^{-13}$ (A subset). The re-implementation shares the model definitions, grids and random-number protocol with the original, so it verifies the implementation, not the experimental design or model choices, and it is not reproduction by another researcher. The remaining 1,700 replicates per A cell were not independently reproduced. The independent likelihood matches the study code to $<10^{-15}$ in density on 1,200 random draws. In the exact-versus-Monte-Carlo check of Section~\ref{sec:multi}, the largest difference over 16 cases was $0.0056$.
 
 
 
@@ -268,6 +269,11 @@ Noise & Analysis & 1 & 2 & 3 & 5 & 10 & 30 & 100\\
 \end{tabular}
 \end{table*}
 Table~\ref{tab:multi} answers RQ1 for these cells. With $f=0.30$ the omitted analysis loses coverage steadily: at $5\%$ noise, $0.69\to0.55\to0.46$ for $n=1,2,3$ and $0.34,\,0.14,\,0.005,\,0.000$ for $n=5,10,30,100$. The oracle stays within Monte Carlo error of $0.95$ at every $n$ ($0.941$--$0.958$ for $n\ge5$), and with no hidden host the omitted analysis is also nominal. At $n=100$ the omitted analysis has mean error $+4.4$ (5\% noise) and $+4.2$ km\,s$^{-1}$Mpc$^{-1}$ (10\%), while the $95\%$ interval is only $1.5$ and $3.1$ wide: the bias does not shrink but the interval does. At $10\%$ noise a single event over-covers ($0.994$), and omission becomes visible only as events accumulate. Figure~\ref{fig:fig2} plots these coverages with Monte Carlo error bars.
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig2_coverage_vs_events.pdf}
+\caption{\textbf{Coverage of the true $H_0$ decays with the number of events when a host is omitted.} Coverage (vertical axis) of nominal 68\% (top row) and 95\% (bottom row) intervals for true $H_0=70$ against number of events $n$ (log axis), in columns of 5\% and 10\% distance noise. Orange squares (dashed): host omitted ($f=0.30$); blue circles: host modelled (oracle); green triangles: no hidden host ($f=0$). Dotted line: nominal level. Points at $n=1$--$3$ come from 200,000 replicates and $n=5$--$100$ from 2,000; bars are 95\% Monte Carlo intervals.}
+\label{fig:fig2}
+\end{figure*}
 
 \subsection{Dependence on the true $H_0$ and the hidden-host redshift}
 \label{sec:gen}
@@ -349,6 +355,11 @@ Noise & Interval & $n{=}10$ & $n{=}30$ & $n{=}100$ & covers $\Hdag$, $n{=}100$ &
 \end{tabular}
 \end{table*}
 Sandwich intervals and tempered posteriors are wider and restore coverage of $\Hdag$ (about $0.945$ at $n=100$, against $0.71$--$0.88$ for the standard posterior), but coverage of the true $H_0$ remains at $0.000$--$0.013$ at $n=100$ (Table~\ref{tab:remedies}, Figure~\ref{fig:cov-n}). This is the expected outcome, since these methods target $\Hdag$ \cite{Mueller2013,Kleijn2012}, not a failure of implementation. They also cost coverage when the model is right: with $f=0$ the sandwich interval covers only $0.83$ at $n=5$ (5\% noise; Table~\ref{tab:remnull}).
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/fig4_remedies_free_f.pdf}
+\caption{\textbf{Corrections that target the pseudo-true value do not restore coverage of the true $H_0$.} Coverage of the true $H_0=70$ by nominal 95\% intervals (vertical axis) against number of events $n$ (log axis), at 5\% and 10\% noise, $f=0.30$, 2,000 replicates per point. Lines: omitted-host standard posterior; sandwich interval; tempered posterior; asymptotic formula, Eq.~\eqref{eq:collapse} (dotted); and two free-missing-fraction analyses (host location known, flat line near 0.95; volume-uniform missing part). A flexible missing fraction works only if the assumed shape of the missing population is right.}
+\label{fig:cov-n}
+\end{figure*}
 \begin{table*}[t]
 \centering
 \caption{Control with no hidden host ($f=0$): 95\% coverage of $H_0=70$ by interval type and number of events.}
@@ -374,16 +385,6 @@ True $f$ & Noise & Missing component & $n{=}5$ & $n{=}10$ & $n{=}30$ & $n{=}100$
 \end{tabular}
 \end{table*}
 Table~\ref{tab:freef} addresses RQ4. If the missing component has the right shape and location, a free fraction restores nominal coverage at every $n$ ($0.948$--$0.957$ at $f=0.30$) and recovers $f$ (posterior mean about $0.30$), at the price of slightly wider intervals (mean $95\%$ width $1.71$ versus $1.66$ for the oracle at $n=100$, $5\%$ noise). If the missing component is spread over redshift while the truth is one host, coverage still collapses ($0.07$ at $5\%$ noise and $0.003$ at $10\%$ noise at $n=100$). With $f=0$ both free-fraction analyses remain close to nominal ($0.94$--$0.98$). We tested one mis-shaped alternative only; it is our simplified stand-in, not an implementation used in dark-siren software.
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/fig4_remedies_free_f.pdf}
-\caption{\textbf{Corrections that target the pseudo-true value do not restore coverage of the true $H_0$.} Coverage of the true $H_0=70$ by nominal 95\% intervals (vertical axis) against number of events $n$ (log axis), at 5\% and 10\% noise, $f=0.30$, 2,000 replicates per point. Lines: omitted-host standard posterior; sandwich interval; tempered posterior; asymptotic formula, Eq.~\eqref{eq:collapse} (dotted); and two free-missing-fraction analyses (host location known, flat line near 0.95; volume-uniform missing part). A flexible missing fraction works only if the assumed shape of the missing population is right.}
-\label{fig:cov-n}
-\end{figure*}
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/fig2_coverage_vs_events.pdf}
-\caption{\textbf{Coverage of the true $H_0$ decays with the number of events when a host is omitted.} Coverage (vertical axis) of nominal 68\% (top row) and 95\% (bottom row) intervals for true $H_0=70$ against number of events $n$ (log axis), in columns of 5\% and 10\% distance noise. Orange squares (dashed): host omitted ($f=0.30$); blue circles: host modelled (oracle); green triangles: no hidden host ($f=0$). Dotted line: nominal level. Points at $n=1$--$3$ come from 200,000 replicates and $n=5$--$100$ from 2,000; bars are 95\% Monte Carlo intervals.}
-\label{fig:fig2}
-\end{figure*}
 
 \section{Discussion and limitations}
 
@@ -392,7 +393,7 @@ Table~\ref{tab:freef} addresses RQ4. If the missing component has the right shap
 
 \subsection{Established results versus our simulation evidence}
 \label{sec:lit2}
-\textbf{Established in the literature:} credible sets are not confidence sets under misspecification and may under-cover to extreme degrees \cite{Kleijn2012,Frazier2020}; calibration or sandwich corrections target the pseudo-true or risk-minimising parameter, not the truth \cite{Mueller2013,Syring2019,Bissiri2016}; prior-averaged calibration holds for consistent models \cite{Cook2006,Talts2018,Rubin1984}; estimating parameters changes the null distribution of a goodness-of-fit statistic \cite{Lilliefors1967}; and qualitative statements that bias appears as events accumulate \cite{Gray2020} and that simulation studies should vary the data-generating process \cite{Gair2023}. Eq.~\eqref{eq:collapse} is a corollary of this theory. \textbf{Our simulation findings} (toy model only): the exact and simulated size of the coverage loss under hidden-host omission and its growth with $n$; its dependence on truth, noise and hidden redshift; the match between the bias and the numerical pseudo-true value; the finding that a fitted-null bootstrap test has correct size but lags the coverage loss; and the observation that the remedies tested, and a free missing fraction with the wrong shape, do not recover the true $H_0$. Entries marked ``read at abstract and keyword level only'' in the reference list were only partly read, so the gap statement is limited by that reading.
+\textbf{Established in the literature:} credible sets are not confidence sets under misspecification and may under-cover to extreme degrees \cite{Kleijn2012,Frazier2020}; calibration or sandwich corrections target the pseudo-true or risk-minimising parameter, not the truth \cite{Mueller2013,Syring2019,Bissiri2016}; prior-averaged calibration holds for consistent models \cite{Cook2006,Talts2018,Rubin1984}; estimating parameters changes the null distribution of a goodness-of-fit statistic \cite{Lilliefors1967}; and qualitative statements that bias appears as events accumulate \cite{Gray2020} and that simulation studies should vary the data-generating process \cite{Gair2023}. Eq.~\eqref{eq:collapse} is a corollary of this theory. \textbf{Our simulation findings} (toy model only): the exact and simulated size of the coverage loss under hidden-host omission and its growth with $n$; its dependence on truth, noise and hidden redshift; the match between the bias and the numerical pseudo-true value; the finding that a fitted-null bootstrap test has correct size but lags the coverage loss; and the observation that the remedies tested, and a free missing fraction with the wrong shape, do not recover the true $H_0$. The recent dark-siren papers were read only in part (Section~\ref{sec:limits}), so the gap statement is limited by that reading.
 
 \subsection{Limitations}\label{sec:limits}
 \begin{itemize}
@@ -438,5 +439,10 @@ In a transparent model where a catalogue omits a host carrying $30\%$ of events,
 \bibitem{Borghi2025} N.~Borghi, M.~Moresco, M.~Tagliazucchi, and G.~Cuomo. Echoes from the dark: galaxy catalog incompleteness in standard siren cosmology. arXiv:2509.18243 (v2, 2025).
 \bibitem{Gray2026} R.~Gray, D.~Williams, and A.~Papadopoulos. Expanding the scope of dark siren cosmology: inferring the population properties of gravitational wave-hosting galaxies. arXiv:2609.04991 (v1, 2026).
 \end{thebibliography}
+
+\section*{Generative AI disclosure}
+Generative AI was used substantially in this project. The author used Claude (Anthropic; model Claude Sonnet 5.5, in an agentic coding and analysis environment) from 15 to 17 December 2026, according to the project repository history.
+
+The author set the research question and scope, supplied the repository, archived results and papers, and approved each experiment before it was run. The assistant wrote and ran the simulation, quadrature, verification and independent re-implementation code; carried out the mathematical derivations and numerical audits; searched and read the cited literature (several papers only in part, as stated in Section~\ref{sec:limits}); designed the figures and tables; and drafted and revised the manuscript text, including this statement. Every numerical result in the paper comes from code outputs archived with the project. The author is responsible for the content of the paper.
 
 \end{document}
