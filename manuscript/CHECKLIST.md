@@ -60,3 +60,6 @@ No new experiments before submission; LR, posterior-predictive and calibration d
 
 ## 2026-12-17 reproduction wording update (author-approved)
 Updated: Table "Reproduction status" (rows Experiment A; B, C, D; caption), Section "Simulation validation and reproducibility" paragraph, Limitations item "Verification scope", REPRODUCE.md, AI disclosure draft (Addendum 2). Full 2,000-replicate reproduction of A NOT run (not approved). "main 2.pdf" not supplied: not read or edited. Outstanding: sponsor, time zone, research dates, AI statement final text, author read-through, Arial if enforced.
+
+## 2026-12-17 final polishing pass
+Final submission PDF: submission/USRESP_final_submission.pdf (title page + paper + AI statement). Changes: abstract rewritten (136 words), figure/ caption titles and complete captions for all five figures, four recent dark-siren references added and cited, bibliography bracket tags removed (limits moved into Limitations), duplicate label fixed, Arial-metric font, fixed-truth figure enlarged. Cited/listed references match; all labels resolve; 148/148 numeric checks pass. No results changed.

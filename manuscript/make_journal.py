@@ -7,9 +7,9 @@ abstract=re.search(r'\\textbf\{Abstract\.\} (.*?)\n\\end\{document\}',open('titl
 tp=open('title_page.tex').read()
 abs_txt=re.search(r'\\selectfont (When a galaxy.*?)\\par\}',tp,re.S).group(1)
 pre=r'''% Journal-style (IEEE-like two-column) rendering of the USRESP manuscript. Blinded. Build: xelatex journal.tex (twice).
-\documentclass[10pt,twocolumn]{article}
+\documentclass[11pt,twocolumn]{article}
 \usepackage[letterpaper,margin=1in,columnsep=0.25in]{geometry}
-\usepackage{fontspec}\setmainfont{TeX Gyre Termes}
+\usepackage{fontspec}\setmainfont{Liberation Sans}[Scale=1.0]
 \usepackage{amsmath,amssymb,amsthm}\usepackage{unicode-math}\setmathfont{Latin Modern Math}
 \usepackage{graphicx,booktabs,setspace,caption,enumitem,xcolor,microtype}
 \usepackage[hidelinks]{hyperref}
@@ -18,14 +18,14 @@ pre=r'''% Journal-style (IEEE-like two-column) rendering of the USRESP manuscrip
 \makeatletter
 \def\p@subsection{\thesection.}
 \def\@seccntformat#1{\csname the#1\endcsname.\hspace{0.6em}}
-\renewcommand\section{\@startsection{section}{1}{0pt}{2.2ex plus .4ex}{1.2ex}{\centering\normalfont\small\scshape}}
+\renewcommand\section{\@startsection{section}{1}{0pt}{2.2ex plus .4ex}{1.2ex}{\centering\normalfont\small\bfseries\MakeUppercase}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{1.6ex plus .3ex}{0.8ex}{\normalfont\itshape}}
 \renewcommand\refname{References}
 \makeatother
 \renewcommand\thetable{\Roman{table}}
 \captionsetup{font=footnotesize}
 \captionsetup[figure]{name=Fig.,labelsep=colon,justification=justified}
-\captionsetup[table]{name=TABLE,labelsep=newline,justification=centering,textfont=sc,skip=4pt}
+\captionsetup[table]{name=TABLE,labelsep=newline,justification=centering,textfont=normalfont,labelfont=bf,skip=4pt}
 \setlist{nosep,leftmargin=1.2em}
 \input{tables_auto.tex}\input{tables_auto2.tex}
 \newtheorem{proposition}{Proposition}\theoremstyle{remark}\newtheorem{remark}{Remark}
@@ -33,15 +33,12 @@ pre=r'''% Journal-style (IEEE-like two-column) rendering of the USRESP manuscrip
 \newcommand{\Hz}{H_0}\newcommand{\Hdag}{H_0^{\dagger}}\newcommand{\Hstar}{H_0^{*}}
 \hypersetup{pdftitle={When Does a Dark-Siren Catalogue Omission Become Detectable?},pdfauthor={}}
 \begin{document}
-\twocolumn[\begin{center}
-{\fontsize{26}{31}\selectfont When Does a Dark-Siren Catalogue Omission Become Detectable? A Simulation Study of Bayesian Coverage and Bootstrap Diagnostics\par}
-\vspace{22pt}\end{center}]
-\noindent\textbf{\textit{Abstract}---ABSTRACT}
-\vspace{4pt}
 '''.replace('ABSTRACT',abs_txt.strip())
 # floats
 def fig(m):
     blk=m.group(0)
+    if 'fixedtruth' in blk:
+        blk=blk.replace('\\begin{figure}[ht]','\\begin{figure*}[t]').replace('\\end{figure}','\\end{figure*}'); blk=re.sub(r'width=0\.\d+\\textwidth','width=0.55\\\\textwidth',blk); return blk
     if 'width=\\textwidth' in blk:
         blk=blk.replace('\\begin{figure}[ht]','\\begin{figure*}[t]').replace('\\end{figure}','\\end{figure*}')
     else:
