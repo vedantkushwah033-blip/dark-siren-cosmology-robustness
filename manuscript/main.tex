@@ -128,7 +128,7 @@ All experiment code is version-controlled; the experiment archives were produced
 
 
 \begin{table}[ht]
-\centering\small
+\centering\small\setlength{\tabcolsep}{4pt}
 \caption{Verification of archived results. ``Independent'' means recomputed with a likelihood implementation written separately from the study code. Only the surface experiment was regenerated from its seed.}
 \label{tab:verify}
 \begin{tabular}{@{}lccc@{}}
@@ -146,6 +146,26 @@ Seeded regeneration of all rows & 86,400 rows, max diff $5.7{\times}10^{-14}$ & 
 \end{table}
 Table~\ref{tab:verify} shows that the three archives are the recorded ones, that their summary tables follow from their raw rows, and that sampled posteriors are reproduced to numerical precision. The surface experiment's 86,400 rows are reproduced in full by the seeded code (maximum absolute difference in any numeric column $5.7\times10^{-14}$; all host indices and coverage indicators identical). The repository's test suite (656 tests) gave 655 passes and one failure, caused by the package not being installed in the test environment (a metadata lookup raises an error); no test logic failed. A fourth, paired experiment is not used here. The independent likelihood matches the study code to $<10^{-15}$ in density on 1,200 random draws. In the exact-versus-Monte-Carlo check of Section~\ref{sec:multi}, the largest difference over 16 cases was $0.0056$.
 
+
+
+\begin{table}[ht]
+\centering\small
+\caption{Reproduction status of each result group. ``Re-run'' means the original code was run again; ``independent'' means a separately written implementation; no result below was reproduced by a second author.}
+\label{tab:status}
+\begin{tabular}{@{}p{4.4cm}p{10.9cm}@{}}
+\toprule
+Result group & Status\\
+\midrule
+Surface experiment (86,400 rows) & Re-run in full from its seed; all rows match (max.\ difference $5.7\times10^{-14}$).\\
+Prior-support and assumptions archives & Hashes matched; summaries rebuilt; 3,000 random rows each recomputed with an independent likelihood. Not re-run from seed.\\
+One-event exact coverage; $n=2,3$ & Quadrature cross-checked against simulation (largest difference $0.0056$); likelihood independently checked ($<10^{-15}$). Cross-check of two methods, not an independent re-implementation of the study.\\
+Coverage for $n\ge5$ & Single-seed Monte Carlo; one second run at the original condition agrees within Monte Carlo error.\\
+Experiment A (detection) & Repeated with independent seeds at $5\%$ and $10\%$ noise only (same code). The $20\%$-noise cells and the Cram\'er--von Mises results are single runs.\\
+Experiments B, C, D & Single run per cell; not repeated and not independently re-implemented.\\
+Coverage formula (Eq.~\ref{eq:collapse}) & Compared numerically with simulation in the listed cells; regularity conditions not verified. Not a new result.\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Results}
 
