@@ -27,3 +27,27 @@ Still unresolved: sponsor details, deadline/time zone, AI disclosure review, Ari
 
 ## Update 2026-12-17 (black-and-white restructure)
 Manuscript restructured into the requested 10 sections; all figures regenerated in grayscale into `manuscript/figures_bw/` (originals untouched); title changed to the requested provisional title; abstract 120 words; main text 16 pages incl. references. Experiment A repeated with independent seeds at 5%/10% noise (results/expA_rep). Binomial counts and Wilson CIs in Table 8. NOT done from the latest brief: likelihood-ratio/posterior-predictive diagnostic (cost estimate given in chat), detection robustness across truths/f/z_h, faithful SafeBayes/Syring-Martin, full-text reading of the five dark-siren papers (abstract/keyword level only), second-reader audit. The source file "main 2.pdf" named in the brief was not supplied to me; the manuscript here is my own draft.
+
+## FINAL SUBMISSION-READINESS AUDIT 2026-12-17 (colour figures; paper NOT declared submission-ready)
+
+### Verified and complete
+- All five figures inspected individually in colour. One defect found and fixed: legend/annotation overlap in the fixed-truth figure (redrawn as a copy in manuscript/figures/ by make_fig_fixedtruth.py; same data; historical figure untouched). Figures 2-5 clean.
+- Full test suite (PYTHONPATH=src:.): 655 passed, 1 failed (test_prior_threshold_factorial manifest test; PackageNotFoundError because the package is not pip-installed; no test edited). Manuscript Sec. 6 states this.
+- 148/148 numerical checks pass (manuscript/audit_numbers.py -> audit_numbers_output.txt): abstract, tables, results, conclusion, Wilson 95% CIs (scipy) and replicate counts recomputed from raw result files.
+- Independent-seed replicate (seeds 9001-9004) is described as covering 5%/10% noise, truth 70, z_h=0.035 only; no robustness claim beyond what was run.
+- Toy-model status: abstract and conclusion state results concern a toy model, not real GW bias.
+- Blinding: no author/institution/sponsor/URL strings in PDF text; PDF author metadata empty. Title page = title + one-paragraph abstract (120 words, limit 150). Main report 17 pages including references (limit 20 excluding references). Sections and subsections headed; 11 pt; 1-inch margins.
+- Draft AI disclosure exists, separate, marked draft (AI_USE_DISCLOSURE_DRAFT.md).
+
+### Incomplete but non-critical
+- Likelihood-ratio / posterior-predictive diagnostic not run (not approved).
+- Detection power tested only at truth 70, f=0.30, z_h=0.035; no faithful SafeBayes/Syring-Martin implementation.
+- Five dark-siren papers read at abstract/keyword level only; Gair AJ DOI, Frazier JRSS-B DOI, original Lilliefors paper unverified.
+- Paired archive never supplied; assumptions/prior-support archives not seed-regenerated; new exp2 code not independently re-implemented; no second-reader audit.
+- Liberation Sans used (Arial not installed); figure text in Liberation Sans/DejaVu.
+
+### Submission-critical (author must supply or decide)
+- Faculty sponsor name and email (form only), submission time zone, confirmed deadline (17 Dec 2026 is as stated by author; not in rules text), eligibility and research dates: placeholders, nothing invented.
+- Review and finalise the AI-use disclosure with an accurate account of your own role.
+- Re-typeset in Arial if the competition requires it.
+- Your own full read-through before upload; I have not submitted anything.
