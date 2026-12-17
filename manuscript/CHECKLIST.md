@@ -63,3 +63,6 @@ Updated: Table "Reproduction status" (rows Experiment A; B, C, D; caption), Sect
 
 ## 2026-12-17 final polishing pass
 Final submission PDF: submission/USRESP_final_submission.pdf (title page + paper + AI statement). Changes: abstract rewritten (136 words), figure/ caption titles and complete captions for all five figures, four recent dark-siren references added and cited, bibliography bracket tags removed (limits moved into Limitations), duplicate label fixed, Arial-metric font, fixed-truth figure enlarged. Cited/listed references match; all labels resolve; 148/148 numeric checks pass. No results changed.
+
+## 2026-12-17 strengthening pass (attachments main_4.pdf, USRESP_journal_style_report_4.pdf)
+Both attachments are earlier versions of this same manuscript (journal_report_4 is byte-identical to the earlier journal PDF; main_4 predates the reproduction wording), so they contained nothing missing from the final. Additions from existing validated outputs only: Fig. 2 (prior-averaged vs fixed-truth coverage, from Exp A, C, D and exact_multi.json; manuscript/make_fig_priorvsfixed.py), Table I (related dark-siren work, from the literature matrix), one explanatory paragraph. No new simulation.

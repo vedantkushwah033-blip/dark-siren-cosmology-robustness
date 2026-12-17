@@ -1,1 +1,5 @@
 checks passed 148 failed 0
+figure6 check C 20% n=100 prior-avg 0.82 0.819 PASS
+figure6 check D 20% n=100 prior-avg 0.70 0.6994 PASS
+figure6 check C bin 52.5 = 0.38 0.382 PASS
+additional checks passed 3 failed 0

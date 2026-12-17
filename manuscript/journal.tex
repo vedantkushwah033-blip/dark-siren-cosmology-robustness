@@ -52,6 +52,28 @@ Four results are established and are \emph{not} claimed here.
 \item \textbf{Checking model fit.} Posterior predictive checks use realised discrepancies and averaged $p$-values \cite{Gelman1996}; Frazier et al.\ \cite{Frazier2020} state that for likelihood-based Bayes ``credible sets are not generally valid confidence sets if the model is misspecified'' and propose simulation-calibrated diagnostics in the approximate-Bayesian-computation setting.
 \item \textbf{Bias grows with events.} Gray et al.\ note that with only 249 events they ``are unable to conclude whether an incorrect assumption would lead to a biased result'' and that ``with enough events of comparable nature the bias would be detected'' \cite{Gray2020}.
 \end{itemize}
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Related dark-siren work and its overlap with this study. ``None found'' means not found in the abstracts, introductions and keyword-targeted passages that were read (Section~\ref{sec:limits}); it does not show that the topic is absent.}
+\label{tab:related}
+\begin{tabular}{@{}p{3.2cm}p{6.3cm}p{5.9cm}@{}}
+\toprule
+Source & What it studies & Coverage or diagnostic analysis found\\
+\midrule
+Gray et al.\ \cite{Gray2020} & Catalogue method with incompleteness correction; mock data; more events would reveal bias & Qualitative statement only; no coverage or goodness-of-fit analysis\\
+Gair et al.\ \cite{Gair2023} & Framework for validating catalogue methods by simulation & Prior-averaged probability--probability checks; fixed-truth coverage not examined in the passages read\\
+Mastrogiovanni et al.\ \cite{Mastrogiovanni2023}; Gray et al.\ \cite{Gray2023} & Joint population and cosmological inference with catalogues; fixed population assumptions can bias $H_0$ & None found\\
+Alfradique et al.\ \cite{Alfradique2025} & Bias from magnitude thresholds and wrong host weights; 100-event mocks & Probability--probability-type plot of posterior distribution functions over 30 realisations; no goodness-of-fit test found\\
+VanWyngarden et al.\ \cite{VanWyngarden2025} & Bright-galaxy subsets of mock catalogues; clustering and localisation volume & None found\\
+Borghi et al.\ \cite{Borghi2025} & Completeness and host-weighting mismodelling; 100 events & None found\\
+Tagliazucchi et al.\ \cite{Tagliazucchi2026}; Leyde et al.\ \cite{Leyde2026} & Reconstruction of missing galaxies (Gaussian process; galaxy-field model) & Precision and reconstruction bias; no comparison of coverage with a diagnostic found\\
+Gray et al.\ \cite{Gray2026} & Joint inference of host weighting with $H_0$ on real data & None found\\
+Datrier and Hendry \cite{Datrier2026} & Statistical test of the catalogue's magnitude completeness & A catalogue-level test, not a test of the fit of the $H_0$ model\\
+\textbf{This study} & Fixed-truth and prior-averaged coverage of the true $H_0$ against the power of bootstrap KS and Cram\'er--von Mises tests, as events accumulate, in a toy model & Exact and simulated; limitations in Section~\ref{sec:limits}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 What we add is narrower: a \emph{quantitative, exactly computed and simulated case study} of hidden-host omission in a controlled model, covering fixed-truth and prior-averaged coverage of the true $H_0$ as events accumulate, its dependence on the true $H_0$, noise and hidden-host location, the failure of pseudo-true-targeted remedies, and a direct comparison of coverage loss with the power of a fitted-null bootstrap test. We could not find this calculation in the dark-siren papers we examined (most only partly, see Section~\ref{sec:limits}); that is an absence in what we read, not a proof of absence. Everything above the previous sentence is established; everything below it is our simulation evidence.
 
 \section{Statistical research questions and hypotheses}
@@ -211,6 +233,12 @@ Noise & Analysis & $n{=}1$ & $5$ & $10$ & $30$ & $100$\\
 \end{tabular}
 \end{table*}
 Table~\ref{tab:prioravg} reports prior-averaged coverage. For the oracle, and for the omitted analysis when there is no hidden host, it stays between \priorAvgCtrlMin{} and \priorAvgCtrlMax{} (oracle \priorAvgOrcMin--\priorAvgOrcMax) at every $n$, as Proposition~\ref{prop:identity} implies. At $n=1$ the exact quadrature gives $0.951$ (oracle) and $0.750$ (omitted, $5\%$ noise), matching the simulation ($0.954$, $0.751$). With a hidden host the omitted analysis's prior-averaged coverage \emph{also} collapses as events accumulate at $5\%$ and $10\%$ noise (to $0.005$ and $0.054$ at $n=100$), so a probability--probability check with prior-drawn truths would reveal the failure there once $n\ge5$. It stays near nominal only at $20\%$ noise and few events ($0.949,0.938,0.928$ for $n=1,5,10$; $0.819$ at $n=100$ with $\sigma$ fixed; with $\sigma$ tied to the truth, the convention of the earlier experiments, it is $0.948$--$0.957$ at every $n$). A wider prior $[40,100]$ raises the omitted analysis's one-event prior average ($0.751\to0.821$ at $5\%$ noise) because fewer truths lie near a prior edge, but leaves the $n=100$ values unchanged ($0.005$ and $0.077$ at $5\%$ and $10\%$ noise).
+Figure~\ref{fig:priorvsfixed} sets the two kinds of coverage side by side. At $5\%$ and $10\%$ noise the omitted analysis's prior-averaged coverage falls with $n$ almost as fast as its fixed-truth coverage at $H_0=70$, so a prior-averaged check would also have flagged the omission in this model. At $20\%$ noise the fixed-truth coverage at $H_0=70$ stays near nominal, while the prior-averaged coverage falls to $0.82$ (prior $[50,90]$) and $0.70$ (prior $[40,100]$) at $n=100$; the binned results show that this loss comes from truths far from $70$ (for example $0.38$ in the bin centred at $52.5$ for the narrower prior), where $\sigma$ is fixed at its value for $H_0=70$.
+\begin{figure*}[ht]
+\centering\includegraphics[width=\textwidth]{figures/fig6_prior_averaged_vs_fixed_truth.pdf}
+\caption{\textbf{Prior-averaged and fixed-truth coverage of the omitted analysis fall together at low noise but not at high noise.} Coverage of the true $H_0$ by nominal 95\% intervals (vertical axis) against number of events $n$ (log axis) for $f=0.30$, $z_h=0.035$, in panels of 5\%, 10\% and 20\% distance noise. Orange squares: omitted host, fixed truth $H_0=70$ ($n=1$ exact quadrature; $n\ge5$ Experiment A, 2,000 replicates; no exact $n=1$ value was computed at 20\% noise). Pink diamonds (dashed) and yellow triangles (dash-dotted): omitted host, prior-averaged over truths drawn from the prior (Experiments C and D; priors $[50,90]$ and $[40,100]$; 4,000 and 4,800 replicates; $\sigma$ fixed at its $H_0=70$ value). Blue circles: oracle, prior-averaged. Dotted line: nominal $0.95$.}
+\label{fig:priorvsfixed}
+\end{figure*}
 
 Fixed-truth coverage adds information for the oracle only at small $n$. Binning truths in width $5$ (Experiments C and D, $10\%$ and $5\%$ noise), the oracle's one-event coverage is \oracleEdgeOneMin--\oracleEdgeOneMax{} in the outermost bins and about $0.95$--$0.99$ elsewhere, a prior-boundary effect also visible in Figure~\ref{fig:fixedtruth} (exact one-event curve for $10\%$ noise). From $n=10$ the oracle's binned coverage lies between \oracleBinMin{} and \oracleBinMax{}, with values below $0.92$ only in the outermost bins at $20\%$ noise and $n=10$. The omitted analysis, by contrast, is far below nominal at nearly all truths once $n\ge10$ under both priors (for example $0.07$--$0.32$ in all but the highest truth bin, $0.69$, at $n=10$ and $5\%$ noise with prior $[40,100]$), so its failure is not a boundary artefact. Thus fixed-truth coverage is essential for the oracle only for single events; its main role here is to define the quantity that fails.
 \begin{figure*}[t]
