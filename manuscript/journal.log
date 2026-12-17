@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 10:53
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 11:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -765,29 +765,24 @@ Package hyperref Info: Link coloring OFF on input line 28.
 \@outlinefile=\write3
 \openout3 = `journal.out'.
 
-
-Underfull \hbox (badness 2080) in paragraph at lines 32--34
-\TU/TeXGyreTermes(0)/b/it/10 Abstract\TU/TeXGyreTermes(0)/b/n/10 —When a galaxy
- catalogue omits a host,
- []
-
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LatinModernMath' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 39.
+(Font)              scaled to size 10.00107pt on input line 34.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 39.
+(Font)              scaled to size 7.00075pt on input line 34.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 39.
+(Font)              scaled to size 5.00053pt on input line 34.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 39.
+(Font)              scaled to size 9.99893pt on input line 34.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 39.
+(Font)              scaled to size 6.99925pt on input line 34.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 39.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 39.
+(Font)              scaled to size 4.99947pt on input line 34.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 34.
+
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -795,7 +790,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 39.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 34.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -807,138 +802,138 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 7238) has occurred while \output is active []
 
  [1
 
-
 ]
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 8.00085pt on input line 66.
+(Font)              scaled to size 8.00085pt on input line 61.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 6.00064pt on input line 66.
+(Font)              scaled to size 6.00064pt on input line 61.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 66.
+(Font)              scaled to size 7.99915pt on input line 61.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 66.
+(Font)              scaled to size 5.99936pt on input line 61.
 
-Underfull \hbox (badness 1033) in paragraph at lines 72--72
+Underfull \hbox (badness 1033) in paragraph at lines 67--67
 []\TU/TeXGyreTermes(0)/m/n/8 Mastrogiovanni et al. [[]];
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 76--76
+Underfull \hbox (badness 10000) in paragraph at lines 71--71
 []\TU/TeXGyreTermes(0)/m/n/8 Tagliazucchi et al. [[]];
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 1189) has occurred while \output is active []
 
- [2]
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
+
+Underfull \hbox (badness 10000) in paragraph at lines 104--105
 []\TU/TeXGyreTermes(0)/b/n/10 Omitted-host analysis\TU/TeXGyreTermes(0)/m/n/10 
 : $[][][][] [][] []
  []
 
 
-Underfull \hbox (badness 1122) in paragraph at lines 109--110
+Underfull \hbox (badness 1122) in paragraph at lines 104--105
 [][] [][] [][][][][] [][]$\TU/TeXGyreTermes(0)/m/n/10 . This is what a catalogu
 e-only
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 110--111
+Underfull \hbox (badness 10000) in paragraph at lines 105--106
 []\TU/TeXGyreTermes(0)/b/n/10 Oracle analysis\TU/TeXGyreTermes(0)/m/n/10 : $[][
 ][][][] [][] [] [][] []
  []
 
 
-Underfull \hbox (badness 5637) in paragraph at lines 110--111
+Underfull \hbox (badness 5637) in paragraph at lines 105--106
 [][] [][] [][][][][][][] [][] [] [] [][][][][] [][]$\TU/TeXGyreTermes(0)/m/n/10
  , which knows
  []
 
 
-Underfull \hbox (badness 2735) in paragraph at lines 112--113
+Underfull \hbox (badness 2735) in paragraph at lines 107--108
 \TU/TeXGyreTermes(0)/m/n/10 With $[]$ events the posterior is $[][][] [] [][][]
  []
  []
 
 
-Underfull \hbox (badness 1275) in paragraph at lines 112--113
+Underfull \hbox (badness 1275) in paragraph at lines 107--108
 [][][][][] [][] [][][][] [][][]$\TU/TeXGyreTermes(0)/m/n/10 , evaluated on a gr
 id of step
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 115--116
+Underfull \hbox (badness 10000) in paragraph at lines 110--111
 []\TU/TeXGyreTermes(0)/b/n/10 Remedies. \TU/TeXGyreTermes(0)/m/n/10 The \TU/TeX
 GyreTermes(0)/m/it/10 sandwich interval \TU/TeXGyreTermes(0)/m/n/10 is
  []
 
 
-Underfull \hbox (badness 1314) in paragraph at lines 115--116
+Underfull \hbox (badness 1314) in paragraph at lines 110--111
 [] [] [][][][][][][][][][]$ \TU/TeXGyreTermes(0)/m/n/10 with finite-difference 
 scores
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [3]
-Underfull \hbox (badness 1565) in paragraph at lines 146--147
+[2]
+Underfull \hbox (badness 1565) in paragraph at lines 141--142
 []\TU/TeXGyreTermes(0)/b/n/10 Exact coverage by quadrature. \TU/TeXGyreTermes(0
 )/m/n/10 For one event,
  []
 
-[4]
+[3]
+Underfull \vbox (badness 2564) has occurred while \output is active []
+
 File: figures/fig3_exact_one_event_cells.pdf Graphic file (type pdf)
 <use figures/fig3_exact_one_event_cells.pdf>
 File: figures/fig6_prior_averaged_vs_fixed_truth.pdf Graphic file (type pdf)
 <use figures/fig6_prior_averaged_vs_fixed_truth.pdf>
 
-Underfull \vbox (badness 4378) has occurred while \output is active []
+Underfull \vbox (badness 5147) has occurred while \output is active []
 
+ [4]
 File: figures/fig1_fixed_truth_vs_prior_average.pdf Graphic file (type pdf)
 <use figures/fig1_fixed_truth_vs_prior_average.pdf>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 File: figures/fig2_coverage_vs_events.pdf Graphic file (type pdf)
 <use figures/fig2_coverage_vs_events.pdf>
 
-Underfull \vbox (badness 5105) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 278.
+(hyperref)                removing `math shift' on input line 273.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 278.
+(hyperref)                removing `subscript' on input line 273.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 278.
+(hyperref)                removing `math shift' on input line 273.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [6]
 File: figures/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
 <use figures/fig5_detection_vs_coverage.pdf>
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [6]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 File: figures/fig4_remedies_free_f.pdf Graphic file (type pdf)
 <use figures/fig4_remedies_free_f.pdf>
-
+ [7]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [7]
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8]
@@ -954,96 +949,89 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10]
-Underfull \vbox (badness 2213) has occurred while \output is active []
-
-
-Underfull \hbox (badness 2126) in paragraph at lines 418--419
+Underfull \hbox (badness 2126) in paragraph at lines 413--414
 []\TU/TeXGyreTermes(0)/m/n/9 R. Gray, I. Magaña Hernandez, H. Qi, A. Sur, et
  []
 
 
-Underfull \hbox (badness 3281) in paragraph at lines 418--419
+Underfull \hbox (badness 3281) in paragraph at lines 413--414
 \TU/TeXGyreTermes(0)/m/n/9 al. Cosmological inference using gravitational wave
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 418--419
+Underfull \hbox (badness 10000) in paragraph at lines 413--414
 \TU/TeXGyreTermes(0)/m/n/9 standard sirens: a mock data analysis. \TU/TeXGyreTe
 rmes(0)/m/it/9 Physical
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 418--419
+Underfull \hbox (badness 10000) in paragraph at lines 413--414
 \TU/TeXGyreTermes(0)/m/it/9 Review D\TU/TeXGyreTermes(0)/m/n/9 , 101:122001, 20
 20; arXiv:1908.06050;
  []
 
 
-Underfull \vbox (badness 2762) has occurred while \output is active []
-
- [11]
-Underfull \hbox (badness 3386) in paragraph at lines 422--423
+Underfull \hbox (badness 3386) in paragraph at lines 417--418
 []\TU/TeXGyreTermes(0)/m/n/9 P. Grünwald and T. van Ommen. Inconsistency of
  []
 
-
-Underfull \hbox (badness 1048) in paragraph at lines 424--425
+[11]
+Underfull \hbox (badness 1048) in paragraph at lines 419--420
 \TU/TeXGyreTermes(0)/m/n/9 A. Gelman. Validating Bayesian inference algorithms
  []
 
 
-Underfull \vbox (badness 1253) has occurred while \output is active []
-
-
-Underfull \hbox (badness 1715) in paragraph at lines 427--428
+Underfull \hbox (badness 1715) in paragraph at lines 422--423
 []\TU/TeXGyreTermes(0)/m/n/9 N. Syring and R. Martin. Calibrating general poste
 -
  []
 
 
-Underfull \hbox (badness 2237) in paragraph at lines 430--431
+Underfull \hbox (badness 2237) in paragraph at lines 425--426
 \TU/TeXGyreTermes(0)/m/n/9 consequences and diagnostics. \TU/TeXGyreTermes(0)/m
 /it/9 Journal of the Royal
  []
 
 
-Underfull \hbox (badness 3375) in paragraph at lines 430--431
+Underfull \hbox (badness 3375) in paragraph at lines 425--426
 \TU/TeXGyreTermes(0)/m/it/9 Statistical Society: Series B\TU/TeXGyreTermes(0)/m
 /n/9 , 82(2):421–444, 2020;
  []
 
-[12]
-Underfull \hbox (badness 2285) in paragraph at lines 432--433
+
+Underfull \hbox (badness 2285) in paragraph at lines 427--428
 []\TU/TeXGyreTermes(0)/m/n/9 S. Mastrogiovanni, D. Laghi, R. Gray, et al. Joint
 
  []
 
-
-Underfull \hbox (badness 1412) in paragraph at lines 435--436
+[12]
+Underfull \hbox (badness 1412) in paragraph at lines 430--431
 []\TU/TeXGyreTermes(0)/m/n/9 M. VanWyngarden, M. Fishbach, A. Vijaykumar, et
  []
 
 
-Underfull \hbox (badness 2707) in paragraph at lines 435--436
+Underfull \hbox (badness 2707) in paragraph at lines 430--431
 \TU/TeXGyreTermes(0)/m/n/9 al. How low can you go: constraining the effects
  []
 
 
-Underfull \hbox (badness 2486) in paragraph at lines 435--436
+Underfull \hbox (badness 2486) in paragraph at lines 430--431
 \TU/TeXGyreTermes(0)/m/n/9 of catalog incompleteness on dark siren cosmology.
  []
 
 
-Underfull \hbox (badness 3323) in paragraph at lines 437--438
+Underfull \hbox (badness 3323) in paragraph at lines 432--433
 \TU/TeXGyreTermes(0)/m/n/9 Enhancing dark siren cosmology via Gaussian pro-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 437--438
+Underfull \hbox (badness 10000) in paragraph at lines 432--433
 \TU/TeXGyreTermes(0)/m/n/9 cess reconstruction of incomplete galaxy catalogs.
  []
 
-[13] [14] (./journal.aux)
+[13] [14
+
+] (./journal.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1052,12 +1040,12 @@ Package rerunfilecheck Info: File `journal.out' has not changed.
 (rerunfilecheck)             Checksum: 761DACCE688CED6D8BF63DA49E7DD779;6133.
  ) 
 Here is how much of TeX's memory you used:
- 20084 strings out of 476846
- 368827 string characters out of 5803823
- 1991627 words of memory out of 5000000
- 41757 multiletter control sequences out of 15000+600000
- 562688 words of font info for 98 fonts, out of 8000000 for 9000
+ 20076 strings out of 476846
+ 368511 string characters out of 5803823
+ 1989627 words of memory out of 5000000
+ 41751 multiletter control sequences out of 15000+600000
+ 562672 words of font info for 96 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 79i,12n,114p,1961b,507s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,12n,114p,1961b,509s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on journal.pdf (14 pages).
