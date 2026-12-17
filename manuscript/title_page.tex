@@ -1,10 +1,17 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{fontspec}\setmainfont{Liberation Sans}
-\usepackage{setspace}\singlespacing\setlength{\parindent}{0pt}\setlength{\parskip}{8pt}
-\hypersetup{}
+\usepackage{xcolor,tikz,setspace}
+\definecolor{ink}{HTML}{0B2545}\definecolor{acc}{HTML}{0072B2}\definecolor{warm}{HTML}{D55E00}
+\setlength{\parindent}{0pt}\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright
 \begin{document}\thispagestyle{empty}
-{\Large\bfseries When Does a Dark-Siren Catalogue Omission Become Detectable? A Simulation Study of Bayesian Coverage and Bootstrap Diagnostics}
-
-\textbf{Abstract.} When a galaxy catalogue omits a host, Bayesian credible intervals for the Hubble constant are misspecified. Can they become seriously unreliable before a practical diagnostic detects the problem? In a controlled simulation in which one omitted host carries 30\% of events, a nominal 95\% interval covers the true value 0.69 of the time for one event, about 0.15 for ten and under 0.01 for thirty (5\% distance noise); the pattern persists across true values. A fitted-null parametric-bootstrap goodness-of-fit test has correct size but, at ten events, flags only about half of the data sets: in 32\% the interval misses the truth with no warning. Sandwich and tempering corrections recover the pseudo-true value, not the truth. Results concern a toy model.
+\vspace*{0.9in}
+{\color{acc}\rule{1.2in}{4pt}}\par\vspace{16pt}
+{\color{ink}\fontsize{32}{39}\selectfont\bfseries When Does a Dark-Siren Catalogue Omission Become \textcolor{warm}{Detectable?}\par}
+\vspace{14pt}
+{\color{acc}\fontsize{17}{22}\selectfont A Simulation Study of Bayesian Coverage and Bootstrap Diagnostics\par}
+\vspace{26pt}
+{\color{ink}\rule{\textwidth}{0.6pt}}\par\vspace{16pt}
+{\color{acc}\large\bfseries ABSTRACT}\par\vspace{8pt}
+{\onehalfspacing\fontsize{12}{16}\selectfont When a galaxy catalogue omits a host, Bayesian credible intervals for the Hubble constant are misspecified. Can they become seriously unreliable before a practical diagnostic detects the problem? In a controlled simulation in which one omitted host carries 30\% of events, a nominal 95\% interval covers the true value 0.69 of the time for one event, about 0.15 for ten and under 0.01 for thirty (5\% distance noise); the pattern persists across true values. A fitted-null parametric-bootstrap goodness-of-fit test has correct size but, at ten events, flags only about half of the data sets: in 32\% the interval misses the truth with no warning. Sandwich and tempering corrections recover the pseudo-true value, not the truth. Results concern a toy model.\par}
 \end{document}
