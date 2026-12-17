@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 00:31
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 05:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -879,17 +879,23 @@ LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
 (Font)              scaled to size 7.99915pt on input line 143.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
 (Font)              scaled to size 5.99936pt on input line 143.
+
+Underfull \hbox (badness 1038) in paragraph at lines 156--157
+\TU/TeXGyreTermes(0)/m/n/10 rows, and that sampled posteriors are reproduced to
+
+ []
+
 File: figures/fig3_exact_one_event_cells.pdf Graphic file (type pdf)
 <use figures/fig3_exact_one_event_cells.pdf>
-
-Underfull \vbox (badness 1189) has occurred while \output is active []
-
 File: figures/fig1_fixed_truth_vs_prior_average.pdf Graphic file (type pdf)
 <use figures/fig1_fixed_truth_vs_prior_average.pdf>
 
-Underfull \vbox (badness 1616) has occurred while \output is active []
+Underfull \vbox (badness 5147) has occurred while \output is active []
 
  [4]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 243.
@@ -903,35 +909,38 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 243.
 
 
-Underfull \vbox (badness 1472) has occurred while \output is active []
+Underfull \vbox (badness 1831) has occurred while \output is active []
 
+ [5]
 File: figures/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
 <use figures/fig5_detection_vs_coverage.pdf>
 
-Underfull \vbox (badness 6461) has occurred while \output is active []
-
- [5]
-File: figures/fig4_remedies_free_f.pdf Graphic file (type pdf)
-<use figures/fig4_remedies_free_f.pdf>
-File: figures/fig2_coverage_vs_events.pdf Graphic file (type pdf)
-<use figures/fig2_coverage_vs_events.pdf>
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 1796) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [6]
-[7]
+File: figures/fig4_remedies_free_f.pdf Graphic file (type pdf)
+<use figures/fig4_remedies_free_f.pdf>
+File: figures/fig2_coverage_vs_events.pdf Graphic file (type pdf)
+<use figures/fig2_coverage_vs_events.pdf>
+
+Underfull \vbox (badness 7203) has occurred while \output is active []
+
+ [7]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8]
-Underfull \vbox (badness 2443) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9]
 Underfull \hbox (badness 2126) in paragraph at lines 389--390
 []\TU/TeXGyreTermes(0)/m/n/9 R. Gray, I. Magaña Hernandez, H. Qi, A. Sur, et
  []
@@ -953,7 +962,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 389--390
 20; arXiv:1908.06050;
  []
 
-[9]
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 Underfull \hbox (badness 3386) in paragraph at lines 393--394
 []\TU/TeXGyreTermes(0)/m/n/9 P. Grünwald and T. van Ommen. Inconsistency of
  []
@@ -963,7 +975,7 @@ Underfull \hbox (badness 1048) in paragraph at lines 395--396
 \TU/TeXGyreTermes(0)/m/n/9 A. Gelman. Validating Bayesian inference algorithms
  []
 
-
+[10]
 Underfull \hbox (badness 1715) in paragraph at lines 398--399
 []\TU/TeXGyreTermes(0)/m/n/9 N. Syring and R. Martin. Calibrating general poste
 -
@@ -986,7 +998,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 401--402
 \TU/TeXGyreTermes(0)/m/n/9 arXiv:1708.01974. [read from the arXiv accepted-
  []
 
-[10]
+
 Underfull \hbox (badness 2285) in paragraph at lines 403--404
 []\TU/TeXGyreTermes(0)/m/n/9 S. Mastrogiovanni, D. Laghi, R. Gray, et al. Joint
 
@@ -1007,9 +1019,9 @@ Underfull \hbox (badness 2486) in paragraph at lines 406--407
 \TU/TeXGyreTermes(0)/m/n/9 of catalog incompleteness on dark siren cosmology.
  []
 
-[11
+[11] [12
 
-] [12] [13] (./journal.aux)
+] [13] (./journal.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1024,10 +1036,10 @@ Package rerunfilecheck Info: File `journal.out' has not changed.
 Here is how much of TeX's memory you used:
  20068 strings out of 476846
  368198 string characters out of 5803823
- 1987627 words of memory out of 5000000
+ 1986627 words of memory out of 5000000
  41743 multiletter control sequences out of 15000+600000
  562680 words of font info for 97 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 79i,12n,114p,1620b,507s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,12n,114p,1882b,507s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on journal.pdf (13 pages).

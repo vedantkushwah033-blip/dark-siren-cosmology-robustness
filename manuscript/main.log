@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 00:31
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 05:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -772,9 +772,10 @@ gest difference
 [6]
 File: figures/fig3_exact_one_event_cells.pdf Graphic file (type pdf)
 <use figures/fig3_exact_one_event_cells.pdf>
+ [7]
 File: figures/fig1_fixed_truth_vs_prior_average.pdf Graphic file (type pdf)
 <use figures/fig1_fixed_truth_vs_prior_average.pdf>
- [7] [8]
+ [8]
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
 (Font)              scaled to size 12.00128pt on input line 234.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
@@ -800,15 +801,15 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 234.
 
-[9] [10]
+[9]
 File: figures/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
 <use figures/fig5_detection_vs_coverage.pdf>
- [11]
+ [10]
 File: figures/fig4_remedies_free_f.pdf Graphic file (type pdf)
 <use figures/fig4_remedies_free_f.pdf>
 File: figures/fig2_coverage_vs_events.pdf Graphic file (type pdf)
 <use figures/fig2_coverage_vs_events.pdf>
- [12] [13] [14] [15]
+ [11] [12] [13] [14] [15] [16]
 Underfull \hbox (badness 1975) in paragraph at lines 385--386
 []\TU/LiberationSans(0)/m/n/10 S. R. Cook, A. Gelman, and D. B. Rubin. Validati
 on of software for Bayesian models us-
@@ -821,7 +822,7 @@ iberationSans(0)/m/it/10 Journal of the American Statistical Association\TU/Lib
 erationSans(0)/m/n/10 ,
  []
 
-[16] [17] (./main.aux)
+[17] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -836,10 +837,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  18508 strings out of 476846
  340237 string characters out of 5803823
- 1947627 words of memory out of 5000000
+ 1963627 words of memory out of 5000000
  40181 multiletter control sequences out of 15000+600000
  566583 words of font info for 126 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 79i,12n,114p,1611b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,12n,114p,1873b,483s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on main.pdf (17 pages).

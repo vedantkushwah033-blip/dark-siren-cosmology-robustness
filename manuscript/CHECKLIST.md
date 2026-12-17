@@ -57,3 +57,6 @@ Manuscript restructured into the requested 10 sections; all figures regenerated 
 
 ## 2026-12-17 freeze for USRESP (per author instruction)
 No new experiments before submission; LR, posterior-predictive and calibration diagnostics, unknown noise, robustness, multiple hosts and selection effects are deferred to the post-submission programme (docs/usresp_development_plan_2026-12-17.md; each needs a spec, cost and approval first). Added Table "Reproduction status of each result group" to main.tex separating re-run, independently checked and not-reproduced results. Coverage formula remains labelled an application of existing theory, not a new result. 148/148 numeric checks pass; 0 overfull boxes; main 17 pp, journal version 13 pp.
+
+## 2026-12-17 reproduction wording update (author-approved)
+Updated: Table "Reproduction status" (rows Experiment A; B, C, D; caption), Section "Simulation validation and reproducibility" paragraph, Limitations item "Verification scope", REPRODUCE.md, AI disclosure draft (Addendum 2). Full 2,000-replicate reproduction of A NOT run (not approved). "main 2.pdf" not supplied: not read or edited. Outstanding: sponsor, time zone, research dates, AI statement final text, author read-through, Arial if enforced.
