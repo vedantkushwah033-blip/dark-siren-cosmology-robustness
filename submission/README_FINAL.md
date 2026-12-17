@@ -1,4 +1,4 @@
-# Final USRESP submission file (2026-12-17)
-`USRESP_final_submission.pdf` is the single file to upload (portal allows one PDF, 50 MB): page 1 blinded title page (title + abstract, 136 words); pages 2–17 the paper in two-column layout (Liberation Sans 11 pt, metric-compatible with Arial; 1-inch margins; references included, main text under 20 pages); page 18 the generative-AI statement (not counted in the page limit).
-Sources: manuscript/title_page.tex, main.tex (content), make_journal.py -> journal.tex, ai_statement.tex. Earlier PDFs in manuscript/ are superseded drafts and kept only for provenance.
-Author must still: confirm or correct the AI statement (it describes the assistant's actual work and the author's role as evidenced in this project); supply sponsor name/email, submission time zone, research dates on the form; read the paper once; confirm whether the portal needs literal Arial (not installed here).
+# Final USRESP submission file (updated 2026-12-17, 12:30 IST)
+`USRESP_final_submission.pdf` (17 pages incl. references): journal-style paper, title and abstract at the top of page 1, two columns, Liberation Sans 11 pt (Arial-metric), 1-inch margins. At the author's request it contains no separate title page and no AI statement.
+Separate files kept for the portal: `AI_statement_separate.pdf` (generative-AI statement; the supplied rules make a brief statement mandatory, so it must go in the form/upload that accepts it) and `title_page_separate.pdf` (blinded title page with title and abstract; the rules ask for a separate title page).
+Author must still: confirm the AI statement, supply sponsor name/email, submission time zone and research dates on the form, and read the paper once.
