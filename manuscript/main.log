@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 06:45
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 10:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -742,116 +742,118 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 ]
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 55.
+(Font)              scaled to size 10.00107pt on input line 56.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 55.
+(Font)              scaled to size 7.00075pt on input line 56.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 55.
+(Font)              scaled to size 5.00053pt on input line 56.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 55.
+(Font)              scaled to size 9.99893pt on input line 56.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 55.
+(Font)              scaled to size 6.99925pt on input line 56.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 55.
+(Font)              scaled to size 4.99947pt on input line 56.
 
-Underfull \hbox (badness 3657) in paragraph at lines 59--59
+Underfull \hbox (badness 3657) in paragraph at lines 60--60
 \TU/LiberationSans(0)/m/n/10 correction; mock data; more events
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 60--60
+Underfull \hbox (badness 10000) in paragraph at lines 61--61
 []\TU/LiberationSans(0)/m/n/10 Framework for validating catalogue
  []
 
 
-Underfull \hbox (badness 4096) in paragraph at lines 62--62
+Underfull \hbox (badness 4096) in paragraph at lines 63--63
 []\TU/LiberationSans(0)/m/n/10 Bias from magnitude thresholds and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 62--63
+Underfull \hbox (badness 10000) in paragraph at lines 63--64
 []\TU/LiberationSans(0)/m/n/10 Probability–probability-type plot of
  []
 
 
-Underfull \hbox (badness 1817) in paragraph at lines 62--63
+Underfull \hbox (badness 1817) in paragraph at lines 63--64
 \TU/LiberationSans(0)/m/n/10 realisations; no goodness-of-fit test
  []
 
 
-Underfull \hbox (badness 5274) in paragraph at lines 63--63
+Underfull \hbox (badness 5274) in paragraph at lines 64--64
 []\TU/LiberationSans(0)/m/n/10 Bright-galaxy subsets of mock cata-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 65--65
+Underfull \hbox (badness 10000) in paragraph at lines 66--66
 []\TU/LiberationSans(0)/m/n/10 Tagliazucchi et al.
  []
 
 
-Underfull \hbox (badness 4353) in paragraph at lines 65--65
+Underfull \hbox (badness 4353) in paragraph at lines 66--66
 \TU/LiberationSans(0)/m/n/10 [[]]; Leyde et al.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 65--65
+Underfull \hbox (badness 10000) in paragraph at lines 66--66
 []\TU/LiberationSans(0)/m/n/10 Reconstruction of missing galaxies
  []
 
 
-Underfull \hbox (badness 1314) in paragraph at lines 67--67
+Underfull \hbox (badness 1314) in paragraph at lines 68--68
 []\TU/LiberationSans(0)/m/n/10 Datrier and Hendry
  []
 
 
-Underfull \hbox (badness 2096) in paragraph at lines 68--69
+Underfull \hbox (badness 2096) in paragraph at lines 69--70
 []\TU/LiberationSans(0)/m/n/10 Exact and simulated; limitations in
  []
 
 [2] [3] [4] [5] [6]
-Underfull \hbox (badness 1466) in paragraph at lines 182--182
+Underfull \hbox (badness 1466) in paragraph at lines 183--183
 []\TU/LiberationSans(0)/m/n/10 Prior-support and assump-
  []
 
 
-Underfull \hbox (badness 5756) in paragraph at lines 183--184
+Underfull \hbox (badness 5756) in paragraph at lines 184--185
 []\TU/LiberationSans(0)/m/n/10 Quadrature cross-checked against simulation (lar
 gest difference
  []
 
+[7]
 File: figures/fig3_exact_one_event_cells.pdf Graphic file (type pdf)
 <use figures/fig3_exact_one_event_cells.pdf>
-[7]
 File: figures/fig6_prior_averaged_vs_fixed_truth.pdf Graphic file (type pdf)
 <use figures/fig6_prior_averaged_vs_fixed_truth.pdf>
  [8]
 File: figures/fig1_fixed_truth_vs_prior_average.pdf Graphic file (type pdf)
 <use figures/fig1_fixed_truth_vs_prior_average.pdf>
  [9]
+File: figures/fig2_coverage_vs_events.pdf Graphic file (type pdf)
+<use figures/fig2_coverage_vs_events.pdf>
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 12.00128pt on input line 262.
+(Font)              scaled to size 12.00128pt on input line 268.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 8.00085pt on input line 262.
+(Font)              scaled to size 8.00085pt on input line 268.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 6.00064pt on input line 262.
+(Font)              scaled to size 6.00064pt on input line 268.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 11.99872pt on input line 262.
+(Font)              scaled to size 11.99872pt on input line 268.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 262.
+(Font)              scaled to size 7.99915pt on input line 268.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 262.
+(Font)              scaled to size 5.99936pt on input line 268.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 262.
+(hyperref)                removing `math shift' on input line 268.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 262.
+(hyperref)                removing `subscript' on input line 268.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 262.
+(hyperref)                removing `math shift' on input line 268.
 
 [10] [11]
 File: figures/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
@@ -859,22 +861,20 @@ File: figures/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
  [12]
 File: figures/fig4_remedies_free_f.pdf Graphic file (type pdf)
 <use figures/fig4_remedies_free_f.pdf>
-File: figures/fig2_coverage_vs_events.pdf Graphic file (type pdf)
-<use figures/fig2_coverage_vs_events.pdf>
- [13] [14] [15] [16] [17]
-Underfull \hbox (badness 1975) in paragraph at lines 412--413
+ [13] [14] [15] [16] [17] [18]
+Underfull \hbox (badness 1975) in paragraph at lines 413--414
 []\TU/LiberationSans(0)/m/n/10 S. R. Cook, A. Gelman, and D. B. Rubin. Validati
 on of software for Bayesian models us-
  []
 
 
-Underfull \hbox (badness 3138) in paragraph at lines 414--415
+Underfull \hbox (badness 3138) in paragraph at lines 415--416
 []\TU/LiberationSans(0)/m/n/10 A. P. Dawid. The well-calibrated Bayesian. \TU/L
 iberationSans(0)/m/it/10 Journal of the American Statistical Association\TU/Lib
 erationSans(0)/m/n/10 ,
  []
 
-[18] [19] (./main.aux)
+[19] [20] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -885,10 +885,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  18525 strings out of 476846
  340850 string characters out of 5803823
- 1961627 words of memory out of 5000000
+ 1969627 words of memory out of 5000000
  40197 multiletter control sequences out of 15000+600000
  566583 words of font info for 126 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 79i,12n,114p,1873b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,12n,114p,1952b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (19 pages).
+Output written on main.pdf (20 pages).

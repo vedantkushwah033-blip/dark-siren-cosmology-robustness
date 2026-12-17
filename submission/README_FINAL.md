@@ -1,4 +1,5 @@
-# Final USRESP submission file (updated 2026-12-17, 12:30 IST)
-`USRESP_final_submission.pdf` (17 pages incl. references): journal-style paper, title and abstract at the top of page 1, two columns, Liberation Sans 11 pt (Arial-metric), 1-inch margins. At the author's request it contains no separate title page and no AI statement.
-Separate files kept for the portal: `AI_statement_separate.pdf` (generative-AI statement; the supplied rules make a brief statement mandatory, so it must go in the form/upload that accepts it) and `title_page_separate.pdf` (blinded title page with title and abstract; the rules ask for a separate title page).
-Author must still: confirm the AI statement, supply sponsor name/email, submission time zone and research dates on the form, and read the paper once.
+# Final USRESP submission file (2026-12-17)
+`USRESP_final_submission.pdf` (21 pages): page 1 blinded title page (title + 136-word abstract); pages 2-19 the paper in single-column format (Liberation Sans 11 pt, Arial-metric; single spacing; 1-inch margins; main text 16 pages, within the 20-page limit, references excluded); references; the generative-AI disclosure after the references (last page).
+The AI disclosure describes the actual assistance (Claude, Anthropic). It was NOT replaced by the author-supplied text naming ChatGPT/OpenAI and stating that the author performed the simulations, because that text does not match how the work was done.
+Author must still: confirm the AI disclosure, supply sponsor name/email, time zone and research dates on the form, and read the paper.
+Older PDFs and the two-column version in manuscript/ are superseded and kept only for provenance.

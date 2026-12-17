@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 06:46
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  17 DEC 2026 06:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -664,26 +664,26 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
  (./journal.aux)
 \openout1 = `journal.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -721,30 +721,30 @@ LaTeX Font Info:    ... okay on input line 27.
 
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
 (Font)                  TU/LatinModernMath(1)/m/n --> TU/LiberationSans(0)/m/n 
-on input line 27.
+on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/LiberationSans(0)/m/it on input lin
-e 27.
+e 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/LiberationSans(0)/b/n on input line
- 27.
+ 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 27.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 27.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 27.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 27.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 28.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Info: Redefining \microtypecontext on input line 27.
-Package microtype Info: Applying patch `item' on input line 27.
-Package microtype Info: Applying patch `toc' on input line 27.
-Package microtype Info: Applying patch `eqnum' on input line 27.
-Package microtype Info: Applying patch `footnote' on input line 27.
-Package microtype Info: Applying patch `verbatim' on input line 27.
+LaTeX Info: Redefining \microtypecontext on input line 28.
+Package microtype Info: Applying patch `item' on input line 28.
+Package microtype Info: Applying patch `toc' on input line 28.
+Package microtype Info: Applying patch `eqnum' on input line 28.
+Package microtype Info: Applying patch `footnote' on input line 28.
+Package microtype Info: Applying patch `verbatim' on input line 28.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -754,35 +754,47 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LiberationSans' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package hyperref Info: Link coloring OFF on input line 27.
+Package hyperref Info: Link coloring OFF on input line 28.
 (./journal.out) (./journal.out)
 \@outlinefile=\write3
 \openout3 = `journal.out'.
 
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 30.
+(Font)              scaled to size 22.0pt on input line 31.
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 30.
-LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/it' will be
+(Font)              scaled to size 22.0pt on input line 31.
+LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
 (Font)              scaled to size 10.95pt on input line 32.
+LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/it' will be
+(Font)              scaled to size 10.95pt on input line 32.
+
+Underfull \hbox (badness 1688) in paragraph at lines 32--34
+\TU/LiberationSans(0)/b/n/10.95 Hubble constant are misspecified. Can
+ []
+
+LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
+(Font)              scaled to size 10.0pt on input line 36.
+LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
+(Font)              scaled to size 10.0pt on input line 36.
+LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/it' will be
+(Font)              scaled to size 10.95pt on input line 38.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LatinModernMath' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 10.95116pt on input line 33.
+(Font)              scaled to size 10.95116pt on input line 39.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 7.6658pt on input line 33.
+(Font)              scaled to size 7.6658pt on input line 39.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 5.47559pt on input line 33.
+(Font)              scaled to size 5.47559pt on input line 39.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 10.94882pt on input line 33.
+(Font)              scaled to size 10.94882pt on input line 39.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 7.66417pt on input line 33.
+(Font)              scaled to size 7.66417pt on input line 39.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 5.47441pt on input line 33.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 33.
-
+(Font)              scaled to size 5.47441pt on input line 39.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 39.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -790,7 +802,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 33.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 39.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -799,246 +811,250 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
-(Font)              scaled to size 10.95pt on input line 43.
-
-Underfull \hbox (badness 1910) in paragraph at lines 49--50
-\TU/LiberationSans(0)/m/n/10.95 divergence to the truth (the \TU/LiberationSans
-(0)/m/it/10.95 pseudo-true
- []
+Underfull \vbox (badness 5359) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [1
 
+
 ]
-Underfull \hbox (badness 4328) in paragraph at lines 50--51
+Underfull \hbox (badness 1910) in paragraph at lines 55--56
+\TU/LiberationSans(0)/m/n/10.95 divergence to the truth (the \TU/LiberationSans
+(0)/m/it/10.95 pseudo-true
+ []
+
+
+Underfull \hbox (badness 4328) in paragraph at lines 56--57
 []\TU/LiberationSans(0)/b/n/10.95 Sandwich correction. \TU/LiberationSans(0)/m/
 n/10.95 The maximum-
  []
 
 
-Underfull \hbox (badness 1062) in paragraph at lines 50--51
+Underfull \hbox (badness 1062) in paragraph at lines 56--57
 \TU/LiberationSans(0)/m/n/10.95 covariance lowers frequentist risk \TU/Liberati
 onSans(0)/m/it/10.95 for the
  []
 
 
-Underfull \hbox (badness 2035) in paragraph at lines 50--51
+Underfull \hbox (badness 2035) in paragraph at lines 56--57
 \TU/LiberationSans(0)/m/n/10.95 rameter $[][][][]$ (they replace $[][][][]$ by 
 the
  []
 
 
-Underfull \hbox (badness 8038) in paragraph at lines 51--52
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \hbox (badness 8038) in paragraph at lines 57--58
 []\TU/LiberationSans(0)/b/n/10.95 Prior-averaged calibration. \TU/LiberationSan
 s(0)/m/n/10.95 Posterior
  []
 
 
-Underfull \hbox (badness 1622) in paragraph at lines 52--53
+Underfull \hbox (badness 1622) in paragraph at lines 58--59
 \TU/LiberationSans(0)/m/n/10.95 eraged $[]$-values [[]]; Frazier et al. [[]]
  []
 
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 56.
+(Font)              scaled to size 9.0pt on input line 62.
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
-(Font)              scaled to size 9.0pt on input line 57.
+(Font)              scaled to size 9.0pt on input line 63.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 9.00096pt on input line 59.
+(Font)              scaled to size 9.00096pt on input line 65.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 6.00064pt on input line 59.
+(Font)              scaled to size 6.00064pt on input line 65.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 59.
+(Font)              scaled to size 5.00053pt on input line 65.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 8.99904pt on input line 59.
+(Font)              scaled to size 8.99904pt on input line 65.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 59.
+(Font)              scaled to size 5.99936pt on input line 65.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 59.
+(Font)              scaled to size 4.99947pt on input line 65.
 
-Underfull \hbox (badness 10000) in paragraph at lines 64--65
+Underfull \hbox (badness 10000) in paragraph at lines 70--71
 []\TU/LiberationSans(0)/m/n/9 Prior-averaged probability–probability
  []
 
 
-Underfull \hbox (badness 5924) in paragraph at lines 65--65
+Underfull \hbox (badness 5924) in paragraph at lines 71--71
 []\TU/LiberationSans(0)/m/n/9 Mastrogiovanni et al.
  []
 
 
-Underfull \hbox (badness 1533) in paragraph at lines 65--65
+Underfull \hbox (badness 1533) in paragraph at lines 71--71
 \TU/LiberationSans(0)/m/n/9 with catalogues; fixed population assump-
  []
 
 
-Underfull \hbox (badness 5985) in paragraph at lines 67--67
+Underfull \hbox (badness 5985) in paragraph at lines 73--73
 []\TU/LiberationSans(0)/m/n/9 VanWyngarden et al.
  []
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 67--67
+Underfull \hbox (badness 1189) in paragraph at lines 73--73
 []\TU/LiberationSans(0)/m/n/9 Bright-galaxy subsets of mock catalogues;
  []
 
 
-Underfull \hbox (badness 1033) in paragraph at lines 68--68
+Underfull \hbox (badness 1033) in paragraph at lines 74--74
 []\TU/LiberationSans(0)/m/n/9 Completeness and host-weighting mismod-
  []
 
 
-Underfull \hbox (badness 3158) in paragraph at lines 69--70
+Underfull \hbox (badness 3158) in paragraph at lines 75--76
 \TU/LiberationSans(0)/m/n/9 parison of coverage with a diagnostic
  []
 
 
-Underfull \hbox (badness 1571) in paragraph at lines 77--78
+Underfull \hbox (badness 1571) in paragraph at lines 83--84
 \TU/LiberationSans(0)/m/n/10.95 covering fixed-truth and prior-averaged cov-
  []
 
 
-Underfull \hbox (badness 1248) in paragraph at lines 77--78
+Underfull \hbox (badness 1248) in paragraph at lines 83--84
 \TU/LiberationSans(0)/m/n/10.95 its dependence on the true $[][]$, noise and
  []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+ [2]
+Underfull \vbox (badness 3780) has occurred while \output is active []
 
-Underfull \hbox (badness 1824) in paragraph at lines 92--93
+
+Underfull \hbox (badness 1824) in paragraph at lines 98--99
 \TU/LiberationSans(0)/m/n/10.95 plemented in the study’s code base. Let
  []
 
 
-Underfull \hbox (badness 1360) in paragraph at lines 92--93
+Underfull \hbox (badness 1360) in paragraph at lines 98--99
 [][][][] [][][] [][][]$ \TU/LiberationSans(0)/m/n/10.95 kms$[]$Mpc$[]$. Two \TU
 /LiberationSans(0)/m/it/10.95 listed \TU/LiberationSans(0)/m/n/10.95 hosts
  []
 
-[2]
+[3]
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
-(Font)              scaled to size 7.665pt on input line 94.
+(Font)              scaled to size 7.665pt on input line 100.
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
-(Font)              scaled to size 5.475pt on input line 94.
+(Font)              scaled to size 5.475pt on input line 100.
 
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
+Underfull \hbox (badness 10000) in paragraph at lines 108--109
 []\TU/LiberationSans(0)/b/n/10.95 Omitted-host analysis\TU/LiberationSans(0)/m/
 n/10.95 : $[][][][] [][] []
  []
 
 
-Underfull \hbox (badness 6775) in paragraph at lines 103--104
+Underfull \hbox (badness 6775) in paragraph at lines 109--110
 []\TU/LiberationSans(0)/b/n/10.95 Oracle analysis\TU/LiberationSans(0)/m/n/10.9
 5 : $[][][][][] [][] [] [][] []
  []
 
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
-(Font)              scaled to size 7.665pt on input line 105.
+(Font)              scaled to size 7.665pt on input line 111.
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
-(Font)              scaled to size 5.475pt on input line 105.
+(Font)              scaled to size 5.475pt on input line 111.
 
-Underfull \hbox (badness 2384) in paragraph at lines 105--106
+Underfull \hbox (badness 2384) in paragraph at lines 111--112
 \TU/LiberationSans(0)/m/n/10.95 step $[][][][][]$. Reported intervals are equal
 -
  []
 
 
-Underfull \hbox (badness 1210) in paragraph at lines 108--109
+Underfull \hbox (badness 1210) in paragraph at lines 114--115
 [][]$ \TU/LiberationSans(0)/m/n/10.95 and curvature at the posterior mode [[]].
 
  []
 
 
-Underfull \hbox (badness 4981) in paragraph at lines 108--109
+Underfull \hbox (badness 4981) in paragraph at lines 114--115
 \TU/LiberationSans(0)/m/n/10.95 The \TU/LiberationSans(0)/m/it/10.95 tempered p
 osterior \TU/LiberationSans(0)/m/n/10.95 is proportional to
  []
 
-[3]
-Underfull \hbox (badness 10000) in paragraph at lines 124--125
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--131
 []\TU/LiberationSans(0)/m/n/10.95 Let $[]$ be the true event density (in-
  []
 
 
-Underfull \hbox (badness 5175) in paragraph at lines 124--125
+Underfull \hbox (badness 5175) in paragraph at lines 130--131
 \TU/LiberationSans(0)/m/n/10.95 cluding the hidden host) and $[][][][] [][] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 124--125
+Underfull \hbox (badness 10000) in paragraph at lines 130--131
 [] [][][][] [][]$\TU/LiberationSans(0)/m/n/10.95 . The pseudo-true value is
  []
 
 
-Underfull \hbox (badness 1194) in paragraph at lines 124--125
+Underfull \hbox (badness 1194) in paragraph at lines 130--131
 [][] [] [] [][] [][][][][][][] [][][]$\TU/LiberationSans(0)/m/n/10.95 , the Kul
 lback–
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 131--132
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [4]
+Underfull \hbox (badness 10000) in paragraph at lines 137--138
 []\TU/LiberationSans(0)/m/n/10.95 Define the per-event constants
  []
 
 
-Underfull \hbox (badness 1701) in paragraph at lines 139--140
+Underfull \hbox (badness 1701) in paragraph at lines 145--146
 \TU/LiberationSans(0)/m/n/10.95 evaluated on a fine distance grid with the
  []
 
-[4]
-Underfull \hbox (badness 3158) in paragraph at lines 149--150
+
+Underfull \hbox (badness 3158) in paragraph at lines 155--156
 []\TU/LiberationSans(0)/b/n/10.95 Experiment A. \TU/LiberationSans(0)/m/n/10.95
  Let $[]$ be the posterior
  []
 
 
-Underfull \hbox (badness 1303) in paragraph at lines 149--150
+Underfull \hbox (badness 1303) in paragraph at lines 155--156
 \TU/LiberationSans(0)/m/n/10.95 mode of the omitted model and $[]$ its pre-
  []
 
 
-Underfull \hbox (badness 1210) in paragraph at lines 153--154
+Underfull \hbox (badness 1210) in paragraph at lines 159--160
 []\TU/LiberationSans(0)/m/n/10.95 All experiment code is version-controlled;
  []
 
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 160.
+(Font)              scaled to size 6.0pt on input line 166.
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 160.
+(Font)              scaled to size 5.0pt on input line 166.
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
-(Font)              scaled to size 6.0pt on input line 160.
+(Font)              scaled to size 6.0pt on input line 166.
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
-(Font)              scaled to size 5.0pt on input line 160.
-
-Underfull \hbox (badness 10000) in paragraph at lines 185--185
-[]\TU/LiberationSans(0)/m/n/9 Surface experiment (86,400
- []
-
+(Font)              scaled to size 5.0pt on input line 166.
 [5]
-File: figures/fig3_exact_one_event_cells.pdf Graphic file (type pdf)
-<use figures/fig3_exact_one_event_cells.pdf>
-
-Underfull \hbox (badness 1509) in paragraph at lines 215--221
-[]\TU/LiberationSans(0)/m/n/10.95 Simulation and quadrature agree. Over
+Underfull \hbox (badness 10000) in paragraph at lines 191--191
+[]\TU/LiberationSans(0)/m/n/9 Surface experiment (86,400
  []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
+
+File: figures/fig3_exact_one_event_cells.pdf Graphic file (type pdf)
+<use figures/fig3_exact_one_event_cells.pdf>
+
+Underfull \hbox (badness 1509) in paragraph at lines 221--227
+[]\TU/LiberationSans(0)/m/n/10.95 Simulation and quadrature agree. Over
+ []
 
 File: figures/fig6_prior_averaged_vs_fixed_truth.pdf Graphic file (type pdf)
 <use figures/fig6_prior_averaged_vs_fixed_truth.pdf>
 
-Underfull \hbox (badness 1748) in paragraph at lines 235--242
+Underfull \hbox (badness 1748) in paragraph at lines 241--248
 []\TU/LiberationSans(0)/m/n/10.95 Table []V[] reports prior-averaged coverage.
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6]
+[6]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 File: figures/fig1_fixed_truth_vs_prior_average.pdf Graphic file (type pdf)
@@ -1049,40 +1065,43 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [7]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 266.
+(hyperref)                removing `math shift' on input line 272.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 266.
+(hyperref)                removing `subscript' on input line 272.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 266.
+(hyperref)                removing `math shift' on input line 272.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8]
-Underfull \hbox (badness 1117) in paragraph at lines 309--310
+Underfull \hbox (badness 1117) in paragraph at lines 315--316
 \TU/LiberationSans(0)/m/n/10.95 tracks the simulations within $[][][][][]$ in e
 very
  []
 
-LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 313.
-LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 8.00085pt on input line 316.
-LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 316.
-LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
-(Font)              scaled to size 8.0pt on input line 316.
-File: figures/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
-<use figures/fig5_detection_vs_coverage.pdf>
-LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/it' will be
-(Font)              scaled to size 9.0pt on input line 326.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/n' will be
+(Font)              scaled to size 8.0pt on input line 319.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
+(Font)              scaled to size 8.00085pt on input line 322.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
+(Font)              scaled to size 7.99915pt on input line 322.
+LaTeX Font Info:    Font shape `TU/LiberationSans(0)/b/n' will be
+(Font)              scaled to size 8.0pt on input line 322.
+File: figures/fig5_detection_vs_coverage.pdf Graphic file (type pdf)
+<use figures/fig5_detection_vs_coverage.pdf>
+LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/it' will be
+(Font)              scaled to size 9.0pt on input line 332.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -1093,6 +1112,9 @@ File: figures/fig4_remedies_free_f.pdf Graphic file (type pdf)
 <use figures/fig4_remedies_free_f.pdf>
 File: figures/fig2_coverage_vs_events.pdf Graphic file (type pdf)
 <use figures/fig2_coverage_vs_events.pdf>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
  [10]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -1103,7 +1125,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 7558) has occurred while \output is active []
 
  [12]
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -1114,111 +1136,112 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [13]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
  [14]
 LaTeX Font Info:    Font shape `TU/LiberationSans(0)/m/it' will be
-(Font)              scaled to size 10.0pt on input line 411.
+(Font)              scaled to size 10.0pt on input line 417.
 
-Underfull \hbox (badness 6842) in paragraph at lines 411--412
+Underfull \hbox (badness 6842) in paragraph at lines 417--418
 []\TU/LiberationSans(0)/m/n/10 R. Gray, I. Magaña Hernandez, H. Qi,
  []
 
 
-Underfull \hbox (badness 2753) in paragraph at lines 411--412
+Underfull \hbox (badness 2753) in paragraph at lines 417--418
 \TU/LiberationSans(0)/m/n/10 A. Sur, et al. Cosmological inference us-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 411--412
+Underfull \hbox (badness 10000) in paragraph at lines 417--418
 \TU/LiberationSans(0)/m/n/10 ing gravitational wave standard sirens:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 411--412
+Underfull \hbox (badness 10000) in paragraph at lines 417--418
 \TU/LiberationSans(0)/m/n/10 a mock data analysis. \TU/LiberationSans(0)/m/it/1
 0 Physical Review
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 411--412
+Underfull \hbox (badness 10000) in paragraph at lines 417--418
 \TU/LiberationSans(0)/m/it/10 D\TU/LiberationSans(0)/m/n/10 , 101:122001, 2020;
  arXiv:1908.06050;
  []
 
 
-Underfull \hbox (badness 1442) in paragraph at lines 418--419
+Underfull \hbox (badness 1442) in paragraph at lines 424--425
 []\TU/LiberationSans(0)/m/n/10 A. P. Dawid. The well-calibrated Bayesian.
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 420--421
+[15]
+Underfull \hbox (badness 10000) in paragraph at lines 426--427
 []\TU/LiberationSans(0)/m/n/10 N. Syring and R. Martin. Calibrat-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 420--421
+Underfull \hbox (badness 10000) in paragraph at lines 426--427
 \TU/LiberationSans(0)/m/n/10 ing general posterior credible regions.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 420--421
+Underfull \hbox (badness 10000) in paragraph at lines 426--427
 \TU/LiberationSans(0)/m/it/10 Biometrika\TU/LiberationSans(0)/m/n/10 , 106(2):4
 79–486, 2019.
  []
 
-[15]
-Underfull \hbox (badness 10000) in paragraph at lines 423--424
+
+Underfull \hbox (badness 10000) in paragraph at lines 429--430
 \TU/LiberationSans(0)/m/n/10 Model misspecification in approximate
  []
 
 
-Underfull \hbox (badness 1360) in paragraph at lines 423--424
+Underfull \hbox (badness 1360) in paragraph at lines 429--430
 \TU/LiberationSans(0)/m/n/10 Bayesian computation: consequences and
  []
 
 
-Underfull \hbox (badness 3861) in paragraph at lines 423--424
+Underfull \hbox (badness 3861) in paragraph at lines 429--430
 \TU/LiberationSans(0)/m/it/10 Society: Series B\TU/LiberationSans(0)/m/n/10 , 8
 2(2):421–444, 2020;
  []
 
-[16]
-Underfull \hbox (badness 1728) in paragraph at lines 430--431
+
+Underfull \hbox (badness 1728) in paragraph at lines 436--437
 []\TU/LiberationSans(0)/m/n/10 M. Tagliazucchi, J. Gair, R. Barbieri, and
  []
 
-
-Underfull \hbox (badness 4479) in paragraph at lines 431--432
+[16]
+Underfull \hbox (badness 4479) in paragraph at lines 437--438
 []\TU/LiberationSans(0)/m/n/10 K. Leyde, T. Baker, and W. Enzi. Cos-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 431--432
+Underfull \hbox (badness 10000) in paragraph at lines 437--438
 \TU/LiberationSans(0)/m/n/10 mic Cartography II: completing galaxy
  []
 
 
-Underfull \hbox (badness 6047) in paragraph at lines 431--432
+Underfull \hbox (badness 6047) in paragraph at lines 437--438
 \TU/LiberationSans(0)/m/n/10 catalogs for gravitational-wave cosmology.
  []
 
 
-Underfull \hbox (badness 1603) in paragraph at lines 433--434
+Underfull \hbox (badness 1603) in paragraph at lines 439--440
 []\TU/LiberationSans(0)/m/n/10 R. Gray, D. Williams, and A. Papadopou-
  []
 
 
-Underfull \hbox (badness 5954) in paragraph at lines 433--434
+Underfull \hbox (badness 5954) in paragraph at lines 439--440
 \TU/LiberationSans(0)/m/n/10 los. Expanding the scope of dark siren
  []
 
 
-Underfull \hbox (badness 2717) in paragraph at lines 433--434
+Underfull \hbox (badness 2717) in paragraph at lines 439--440
 \TU/LiberationSans(0)/m/n/10 ties of gravitational wave-hosting galaxies.
  []
 
-[17
-
-] (./journal.aux)
+[17] (./journal.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1227,12 +1250,12 @@ Package rerunfilecheck Info: File `journal.out' has not changed.
 (rerunfilecheck)             Checksum: 761DACCE688CED6D8BF63DA49E7DD779;6133.
  ) 
 Here is how much of TeX's memory you used:
- 20106 strings out of 476846
- 369657 string characters out of 5803823
- 1975627 words of memory out of 5000000
- 41772 multiletter control sequences out of 15000+600000
- 565342 words of font info for 113 fonts, out of 8000000 for 9000
+ 20117 strings out of 476846
+ 370113 string characters out of 5803823
+ 1978627 words of memory out of 5000000
+ 41780 multiletter control sequences out of 15000+600000
+ 565366 words of font info for 116 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 79i,12n,114p,1885b,522s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,12n,114p,1885b,523s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on journal.pdf (17 pages).

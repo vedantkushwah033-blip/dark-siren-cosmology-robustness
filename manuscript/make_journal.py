@@ -32,7 +32,13 @@ pre=r'''% Journal-style (IEEE-like two-column) rendering of the USRESP manuscrip
 \renewcommand{\arraystretch}{1.05}
 \newcommand{\Hz}{H_0}\newcommand{\Hdag}{H_0^{\dagger}}\newcommand{\Hstar}{H_0^{*}}
 \hypersetup{pdftitle={When Does a Dark-Siren Catalogue Omission Become Detectable?},pdfauthor={}}
+
 \begin{document}
+\twocolumn[\begin{center}
+{\fontsize{22}{27}\selectfont\bfseries When Does a Dark-Siren Catalogue Omission Become Detectable? A Simulation Study of Bayesian Coverage and Bootstrap Diagnostics\par}
+\vspace{16pt}\end{center}]
+\noindent\textbf{\textit{Abstract}---ABSTRACT}
+\vspace{4pt}
 '''.replace('ABSTRACT',abs_txt.strip())
 # floats
 def fig(m):
