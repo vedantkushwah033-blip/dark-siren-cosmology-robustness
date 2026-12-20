@@ -1,0 +1,12 @@
+PASS Newton MLE agrees with scipy BFGS (20 random problems) max|diff|=1.92e-07
+PASS model variance equals inverse numerical Hessian max|diff|=4.01e-08
+PASS one-step jackknife approximates true delete-1 refit (relative error) max rel err=0.0122
+PASS HC0 <= HC2 <= HC3 componentwise; HC1 = n/(n-p) HC0 
+PASS exact SRSWOR variance of mean = (1-n/M) S^2/n (enumeration, M=6,n=3) 4.5833333333 vs 4.5833333333
+PASS Wald z-interval coverage for normal mean with known sd = 0.95 0.9502
+PASS Z68 constant gives the 68.0% nominal central interval 0.6800000000
+PASS frame redshift mean matches density integral 0.2011
+PASS empirical prevalence matches integral of pi 0.5106
+PASS pseudo-true degree-2 equals (alpha, beta, gamma) at gamma=+1 
+
+ALL PASS
