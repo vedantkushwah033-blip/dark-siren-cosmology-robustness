@@ -1,0 +1,53 @@
+[
+ {
+  "P": [
+   "1",
+   "2",
+   "4",
+   "7",
+   "8",
+   "10"
+  ],
+  "N": 6,
+  "M": 4,
+  "n": 2,
+  "S2_P": "38/3",
+  "var_ybar_s": "38/9",
+  "formula_1_minus_n_over_N": "38/9",
+  "eq1": true,
+  "E_cond_var": "19/6",
+  "formula_E_cond": "19/6",
+  "eq2": true,
+  "var_ybar_F": "19/18",
+  "formula_between": "19/18",
+  "eq3": true,
+  "sum_equals_total": true,
+  "fpc_with_M_instead_of_N_understates_by": "4/3"
+ },
+ {
+  "P": [
+   "0",
+   "1",
+   "3",
+   "4",
+   "9",
+   "11",
+   "12"
+  ],
+  "N": 7,
+  "M": 5,
+  "n": 3,
+  "S2_P": "502/21",
+  "var_ybar_s": "2008/441",
+  "formula_1_minus_n_over_N": "2008/441",
+  "eq1": true,
+  "E_cond_var": "1004/315",
+  "formula_E_cond": "1004/315",
+  "eq2": true,
+  "var_ybar_F": "1004/735",
+  "formula_between": "1004/735",
+  "eq3": true,
+  "sum_equals_total": true,
+  "fpc_with_M_instead_of_N_understates_by": "10/7"
+ }
+]

@@ -1,0 +1,14 @@
+(A) cases=134 mismatches=0
+(B) intercept-only non-existence probability, M=1500:
+   events=  24 n=  100  P(no MLE)=1.884e-01
+   events=  24 n=  300  P(no MLE)=4.508e-03
+   events=  24 n=  600  P(no MLE)=4.184e-06
+   events=  24 n= 1000  P(no MLE)=2.431e-12
+   events=  93 n=  100  P(no MLE)=1.321e-03
+   events=  93 n=  300  P(no MLE)=4.598e-10
+   events=  93 n=  600  P(no MLE)=3.119e-22
+   events=  93 n= 1000  P(no MLE)=8.390e-48
+   events= 750 n=  100  P(no MLE)=4.589e-32
+   events= 750 n=  300  P(no MLE)=3.930e-107
+   events= 750 n=  600  P(no MLE)=1.268e-275
+   events= 750 n= 1000  P(no MLE)=0.000e+00
