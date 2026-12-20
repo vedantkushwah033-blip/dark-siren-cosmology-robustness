@@ -18,7 +18,7 @@ The manuscript's identity and remainder bound are **correct as stated** (my ★ 
 (a) The "cross term" 2Cov_R(H0,g)′m_n and the omitted curvature term Cov_R(H0,tr(Hess_RΣ_n)) are the same order O(s_R/n); the theorem's remainder bound C(s_R/n+n^{−3/2}) is of the *same order as the cross term* so the theorem cannot assert the cross term is the non-negligible piece.
 (b) The split depends on the parametrisation of the first stage (β vs π vs any smooth reparametrisation θ=φ(β): m_θ=Jm_β+½tr(φ″Σ), Hess changes). Only the sum — 2Cov_R(H0,b) — is invariant.
 (c) "Centring at Eβ̂ removes the cross term" is false: it removes g′m_n but not the curvature term (the delta-method second-order bias).
-**Exact counterexample** (toy saturated model, 2 cells, π=(0.3,0.7), shrinkage fit π̂=(r+½)/(n+1) independent of the catalogue, 12-unit catalogue, Hájek weights 1/π̂; full enumeration over R and validation outcomes, `outputs/s3_…out.txt`):
+**Exact numerical illustration (not a counterexample to Remark 1's literal text — see Revision 2 note)** (toy saturated model, 2 cells, π=(0.3,0.7), shrinkage fit π̂=(r+½)/(n+1) independent of the catalogue, 12-unit catalogue, Hájek weights 1/π̂; full enumeration over R and validation outcomes, `outputs/s3_…out.txt`):
 | n | residual of (★) | T·n = 2n·Cov(H0,b) | cross-term·n in π-param | cross-term·n in logit-param |
 |---|---|---|---|---|
 | 50 | 3.5e-18 | −0.0032 | −0.0141 | +0.0001 |
@@ -31,4 +31,8 @@ So (i) ★ holds to machine precision; (ii) the genuine O(1/n) block T is nonzer
 - Relative statement V_coef≥c/n requires g not tiny; if g≡0 (e.g. all weights proportional after normalisation) V_coef=0.
 - Independence of validation data and R is a design assumption; if validation units are drawn from the same catalogue process the covariance Cov(δ,R) is not zero (Kim–Kim 2007 abstract-level: estimating the response probability on the same sample can *reduce* variance; Henmi–Eguchi 2004 abstract-level).
 - Variance-estimator consistency is not in the theorem (open; standard once linearisation holds).
-Status: Theorem 7 **VERIFIED as an inequality-level statement; Remark 1 INCORRECT as worded → replaced by Theorem 7′ (VERIFIED-BY-HAND + exact numeric); novelty: none claimed (standard generated-weights/two-step delta method).**
+Status (Revision 2, after independent AI review): Theorem 7 **VERIFIED as written (its Rem already contains the curvature term)**; Theorem 7′ is a **refinement, not a repair**, CORRECT WITH CONDITIONS; Remark 1's literal assertions (cross term generically ≠0; vanishes if m_n=0 or Cov(H0,g)=0) are true, but the remark is **imprecise/misleading** (cross term not separable from the same-order remainder; the 'centred at Eβ̂ ⇒ enters as bias, not variance' sentence overlooks the curvature term). My first-draft wording 'Remark 1 is wrong/INCORRECT' was too strong and is withdrawn. Novelty: none claimed.
+
+## 3.5 Revision 2 notes (independent AI review)
+- The toy shrinkage estimator logit((r+½)/(n+1)) has bias O(n⁻²) (reviewer-checked), so in the logit parametrisation m_n≈0 and the vanishing cross term is exactly what Remark 1 predicts. The toy shows only that (i) ★ holds to machine precision, (ii) the π-parametrisation cross term (−0.0143/n) differs from the invariant block T (−0.0031/n) by the curvature term, (iii) the effect is ≈0.12% of V at n=100 (practically negligible there).
+- Conditions for 7′: Hess_R and the third derivative bounded uniformly in R; validation data independent of R; g not degenerate for relative statements; constants depend on N and sup c/inf c; asymptotics in n at fixed catalogue.

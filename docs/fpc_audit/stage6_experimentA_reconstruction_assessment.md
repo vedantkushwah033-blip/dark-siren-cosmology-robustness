@@ -23,3 +23,7 @@ Invalid uses: claiming it "reproduces" the frozen artefacts; reusing the 2026-12
 Alternative if you decline: keep Experiment A in the paper as "results transcribed from an earlier unarchived run, not reproducible", demoted from "confirmatory" to "exploratory, unverified" — journals will probably object.
 **Recommendation: GO for the cheap re-implementation (high value for reproducibility); NOT recommended: Experiments B–D until Theorem 7′/5(c′) are independently checked.**
 **Decision needed from you: approve / modify / decline Replication A′.**
+
+---
+## UPDATE 20 Dec 2026 — approval received and Replication A′ executed
+The owner approved a fresh re-implementation (conditions: freeze first, label as re-implementation, preserve everything, no overwriting). Protocol and hashes were frozen in commit 9db7ed38 before any run; results and discussion: `research/fpc_replication_A/RESULTS_README.md`. Headline: A′-2 (original seed) regenerates artefacts with SHA-256 prefixes equal to the recorded `cells.csv` (132e007de4d681ff) and raw manifest (614b79684b47e250) hashes and all 288 transcribed numbers; A′-1 (fresh seed 20261221) agrees qualitatively on all verdicts. The code remains labelled a re-implementation; the original sources/backup tarball are still missing (backup sha256 e3138890a8d28f4e…, branch research/execution-20261128, commit d6093340 not in the repository).

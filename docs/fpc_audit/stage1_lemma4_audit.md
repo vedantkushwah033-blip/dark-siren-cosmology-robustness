@@ -27,3 +27,6 @@ Intercept-only MAP, π0=0.3, P=1 (`s1_lemma4_exact_check.py`): n·E[δ]→3.08 (
 - **F3:** "relative error O(n^{−1/2}), about 10% at n=100" is an upper bound, not a prediction; the true relative remainder is O(1/n) with model-dependent constant.
 - **F4:** For the unpenalised MLE a truncated analogue (δ1_{G_n}) holds; see Stage 2 (Lemma 4′).
 - Not checked: Appendix A's Hoeffding tail for vector/matrix by entrywise union bound (standard, fine for fixed p).
+
+## Revision 2 note
+Independent AI review (not human) concurred that F2 ('Reading Lemma 4(3)' conflates variance of β̂ with plug-in bias) should be removed. Stage 1 itself was not separately reviewed by an independent agent beyond the Lemma-4-dependent steps used in 5(c′)/7′.
