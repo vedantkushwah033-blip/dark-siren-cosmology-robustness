@@ -1,0 +1,144 @@
+MASTER=20261221 R=10000 F=100 S=100 tasks=75 OUT=/tmp/claude-0/-home-claude/528af2a1-7524-573b-9ff1-dd2b97925754/scratchpad/repA_runs/A1_seed20261221_raw
+  fixed_correct_g0_deg1_n100_f0.1_M1000.npz: done 3s
+  regen_correct_g0_deg1_n100_f0.1_M1000.npz: done 7s
+  regen_correct_g0_deg1_n100_f0.3_M333.npz: done 6s
+  fixed_correct_g0_deg1_n100_f0.3_M333.npz: done 3s
+  regen_correct_g0_deg1_n100_f0.5_M200.npz: done 4s
+  fixed_correct_g0_deg1_n100_f0.5_M200.npz: done 3s
+  fixed_correct_g0_deg1_n100_f0.7_M143.npz: done 3s
+  regen_correct_g0_deg1_n100_f0.7_M143.npz: done 4s
+  fixed_correct_g0_deg1_n300_f0.1_M3000.npz: done 4s
+  regen_correct_g0_deg1_n300_f0.1_M3000.npz: done 11s
+  regen_correct_g0_deg1_n300_f0.3_M1000.npz: done 6s
+  fixed_correct_g0_deg1_n300_f0.3_M1000.npz: done 3s
+  regen_correct_g0_deg1_n300_f0.5_M600.npz: done 6s
+  fixed_correct_g0_deg1_n300_f0.5_M600.npz: done 3s
+  fixed_correct_g0_deg1_n300_f0.7_M429.npz: done 4s
+  regen_correct_g0_deg1_n300_f0.7_M429.npz: done 5s
+  fixed_correct_g0_deg1_n1000_f0.1_M10000.npz: done 8s
+  regen_correct_g0_deg1_n1000_f0.3_M3333.npz: done 16s
+  regen_correct_g0_deg1_n1000_f0.1_M10000.npz: done 29s
+  fixed_correct_g0_deg1_n1000_f0.3_M3333.npz: done 6s
+  fixed_correct_g0_deg1_n1000_f0.5_M2000.npz: done 6s
+  regen_correct_g0_deg1_n1000_f0.5_M2000.npz: done 11s
+  regen_correct_g0_deg1_n1000_f0.7_M1429.npz: done 10s
+  fixed_correct_g0_deg1_n1000_f0.7_M1429.npz: done 7s
+  regen_correct_g1_deg2_n100_f0.1_M1000.npz: done 9s
+  nested_correct_g0_deg1_nested.npz: done 11s
+  fixed_correct_g1_deg2_n100_f0.1_M1000.npz: done 5s
+  regen_correct_g1_deg2_n100_f0.3_M333.npz: done 8s
+  fixed_correct_g1_deg2_n100_f0.3_M333.npz: done 5s
+  fixed_correct_g1_deg2_n100_f0.5_M200.npz: done 6s
+  regen_correct_g1_deg2_n100_f0.5_M200.npz: done 8s
+  fixed_correct_g1_deg2_n100_f0.7_M143.npz: done 3s
+  regen_correct_g1_deg2_n100_f0.7_M143.npz: done 4s
+  fixed_correct_g1_deg2_n300_f0.1_M3000.npz: done 4s
+  regen_correct_g1_deg2_n300_f0.3_M1000.npz: done 6s
+  regen_correct_g1_deg2_n300_f0.1_M3000.npz: done 10s
+  fixed_correct_g1_deg2_n300_f0.3_M1000.npz: done 4s
+  regen_correct_g1_deg2_n300_f0.5_M600.npz: done 6s
+  fixed_correct_g1_deg2_n300_f0.5_M600.npz: done 4s
+  fixed_correct_g1_deg2_n300_f0.7_M429.npz: done 4s
+  regen_correct_g1_deg2_n300_f0.7_M429.npz: done 6s
+  fixed_correct_g1_deg2_n1000_f0.1_M10000.npz: done 10s
+  regen_correct_g1_deg2_n1000_f0.3_M3333.npz: done 14s
+  regen_correct_g1_deg2_n1000_f0.1_M10000.npz: done 30s
+  fixed_correct_g1_deg2_n1000_f0.3_M3333.npz: done 7s
+  fixed_correct_g1_deg2_n1000_f0.5_M2000.npz: done 6s
+  regen_correct_g1_deg2_n1000_f0.5_M2000.npz: done 10s
+  fixed_correct_g1_deg2_n1000_f0.7_M1429.npz: done 6s
+  regen_correct_g1_deg2_n1000_f0.7_M1429.npz: done 10s
+  nested_correct_g1_deg2_nested.npz: done 7s
+  regen_MISSPEC_g1_deg1_n100_f0.1_M1000.npz: done 5s
+  fixed_MISSPEC_g1_deg1_n100_f0.1_M1000.npz: done 3s
+  regen_MISSPEC_g1_deg1_n100_f0.3_M333.npz: done 5s
+  fixed_MISSPEC_g1_deg1_n100_f0.3_M333.npz: done 3s
+  fixed_MISSPEC_g1_deg1_n100_f0.5_M200.npz: done 3s
+  regen_MISSPEC_g1_deg1_n100_f0.5_M200.npz: done 5s
+  regen_MISSPEC_g1_deg1_n100_f0.7_M143.npz: done 4s
+  fixed_MISSPEC_g1_deg1_n100_f0.7_M143.npz: done 3s
+  fixed_MISSPEC_g1_deg1_n300_f0.1_M3000.npz: done 4s
+  regen_MISSPEC_g1_deg1_n300_f0.1_M3000.npz: done 10s
+  regen_MISSPEC_g1_deg1_n300_f0.3_M1000.npz: done 6s
+  fixed_MISSPEC_g1_deg1_n300_f0.3_M1000.npz: done 4s
+  regen_MISSPEC_g1_deg1_n300_f0.5_M600.npz: done 5s
+  fixed_MISSPEC_g1_deg1_n300_f0.5_M600.npz: done 3s
+  fixed_MISSPEC_g1_deg1_n300_f0.7_M429.npz: done 3s
+  regen_MISSPEC_g1_deg1_n300_f0.7_M429.npz: done 5s
+MASTER=20261221 R=10000 F=100 S=100 tasks=75 OUT=/tmp/claude-0/-home-claude/528af2a1-7524-573b-9ff1-dd2b97925754/scratchpad/repA_runs/A1_seed20261221_raw
+  fixed_correct_g0_deg1_n100_f0.1_M1000.npz: skipped
+  regen_correct_g0_deg1_n100_f0.3_M333.npz: skipped
+  fixed_correct_g0_deg1_n100_f0.3_M333.npz: skipped
+  regen_correct_g0_deg1_n100_f0.5_M200.npz: skipped
+  fixed_correct_g0_deg1_n100_f0.5_M200.npz: skipped
+  regen_correct_g0_deg1_n100_f0.7_M143.npz: skipped
+  fixed_correct_g0_deg1_n100_f0.7_M143.npz: skipped
+  regen_correct_g0_deg1_n300_f0.1_M3000.npz: skipped
+  fixed_correct_g0_deg1_n300_f0.1_M3000.npz: skipped
+  regen_correct_g0_deg1_n300_f0.3_M1000.npz: skipped
+  fixed_correct_g0_deg1_n300_f0.3_M1000.npz: skipped
+  regen_correct_g0_deg1_n300_f0.5_M600.npz: skipped
+  fixed_correct_g0_deg1_n300_f0.5_M600.npz: skipped
+  regen_correct_g0_deg1_n300_f0.7_M429.npz: skipped
+  fixed_correct_g0_deg1_n300_f0.7_M429.npz: skipped
+  regen_correct_g0_deg1_n1000_f0.1_M10000.npz: skipped
+  fixed_correct_g0_deg1_n1000_f0.1_M10000.npz: skipped
+  regen_correct_g0_deg1_n1000_f0.3_M3333.npz: skipped
+  fixed_correct_g0_deg1_n1000_f0.3_M3333.npz: skipped
+  regen_correct_g0_deg1_n1000_f0.5_M2000.npz: skipped
+  fixed_correct_g0_deg1_n1000_f0.5_M2000.npz: skipped
+  regen_correct_g0_deg1_n1000_f0.7_M1429.npz: skipped
+  fixed_correct_g0_deg1_n1000_f0.7_M1429.npz: skipped
+  nested_correct_g0_deg1_nested.npz: skipped
+  regen_correct_g1_deg2_n100_f0.1_M1000.npz: skipped
+  fixed_correct_g1_deg2_n100_f0.1_M1000.npz: skipped
+  regen_correct_g1_deg2_n100_f0.3_M333.npz: skipped
+  fixed_correct_g1_deg2_n100_f0.3_M333.npz: skipped
+  regen_correct_g1_deg2_n100_f0.5_M200.npz: skipped
+  fixed_correct_g1_deg2_n100_f0.5_M200.npz: skipped
+  regen_correct_g1_deg2_n100_f0.7_M143.npz: skipped
+  fixed_correct_g1_deg2_n100_f0.7_M143.npz: skipped
+  regen_correct_g1_deg2_n300_f0.1_M3000.npz: skipped
+  fixed_correct_g1_deg2_n300_f0.1_M3000.npz: skipped
+  regen_correct_g1_deg2_n300_f0.3_M1000.npz: skipped
+  fixed_correct_g1_deg2_n300_f0.3_M1000.npz: skipped
+  regen_correct_g1_deg2_n300_f0.5_M600.npz: skipped
+  fixed_correct_g1_deg2_n300_f0.5_M600.npz: skipped
+  regen_correct_g1_deg2_n300_f0.7_M429.npz: skipped
+  fixed_correct_g1_deg2_n300_f0.7_M429.npz: skipped
+  regen_correct_g1_deg2_n1000_f0.1_M10000.npz: skipped
+  fixed_correct_g1_deg2_n1000_f0.1_M10000.npz: skipped
+  regen_correct_g1_deg2_n1000_f0.3_M3333.npz: skipped
+  fixed_correct_g1_deg2_n1000_f0.3_M3333.npz: skipped
+  regen_correct_g1_deg2_n1000_f0.5_M2000.npz: skipped
+  fixed_correct_g1_deg2_n1000_f0.5_M2000.npz: skipped
+  regen_correct_g1_deg2_n1000_f0.7_M1429.npz: skipped
+  fixed_correct_g1_deg2_n1000_f0.7_M1429.npz: skipped
+  nested_correct_g1_deg2_nested.npz: skipped
+  regen_MISSPEC_g1_deg1_n100_f0.1_M1000.npz: skipped
+  fixed_MISSPEC_g1_deg1_n100_f0.1_M1000.npz: skipped
+  regen_MISSPEC_g1_deg1_n100_f0.3_M333.npz: skipped
+  fixed_MISSPEC_g1_deg1_n100_f0.3_M333.npz: skipped
+  regen_MISSPEC_g1_deg1_n100_f0.5_M200.npz: skipped
+  fixed_MISSPEC_g1_deg1_n100_f0.5_M200.npz: skipped
+  regen_MISSPEC_g1_deg1_n100_f0.7_M143.npz: skipped
+  fixed_MISSPEC_g1_deg1_n100_f0.7_M143.npz: skipped
+  regen_MISSPEC_g1_deg1_n300_f0.1_M3000.npz: skipped
+  fixed_MISSPEC_g1_deg1_n300_f0.1_M3000.npz: skipped
+  regen_MISSPEC_g1_deg1_n300_f0.3_M1000.npz: skipped
+  fixed_MISSPEC_g1_deg1_n300_f0.3_M1000.npz: skipped
+  regen_MISSPEC_g1_deg1_n300_f0.5_M600.npz: skipped
+  fixed_MISSPEC_g1_deg1_n300_f0.5_M600.npz: skipped
+  regen_MISSPEC_g1_deg1_n300_f0.7_M429.npz: skipped
+  fixed_MISSPEC_g1_deg1_n300_f0.7_M429.npz: skipped
+  regen_correct_g0_deg1_n100_f0.1_M1000.npz: skipped
+  fixed_MISSPEC_g1_deg1_n1000_f0.1_M10000.npz: done 7s
+  regen_MISSPEC_g1_deg1_n1000_f0.3_M3333.npz: done 12s
+  regen_MISSPEC_g1_deg1_n1000_f0.1_M10000.npz: done 24s
+  fixed_MISSPEC_g1_deg1_n1000_f0.3_M3333.npz: done 6s
+  fixed_MISSPEC_g1_deg1_n1000_f0.5_M2000.npz: done 5s
+  regen_MISSPEC_g1_deg1_n1000_f0.5_M2000.npz: done 12s
+  regen_MISSPEC_g1_deg1_n1000_f0.7_M1429.npz: done 10s
+  fixed_MISSPEC_g1_deg1_n1000_f0.7_M1429.npz: done 5s
+  nested_MISSPEC_g1_deg1_nested.npz: done 6s
+TOTAL wall 45s

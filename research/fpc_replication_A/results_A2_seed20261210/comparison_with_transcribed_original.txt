@@ -1,0 +1,9 @@
+cells compared=36 comparisons=288 flagged=0
+  reg_model                compared=36 flagged=0 max|diff|=0.0000
+  reg_HC0                  compared=36 flagged=0 max|diff|=0.0000
+  reg_HC3                  compared=36 flagged=0 max|diff|=0.0000
+  reg_FPCHC0               compared=36 flagged=0 max|diff|=0.0000
+  reg_HC0_var_ratio        compared=36 flagged=0 max|diff|=0.0005
+  fix_thetaF_FPCHC0        compared=36 flagged=0 max|diff|=0.0000
+  fix_thetaF_iidHC0        compared=36 flagged=0 max|diff|=0.0000
+  fix_thetaStar_iidHC0     compared=36 flagged=0 max|diff|=0.0000

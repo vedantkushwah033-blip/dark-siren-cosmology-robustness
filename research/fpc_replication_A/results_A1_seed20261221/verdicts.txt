@@ -1,0 +1,31 @@
+RAW=/tmp/claude-0/-home-claude/528af2a1-7524-573b-9ff1-dd2b97925754/scratchpad/repA_runs/A1_seed20261221_raw cells=36 total regen valid=360000 regen failures=0 fixed failures=0 frame-census failures=0
+
+H1_HC0: regen, HC0: |cov95 - 0.95| <= 0.02 in every cell (TOST)
+ cells passing (Holm-adjusted p<0.05): 36/36 VERDICT: SUPPORTED
+
+H1_HC3: regen, HC3: |cov95 - 0.95| <= 0.02 in every cell (TOST)
+ cells passing (Holm-adjusted p<0.05): 36/36 VERDICT: SUPPORTED
+
+H2: regen, FPC-HC0: cov95 < 0.90 in every cell with f >= 0.3 (one-sided)
+ cells passing (Holm-adjusted p<0.05): 21/27 VERDICT: NOT SUPPORTED in all cells
+   not passing: MISSPEC_g1_deg1_n1000_f0.3_M3333 cov=0.8995 (SE 0.0020) p=0.41 Holm p=1
+   not passing: MISSPEC_g1_deg1_n100_f0.3_M333 cov=0.9005 (SE 0.0020) p=0.611 Holm p=1
+   not passing: MISSPEC_g1_deg1_n300_f0.3_M1000 cov=0.8962 (SE 0.0020) p=0.0259 Holm p=0.13
+   not passing: correct_g0_deg1_n1000_f0.3_M3333 cov=0.8994 (SE 0.0020) p=0.38 Holm p=1
+   not passing: correct_g0_deg1_n100_f0.3_M333 cov=0.8953 (SE 0.0020) p=0.00999 Holm p=0.0599
+   not passing: correct_g0_deg1_n300_f0.3_M1000 cov=0.9012 (SE 0.0020) p=0.734 Holm p=1
+
+H3a: fixed frame, target theta_F: FPC-HC0 within 0.02 of 0.95 in every cell (TOST)
+ cells passing (Holm-adjusted p<0.05): 33/36 VERDICT: NOT SUPPORTED in all cells
+   not passing: correct_g1_deg2_n100_f0.3_M333 cov=0.9286 (SE 0.0016) p=0.807 Holm p=1
+   not passing: correct_g1_deg2_n100_f0.5_M200 cov=0.9243 (SE 0.0021) p=0.996 Holm p=1
+   not passing: correct_g1_deg2_n100_f0.7_M143 cov=0.9267 (SE 0.0027) p=0.889 Holm p=1
+
+H3b: fixed frame, target theta_F: iid HC0 cov95 > 0.97 in every cell with f >= 0.3 (one-sided)
+ cells passing (Holm-adjusted p<0.05): 26/27 VERDICT: NOT SUPPORTED in all cells
+   not passing: correct_g1_deg2_n100_f0.3_M333 cov=0.9678 (SE 0.0011) p=0.977 Holm p=0.977
+
+NESTED (descriptive): Cov(theta100,theta300)/[Sigma/300], unconditional prediction 1.00 (Sigma = asymptotic sandwich variance), per evaluation point
+  MISSPEC_g1_deg1_nested: valid=10000 ratio by z = [1.123 1.098 1.102 1.126]
+  correct_g0_deg1_nested: valid=10000 ratio by z = [1.169 1.139 1.137 1.172]
+  correct_g1_deg2_nested: valid=10000 ratio by z = [1.188 1.166 1.139 1.327]

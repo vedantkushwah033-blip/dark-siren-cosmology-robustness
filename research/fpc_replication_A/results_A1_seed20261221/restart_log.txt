@@ -1,0 +1,1 @@
+RESTART 2026-12-20T08:45:35Z: background job was terminated by the sandbox after 66/75 tasks of A1 (no code or design change); resuming with resumable runner
