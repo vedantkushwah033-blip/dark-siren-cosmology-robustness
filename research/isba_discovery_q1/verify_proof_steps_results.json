@@ -1,0 +1,7 @@
+{
+ "T1_ode_coefficient_identity": "exact (Fractions) for b in {1/3,1,5/4,7/2}, k<36",
+ "T2_legendre_orthogonality_checked_pairs": "818",
+ "T3_degree_le_N_moments_unaffected": "exact for N<=10, all (c1,c2) with 1<=C<=N",
+ "T3_degree_N_perturbation_detected": "True",
+ "T4_poisson_ratio": "(1+kappa)/2 (algebra)"
+}
