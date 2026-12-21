@@ -1,0 +1,2 @@
+configs 3000 violations of J>=I: 52
+largest violation: I-J=0.00329 at p=(0.3,0.9) u=0.9 v=1 lam=(0.2,1) I=0.04672 J=0.04343

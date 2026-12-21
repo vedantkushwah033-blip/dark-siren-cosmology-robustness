@@ -1,0 +1,10 @@
+J/I range 1.657634867353921 33.82326239028824 n 48
+(2, 2) J/I [3.89,10.69] minimax eta [0.15,0.25] eta*(w=.5) [0.039,0.105]
+(1, 1) J/I [10.01,33.82] minimax eta [0.05,0.10] eta*(w=.5) [0.000,0.000]
+(5, 2) J/I [1.66,3.60] minimax eta [0.30,0.40] eta*(w=.5) [0.174,0.337]
+second-order eta_hat vs eta*: median rel err 0.20, 90pct 1.10, n=155
+rows with eta*(0.5)<=0.001: 16 of 48
+rows with eta*(0.9)<=0.001: 0 of 48
+(2, 2) max over rows of max(I,J) at eta=0.25: 0.326 ; at eta=0: 0.405; at eta=1: 2.280
+(1, 1) max over rows of max(I,J) at eta=0.25: 0.994 ; at eta=0: 0.470; at eta=1: 5.734
+(5, 2) max over rows of max(I,J) at eta=0.25: 0.090 ; at eta=0: 0.181; at eta=1: 0.430

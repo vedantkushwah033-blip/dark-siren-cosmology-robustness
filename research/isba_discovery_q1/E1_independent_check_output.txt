@@ -1,0 +1,6 @@
+Beta(2,2) s=2 rho=0.05 v=10  I: 0.076868 vs 0.076868 | J: 0.372161 vs 0.372161 | max abs diff 6.89e-08
+Beta(1,1) s=1 rho=0.02 v=5  I: 0.099552 vs 0.099552 | J: 1.128097 vs 1.128433 | max abs diff 3.36e-04
+Beta(5,2) s=5 rho=0.1 v=20  I: 0.035152 vs 0.035152 | J: 0.084049 vs 0.084049 | max abs diff 4.68e-11
+Beta(2,2) s=20 rho=0.4 v=40  I: 0.123689 vs 0.123689 | J: 1.322722 vs 1.322722 | max abs diff 9.61e-08
+Beta(1,1) s=20 rho=0.4 v=40  I: 0.136603 vs 0.136603 | J: 3.840654 vs 3.840990 | max abs diff 3.36e-04
+max abs diff over checked configs: 3.364e-04
