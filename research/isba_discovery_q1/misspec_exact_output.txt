@@ -1,0 +1,8 @@
+s2_rho0.05_v5 mass 1.0 1.0 I_Q=L_Q(0)=0.1090  J=L_P(1)=0.3705 MSE_Q(cut,joint)=0.02222,0.01846 MSE_P(cut,joint)=0.02222,0.02694
+s2_rho0.05_v10 mass 1.0 1.0 I_Q=L_Q(0)=0.0769  J=L_P(1)=0.3277 MSE_Q(cut,joint)=0.01429,0.01253 MSE_P(cut,joint)=0.01429,0.01715
+s2_rho0.05_v20 mass 1.0 1.0 I_Q=L_Q(0)=0.0491  J=L_P(1)=0.2766 MSE_Q(cut,joint)=0.00833,0.00766 MSE_P(cut,joint)=0.00833,0.00982
+s2_rho0.05_v40 mass 1.0 1.0 I_Q=L_Q(0)=0.0289  J=L_P(1)=0.2216 MSE_Q(cut,joint)=0.00455,0.00433 MSE_P(cut,joint)=0.00455,0.00522
+s5_rho0.1_v5 mass 1.0 1.0 I_Q=L_Q(0)=0.2125  J=L_P(1)=0.7603 MSE_Q(cut,joint)=0.02222,0.01528 MSE_P(cut,joint)=0.02222,0.03040
+s5_rho0.1_v10 mass 1.0 1.0 I_Q=L_Q(0)=0.1523  J=L_P(1)=0.6850 MSE_Q(cut,joint)=0.01429,0.01093 MSE_P(cut,joint)=0.01429,0.01964
+s5_rho0.1_v20 mass 1.0 1.0 I_Q=L_Q(0)=0.0989  J=L_P(1)=0.5890 MSE_Q(cut,joint)=0.00833,0.00700 MSE_P(cut,joint)=0.00833,0.01133
+s5_rho0.1_v40 mass 1.0 1.0 I_Q=L_Q(0)=0.0590  J=L_P(1)=0.4794 MSE_Q(cut,joint)=0.00455,0.00410 MSE_P(cut,joint)=0.00455,0.00599

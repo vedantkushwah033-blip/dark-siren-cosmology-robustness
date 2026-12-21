@@ -1,0 +1,5 @@
+Bregman identities ok
+eps=0.001 r=1000  A: KL(q||f)=2.7630 KL(f||q)=0.6857 | B: KL(q||f)=9.926e-04 KL(f||q)=5.908e-03
+eps=1e-05 r=100000  A: KL(q||f)=5.0633 KL(f||q)=0.6930 | B: KL(q||f)=9.999e-06 KL(f||q)=1.051e-04
+eps=1e-07 r=1e+07  A: KL(q||f)=7.3659 KL(f||q)=0.6931 | B: KL(q||f)=1.000e-07 KL(f||q)=1.512e-06
+ALL PHASE-18 CHECKS PASSED
