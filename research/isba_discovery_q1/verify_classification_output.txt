@@ -1,0 +1,60 @@
+{
+ "S1_poisson_power_prior_max_relerr": 6.661338147750939e-16,
+ "S2_NB_power_spread": 2.0302944129928294e-14,
+ "S2_NB_gamma_prior_ratio_y4_over_y1": [
+  0.047785650310763934,
+  0.26759849232322214,
+  0.7065827680345268
+ ],
+ "S3_gauss_location_max_relerr": 2.220446049250313e-16,
+ "S4_q_C2_times_pi^kappa": [
+  0.7148122794301531,
+  0.714812279430152,
+  0.7148122794301522
+ ],
+ "S4_q_C3_times_pi^kappa": [
+  0.6195039755061342,
+  0.6195039755061319,
+  0.6195039755061318
+ ],
+ "S4_coupled_q_times_pi^kappa": [
+  0.6524951173861403,
+  0.6310763312740055,
+  0.6174322414797794
+ ],
+ "S4_coupled_spread": 0.05533320543493541,
+ "S5_n1_Zy_values": [
+  1.0,
+  1.0,
+  1.0000000000000002,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "S5_n2_Zy_values": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "S5_n3_Zy_values": [
+  1.0,
+  0.9999999999999999,
+  1.0000000000000004,
+  0.9999999999999997,
+  0.9999999999999999,
+  0.9999999999999999
+ ],
+ "S5_generic_omega_values": [
+  0.6116710583907721,
+  1.308850865462957,
+  1.308850865462957
+ ],
+ "S6_kappa-0.5_y1_finite": true,
+ "S6_kappa0.0_y1_finite": true,
+ "S6_kappa-1.5_y1_finite": false,
+ "note": "deterministic; quadrature tolerance ~1e-12; S4 truncated at N=6e4 (tail error O(Nmax^(kappa-1)) relative)"
+}
+ALL CHECKS PASSED
