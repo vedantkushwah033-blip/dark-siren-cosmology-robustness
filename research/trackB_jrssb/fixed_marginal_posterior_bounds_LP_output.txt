@@ -1,0 +1,11 @@
+r=5 c= 8 | posterior mean of pi: LP min 0.2376  max 0.3784 | independent 0.3060 comonotone 0.2949 countermonotone 0.2639 | cut 0.5000
+   sanity (bounds inside [min pi, max pi] and bracket the three couplings): OK
+r=5 c=20 | posterior mean of pi: LP min 0.4227  max 0.5912 | independent 0.5088 comonotone 0.4990 countermonotone 0.5112 | cut 0.5000
+   sanity (bounds inside [min pi, max pi] and bracket the three couplings): OK
+r=5 c=40 | posterior mean of pi: LP min 0.2931  max 10.5376 | independent 0.7274 comonotone 0.7850 countermonotone 0.4827 | cut 0.5000
+   sanity (bounds inside [min pi, max pi] and bracket the three couplings): FAILED -> LP numerically unreliable (likelihood entries span >1e30); row NOT usable
+r=3 c=40 | posterior mean of pi: LP min 0.2726  max 1.0214 | independent 0.6747 comonotone 0.7702 countermonotone 0.4727 | cut 0.3571
+   sanity (bounds inside [min pi, max pi] and bracket the three couplings): FAILED -> LP numerically unreliable (likelihood entries span >1e30); row NOT usable
+r=7 c=15 | posterior mean of pi: LP min 0.3898  max 0.6053 | independent 0.4945 comonotone 0.4439 countermonotone 0.4600 | cut 0.6429
+   sanity (bounds inside [min pi, max pi] and bracket the three couplings): OK
+rows flagged FAILED must be excluded; no row is claimed from them
