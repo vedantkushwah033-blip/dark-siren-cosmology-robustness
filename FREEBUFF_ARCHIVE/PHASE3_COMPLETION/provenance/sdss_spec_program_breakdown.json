@@ -1,0 +1,120 @@
+{
+  "source": "https://skyserver.sdss.org/dr18/SkyServerWS/SearchTools/SqlSearch",
+  "query": "SELECT s.programname, CASE WHEN p.modelMag_r < 17.77 THEN 'r_lt_17.77' ELSE 'r_ge_17.77' END AS mag_bin, CASE WHEN p.type = 3 THEN 'photo_galaxy' ELSE CAST(p.type AS VARCHAR(8)) END AS photo_type, COUNT(*) AS n FROM SpecObjAll s JOIN PhotoPrimary p ON s.bestObjID = p.objID WHERE s.ra BETWEEN 0.0 AND 6.3 AND s.dec BETWEEN -1.5 AND 1.5 AND s.z BETWEEN 0.005 AND 0.12 AND s.class = 'GALAXY' AND s.zWarning = 0 GROUP BY s.programname, CASE WHEN p.modelMag_r < 17.77 THEN 'r_lt_17.77' ELSE 'r_ge_17.77' END, CASE WHEN p.type = 3 THEN 'photo_galaxy' ELSE CAST(p.type AS VARCHAR(8)) END ORDER BY s.programname, mag_bin, photo_type",
+  "rows": [
+    {
+      "programname": "boss",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "6",
+      "n": 3
+    },
+    {
+      "programname": "boss",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 32
+    },
+    {
+      "programname": "boss",
+      "mag_bin": "r_lt_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 45
+    },
+    {
+      "programname": "eboss",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "6",
+      "n": 24
+    },
+    {
+      "programname": "eboss",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 6
+    },
+    {
+      "programname": "eboss",
+      "mag_bin": "r_lt_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 3
+    },
+    {
+      "programname": "ELG_SGC",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "6",
+      "n": 1
+    },
+    {
+      "programname": "ELG_SGC",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 2
+    },
+    {
+      "programname": "ELG_SGC",
+      "mag_bin": "r_lt_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 1
+    },
+    {
+      "programname": "legacy",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "6",
+      "n": 3
+    },
+    {
+      "programname": "legacy",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 95
+    },
+    {
+      "programname": "legacy",
+      "mag_bin": "r_lt_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 1305
+    },
+    {
+      "programname": "lowz_lrg",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 600
+    },
+    {
+      "programname": "lowz_lrg",
+      "mag_bin": "r_lt_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 5
+    },
+    {
+      "programname": "photoz",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 25
+    },
+    {
+      "programname": "photoz",
+      "mag_bin": "r_lt_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 2
+    },
+    {
+      "programname": "southern",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "6",
+      "n": 3
+    },
+    {
+      "programname": "southern",
+      "mag_bin": "r_ge_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 718
+    },
+    {
+      "programname": "southern",
+      "mag_bin": "r_lt_17.77",
+      "photo_type": "photo_galaxy",
+      "n": 281
+    }
+  ]
+}

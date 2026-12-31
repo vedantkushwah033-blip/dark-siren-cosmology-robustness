@@ -1,0 +1,25 @@
+m=2 rho=0.0 f=0.25 n=72.7 HT_z=0.760 HT_t=0.760 jk_t=0.810 boot_z=0.806 boot_pct=0.814 stud=0.898
+m=2 rho=0.0 f=0.5 n=94.2 HT_z=0.840 HT_t=0.842 jk_t=0.904 boot_z=0.906 boot_pct=0.910 stud=0.962
+m=2 rho=0.3 f=0.25 n=62.7 HT_z=0.806 HT_t=0.810 jk_t=0.866 boot_z=0.858 boot_pct=0.856 stud=0.934
+m=2 rho=0.3 f=0.5 n=93.5 HT_z=0.794 HT_t=0.794 jk_t=0.934 boot_z=0.926 boot_pct=0.916 stud=0.974
+m=2 rho=0.6 f=0.25 n=70.4 HT_z=0.782 HT_t=0.788 jk_t=0.818 boot_z=0.820 boot_pct=0.822 stud=0.922
+m=2 rho=0.6 f=0.5 n=91.6 HT_z=0.866 HT_t=0.866 jk_t=0.942 boot_z=0.948 boot_pct=0.938 stud=0.962
+m=2 rho=1.0 f=0.25 n=66.4 HT_z=0.754 HT_t=0.760 jk_t=0.856 boot_z=0.854 boot_pct=0.846 stud=0.936
+m=2 rho=1.0 f=0.5 n=91.7 HT_z=0.878 HT_t=0.880 jk_t=0.970 boot_z=0.962 boot_pct=0.956 stud=0.976
+m=4 rho=0.0 f=0.25 n=64.6 HT_z=0.838 HT_t=0.842 jk_t=0.906 boot_z=0.904 boot_pct=0.896 stud=0.966
+m=4 rho=0.0 f=0.5 n=93.4 HT_z=0.788 HT_t=0.794 jk_t=0.910 boot_z=0.906 boot_pct=0.904 stud=0.970
+m=4 rho=0.3 f=0.25 n=65.1 HT_z=0.832 HT_t=0.838 jk_t=0.886 boot_z=0.886 boot_pct=0.880 stud=0.966
+m=4 rho=0.3 f=0.5 n=92.5 HT_z=0.830 HT_t=0.834 jk_t=0.934 boot_z=0.924 boot_pct=0.920 stud=0.970
+m=4 rho=0.6 f=0.25 n=67.4 HT_z=0.818 HT_t=0.818 jk_t=0.864 boot_z=0.870 boot_pct=0.872 stud=0.938
+m=4 rho=0.6 f=0.5 n=91.2 HT_z=0.854 HT_t=0.862 jk_t=0.934 boot_z=0.940 boot_pct=0.926 stud=0.972
+m=4 rho=1.0 f=0.25 n=64.2 HT_z=0.848 HT_t=0.850 jk_t=0.900 boot_z=0.892 boot_pct=0.876 stud=0.936
+m=4 rho=1.0 f=0.5 n=88.8 HT_z=0.818 HT_t=0.822 jk_t=0.944 boot_z=0.942 boot_pct=0.942 stud=0.970
+m=8 rho=0.0 f=0.25 n=62.6 HT_z=0.760 HT_t=0.768 jk_t=0.866 boot_z=0.856 boot_pct=0.848 stud=0.926
+m=8 rho=0.0 f=0.5 n=91.1 HT_z=0.830 HT_t=0.836 jk_t=0.934 boot_z=0.930 boot_pct=0.924 stud=0.976
+m=8 rho=0.3 f=0.25 n=64.0 HT_z=0.826 HT_t=0.826 jk_t=0.870 boot_z=0.862 boot_pct=0.860 stud=0.932
+m=8 rho=0.3 f=0.5 n=94.5 HT_z=0.866 HT_t=0.868 jk_t=0.962 boot_z=0.960 boot_pct=0.950 stud=0.978
+m=8 rho=0.6 f=0.25 n=70.1 HT_z=0.810 HT_t=0.812 jk_t=0.860 boot_z=0.862 boot_pct=0.858 stud=0.930
+m=8 rho=0.6 f=0.5 n=93.9 HT_z=0.826 HT_t=0.828 jk_t=0.912 boot_z=0.902 boot_pct=0.906 stud=0.976
+m=8 rho=1.0 f=0.25 n=67.6 HT_z=0.784 HT_t=0.788 jk_t=0.840 boot_z=0.834 boot_pct=0.844 stud=0.910
+m=8 rho=1.0 f=0.5 n=91.1 HT_z=0.856 HT_t=0.860 jk_t=0.956 boot_z=0.958 boot_pct=0.950 stud=0.968
+done 24

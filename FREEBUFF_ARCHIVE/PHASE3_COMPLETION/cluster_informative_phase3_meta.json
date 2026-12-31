@@ -1,0 +1,8 @@
+{
+  "M": 128,
+  "R": 500,
+  "B": 100,
+  "seed": 20270301,
+  "design": "independent Bernoulli clusters, pi_c known, informative",
+  "n_cells": 24
+}

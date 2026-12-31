@@ -1,0 +1,34 @@
+PASS historical PE self median 65.67972682886159
+PASS historical raw pair median 113.18694296948769
+PASS historical flat pair median 170.90756212793616
+PASS historical event likelihood median 
+PASS Shapley sum exact 105.22783529970312
+PASS Shapley Z/D/W 
+PASS Proposition 6 violations zero 
+PASS Phase 1 audit Shapley diff zero 
+PASS Proposition 6 simulation coverage 1 
+PASS linear MCAR diagonal ratio 0.549
+PASS linear MCAR cluster ratio 1.011
+PASS linear MCAR cluster coverage 0.941
+PASS nonlinear m=4 diagonal catalogue ratio 0.195
+PASS nonlinear m=4 coverage 0.767 0.767
+PASS uniform bounds delta=.2 
+PASS flux2 point H0 shift 
+PASS SDSS spec rows 3154 3154
+PASS 47.9% r>17.77 1512/3154
+PASS 34 photoType-6 rows 
+PASS program breakdown totals 3154 
+PASS legacy 1403, southern 1002, lowz_lrg 605 {'boss': 80, 'eboss': 33, 'ELG_SGC': 4, 'legacy': 1403, 'lowz_lrg': 605, 'photoz': 27, 'southern': 1002}
+PASS informative HT mean coverage ~0.82 0.819
+PASS informative studentized bootstrap not uniformly nominal min=0.898, max=0.978
+PASS bib entry borghi2026 
+PASS bib entry datrier2026 
+PASS bib entry crossparkin2026 
+PASS bib entry horowitzmanski1995 
+PASS bib entry manski2003 
+PASS PDF build/main_manuscript.pdf 483782
+PASS PDF build/main_manuscript_blinded.pdf 481556
+PASS PDF build/supplement.pdf 88935
+PASS PDF build_mnras/main_manuscript_mnras.pdf 521912
+
+32/32 checks passed

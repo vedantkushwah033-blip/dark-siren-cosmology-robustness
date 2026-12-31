@@ -6,7 +6,7 @@ This branch is the complete, verifiable archive of the dark-siren cosmology rese
 
 - `PHASE1_COMPLETION/`: exact snapshot of `FREEBUFF_DARK_SIREN_COMPLETION/` (Phase 1).
 - `PHASE2_COMPLETION/`: exact snapshot of `FREEBUFF_DARK_SIREN_PHASE2/` (Phase 2).
-- `PHASE3_COMPLETION/`: Phase 3 audit, archival reports, final manuscript and verification outputs (added in the Phase 3 update).
+- `PHASE3_COMPLETION/`: exact snapshot of `FREEBUFF_DARK_SIREN_PHASE3/` (Phase 3 audit, informative-selection study, SDSS provenance, final manuscript, external review package and verification outputs).
 - `ORIGINAL_RESEARCH/`: snapshots of all original dark-siren research packages and the original repository working tree.
 - `INDEPENDENT_REPRODUCTION/`: reproduction scripts, data provenance and reproducibility materials.
 - `H0_DISCREPANCY/`: attribution and mechanism tests.
@@ -39,7 +39,7 @@ The script recalculates every hash and reports each match and mismatch. `HASH_VE
 
 ## Provenance
 
-Phase 1 and Phase 2 packages retain their original filenames and relative paths. Original packages are snapshotted under `ORIGINAL_RESEARCH/<original-package-name>/`. See `SOURCE_PACKAGES_AND_WORKTREES.md` for the package and worktree list.
+Phase 1, Phase 2 and Phase 3 packages retain their original filenames and relative paths. Original packages are snapshotted under `ORIGINAL_RESEARCH/<original-package-name>/`. See `SOURCE_PACKAGES_AND_WORKTREES.md` for the package and worktree list.
 
 Repository: https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness
 Branch: `archive/dark-siren-freebuff-complete-20261231`

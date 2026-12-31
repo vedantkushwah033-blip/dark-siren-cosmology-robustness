@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary11}{Corollary 1.1}
+\newtheorem*{proposition51}{Proposition 5.1}
+\newtheorem*{proposition6}{Proposition 6}
+\newcommand{\Htrue}{H_0}
+\newcommand{\Hhat}{\hat{H}}
+\newcommand{\qhat}{\hat{q}}
+
+\title{Finite Galaxy-Catalogue Uncertainty and Catalogue-Selection Sensitivity in Dark-Siren $H_0$ Inference}
+\author{Author names and affiliations to be completed by the authors}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dark-siren inference of the Hubble constant relies on a finite galaxy catalogue. We study how catalogue sampling enters a low-redshift estimator and quantify finite-population variance, clustered-design failure and sensitivity to unknown catalogue completeness. Using standard survey-sampling theory, we show how catalogue variance persists when events grow at fixed catalogue size, derive the design-based Horvitz--Thompson variance, and show analytically and in simulation that the diagonal correction is too small by the design effect $1+(m-1)\rho$ under one-stage cluster sampling. New linear and nonlinear simulations compare the diagonal correction, cluster-robust Horvitz--Thompson variance, cluster jackknife and cluster bootstrap across cluster sizes, intracluster correlations, sampling fractions and MCAR versus informative selection; cluster-robust intervals restore coverage near nominal under MCAR but not under informative selection. An independent reproduction of GW230529 + SDSS DR18 gives $H_0=65.68$, $113.19$, $170.91$ and $171.62$ km\,s$^{-1}$\,Mpc$^{-1}$ for PE self-pairing, raw pair weighting, flat-prior pair weighting and event-level likelihood. An eight-corner Shapley decomposition attributes the $+105.23$ shift to host-redshift mismatch ($+48.67$), pair-distribution spread ($+25.80$) and the flat-prior weight ($+30.75$), with large interactions. SDSS DR18 aggregate counts give raw spectroscopic-to-photometric ratios of $0.5$--$0.76$ at $r=15$--$17.5$, and luminosity weighting shifts the implied $H_0$ by about $27$ km\,s$^{-1}$\,Mpc$^{-1}$. Standard Horowitz--Manski contamination bounds illustrate sensitivity to missing hosts. $H_0\sim171$ is a catalogue-selection diagnostic, not a measurement; no new general theorem is claimed.
+\end{abstract}
+
+\section{Introduction}
+Gravitational-wave standard sirens can constrain the Hubble constant $\Htrue$ without electromagnetic counterparts by combining distance measurements with galaxy catalogues \citep{schutz1986,holz2005}. Every catalogue is finite and incomplete. Two questions follow: does the associated uncertainty average out with more events, and how sensitive is the inference to unknown catalogue completeness?
+
+We address both in a self-contained methods/diagnostic study. Section~2 states the background. Section~3 reviews the literature. Section~4 states the gap. Sections~5--7 give the statistical framework and mathematics. Sections~8--10 report computations and simulations. Section~11 reconstructs the GW230529 + SDSS DR18 analysis. Sections~12--15 discuss robustness, limitations and conclusions.
+
+\section{Scientific background}
+For a catalogue with inclusion indicators $R_i$ and probabilities $\pi_i$, the plug-in catalogue measure $\qhat$ is random. With the catalogue fixed and the number of events $n_e\to\infty$, the estimator $\Hhat$ converges to a catalogue-dependent limit $H^*(\qhat)$, not to $\Htrue$. The event variance vanishes as $1/n_e$; the catalogue variance does not. In the low-redshift approximation $H_0=cz/d_L$, pairing event distance samples with candidate host redshifts makes $H_0$ sensitive to the host-redshift distribution.
+
+The historical reported chain is $65.68\to122.12\to113.19\to170.91$, with an event-level likelihood value of $171.62$. These values are not treated as established until reproduced.
+
+\section{Literature review}
+\citet{borghi2026} implement hierarchical inference with catalogue completeness and host weighting in the CHIMERA pipeline and find that precision degrades as completeness falls. \citet{datrier2026} test apparent-magnitude completeness for the gwcosmo pipeline. \citet{crossparkin2026} study sensitivity of cross-correlation $H_0$ inference to methodological choices and incorporate selection effects directly in the theory prediction. Related work includes \citet{gray2020,gray2022,kalomenopoulos2026,mcmahon2026,howlow2026}. Statistical foundations are the Horvitz--Thompson estimator \citep{horvitz1952}, Taylor linearisation for complex surveys \citep{binder1983}, cluster sampling \citep{kish1965,cochran1977}, jackknife and bootstrap \citep{efron1982,raowu1988}, Z-estimation \citep{vandervaart1998}, and partial identification under contaminated sampling \citep{horowitzmanski1995,manski2003}.
+
+\section{Research gap}
+Existing work models completeness parametrically or estimates a magnitude completeness limit. Within the literature checked here, we do not find a combined presentation of (i) a finite-catalogue variance diagnostic for this catalogue plug-in estimator, (ii) an order-averaged attribution of the $65.68$--$170.91$ discrepancy, and (iii) sharp model-free sensitivity bounds under unknown host-redshift completeness. The contribution here is an application and diagnostic; the underlying statistical formulas are standard.
+
+\section{Statistical framework}
+Let $P_N$ be a parent population of $N$ galaxies, $R_i\in\{0,1\}$ catalogue inclusion with $\pi_i>0$, and $D_1,\dots,D_{n_e}$ event data with score $\psi(D;H,P)$. The estimator solves
+\[
+\bar S_{n_e}(H,\qhat)=n_e^{-1}\sum_e\psi(D_e;H,\qhat)=0,
+\]
+and $H^*(P)$ solves the population score. Assumptions (S1)--(S5) are given in the supplement: compact parameter space, local identification and $C^2$ smoothness, score regularity, design regularity with $\ell_1$ or total-variation rate $O_p(N^{-1/2})$, and event i.i.d.\ sampling with finite score variance.
+
+For the low-redshift pilot, $\Htrue=cz/d_L$, the host redshift density is $q(z)$, and the event-level likelihood is
+\begin{equation}
+L(H;q)=\int p(d_L\mid\mathrm{data})\,q(Hd_L/c)\,\frac{H}{c}\,\frac{1}{p_0(d_L)}\,dd_L,
+\end{equation}
+with $p_0(d_L)\propto d_L^2$. This likelihood is linear in $q$.
+
+\section{Mathematical methodology}
+We state the results used. Proofs are in the supplementary material. Under (S1)--(S5):
+\begin{theorem}
+With $N$ fixed and $n_e\to\infty$, $\Hhat\to H^*(\qhat)$ conditionally on the catalogue and $\sqrt{n_e}(\Hhat-H^*(\qhat))\to N(0,\tau_e^2(\qhat))$.
+\end{theorem}
+\begin{corollary11}
+Under independent Bernoulli inclusion with probability $\pi\in(0,1]$, the sample-normalised raw bin histogram gives $\operatorname{Var}(H^*(\qhat))=\frac{1-\pi}{\pi N}\mathbb{E}_p[\phi^2]+O(N^{-2})$, which is positive for $\pi<1$ and non-constant influence $\phi$; this uses the variance of the sample-share histogram, $\operatorname{Var}(\hat q_k)=\pi(1-\pi)p_k/N$, not the fixed-denominator form $\pi(1-\pi)/N$.
+\end{corollary11}
+\begin{theorem}
+If $N,n_e\to\infty$ with $N/n_e\to\lambda\in(0,\infty)$, then $\sqrt N(\Hhat-\Htrue)\to N(0,\tau_c^2+\lambda\tau_e^2)$; the limits $N/n_e\to0$ and $\infty$ give the catalogue-dominated and event-dominated cases.
+\end{theorem}
+\begin{theorem}
+$\operatorname{Var}(\Hhat)=\operatorname{Var}(H^*(\qhat))+\mathbb{E}[\operatorname{Var}(\Hhat\mid\qhat)]+\operatorname{Var}(b)+2\operatorname{Cov}(H^*,b)$, with $b=\mathbb{E}[\Hhat\mid\qhat]-H^*$.
+\end{theorem}
+\begin{theorem}
+For independent Bernoulli inclusion with known $\pi_i$, $\widehat V_{\rm HT}=\sum_i R_i(1-\pi_i)\phi_i^2/(N^2\pi_i^2)$ is design-unbiased for the linearised catalogue variance. For general designs with $\Delta_{ij}=\pi_{ij}-\pi_i\pi_j$, the diagonal formula omits $\Delta_{ij}$ terms and is unbiased only when all off-diagonal terms vanish.
+\end{theorem}
+\begin{proposition51}
+Under fixed-size SRS the diagonal ratio is $(N-1)/N$. Under one-stage equal-cluster sampling with cluster size $m$, inclusion probability $\pi$, and intracluster correlation $\rho$ of the influence, the diagonal formula estimates the catalogue variance too small by a factor $1+(m-1)\rho$; the omission is the within-cluster covariance.
+\end{proposition51}
+\begin{theorem}
+Under $C^2$ smoothness, $\Hhat-\Htrue=\phi^\top(\qhat-q)-J^{-1}n_e^{-1}\sum_e\psi(D_e;\Htrue,q)+R$ with $R=O_p(N^{-1}+n_e^{-1})$.
+\end{theorem}
+
+\paragraph{Unknown completeness.}
+Let $q_{\rm obs}$ be the observed catalogue distribution on $[a,b]$ and $q=(1-\delta)q_{\rm obs}+\delta r$, where $r$ is an arbitrary distribution on $[a,b]$ and $0\le\delta\le\delta_{\max}<1$.
+\begin{proposition6}
+For $\alpha\in(0,1)$ and $Q_q(\alpha)=\inf\{x:F_q(x)\ge\alpha\}$, the sharp identified set is
+\[
+\left[Q_{\rm obs}\!\left(\max\left(0,\frac{\alpha-\delta_{\max}}{1-\delta_{\max}}\right)\right),\;
+Q_{\rm obs}\!\left(\min\left(1,\frac{\alpha}{1-\delta_{\max}}\right)\right)\right].
+\]
+\end{proposition6}
+The proof uses the CDF envelope $(1-\delta)F_{\rm obs}(x)\le F_q(x)\le(1-\delta)F_{\rm obs}(x)+\delta$; the endpoints are attained by placing the missing mass at $a$ and $b$, and intermediate points by convex interpolation. The result is the standard Horowitz--Manski contamination bound \citep{horowitzmanski1995,manski2003}, not a new theorem. At fixed $d$, $H_0=cz/d$ is increasing in $z$ so the same bounds scale by $c/d$. With random $d$, the median of the ratio is not a ratio of medians; the empirical table is a sensitivity illustration only.
+
+\section{Computational methodology}
+We implemented an independent reproduction script (Python 3.15.2, NumPy 2.5.4, SciPy 1.18.1, pandas 3.1.0, Matplotlib 3.11.2). Data are the GW230529 posterior samples (4{,}186 rows; Zenodo 16053484, variant C00:IMRPhenomNSBH) \citep{abac2024} and SDSS DR18 spectroscopic galaxies (3{,}154 rows in the sky box) \citep{almeida2023}. Sky weights use a $0.05^\circ$ histogram of the PE samples, Gaussian smoothing with $\sigma=2$ bins, bilinear interpolation and a $\cos(\mathrm{dec})$ factor. Pair weights are either raw (sky weight only) or flat-prior (sky weight times $H_0/d_L^3$). The event-level likelihood uses a 60-bin sky-weighted host histogram on $[0.005,0.13]$ and a 221-point grid on $[20,240]$. A Gaussian KDE variant checks the density estimator. All seeds and versions are recorded in the reproducibility package.
+
+Phase 2 adds two cluster simulations and an SDSS DR18 completeness query. The linear simulation uses $M=400$ clusters, $R=1000$ replicates, $m\in\{2,4,8,16\}$, $\rho\in\{0,0.1,0.3,0.6,1.0\}$, sampling fractions $f\in\{0.1,0.25,0.5,0.8\}$, and MCAR or informative unequal-probability cluster selection. The nonlinear dark-siren simulation uses the Phase 1 core code with $H_0=70$, $K=16$, $M=256$, $n_e=300$, $R=60$, bootstrap replicates $B=15$, $m_c=64$ ($f=0.25$) or $128$ ($f=0.50$), pure and mixed clusters, and the same estimator as Phase 1. The SDSS query retrieves aggregate photometric and spectroscopic galaxy counts in $0.5$-mag $r$ bins in the same sky box from the public DR18 SkyServer SQL endpoint.
+
+\section{Simulation design}
+The Phase 1 finite-catalogue simulations use $H_0=70$, $K=32$ equal-probability redshift bins from $z_{\max}\mathrm{Beta}(2,5)$ with $z_{\max}=0.5$, relative distance noise $s_{\rm rel}=0.15$, and Gaussian mixture score. Experiment~A has $N=1600$, $\pi=0.4$, $n_e\in\{100,300,1000,3000\}$, $R=600$. Experiment~E compares cluster SRS and stratified fixed-size sampling with $N=1600$, $n_e=800$, $R=500$. The Phase 1 stage-V cluster comparison uses $M=128$ clusters, $m_c=64$ selected clusters, $\pi=0.5$, $n_e=500$, $m\in\{2,4,8,16,32\}$, and $R=200$ main replicates. The contamination simulation uses $R=2000$, $K=80$, $\delta_{\max}=0.75$, and three missing-mass shapes. Seeds are documented in the configuration files of the two packages.
+
+\section{Simulation results}
+In Experiment~A, $\operatorname{Var}(H^*)=0.5833$ stays constant while the mean event variance falls from $13.18$ ($n_e=100$) to $0.364$ ($n_e=3000$). Event-only coverage falls to $0.807$ at $n_e=3000$, while design-corrected coverage is $0.955$. In Experiment~E, the diagonal variance ratio is $0.249$ under cluster SRS (coverage $0.848$) and $3.531$ under stratified fixed-size sampling (coverage $0.976$); the design-correct coverage is $0.952$.
+
+In the new linear cluster simulation, the diagonal ratio under MCAR averages $0.549$ across cells, while the cluster Horvitz--Thompson ratio averages $1.011$; coverage is $0.772$ (diagonal) versus $0.941$ (cluster, normal) and $0.951$ (cluster, $t$). At $\rho=1$ the diagonal ratio is $0.510$, $0.244$, $0.127$ and $0.061$ for $m=2,4,8,16$, matching $1/(1+(m-1)\rho)$ (Figure~\ref{fig:cluster2}). Under informative unequal-probability selection the point estimator remains unbiased, but coverage is only $0.804$ for cluster HT, $0.876$ for the jackknife and $0.869$ for the bootstrap; no interval repair is validated there. A Phase 3 follow-up on this linear informative design tested percentile and studentized bootstrap intervals: the studentized bootstrap performed best but still ranged from $0.898$ to $0.978$ across 24 cells, below nominal in several cells, so no general informative-selection repair is claimed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_cluster_phase2.png}
+\caption{Linear cluster simulation ($R=1000$): MCAR diagonal variance ratio (solid) versus cluster-robust HT ratio (dashed), with theoretical $1/(1+(m-1)\rho)$ dotted; right: cluster-robust coverage. Data: \texttt{sim\_cluster\_linear\_results.csv}.}
+\label{fig:cluster2}
+\end{figure}
+
+The Phase 1 stage-V main results at $m=4$ are shown in Table~\ref{tab:cluster} and Figure~\ref{fig:cluster}; the ratio denominator there is the total empirical variance including the event term. The diagonal estimator has total-variance ratio $0.124$ and coverage $0.775$; cluster jackknife has ratio $0.916$ and coverage $0.925$. The stage-V rerun matches the preserved outputs.
+
+\begin{table}[t]
+\centering
+\caption{Phase 1 stage-V cluster variance estimators at $m=4$, $R=200$ (rerun outputs). Variance ratio uses total empirical variance as denominator, which includes event-sampling variance.}
+\label{tab:cluster}
+\begin{tabular}{lcc}
+\toprule
+Method & Variance ratio (total) & Coverage \\
+\midrule
+Diagonal & 0.124 & 0.775 \\
+Whole block & 0.503 & 0.900 \\
+Cluster jackknife & 0.916 & 0.925 \\
+Cluster bootstrap (FPC) & 0.750 & 0.940 \\
+Cluster bootstrap (raw) & 1.499 & 0.965 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_cluster_variance.png}
+\caption{Variance ratio (total empirical denominator) and coverage of clustered-design variance estimators at $m=4$ from the Phase 1 stage-V rerun.}
+\label{fig:cluster}
+\end{figure}
+
+The new nonlinear dark-siren simulation (Table~\ref{tab:cluster2}) separates the catalogue variance denominator. At $m=4$ the diagonal ratio to the catalogue variance is $0.19$ (total-variance ratio $0.11$), matching the Phase 1 failure; cluster HT gives $0.79$ with coverage $0.867$, and jackknife gives $1.44$ with coverage $0.883$. Across scenarios, cluster HT coverage ranges $0.867$--$0.983$, jackknife $0.883$--$0.983$ and bootstrap $0.867$--$0.983$; bias is below $0.9$ km\,s$^{-1}$\,Mpc$^{-1}$ in all cases and the jackknife had no singular failures. Cluster methods are thus valid but potentially conservative under these MCAR cluster designs. The jackknife is not a validated general repair: prior stress tests show degradation under spatial and magnitude misspecification, and informative selection is not repaired.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Phase 2 nonlinear dark-siren cluster simulation ($H_0=70$, $n_e=300$, $R=60$, $B=15$, $M=256$, $K=16$). Ratios use catalogue variance as denominator; coverage is for the total estimator at nominal 95\%.}
+\label{tab:cluster2}
+\begin{tabular}{lcccccc}
+\toprule
+Scenario & ratio diag & ratio cluster & ratio jk & cov diag & cov cluster & cov jk \\
+\midrule
+$m=2$, $f=.25$, pure & 0.75 & 1.52 & 2.57 & 0.933 & 0.950 & 0.950 \\
+$m=4$, $f=.25$, pure & 0.19 & 0.79 & 1.44 & 0.767 & 0.867 & 0.883 \\
+$m=8$, $f=.25$, pure & 0.13 & 1.03 & 2.45 & 0.800 & 0.917 & 0.950 \\
+$m=16$, $f=.25$, pure & 0.06 & 0.96 & 1.71 & 0.733 & 0.900 & 0.933 \\
+$m=8$, $f=.50$, pure & 0.13 & 1.04 & 1.10 & 0.867 & 0.983 & 0.983 \\
+$m=8$, $f=.25$, mixed & 0.24 & 1.53 & 1.63 & 0.883 & 0.967 & 0.967 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Real-data analysis}
+Table~\ref{tab:repro} reports the independent reproduction. All three historical values agree with the original to better than $0.004$ km\,s$^{-1}$\,Mpc$^{-1}$ on a 2 km\,s$^{-1}$\,Mpc$^{-1}$ grid. The KDE event likelihood gives $171.60$, confirming $171.62$.
+
+\begin{table}[t]
+\centering
+\caption{Independent reproduction of the GW230529 + SDSS DR18 estimates (km\,s$^{-1}$\,Mpc$^{-1}$).}
+\label{tab:repro}
+\begin{tabular}{lcc}
+\toprule
+Estimator & Reported & Independent \\
+\midrule
+PE self-pairing & 65.68 & 65.6797 \\
+Raw pair weighting & 113.19 & 113.1869 \\
+Flat-prior pair weighting & 170.91 & 170.9076 \\
+Event-level likelihood & 171.62 & 171.6239 \\
+Host $z$ at median $d_L$ & 122.12 & 122.1188 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sky-weighted host median redshift is $0.08294$ and the PE median is $0.04461$ (ratio $1.8593$). Controlled tests vary the median by less than $7$ km\,s$^{-1}$\,Mpc$^{-1}$ under sky cuts and magnitude cuts, while replacing host redshifts by PE redshifts moves it by $105$ km\,s$^{-1}$\,Mpc$^{-1}$. The shift is therefore dominated by the host-redshift distribution.
+
+The Phase 2 SDSS DR18 aggregate query gives raw spectroscopic-to-photometric count ratios of about $0.63$ at $r=15$, $0.76$ at $r=17$, $0.68$ at $r=17.5$ and $0.36$ at $r=18.5$; restricted to $0.005<z<0.12$, the ratio falls from $0.63$ at $r=15$ to $0.32$ at $r=17.5$ and $0.11$ at $r=18.5$. These are not a selection function (the samples differ in targeting and redshift range), but they show that the spectroscopic catalogue is not a representative sample of the photometric parent population. The extract's spectroscopic SQL query applied no $r<17.77$ cut; it selected all class-GALAXY, \texttt{zWarning=0} spectra with $0.005<z<0.12$ in the box. A DR18 program breakdown of the 3,154 rows shows a heterogeneous compilation: legacy 1,403, southern 1,002, \texttt{lowz\_lrg} 605, BOSS/eBOSS 113, \texttt{photoz} 27 and ELG 4. The 1,512 rows with $r>17.77$ (47.9\%) are mostly \texttt{lowz\_lrg} (600), southern (721), legacy (98) and \texttt{photoz} (25); 34 rows have photometric type 6 rather than galaxy. The catalogue is therefore a mixed targeted spectroscopic sample, not a uniform main-sample or volume-limited catalogue, and cannot be used for selection-corrected inference without targeting weights and a full selection model.
+
+\section{Robustness and sensitivity analysis}
+The exact flat-to-raw pair-weight ratio is $H_0/d_L^3$, not a pure function of $H_0$. On the raw host-$z$ pairs, the effective power exponent to reach $170.91$ is $3.21$; the regression slope of $\log(w_{\rm flat}/w_{\rm raw})$ on $\log H_0$ is $2.16$ with correlation $0.79$. On PE self-pairs, no finite power tilt reaches $170.91$ because the support maximum is $67.57$. Thus the power-tilt mechanism is absent as such.
+
+The eight-corner decomposition gives Shapley values $Z=48.67$ (host redshift), $D=25.80$ (full distribution) and $W=30.75$ (flat weight), summing exactly to $105.23$. Pairwise interactions are large: $D\times W=69.08$ at $Z=0$ and $57.72$ at $Z=1$; $Z\times D=-7.96$ and $-19.32$; $Z\times W=0$ and $-11.36$. Sequential orderings give marginal ranges of $19.32$ (Z), $77.04$ (D) and $69.08$ (W). See Figure~\ref{fig:attribution}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_h0_attribution.png}
+\caption{Shapley attribution and all eight specification corners for the $H_0$ shift.}
+\label{fig:attribution}
+\end{figure}
+
+For unknown completeness, sharp host-redshift bounds imply $H_0$ intervals at median $d_L=203.62$ Mpc as in Table~\ref{tab:weights} and Figure~\ref{fig:bounds}. Under uniform weights the interval is $[116.0,123.5]$ for $\delta_{\max}=0.05$, $[103.8,128.3]$ for $0.20$, $[95.1,142.5]$ for $0.30$, and $[10.1,175.6]$ for $0.50$. The bound simulation has coverage $1.000$ by sharpness. Host weighting is itself a first-order systematic: at zero contamination the point-implied $H_0$ is $118.7$ (uniform), $122.1$ (sky), $101.6$ (sky$\times$flux) and $91.4$ (sky$\times$flux$^2$). The bounds assume the observed part of the catalogue is representative; the SDSS count ratios and the $r>17.77$ tail violate that assumption, so Table~\ref{tab:weights} is a sensitivity illustration, not a selection-corrected inference.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Implied $H_0$ (km\,s$^{-1}$\,Mpc$^{-1}$) at median $d_L=203.62$ Mpc under host weightings and contamination bounds. Each cell is the sharp fixed-$d_L$ interval for the given $\delta_{\max}$; $\delta_{\max}=0$ is the weighted empirical median.}
+\label{tab:weights}
+\begin{tabular}{lccccc}
+\toprule
+Weighting & $\delta=0$ & $0.05$ & $0.20$ & $0.30$ & $0.50$ \\
+\midrule
+uniform & 118.7 & [116.1,123.5] & [103.8,128.3] & [95.1,142.5] & [10.1,175.6] \\
+sky & 122.1 & [117.6,124.2] & [103.1,129.3] & [95.7,139.8] & [10.1,175.6] \\
+sky$\times$flux & 101.6 & [100.2,103.9] & [94.6,118.4] & [92.1,126.3] & [10.1,175.6] \\
+sky$\times$flux$^2$ & 91.4 & [89.5,92.7] & [63.1,94.9] & [58.0,100.4] & [10.1,175.6] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig2_completeness_bounds.png}
+\caption{Sharp completeness sensitivity bounds for the implied $H_0$ at median $d_L$ under uniform host weighting.}
+\label{fig:bounds}
+\end{figure}
+
+\section{Discussion}
+The numerical $H_0$ discrepancy is fully explained by three specification choices. The high value is not a coding error and not a power-tilt artifact. It reflects the mismatch between the SDSS host redshift distribution and the GW230529 posterior, amplified by the flat-prior $H_0/d_L^3$ weight. The finite-catalogue analysis shows that the diagonal correction is valid under independent Bernoulli sampling but fails under clustering by the design effect $1+(m-1)\rho$; cluster-level variance or resampling restores coverage under MCAR cluster designs in the tested simulations, but not under informative selection. The contamination bounds give a transparent sensitivity tool but are standard bounds, not a new identification theory, and their representativeness assumption is empirically doubtful for SDSS.
+
+\section{Limitations}
+The real-data analysis uses one event, a low-redshift Euclidean approximation, no SDSS selection function, no host-population weighting, no GW detection selection and point-value redshifts. It is exploratory and must not be presented as an $H_0$ measurement. No full SDSS DR18 selection function or host-population model was obtained; the aggregate completeness query is a raw count proxy, and the preserved extract is a mixed targeted spectroscopic compilation that includes 34 photometric type-6 rows and 47.9\% of rows beyond the nominal main-sample limit. The cluster simulation covers equal and mixed one-stage clusters; unbalanced, unequal-probability informative and spatially correlated designs are not validated, and informative selection retains undercoverage. The contamination bounds assume the observed catalogue part is representative and require a chosen $\delta_{\max}$; ratio-estimator bounds with random $d_L$ are not derived. Stage-VI stress tests remain prior-package evidence. No new general theorem is claimed. No external human review has been completed at the time of writing.
+
+\section{Conclusion}
+Finite-catalogue uncertainty persists at fixed catalogue size, and the design-based correction requires the true sampling design; the diagonal formula fails under clustering. The historical $H_0\sim171$ result is reproduced and diagnosed as catalogue-selection sensitivity rather than a measurement. The strongest defensible contribution is a methods/diagnostic study with an independent reproduction, an order-averaged attribution, a cluster-design analysis with explicit limits, and transparent completeness sensitivity bounds. A validated $H_0$ measurement requires a full selection and host-population model.
+
+\section*{Data availability}
+The GW230529 posterior sample extract and SDSS DR18 catalogue extracts, with SHA-256 hashes, are in the preserved Phase 1 data provenance directory. SDSS DR18 data are publicly available through SkyServer; the aggregate query script, counts and program breakdown are in the Phase 2 and Phase 3 packages. Redistribution terms for the extracts must be confirmed by the authors before publication.
+
+\section*{Code availability}
+All reproduction, simulation, attribution and completeness scripts are included in the Phase 1, Phase 2 and Phase 3 packages. The manuscript figures are generated from the recorded outputs.
+
+\section*{Author contributions}
+To be completed by the authors (CRediT roles, funding, acknowledgements). No author information has been invented.
+
+\section*{Conflict of interest}
+To be declared by the authors. The authors must also declare any use of AI tools in the cover letter and Methods/Acknowledgements in accordance with journal policy.
+
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+\end{document}
