@@ -1,0 +1,16 @@
+K1 flat 300 60 0.5 {'cut': 1.1102230246251565e-15, 'joint': 1.1102230246251565e-15, 'naive': 6.661338147750939e-16, 'plug': 9.992007221626409e-16} max 1.1102230246251565e-15
+K1 flat 300 30 0.5 {'cut': 0.0, 'joint': 2.220446049250313e-16, 'naive': 0.0, 'plug': 3.885780586188048e-16} max 3.885780586188048e-16
+K1 flat 300 60 0.1 {'cut': 1.1102230246251565e-16, 'joint': 4.440892098500626e-16, 'naive': 3.3306690738754696e-16, 'plug': 2.3314683517128287e-15} max 2.3314683517128287e-15
+K1 flat 300 60 0.05 {'cut': 6.661338147750939e-16, 'joint': 5.551115123125783e-16, 'naive': 8.881784197001252e-16, 'plug': 1.9984014443252818e-15} max 1.9984014443252818e-15
+K1 flat 100 90 0.5 {'cut': 2.220446049250313e-16, 'joint': 2.220446049250313e-16, 'naive': 0.0, 'plug': 2.220446049250313e-16} max 2.220446049250313e-16
+boundary 300 270 0.5 {'cut': 2.9558790763939413e-05, 'joint': 3.833970810052101e-05, 'naive': 2.220446049250313e-16, 'plugin': 2.1628230563730533e-05}
+boundary 300 60 0.9 {'cut': 3.0141678817319217e-06, 'joint': 3.800681921006799e-05, 'naive': 2.0991777033740888e-05, 'plugin': 3.763194565298278e-06}
+boundary 300 60 0.1 {'cut': 4.358625215938883e-05, 'joint': 3.4124409178604154e-05, 'naive': 3.2040373226016605e-05, 'plugin': 3.565705267016828e-05}
+boundary 100 90 0.5 {'cut': 4.0698758752011344e-07, 'joint': 4.78253702810294e-05, 'naive': 0.0, 'plugin': 4.1598239133189274e-05}
+boundary 500 25 0.5 {'cut': 1.1863848422444256e-05, 'joint': 3.257909437204276e-05, 'naive': 6.28085710208115e-06, 'plugin': 3.64858894845721e-05}
+C:\Users\vedant\.config\freebuff-desktop\local-projects\26e914f2-a7a6-4da2-9bf5-1f81fe7160a8\modular-calibration-worktree-5afeaa0d\research\bayesian_modular_calibration\tier0_exact_verification_20261228\scripts\t0_coverage_db.py:187: RuntimeWarning: invalid value encountered in subtract
+  lC = lambda nn, kk: (gammaln(nn + 1.0) - gammaln(kk + 1.0) - gammaln(nn - kk + 1.0))
+K2 Nt18_N110_n8_th(0.6, 0.3) {'coherent': np.float64(1.1102230246251565e-16), 'cutB': np.float64(0.0002440714462849103), 'cutC': np.float64(2.731323837434907e-05), 'cutA': np.float64(0.0)} sec 2.02
+K2 Nt18_N110_n12_th(0.6, 0.3) {'coherent': np.float64(2.220446049250313e-16), 'cutB': np.float64(2.220446049250313e-16), 'cutC': np.float64(6.782224443169227e-07), 'cutA': np.float64(1.1102230246251565e-16)} sec 1.51
+K2 Nt18_N110_n8_th(0.5, 0.5) {'coherent': np.float64(0.0), 'cutB': np.float64(0.00022715572857756605), 'cutC': np.float64(0.00022759510135994532), 'cutA': np.float64(0.0)} sec 1.92
+MAXDIFF {'k1_flat_vs_stored': 2.3314683517128287e-15, 'boundary_rounded_vs_stored': 4.78253702810294e-05, 'k2_vs_stored': np.float64(0.0002440714462849103)} ALL_PASS True

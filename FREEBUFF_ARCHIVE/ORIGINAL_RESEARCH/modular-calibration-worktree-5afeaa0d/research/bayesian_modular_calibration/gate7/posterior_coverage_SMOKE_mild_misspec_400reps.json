@@ -1,0 +1,314 @@
+[
+ {
+  "spec": "correct",
+  "f": 0.2,
+  "mode": "fixed",
+  "reps": 400,
+  "results": {
+   "cut": {
+    "pbar": {
+     "cov": 0.9325,
+     "width": 0.10216050110609595
+    },
+    "Rbar": {
+     "cov": 0.945,
+     "width": 0.09146325
+    }
+   },
+   "naive_joint": {
+    "pbar": {
+     "cov": 0.895,
+     "width": 0.042083857505673804
+    },
+    "Rbar": {
+     "cov": 1.0,
+     "width": 0.05307645833333332
+    }
+   },
+   "coherent": {
+    "pbar": {
+     "cov": 0.9725,
+     "width": 0.04603536219121158
+    },
+    "Rbar": {
+     "cov": 1.0,
+     "width": 0.0
+    }
+   },
+   "plugin": {
+    "pbar": {
+     "cov": 0.0,
+     "width": 0.0
+    },
+    "Rbar": {
+     "cov": 0.5825,
+     "width": 0.04102083333333335
+    }
+   }
+  },
+  "gaussian_approx": {
+   "Vpost_over_Vact": 1.0,
+   "normal_cov": 0.9500042097035591
+  }
+ },
+ {
+  "spec": "correct",
+  "f": 0.5,
+  "mode": "fixed",
+  "reps": 400,
+  "results": {
+   "cut": {
+    "pbar": {
+     "cov": 0.95,
+     "width": 0.06476892193264686
+    },
+    "Rbar": {
+     "cov": 0.9625,
+     "width": 0.045880124999999966
+    }
+   },
+   "naive_joint": {
+    "pbar": {
+     "cov": 0.8625,
+     "width": 0.037478352044259144
+    },
+    "Rbar": {
+     "cov": 0.99,
+     "width": 0.03747675000000001
+    }
+   },
+   "coherent": {
+    "pbar": {
+     "cov": 0.95,
+     "width": 0.04596533378242497
+    },
+    "Rbar": {
+     "cov": 1.0,
+     "width": 0.0
+    }
+   },
+   "plugin": {
+    "pbar": {
+     "cov": 0.0,
+     "width": 0.0
+    },
+    "Rbar": {
+     "cov": 0.83,
+     "width": 0.03240566666666667
+    }
+   }
+  },
+  "gaussian_approx": {
+   "Vpost_over_Vact": 1.0000000000000002,
+   "normal_cov": 0.9500042097035591
+  }
+ },
+ {
+  "spec": "misspec",
+  "f": 0.2,
+  "mode": "fixed",
+  "reps": 400,
+  "results": {
+   "cut": {
+    "pbar": {
+     "cov": 0.9575,
+     "width": 0.10212669646333836
+    },
+    "Rbar": {
+     "cov": 0.9525,
+     "width": 0.091506375
+    }
+   },
+   "naive_joint": {
+    "pbar": {
+     "cov": 0.9125,
+     "width": 0.041971013468966936
+    },
+    "Rbar": {
+     "cov": 0.9975,
+     "width": 0.05320729166666662
+    }
+   },
+   "coherent": {
+    "pbar": {
+     "cov": 0.955,
+     "width": 0.04604697478495757
+    },
+    "Rbar": {
+     "cov": 1.0,
+     "width": 0.0
+    }
+   },
+   "plugin": {
+    "pbar": {
+     "cov": 0.0,
+     "width": 0.0
+    },
+    "Rbar": {
+     "cov": 0.6175,
+     "width": 0.041039416666666655
+    }
+   }
+  },
+  "gaussian_approx": {
+   "Vpost_over_Vact": 1.0064051663544369,
+   "normal_cov": 0.9507322283970068
+  }
+ },
+ {
+  "spec": "misspec",
+  "f": 0.2,
+  "mode": "superpop",
+  "reps": 400,
+  "results": {
+   "cut": {
+    "pbar": {
+     "cov": 0.955,
+     "width": 0.10191402458168461
+    },
+    "Rbar": {
+     "cov": 0.9575,
+     "width": 0.0913813333333333
+    }
+   },
+   "naive_joint": {
+    "pbar": {
+     "cov": 0.9075,
+     "width": 0.0418669465111496
+    },
+    "Rbar": {
+     "cov": 1.0,
+     "width": 0.05307666666666662
+    }
+   },
+   "coherent": {
+    "pbar": {
+     "cov": 0.95,
+     "width": 0.045994184827265305
+    },
+    "Rbar": {
+     "cov": 1.0,
+     "width": 0.0
+    }
+   },
+   "plugin": {
+    "pbar": {
+     "cov": 0.0,
+     "width": 0.0
+    },
+    "Rbar": {
+     "cov": 0.585,
+     "width": 0.04099487500000004
+    }
+   }
+  },
+  "gaussian_approx": {
+   "Vpost_over_Vact": 1.0064051663544369,
+   "normal_cov": 0.9507322283970068
+  }
+ },
+ {
+  "spec": "misspec",
+  "f": 0.5,
+  "mode": "fixed",
+  "reps": 400,
+  "results": {
+   "cut": {
+    "pbar": {
+     "cov": 0.9575,
+     "width": 0.06473452691197647
+    },
+    "Rbar": {
+     "cov": 0.9375,
+     "width": 0.04593391666666669
+    }
+   },
+   "naive_joint": {
+    "pbar": {
+     "cov": 0.8875,
+     "width": 0.03751361068387382
+    },
+    "Rbar": {
+     "cov": 0.9925,
+     "width": 0.03764516666666663
+    }
+   },
+   "coherent": {
+    "pbar": {
+     "cov": 0.9675,
+     "width": 0.04595814258161757
+    },
+    "Rbar": {
+     "cov": 1.0,
+     "width": 0.0
+    }
+   },
+   "plugin": {
+    "pbar": {
+     "cov": 0.0,
+     "width": 0.0
+    },
+    "Rbar": {
+     "cov": 0.85,
+     "width": 0.03248600000000001
+    }
+   }
+  },
+  "gaussian_approx": {
+   "Vpost_over_Vact": 1.0162696803391804,
+   "normal_cov": 0.9518316252384673
+  }
+ },
+ {
+  "spec": "misspec",
+  "f": 0.5,
+  "mode": "superpop",
+  "reps": 400,
+  "results": {
+   "cut": {
+    "pbar": {
+     "cov": 0.955,
+     "width": 0.06465196242714678
+    },
+    "Rbar": {
+     "cov": 0.93,
+     "width": 0.04592912499999995
+    }
+   },
+   "naive_joint": {
+    "pbar": {
+     "cov": 0.8825,
+     "width": 0.03753281254212037
+    },
+    "Rbar": {
+     "cov": 0.9825,
+     "width": 0.03752045833333334
+    }
+   },
+   "coherent": {
+    "pbar": {
+     "cov": 0.93,
+     "width": 0.04597657784157778
+    },
+    "Rbar": {
+     "cov": 1.0,
+     "width": 0.0
+    }
+   },
+   "plugin": {
+    "pbar": {
+     "cov": 0.0,
+     "width": 0.0
+    },
+    "Rbar": {
+     "cov": 0.83,
+     "width": 0.03246583333333334
+    }
+   }
+  },
+  "gaussian_approx": {
+   "Vpost_over_Vact": 1.0162696803391804,
+   "normal_cov": 0.9518316252384673
+  }
+ }
+]

@@ -1,0 +1,15 @@
+--- git statuses ---
+=== dark-siren-cosmology-robustness ===
+## main...origin/main
+c0b2e83fdee072a5a26c56985d3b50d2c47e4069
+=== dark-siren-worktree-61e97a54 ===
+## HEAD (no branch)
+?? programme_20261226/
+?? research/project_completion/scripts/__pycache__/
+?? src/dark_siren_robustness/__pycache__/
+61e97a54ff679d741fc32812eac2d9829d20ad76
+=== modular-calibration-worktree-5afeaa0d ===
+## HEAD (no branch)
+?? research/bayesian_modular_calibration/computational_audit_20261228/
+?? research/bayesian_modular_calibration/tier0_exact_verification_20261228/
+5afeaa0d8527a5cebccad83377ff09b6207f1428

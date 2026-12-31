@@ -1,0 +1,19 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+warning: main_manuscript.tex:47: Overfull \hbox (26.92021pt too wide) in paragraph at lines 46--47
+note: downloading lmmono10-regular.otf
+note: Running BibTeX on main_manuscript.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: main_manuscript.tex:47: Overfull \hbox (26.92021pt too wide) in paragraph at lines 46--47
+note: Rerunning TeX because "main_manuscript.aux" changed ...
+warning: main_manuscript.tex:47: Overfull \hbox (26.92021pt too wide) in paragraph at lines 46--47
+note: Rerunning TeX because "main_manuscript.aux" changed ...
+warning: main_manuscript.tex:47: Overfull \hbox (26.92021pt too wide) in paragraph at lines 46--47
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: downloading cmsy7.pfb
+note: Writing `build\main_manuscript.log` (13.6591796875 KiB)
+note: Writing `build\main_manuscript.blg` (207 B)
+note: Writing `build\main_manuscript.pdf` (469.7900390625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

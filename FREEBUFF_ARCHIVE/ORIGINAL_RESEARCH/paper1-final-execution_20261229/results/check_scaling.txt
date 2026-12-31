@@ -1,0 +1,4 @@
+N=  1500  Var nonlinear=0.6712  Var linear=0.6494  oracle=0.6192  nonlin/lin=1.034  oracle/lin=0.953  time=25.6s
+N=  3000  Var nonlinear=0.3276  Var linear=0.3216  oracle=0.3101  nonlin/lin=1.019  oracle/lin=0.964  time=25.8s
+N=  6000  Var nonlinear=0.1611  Var linear=0.1604  oracle=0.1557  nonlin/lin=1.005  oracle/lin=0.971  time=25.8s
+N= 12000  Var nonlinear=0.0754  Var linear=0.0755  oracle=0.0778  nonlin/lin=0.999  oracle/lin=1.031  time=25.6s

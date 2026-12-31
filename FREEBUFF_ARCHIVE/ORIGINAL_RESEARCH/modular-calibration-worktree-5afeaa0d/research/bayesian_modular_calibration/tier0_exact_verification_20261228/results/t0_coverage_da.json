@@ -1,0 +1,342 @@
+{
+  "experiment_id": "T0-01_D-A_exact_coverage",
+  "source_stored_file": "verification/exact_calibration_results.json",
+  "random_numbers_used": false,
+  "level": 0.95,
+  "frequentist_rows": [
+    {
+      "dgp": "D-A independent validation",
+      "N": 60,
+      "pi": 0.3,
+      "v": 10,
+      "prior": "Beta(2,3), scale-invariant N",
+      "estimand": "u = N - c (realised unseen total)",
+      "conditioning": "c~Bin(N,pi), r~Bin(v,pi) independent; c=0 counted as miss; no data-space truncation except u<=umax",
+      "umax": 3000,
+      "routeA": {
+        "cut": 0.9729122666351436,
+        "plugin": 0.684652692139128
+      },
+      "routeB": {
+        "cut": 0.9729122666351436,
+        "plugin": 0.684652692139128
+      },
+      "abs_diff_routes": {
+        "cut": 0.0,
+        "plugin": 0.0
+      },
+      "endpoint_mismatches_between_routes": 0,
+      "max_relative_pmf_difference_between_routes": 2.5142351895716675e-11,
+      "P_c_eq_0_counted_as_miss": 5.080218607396193e-10,
+      "first_order": {
+        "plugin_mean_posterior_variance_W": 159.85652992060753,
+        "plugin_mean_squared_error_V": 571.5415987441822,
+        "plugin_ratio_W_over_V": 0.27969360458075443,
+        "plugin_prediction_2Phi_z_sqrt_W_over_V_minus_1": 0.7000533760657377,
+        "cut_W": 3135.3234325363696,
+        "cut_V": 955.2224612475186,
+        "cut_W_over_V": 3.2822965955403136,
+        "cut_P_alpha_le_2_variance_infinite": 0.028247524885649633,
+        "formula": "2*Phi(1.96*sqrt(W/V))-1 with W=E[Var_post(u|c,r)], V=Var(E_post[u|c,r]-u)"
+      },
+      "stored": {
+        "cut": 0.9729122666351434,
+        "plugin": 0.6846526921391278
+      },
+      "abs_diff_vs_stored": {
+        "cut": 2.220446049250313e-16,
+        "plugin": 2.220446049250313e-16
+      },
+      "P_c_eq_0_stored": 5.080218607396215e-10
+    },
+    {
+      "dgp": "D-A independent validation",
+      "N": 60,
+      "pi": 0.3,
+      "v": 40,
+      "prior": "Beta(2,3), scale-invariant N",
+      "estimand": "u = N - c (realised unseen total)",
+      "conditioning": "c~Bin(N,pi), r~Bin(v,pi) independent; c=0 counted as miss; no data-space truncation except u<=umax",
+      "umax": 3000,
+      "routeA": {
+        "cut": 0.9533283442824964,
+        "plugin": 0.8122703201895825
+      },
+      "routeB": {
+        "cut": 0.9533283442824964,
+        "plugin": 0.8122703201895825
+      },
+      "abs_diff_routes": {
+        "cut": 0.0,
+        "plugin": 0.0
+      },
+      "endpoint_mismatches_between_routes": 0,
+      "max_relative_pmf_difference_between_routes": 3.03173681148713e-11,
+      "P_c_eq_0_counted_as_miss": 5.080218607396193e-10,
+      "first_order": {
+        "plugin_mean_posterior_variance_W": 154.6815414517373,
+        "plugin_mean_squared_error_V": 351.01155710129717,
+        "plugin_ratio_W_over_V": 0.4406736425692625,
+        "plugin_prediction_2Phi_z_sqrt_W_over_V_minus_1": 0.8067716214968463,
+        "cut_W": 568.8045879815679,
+        "cut_V": 469.1900301075758,
+        "cut_W_over_V": 1.212311753195507,
+        "cut_P_alpha_le_2_variance_infinite": 6.366805757674543e-07,
+        "formula": "2*Phi(1.96*sqrt(W/V))-1 with W=E[Var_post(u|c,r)], V=Var(E_post[u|c,r]-u)"
+      },
+      "stored": {
+        "cut": 0.9533283442824962,
+        "plugin": 0.8122703201895823
+      },
+      "abs_diff_vs_stored": {
+        "cut": 1.1102230246251565e-16,
+        "plugin": 1.1102230246251565e-16
+      },
+      "P_c_eq_0_stored": 5.080218607396215e-10
+    },
+    {
+      "dgp": "D-A independent validation",
+      "N": 60,
+      "pi": 0.6,
+      "v": 10,
+      "prior": "Beta(2,3), scale-invariant N",
+      "estimand": "u = N - c (realised unseen total)",
+      "conditioning": "c~Bin(N,pi), r~Bin(v,pi) independent; c=0 counted as miss; no data-space truncation except u<=umax",
+      "umax": 3000,
+      "routeA": {
+        "cut": 0.9628187479075161,
+        "plugin": 0.6744786468906586
+      },
+      "routeB": {
+        "cut": 0.9628187479075161,
+        "plugin": 0.6744786468906586
+      },
+      "abs_diff_routes": {
+        "cut": 0.0,
+        "plugin": 0.0
+      },
+      "endpoint_mismatches_between_routes": 0,
+      "max_relative_pmf_difference_between_routes": 2.5142351895716675e-11,
+      "P_c_eq_0_counted_as_miss": 1.329227995784928e-24,
+      "first_order": {
+        "plugin_mean_posterior_variance_W": 74.63760620701775,
+        "plugin_mean_squared_error_V": 426.79292758024445,
+        "plugin_ratio_W_over_V": 0.1748801383148145,
+        "plugin_prediction_2Phi_z_sqrt_W_over_V_minus_1": 0.5875734602482385,
+        "cut_W": 1021.185556532267,
+        "cut_V": 782.5400779703904,
+        "cut_W_over_V": 1.304962627832215,
+        "cut_P_alpha_le_2_variance_infinite": 0.00010485760000000011,
+        "formula": "2*Phi(1.96*sqrt(W/V))-1 with W=E[Var_post(u|c,r)], V=Var(E_post[u|c,r]-u)"
+      },
+      "stored": {
+        "cut": 0.9628187479075162,
+        "plugin": 0.6744786468906587
+      },
+      "abs_diff_vs_stored": {
+        "cut": 1.1102230246251565e-16,
+        "plugin": 1.1102230246251565e-16
+      },
+      "P_c_eq_0_stored": 1.3292279957849202e-24
+    },
+    {
+      "dgp": "D-A independent validation",
+      "N": 60,
+      "pi": 0.6,
+      "v": 40,
+      "prior": "Beta(2,3), scale-invariant N",
+      "estimand": "u = N - c (realised unseen total)",
+      "conditioning": "c~Bin(N,pi), r~Bin(v,pi) independent; c=0 counted as miss; no data-space truncation except u<=umax",
+      "umax": 3000,
+      "routeA": {
+        "cut": 0.9558369793032789,
+        "plugin": 0.8255472436331484
+      },
+      "routeB": {
+        "cut": 0.9558369793032789,
+        "plugin": 0.8255472436331484
+      },
+      "abs_diff_routes": {
+        "cut": 0.0,
+        "plugin": 0.0
+      },
+      "endpoint_mismatches_between_routes": 0,
+      "max_relative_pmf_difference_between_routes": 3.03173681148713e-11,
+      "P_c_eq_0_counted_as_miss": 1.329227995784928e-24,
+      "first_order": {
+        "plugin_mean_posterior_variance_W": 49.610352886711425,
+        "plugin_mean_squared_error_V": 118.91789037246038,
+        "plugin_ratio_W_over_V": 0.417181575718572,
+        "plugin_prediction_2Phi_z_sqrt_W_over_V_minus_1": 0.7944628564004681,
+        "cut_W": 141.61989284214397,
+        "cut_V": 137.73601480395095,
+        "cut_W_over_V": 1.028197984700815,
+        "cut_P_alpha_le_2_variance_infinite": 1.2089258196146293e-16,
+        "formula": "2*Phi(1.96*sqrt(W/V))-1 with W=E[Var_post(u|c,r)], V=Var(E_post[u|c,r]-u)"
+      },
+      "stored": {
+        "cut": 0.9558369793032788,
+        "plugin": 0.8255472436331485
+      },
+      "abs_diff_vs_stored": {
+        "cut": 1.1102230246251565e-16,
+        "plugin": 1.1102230246251565e-16
+      },
+      "P_c_eq_0_stored": 1.3292279957849202e-24
+    },
+    {
+      "dgp": "D-A independent validation",
+      "N": 200,
+      "pi": 0.3,
+      "v": 40,
+      "prior": "Beta(2,3), scale-invariant N",
+      "estimand": "u = N - c (realised unseen total)",
+      "conditioning": "c~Bin(N,pi), r~Bin(v,pi) independent; c=0 counted as miss; no data-space truncation except u<=umax",
+      "umax": 3000,
+      "routeA": {
+        "cut": 0.9576801379667034,
+        "plugin": 0.6228330700848881
+      },
+      "routeB": {
+        "cut": 0.9576801379667034,
+        "plugin": 0.6228330700848881
+      },
+      "abs_diff_routes": {
+        "cut": 0.0,
+        "plugin": 0.0
+      },
+      "endpoint_mismatches_between_routes": 0,
+      "max_relative_pmf_difference_between_routes": 3.03173681148713e-11,
+      "P_c_eq_0_counted_as_miss": 1.0461838291314298e-31,
+      "first_order": {
+        "plugin_mean_posterior_variance_W": 515.6051381724554,
+        "plugin_mean_squared_error_V": 2727.8920638522018,
+        "plugin_ratio_W_over_V": 0.18901229451298082,
+        "plugin_prediction_2Phi_z_sqrt_W_over_V_minus_1": 0.6058441877609382,
+        "cut_W": 4649.262138259591,
+        "cut_V": 3875.1243935536077,
+        "cut_W_over_V": 1.1997710695413508,
+        "cut_P_alpha_le_2_variance_infinite": 6.366805760909029e-07,
+        "formula": "2*Phi(1.96*sqrt(W/V))-1 with W=E[Var_post(u|c,r)], V=Var(E_post[u|c,r]-u)"
+      },
+      "stored": {
+        "cut": 0.9576801379667029,
+        "plugin": 0.6228330700848878
+      },
+      "abs_diff_vs_stored": {
+        "cut": 4.440892098500626e-16,
+        "plugin": 3.3306690738754696e-16
+      },
+      "P_c_eq_0_stored": 1.0461838291314224e-31
+    }
+  ],
+  "bayes_rows": [
+    {
+      "dgp": "D-A independent validation",
+      "prior": {
+        "a": 2,
+        "b": 3,
+        "s": 2.0,
+        "rho": 0.05
+      },
+      "v": 10,
+      "cmax": 300,
+      "umax": 300,
+      "n_quad": 400,
+      "estimand": "u = N - c (realised unseen total)",
+      "conditioning": "proper prior prior-predictive P(c,r,u); table truncated at cmax, umax; coverage = sum P(c,r,u in interval)",
+      "coverage": {
+        "joint": 0.9594614890589291,
+        "cut": 0.9582248979067994,
+        "plugin": 0.7562197123139507
+      },
+      "table_mass": 0.9999997377764724,
+      "states_used": 3311,
+      "wall_seconds": 3.8017096519470215,
+      "stored": {
+        "joint": 0.9594614890589287,
+        "cut": 0.9582248979067993,
+        "plugin": 0.7562197123139506
+      },
+      "abs_diff_vs_stored": {
+        "joint": 4.440892098500626e-16,
+        "cut": 1.1102230246251565e-16,
+        "plugin": 1.1102230246251565e-16
+      },
+      "stored_table_mass": 0.9999997377764673,
+      "abs_diff_table_mass": 5.10702591327572e-15
+    },
+    {
+      "dgp": "D-A independent validation",
+      "prior": {
+        "a": 2,
+        "b": 3,
+        "s": 2.0,
+        "rho": 0.05
+      },
+      "v": 40,
+      "cmax": 300,
+      "umax": 300,
+      "n_quad": 400,
+      "estimand": "u = N - c (realised unseen total)",
+      "conditioning": "proper prior prior-predictive P(c,r,u); table truncated at cmax, umax; coverage = sum P(c,r,u in interval)",
+      "coverage": {
+        "joint": 0.9594697113727825,
+        "cut": 0.9590079947985601,
+        "plugin": 0.8770581014990324
+      },
+      "table_mass": 0.9999997377764607,
+      "states_used": 12341,
+      "wall_seconds": 13.756586790084839,
+      "stored": {
+        "joint": 0.9594697113727823,
+        "cut": 0.9590079947985599,
+        "plugin": 0.8770581014990321
+      },
+      "abs_diff_vs_stored": {
+        "joint": 2.220446049250313e-16,
+        "cut": 2.220446049250313e-16,
+        "plugin": 3.3306690738754696e-16
+      },
+      "stored_table_mass": 0.9999997377764642,
+      "abs_diff_table_mass": 3.552713678800501e-15
+    },
+    {
+      "dgp": "D-A independent validation",
+      "prior": {
+        "a": 2,
+        "b": 3,
+        "s": 0.5,
+        "rho": 0.01
+      },
+      "v": 10,
+      "cmax": 900,
+      "umax": 900,
+      "n_quad": 400,
+      "estimand": "u = N - c (realised unseen total)",
+      "conditioning": "proper prior prior-predictive P(c,r,u); table truncated at cmax, umax; coverage = sum P(c,r,u in interval)",
+      "coverage": {
+        "joint": 0.9646354243092395,
+        "cut": 0.9644808028509796,
+        "plugin": 0.7668769629200077
+      },
+      "table_mass": 0.9999983493260239,
+      "states_used": 9911,
+      "wall_seconds": 53.2158088684082,
+      "stored": {
+        "joint": 0.9646354243092395,
+        "cut": 0.9644808028509796,
+        "plugin": 0.7668769629200077
+      },
+      "abs_diff_vs_stored": {
+        "joint": 0.0,
+        "cut": 0.0,
+        "plugin": 0.0
+      },
+      "stored_table_mass": 0.9999983493260259,
+      "abs_diff_table_mass": 1.9984014443252818e-15
+    }
+  ],
+  "tolerance": 1e-08,
+  "all_pass": true
+}

@@ -1,0 +1,38 @@
+{
+  "S0": {
+    "h0_pseudo_target": 69.99826637309717,
+    "target_distortion": -0.0017336269028334073,
+    "l1_density_distortion": 1.476485600448998e-17,
+    "max_loglik_curve": -7.3385833093018125
+  },
+  "S1": {
+    "h0_pseudo_target": 73.22842992378688,
+    "target_distortion": 3.2284299237868765,
+    "l1_density_distortion": 0.16662691437887658,
+    "max_loglik_curve": -7.342764564543847
+  },
+  "S2": {
+    "h0_pseudo_target": 69.99826637309717,
+    "target_distortion": -0.0017336269028334073,
+    "l1_density_distortion": 4.9750203956477934e-17,
+    "max_loglik_curve": -7.3385833093018125
+  },
+  "S3": {
+    "h0_pseudo_target": 72.61407457856774,
+    "target_distortion": 2.614074578567738,
+    "l1_density_distortion": 0.11975515556132908,
+    "max_loglik_curve": -7.340505661819326
+  },
+  "S4": {
+    "h0_pseudo_target": 71.13564442383506,
+    "target_distortion": 1.1356444238350605,
+    "l1_density_distortion": 0.04836041665880557,
+    "max_loglik_curve": -7.339009487710168
+  },
+  "S5": {
+    "h0_pseudo_target": 71.33449077850113,
+    "target_distortion": 1.3344907785011344,
+    "l1_density_distortion": 0.09603250710859745,
+    "max_loglik_curve": -7.3248383881883115
+  }
+}

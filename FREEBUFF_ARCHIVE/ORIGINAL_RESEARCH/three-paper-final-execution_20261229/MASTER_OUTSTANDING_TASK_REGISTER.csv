@@ -1,0 +1,20 @@
+task_id,paper,priority,status,description,blocker
+T01,P1,high,complete,Cluster variance precision recheck with Wilson and MC intervals,
+T02,P1,high,complete,N_p=400 bias decomposition into allocation shift and nonlinear remainder,
+T03,P1,high,complete,Real-data feasibility pilot with GW230529 and SDSS DR18,
+T04,P1,medium,blocked,Validated cluster variance estimator for general nonlinear designs,needs theorem and real-data validation
+T05,P1,medium,blocked,Observational validation with multiple events and proper dark-siren likelihood,needs pipeline
+T06,P1,medium,blocked,SDSS spectroscopic incompleteness correction,needs selection model
+T07,P1,medium,blocked,Host-luminosity weighting,needs model
+T08,P2,high,complete,Extract E1 count-model diagnostics from stored JSON,
+T09,P2,high,complete,Extract E2 logistic quadrature diagnostics from stored JSON,
+T10,P2,medium,complete,Full-text read of Heng et al. 2026,
+T11,P2,medium,complete,Full-text read of Hartman et al. 2025,
+T12,P2,low,blocked,New modular Bayes theorem,not justified
+T13,P3,high,complete,Exhaustive recovery search for original Paper 3 files,
+T14,P3,high,complete,Verify limiting score and pseudo-targets from preserved audit,
+T15,P3,medium,blocked,General uniform-convergence and uniqueness conditions,needs proof
+T16,Programme,high,blocked,Independent human statistical/mathematical review,needs reviewer
+T17,Programme,medium,blocked,Full-text review of all 63 references,partial
+T18,Programme,medium,complete,Generate final execution deliverables and hashes,
+T19,Programme,low,blocked,Multi-event real-data combination,needs pipeline

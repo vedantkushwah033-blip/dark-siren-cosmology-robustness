@@ -1,0 +1,2 @@
+# Source → archive hash audit
+**Status: PARTIAL (complete for what is accessible).** 809 pairs (repo → `/root/external_backup_20261203`), read from disk by `independent_verification.py` (run with `python3 -I`): **809 match, 0 mismatch, 0 missing, 0 inaccessible**; 6,783,852 bytes. Not covered (inaccessible): temp-worktree artifacts on Windows, Windows session checkpoints/events/db, external patches, editor files. Limits: the backup is on the same disk; matching hashes prove the copy, not durability.

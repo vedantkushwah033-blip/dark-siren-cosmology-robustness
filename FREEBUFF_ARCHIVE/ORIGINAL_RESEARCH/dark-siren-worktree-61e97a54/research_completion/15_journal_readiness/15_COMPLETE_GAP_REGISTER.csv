@@ -1,0 +1,19 @@
+id,priority,gap,category,action_required,status
+G01,P0,Experiment A not independently re-executed from raw files,Reproducibility,Re-run/hashes from raw outputs,Open
+G02,P0,No real-data application,Journal scope (JSSAM),Find public validation/administrative data example; needs approval,Open
+G03,P0,Novelty versus classical FPC/sandwich/estimated-propensity literature not systematically searched,Novelty,Systematic literature search with verified citations,Open
+G04,P0,Theorem 7 (Hájek with fitted weights) has no simulation support,Evidence,Experiment EB (file 12),Open
+G05,P1,Variance-level convergence in Prop 5 (5c) unproved,Proof,Prove or weaken statement,Open
+G06,P1,Penalised MAP under SRSWOR from a finite frame not validated (Exp A unpenalised),Evidence,Experiment ED,Open
+G07,P1,Design I finite-parent coefficient FPC (1-n/N) untested,Evidence/proof,Experiment EC and first-order proof,Open
+G08,P1,"H2 (20/27), H3a (32/36), H3b (26/27) not supported; thresholds vs analytic predictions",Interpretation,Report as negative results; new thresholds only in a new preregistered experiment,Open
+G09,P1,Positivity/extreme weights not stressed,Robustness,Experiment EE,Open
+G10,P1,Misspecification in Exp A too mild to separate model-based from sandwich,Evidence,Experiment EF,Open
+G11,P2,Manuscript not adapted to JSSAM length/format; word limits,Format,"Rewrite to ≤6,500 words",Open
+G12,P2,Gaussian heuristic for n=100 deficit corrected to 0.920–0.925; explanation only heuristic,Interpretation,State as heuristic,Open
+G13,P2,Prior-art paper counts (10/10/10/5) not achieved,Literature,Extended reading with access,Open
+G14,P2,SRM simulation-only exclusion unconfirmed,Journal fit,Check author guidelines/editor,Open
+G15,P2,Journal fees unverified,Admin,Check official pages,Open
+G16,P3,Bayesian vs design-based equivalence conditions,Theory,Optional direction,Open
+G17,P3,Exact enumeration of tiny-frame penalised MAP,Validation,Experiment EG,Open
+G18,P3,Official Springer LNCS template not applied (TAIMMA),Format,Apply template if TAIMMA chosen,Open

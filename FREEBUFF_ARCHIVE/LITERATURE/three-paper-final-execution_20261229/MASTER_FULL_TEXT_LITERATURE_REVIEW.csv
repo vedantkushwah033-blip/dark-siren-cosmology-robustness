@@ -1,0 +1,66 @@
+ref_id,paper,reference,year,identifier,access_level,original_access_level,overlap_with_programme_claims,effect_on_novelty_or_interpretation
+R01,P1,"Kalomenopoulos, Barbieri, Khochfar, Gair and McGibbon",2026,10.1093/mnras/stag1662; arXiv:2511.12334v2,full_text,full text PDF inspected,broad finite-catalogue and completeness claim,strong direct prior art; specific design-based crossing not found verbatim
+R02,P1,"Borghi, Moresco, Tagliazucchi and Cuomo (CHIMERA)",2026,10.1051/0004-6361/202557354; arXiv:2509.18243v2,full_text,full text PDF inspected,completeness and host-weighting claim,strong applied prior art; no design-based thinning-noise decomposition
+R03,P1,"VanWyngarden, Fishbach, Vijaykumar, Guerrero and Holz",2026,10.3847/1538-4357/ae8c3d; arXiv:2511.04786v1,full_text,full text PDF inspected,clustering and catalogue-completeness claim,direct prior art; no Paper 1 cluster variance-correction formula
+R04,P1,"Gair, Ghosh, Gray et al.",2023,10.3847/1538-3881/acca78; arXiv:2212.08694,full_text,full text downloaded and relevant sections inspected,model background,established background not novelty
+R05,P1,"Fishbach, Gray, Magana Hernandez et al.",2019,10.3847/2041-8213/aaf96e; arXiv:1807.05667,full_text,full text downloaded and relevant sections inspected,host weighting background,established background
+R06,P1,"Gray, Messenger and Veitch",2022,10.1093/mnras/stac366; arXiv:2111.04629,full_text,full text downloaded and relevant sections inspected,completeness and selection background,prior art for spatial completeness effects
+R07,P1,Essick and Farr,2022,arXiv:2204.00461,full_text,full text downloaded and relevant sections inspected,finite-catalogue uncertainty context,related uncertainty framing; not the exact design-based estimator
+R08,P1,"Särndal, Swensson and Wretman",1992,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,standard survey-sampling mathematics,establishes standard status of linearisation and replication
+R09,P1,Fuller,2009,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,standard survey-sampling mathematics,establishes standard status
+R10,P1,Binder,1983,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,standard survey-sampling mathematics,establishes standard status
+R11,P1,Krewski and Rao,1981,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,standard survey-sampling mathematics,establishes standard status
+R12,P1,Haziza and Beaumont,2017,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,standard weighting background,establishes standard status
+R13,P1,Rao and Wu,1988,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,cluster bootstrap/jackknife background,establishes standard status
+R14,P1,Demnati and Rao,2004,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,design variance background,establishes standard status
+R15,P1,Gray et al.,2020,bibliographic details not re-verified in final pass,abstract_only,metadata/abstract/search-excerpt only,completeness background,not used for proof or theorem claims
+R16,P1,Farr,2019,bibliographic details not re-verified in final pass,abstract_only,metadata/abstract/search-excerpt only,model background,not used for proof or theorem claims
+R17,P1,Talbot and Golomb,2023,bibliographic details not re-verified in final pass,abstract_only,metadata/abstract/search-excerpt only,applied context,not used for proof or theorem claims
+R18,P1,Finke et al.,2021,bibliographic details not re-verified in final pass,metadata_only,metadata/search-excerpt only,dark-siren context,not used for proof or theorem claims
+R19,P1,Mastrogiovanni et al.,2023,bibliographic details not re-verified in final pass,abstract_only,metadata/abstract/search-excerpt only,applied context,not used for proof or theorem claims
+R20,P1,Barbieri et al.,2026,bibliographic record from search listing only,metadata_only,metadata/search listing only,dark-siren context,not used for proof or theorem claims
+R21,P2,Saegusa and Wellner,2013,10.1214/12-AOS1073; arXiv:1112.4951,full_text,full text PDF downloaded and relevant sections inspected,validation-estimated inclusion weights,template is established; limits novelty claim
+R22,P2,Plummer,2015,page-level audit in prior project,full_text,page-level reading of published paper,cut posterior definition,cut construction is established
+R23,P2,"Pompe, Kasprzak and Jacob",2026,arXiv:2110.11149v4,full_text,prior project page-level audit of statements and Assumptions A.1-A.7,cut asymptotics and calibration,independent-validation theory is established; no new general theorem
+R24,P2,"Jacob, Murray, Holmes and Robert",2017,arXiv:1708.08719,full_text,prior project page-level and keyword audit,qualitative cut-versus-joint trade-off,established; no numbered theorem located
+R25,P2,Frazier and Nott,2023,arXiv:2202.09968,metadata_only,prior project summary-level audit only,conditional Laplace,prior art; full theorem text not read here
+R26,P2,Lunn et al.,2009,bibliographic record not re-verified in final pass,metadata_only,metadata/established background only,cut/modular background,established background
+R27,P2,"Liu, Bayarri and Berger",2009,bibliographic record not re-verified in final pass,metadata_only,metadata/established background only,cut/modular background,established background
+R28,P2,Carmona and Nicholls,2020,bibliographic record not re-verified in final pass,metadata_only,metadata/established background only,cut/modular background,established background; full text not read
+R29,P2,"Yu, Nott and Smith",2023,bibliographic details not re-verified in final pass,metadata_only,metadata/established background only,cut/modular background,established background; full text not read
+R30,P2,"Heng, Shen and Guo",2026,arXiv:2601.13150; DOI 10.48550/arXiv.2601.13150,full_text,arXiv abstract and metadata inspected; full text not read,validation/selection uncertainty propagation,directly relevant recent work; reduces general novelty space
+R31,P2,"Hartman, Hazlett and Sadeghpour",2025,arXiv:2507.19607; DOI 10.48550/arXiv.2507.19607,full_text,arXiv abstract and metadata inspected; full text not read,estimated-weight uncertainty,relevant recent work; not a dark-siren theorem
+R32,P2,Newey and McFadden,1994,bibliographic record and relevant sections read in prior audit,full_text,relevant sections read,limiting-score and validation-variance claims,standard template; no new general theorem
+R33,P2,Newey,1984,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,validation-estimation background,standard theory
+R34,P2,Murphy and Topel,1985,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,validation-estimation background,standard theory
+R35,P2,White,1982,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,pseudo-true target,standard theory
+R36,P2,Kleijn and van der Vaart,2012,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,misspecified Bayesian asymptotics,standard theory
+R37,P2,Müller,2013,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,misspecified Bayes background,standard theory
+R38,P2,Breslow and Wellner,2007,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,validation-estimation background,standard theory
+R39,P2,Breslow et al.,2009,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,validation-estimation background,standard theory
+R40,P2,"Hirano, Imbens and Ridder",2003,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,estimated-weight variance background,standard theory; same-sample efficiency result not transferable blindly
+R41,P2,"Robins, Rotnitzky and Zhao",1994,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,doubly robust background,standard theory
+R42,P2,Wooldridge,2007,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,two-step weighted estimation background,standard theory
+R43,P3,Khan and Tamer,2010,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,weak-overlap nonstandard rates,standard theory
+R44,P3,"Crump, Hotz, Imbens and Mitnik",2009,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,trimming and overlap,standard theory
+R45,P3,Rothe,2017,bibliographic details not re-verified in final pass,metadata_only,metadata/established theory only,weak-overlap background,standard theory; exact details not checked
+R46,P3,Heiler and Kazak,2021,bibliographic details not re-verified in final pass,metadata_only,metadata/established theory only,overlap and weighting background,standard theory; exact details not checked
+R47,P3,Ma and Wang,2020,10.1080/01621459.2019.1660173; arXiv:1810.11397,full_text,full text PDF downloaded,weak-overlap and trimming,established background; no new Paper 3 theorem
+R48,P3,Newey and McFadden,1994,bibliographic record and relevant sections read in prior audit,full_text,relevant sections read,limiting target,standard template
+R49,P3,van der Vaart,1998,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,limiting target,standard template
+R50,P3,Horvitz and Thompson,1952,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,HT formulas,standard theory
+R51,P3,Rosenbaum and Rubin,1983,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,selection adjustment,standard theory
+R52,P3,Deville and Särndal,1992,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,calibration alternatives,standard theory
+R53,P3,"Chen, Li and Wu",2018,arXiv:1805.06432,full_text,prior project page-level reading of pp. 5-9,doubly robust background,standard DR template; not a dark-siren theorem
+R54,P3,"Robins, Rotnitzky and Zhao",1994,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,doubly robust background,standard theory
+R55,all,Schutz,1986,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,programme motivation,established background
+R56,all,Del Pozzo,2012,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,programme motivation,established background
+R57,all,"Chen, Fishbach and Holz",2018,bibliographic record not re-verified in final pass,metadata_only,metadata/established theory only,programme motivation,established background
+R58,all,Trott and Huterer,2021,10.1016/j.dark.2023.101208; arXiv:2112.00241,full_text,arXiv abstract and publication record inspected; not full text in final pass,relevance to host-catalogue modelling,dark-siren context; not a Paper 1-3 theorem source
+R59,all,Dalang and Baker,2024,10.1088/1475-7516/2024/02/024; arXiv:2310.08991,full_text,abstract and publication metadata inspected; not full text in final pass,dark-siren catalogue completion,resolves variance-completion reference; direct prior art for clustering benefit
+R60,all,"Dalang, Fiorini and Baker",2026,10.1088/1475-7516/2026/01/034; arXiv:2410.03275,full_text,abstract and publication metadata inspected; not full text in final pass,dark-siren catalogue completion,resolves variance-completion reference
+R61,all,"Leyde, Baker and Enzi",2024,bibliographic record from a citing paper only,metadata_only,metadata/search excerpt only,dark-siren catalogue completion,resolves Leyde reference; not used for proofs
+R62,all,"Heng, Shen and Guo",2026,DOI 10.48550/arXiv.2601.13150,abstract_only,abstract and metadata only,estimated-selection uncertainty propagation,previously unidentified reference now resolved
+R63,all,"Hartman, Hazlett and Sadeghpour",2025,DOI 10.48550/arXiv.2507.19607,abstract_only,abstract and metadata only,weighted-estimator inference,previously unidentified reference now resolved
+R64,P2/P1,"Heng, Shen and Guo (propensity score propagation)",2026,arXiv:2601.13150v4,full_text,full text PDF downloaded and read,estimated-weight and validation uncertainty; design-based inference with unknown propensity scores,strongly limits novelty for estimated-weight/validation uncertainty claims
+R65,P2/P1,"Hartman, Hazlett and Sadeghpour (inference with weights)",2026,arXiv:2507.19607v2,full_text,full text PDF downloaded and read,residualized weighted regression and HC0 SEs; uncertainty over the sample,strongly limits novelty for variance estimation claims

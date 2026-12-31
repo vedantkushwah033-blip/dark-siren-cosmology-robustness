@@ -1,0 +1,38 @@
+{
+  "S0": {
+    "max_abs_per_event_loglik_full_vs_binned": 0.027388103341850822,
+    "mean_abs_per_event_loglik_full_vs_binned": 0.0009864937650703436,
+    "n_hosts": 2014,
+    "n_bins": 111
+  },
+  "S1": {
+    "max_abs_per_event_loglik_full_vs_binned": 0.009531381700535135,
+    "mean_abs_per_event_loglik_full_vs_binned": 0.0009179258182260782,
+    "n_hosts": 2041,
+    "n_bins": 120
+  },
+  "S2": {
+    "max_abs_per_event_loglik_full_vs_binned": 0.01045741835966929,
+    "mean_abs_per_event_loglik_full_vs_binned": 0.0009488594680411452,
+    "n_hosts": 2084,
+    "n_bins": 114
+  },
+  "S3": {
+    "max_abs_per_event_loglik_full_vs_binned": 0.0031796117762921128,
+    "mean_abs_per_event_loglik_full_vs_binned": 0.000642902407768651,
+    "n_hosts": 2393,
+    "n_bins": 119
+  },
+  "S4": {
+    "max_abs_per_event_loglik_full_vs_binned": 0.013747408530003113,
+    "mean_abs_per_event_loglik_full_vs_binned": 0.0007330633914397694,
+    "n_hosts": 2205,
+    "n_bins": 117
+  },
+  "S5": {
+    "max_abs_per_event_loglik_full_vs_binned": 0.00902344552483747,
+    "mean_abs_per_event_loglik_full_vs_binned": 0.0008400826168457721,
+    "n_hosts": 1361,
+    "n_bins": 120
+  }
+}

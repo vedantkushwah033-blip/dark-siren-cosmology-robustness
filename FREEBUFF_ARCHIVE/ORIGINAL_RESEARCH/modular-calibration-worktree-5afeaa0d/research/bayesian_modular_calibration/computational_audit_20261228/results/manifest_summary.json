@@ -1,0 +1,66 @@
+{
+  "manifest_rows": 54,
+  "new_audit_files": 20,
+  "historical_evidence_files": 34,
+  "deliverables_found": [
+    "00_COMPUTATIONAL_AUDIT_FILE_MAP_20261228.md",
+    "35_COMPLETE_SIMULATION_RESEARCH_DESIGN.md",
+    "36_FACTORIAL_EXPERIMENT_MATRIX.csv",
+    "37_DATA_GENERATING_MECHANISMS.md",
+    "38_FREQUENTIST_COVERAGE_EXPERIMENT_PROTOCOL.md",
+    "39_ADVERSARIAL_STRESS_TEST_DESIGN.md",
+    "40_NUMERICAL_ACCURACY_BENCHMARK_PROTOCOL.md",
+    "41_MONTE_CARLO_PRECISION_AND_COMPUTATIONAL_BUDGET.md",
+    "42_THEOREM_TO_EXPERIMENT_TRACEABILITY.csv",
+    "42_THEOREM_TO_EXPERIMENT_TRACEABILITY.md",
+    "43_INDEPENDENT_COMPUTATIONAL_VALIDATION_PROTOCOL.md",
+    "44_COMPUTATIONAL_RESEARCH_ASSESSMENT.md",
+    "45_FREEBUFF_HANDOFF_20261228.md"
+  ],
+  "deliverables_count": 13,
+  "matrix_rows": 33,
+  "traceability_rows": 37,
+  "csv_json_parse_checks": {
+    "36_FACTORIAL_EXPERIMENT_MATRIX.csv": {
+      "csv_parse": true,
+      "rows_including_header": 34,
+      "columns_header": 23
+    },
+    "42_THEOREM_TO_EXPERIMENT_TRACEABILITY.csv": {
+      "csv_parse": true,
+      "rows_including_header": 38,
+      "columns_header": 15
+    },
+    "results/audit_stored_outputs.json": {
+      "json_parse": true
+    },
+    "results/diagnose_coverage_discrepancy.json": {
+      "json_parse": true
+    },
+    "results/manifest_summary.json": {
+      "json_parse": true
+    }
+  },
+  "git_status_under_worktree": [
+    "?? computational_audit_20261228/"
+  ],
+  "assigned_deliverables_preexisting": {
+    "35_COMPLETE_SIMULATION_RESEARCH_DESIGN.md": false,
+    "36_FACTORIAL_EXPERIMENT_MATRIX.csv": false,
+    "37_DATA_GENERATING_MECHANISMS.md": false,
+    "38_FREQUENTIST_COVERAGE_EXPERIMENT_PROTOCOL.md": false,
+    "39_ADVERSARIAL_STRESS_TEST_DESIGN.md": false,
+    "40_NUMERICAL_ACCURACY_BENCHMARK_PROTOCOL.md": false,
+    "41_MONTE_CARLO_PRECISION_AND_COMPUTATIONAL_BUDGET.md": false,
+    "42_THEOREM_TO_EXPERIMENT_TRACEABILITY.md": false,
+    "43_INDEPENDENT_COMPUTATIONAL_VALIDATION_PROTOCOL.md": false,
+    "44_COMPUTATIONAL_RESEARCH_ASSESSMENT.md": false
+  },
+  "mission_value_search": {
+    "0.9669": [],
+    "0.6745": [],
+    "0.8342": [
+      "gate7\\prediction_vs_simulation.json"
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "reported_pair": {
+    "cut": 0.9669,
+    "plugin": 0.6745,
+    "first_order_limit": 0.8342,
+    "nominal": 0.95
+  },
+  "implied_f_from_plugin_06745": 0.2516539446285197,
+  "implied_f_from_limit_08342": 0.4999439446428675,
+  "first_order_by_f": {
+    "0.2": 0.6192539719419363,
+    "0.25": 0.6729049923088593,
+    "0.3": 0.7169605542639625,
+    "0.5": 0.834223727104296
+  },
+  "exact_plugin": [
+    {
+      "coverage": 0.6381364243548415,
+      "mean_width": 62.197242171342765,
+      "kept_mass": 0.9999999999999992,
+      "N": 300,
+      "n": 60,
+      "theta": 0.5,
+      "f": 0.2,
+      "first_order": 0.6192539719419363
+    },
+    {
+      "coverage": 0.684094731517138,
+      "mean_width": 59.988311481608804,
+      "kept_mass": 0.9999999999999992,
+      "N": 300,
+      "n": 75,
+      "theta": 0.5,
+      "f": 0.25,
+      "first_order": 0.6729049923088593
+    },
+    {
+      "coverage": 0.7303924475675042,
+      "mean_width": 57.81679088859461,
+      "kept_mass": 0.9999999999999994,
+      "N": 300,
+      "n": 90,
+      "theta": 0.5,
+      "f": 0.3,
+      "first_order": 0.7169605542639625
+    },
+    {
+      "coverage": 0.849757322340924,
+      "mean_width": 48.70026334179366,
+      "kept_mass": 0.9999999999999992,
+      "N": 300,
+      "n": 150,
+      "theta": 0.5,
+      "f": 0.5,
+      "first_order": 0.834223727104296
+    },
+    {
+      "coverage": 0.6316643429449141,
+      "mean_width": 187.37375242590278,
+      "kept_mass": 1.0000000000000004,
+      "N": 300,
+      "n": 60,
+      "theta": 0.1,
+      "f": 0.2,
+      "first_order": 0.6192539719419363
+    },
+    {
+      "coverage": 0.6875233686690408,
+      "mean_width": 181.12856940419226,
+      "kept_mass": 1.0000000000000004,
+      "N": 300,
+      "n": 75,
+      "theta": 0.1,
+      "f": 0.25,
+      "first_order": 0.6729049923088593
+    },
+    {
+      "coverage": 0.4933908284014965,
+      "mean_width": 67.48760910391353,
+      "kept_mass": 0.9999999999999994,
+      "N": 300,
+      "n": 30,
+      "theta": 0.5,
+      "f": 0.1,
+      "first_order": 0.4646072603326372
+    }
+  ],
+  "validation_against_stored_gate8": {
+    "N=300,n=60,theta=0.5": {
+      "recomputed": 0.6381364243548415,
+      "stored_docs18": 0.6381,
+      "abs_diff": 3.64243548415244e-05
+    },
+    "N=300,n=150,theta=0.5": {
+      "recomputed": 0.849757322340924,
+      "stored_docs18": 0.8498,
+      "abs_diff": 4.2677659075951446e-05
+    },
+    "N=300,n=60,theta=0.1": {
+      "recomputed": 0.6316643429449141,
+      "stored_docs18": 0.6317,
+      "abs_diff": 3.5657055085902556e-05
+    },
+    "N=300,n=30,theta=0.5": {
+      "recomputed": 0.4933908284014965,
+      "stored_docs18": 0.4934,
+      "abs_diff": 9.171598503499023e-06
+    }
+  },
+  "exact_cut_selected": [
+    {
+      "coverage": 0.9533467814659742,
+      "mean_width": 147.46971684208415,
+      "kept_mass": 0.9999999999846716,
+      "N": 300,
+      "n": 60,
+      "theta": 0.5,
+      "f": 0.2
+    },
+    {
+      "coverage": 0.950944817095128,
+      "mean_width": 125.67586511950837,
+      "kept_mass": 0.9999999999834565,
+      "N": 300,
+      "n": 75,
+      "theta": 0.5,
+      "f": 0.25
+    }
+  ],
+  "reported_cut_09669_context": {
+    "closest_stored_values": {
+      "N=300,n=60,theta=0.1 (flat, marginal over complete data space)": 0.9531,
+      "N=300,n=60,theta=0.1 (docs/18 conditional a>=3)": 0.967,
+      "N=100,n=90,theta=0.5 (flat, exact)": 0.9668,
+      "N=300,n=60,theta=0.5 (flat, exact)": 0.9533,
+      "N=300,n=150,theta=0.5 (flat, exact)": 0.9536
+    },
+    "note": "0.9669 is not present in any file in the repository or workspace. 0.9668 is the exact cut coverage at N=100,n=90,theta=0.5, but the plug-in coverage there is 0.9565, not 0.6745. The value 0.967 in docs/18 is conditional on a>=3 at N=300,n=60,theta=0.1; the marginal cut coverage there is 0.9531 and plug-in is 0.6317."
+  },
+  "independent_validation_provenance": {
+    "stored_file": "verification/exact_calibration_results.json",
+    "stored_row": {
+      "prior": "Beta(2,3), scale-invariant N",
+      "N": 60,
+      "pi": 0.6,
+      "v": 10,
+      "P_c_eq_0": 1.3292279957849202e-24,
+      "cut": 0.9628187479075162,
+      "plugin": 0.6744786468906587
+    },
+    "stored_plugin_rounds_to": 0.6745,
+    "model": "c~Bin(60,0.6), r~Bin(10,0.6) independent; Beta(2,3) prior; scale-invariant N; u=N-c",
+    "first_order_ratio_W_over_V": 0.1748801383148145,
+    "first_order_coverage_at_own_parameters": 0.5875820487654875,
+    "gate7_f05_limit": 0.834223727104296,
+    "interpretation": "0.6744786 (reported as 0.6745) is the exact plug-in coverage at N=60, pi=0.6, v=10 in the OLD independent-validation model (docs/02, docs/05), not in the Gate 7/8 same-frame SRSWOR model. Its own first-order prediction is about 0.588, so finite-sample discreteness/skew remains, but it is far from the Gate 7 f=0.5 limit 0.8342. Comparing 0.6745 with 0.8342 compares two different models/designs; the pair is not a contradiction of the Gate 7/8 first-order formula."
+  }
+}

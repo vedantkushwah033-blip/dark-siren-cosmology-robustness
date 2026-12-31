@@ -1,0 +1,27 @@
+# Phase I: access report and summary-level audit (2026-12-14)
+Status: **Phase I cannot be completed to the required standard (page-level references, verbatim theorem statements, full proofs) with the tools available in this session.** This document records exactly what was and was not obtainable. Everything below is REPORTED (read through a summarising fetch tool), not ESTABLISHED.
+
+## 1. Why
+* Shell: `arxiv.org:443` is rejected by this session's network policy (HTTP 403, `connect_rejected`; observed 2026-12-14). On the Free plan only package managers can be allowed, so the policy cannot be changed by the researcher on this plan. I did not probe other hosts.
+* Browser control is not included in the Free plan.
+* The only route is the WebFetch tool. It (a) returns model-written summaries, (b) refused to transcribe theorem statements verbatim, (c) returns "stored copies" with no version number or retrieval date for arXiv/ar5iv, (d) gives no page numbers (section and equation labels only), (e) only fetches URLs that appeared in a search result or in your messages (the OUP Biometrika page was refused for this reason).
+## 2. Per-paper access
+| Paper | Source reached | Portion read (summary level) | Not obtained |
+|---|---|---|---|
+| Pompe, Kasprzak, Jacob (Emilia Pompe, Mikolaj Kasprzak, Pierre Jacob), arXiv:2110.11149 | ar5iv HTML, 562,394 chars; arXiv abstract page | chars 0-500,000: Sec 1, 2.1-2.3, 3.1, 4.2-4.4, 5, Appendix A.1-A.4 (partial) | Verbatim Thm 1-3; eqs 8, 10, 11 as formulas; Algorithm 2 steps; Assumption 1; last ~62,000 chars; version number, dates, journal reference (none shown) |
+| Williams, Savitsky, arXiv:1807.11796 | arXiv PDF text, 112,936 chars | all, in two passes (Appendix B.1-B.3 proof sketches) | Assumptions A1, A6, A7 text in the appendix; verbatim statements; published *Int. Stat. Rev.* 89(1) version not fetched |
+| Wang, Kim, Yang, *Biometrika* 105(1):91-102 | author-hosted PDF (NCSU); RePEc/IDEAS records via search | main text, summary level | Supplement with regularity conditions and proofs (not reachable); OUP page refused |
+| Chen, Li, Wu, arXiv:1805.06432 | arXiv PDF | assumptions, theorem statements and proof outline, summary level | proof details; JASA published version |
+| Morikawa, Kim, Chang, arXiv:2609.16225 | arXiv PDF text, 112,903 chars | all (Appendix C read; Appendix B / Theorem B.1 statement not seen in the window) | verbatim theorems; Theorem B.1 assumptions |
+| Jacob, Murray, Holmes, Robert, arXiv:1708.08719 | arXiv PDF | whole, summary level | none identified, but no theorems exist per the summary |
+| Plummer, *Stat. Comput.* 25(1):37-43 | Warwick WRAP record, Springer record | abstract only | **full text paywalled** ("Restricted or Subscription Access") |
+| Liao, Zigler, arXiv:1809.05038 | arXiv PDF | summary level | verbatim statements; *Stat. Med.* version |
+## 3. What the new reads established (REPORTED)
+* Pompe et al.: Section 5 states that the Laplace approximation of cut posteriors lacks appropriate frequentist coverage; the posterior-bootstrap credible regions (PBMI) are asymptotically frequentist confidence sets; limitations: gradient-based, poor for discrete/mixed spaces, **only asymptotic theory is established, finite-sample results exist only for recent weighted-likelihood-bootstrap work**, and comparison with normal approximations using empirical covariance estimates is left to future work. Experiments: biased-data simulation, a LaLonde-style propensity-score model, an HPV/cervical-cancer study. Algorithm 1 (Scenario 1): independent Exp(1) weights per module, two weighted maximisations (module 2 evaluated at the module-1 draw). Section 1.4 claims: the cut posterior's asymptotic mean can shift; PBMI gives asymptotically nominal sets; prediction properties; parallelism. For Scenario 1, Sigma matches Sigma_B under information equalities I1*=J1*, I2*=J2* (the tool called this its own inference, not a stated result). All previously noted facts about Assumptions 2-5 stand.
+* Williams-Savitsky: Theorem 2 (variance of the pseudo-MLE) is an **upper bound** (variance bounded by gamma times the Fisher information using bounded inverse inclusion probabilities), not an exact sandwich; Theorem 3 is a Bernstein-von Mises-type statement extending Kleijn-van der Vaart to sampling weights; inclusion probabilities are known.
+* Morikawa et al.: Appendices C.1-C.5 are computations (Gauss-Hermite centring, Gamma GLM weight model for n=142 Canadian data, Procedures I and II).
+* Plummer: abstract states the cut MCMC (OpenBUGS) does not converge to a well-defined limiting distribution, tempered transitions may help, and the cut is compared with multiple imputation. So Plummer is a computational-validity paper, not a calibration theory paper; my earlier phrase "Plummer defines the cut distribution as used" should read "Plummer discusses cut computation".
+## 4. Corrections to earlier documents
+* docs/07-08: first author of Pompe et al. is **Emilia** Pompe (not "Emilie"); Williams-Savitsky Theorem 2 is an inequality; Plummer characterisation as above.
+## 5. What Phase I still needs
+The PDFs themselves (page-referenced statements; Assumption 1; eq 8/10/11; Theorem 3; the Wang-Kim-Yang supplement; the Plummer full text), or an environment where arxiv.org is allowed. Both require a researcher action I cannot take. Alternatively, a collaborator with Bayesian-asymptotics expertise can read Pompe Appendix A directly.

@@ -1,0 +1,9 @@
+A...
+          experiment     N  ...  mcse_coverage_design  mcse_Var_Hhat
+0  A_fixed_catalogue  1600  ...              0.008898       0.733233
+1  A_fixed_catalogue  1600  ...              0.008158       0.225721
+2  A_fixed_catalogue  1600  ...              0.008158       0.094515
+3  A_fixed_catalogue  1600  ...              0.008463       0.051829
+
+[4 rows x 17 columns]
+total time 73.6 s

@@ -1,0 +1,6 @@
+{
+ "max_rel_diff_gridroute_vs_closed_form": 5.156233026762098e-06,
+ "total_prior_predictive_mass(should be ~1 up to Nmax truncation)": 0.9796589705830161,
+ "bayes_average_coverage_joint": 0.9805512111742194,
+ "bayes_coverage_ge_0.95": true
+}

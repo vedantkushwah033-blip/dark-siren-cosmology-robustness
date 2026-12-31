@@ -1,0 +1,11 @@
+{
+  "M": 128,
+  "NSIM": 1000,
+  "seed": 20270102,
+  "n_cells": 160,
+  "models": "y_cj = a_c + e_cj; Var(a)=rho, Var(e)=1-rho",
+  "designs": [
+    "mcar",
+    "informative logistic"
+  ]
+}

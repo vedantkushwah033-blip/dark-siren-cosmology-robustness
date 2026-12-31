@@ -1,0 +1,133 @@
+[
+ {
+  "check": "V1 Prop1: NegBin conditional law (lambda integrated by quad)",
+  "passed": true,
+  "max_abs_err": 1.6930901125533637e-15
+ },
+ {
+  "check": "V2 closed-form prior-predictive joint pmf vs 2-D numerical integration",
+  "passed": true,
+  "max_rel_err": 3.0022218841822397e-15
+ },
+ {
+  "check": "V3 cut pmf = Beta-negative-binomial when s=rho=0",
+  "passed": true,
+  "max_rel_err": 3.224612234832916e-15
+ },
+ {
+  "check": "V4 BNB mean/variance closed forms",
+  "passed": true,
+  "mean_sum": 43.75000000000008,
+  "mean_cf": 43.75,
+  "var_sum": 567.1875000000035,
+  "var_cf": 567.1875,
+  "mass": 1.0000000000000024
+ },
+ {
+  "check": "V5a Var_cut = E[Var|pi] + Var(E|pi)",
+  "passed": true,
+  "lhs": 567.1875,
+  "rhs": 567.1875
+ },
+ {
+  "check": "V5b Jensen: cut mean >= plug-in mean and cut var >= plug-in var",
+  "passed": true,
+  "cut_mean": 43.75,
+  "plug_mean": 38.88888888888889,
+  "cut_var": 567.1875,
+  "plug_var": 99.38271604938272
+ },
+ {
+  "check": "V6 s=rho=0: joint pmf == cut pmf (no feedback)",
+  "passed": true,
+  "max_abs_diff": 5.93275428784068e-16,
+  "mass_cut": 1.0000000000000207
+ },
+ {
+  "check": "V7a prior-predictive table sums to 1",
+  "passed": true,
+  "total": 0.9999999999999998
+ },
+ {
+  "check": "V7b tower property E[E[u|data]] = E[u] = (s/rho) b/(a+b)",
+  "passed": true,
+  "direct": 2.4,
+  "table": 2.4,
+  "via_posterior": 2.399999999999998
+ },
+ {
+  "check": "V8 Bayesian FPC: Var(pi_F|r) = (1-n/M)(1+(a+b)/M) * Var_superpop  (exact rational equality)",
+  "passed": true,
+  "cases": [
+   [
+    1,
+    1,
+    4,
+    12,
+    1,
+    0.024691358024691357,
+    0.024691358024691357,
+    true
+   ],
+   [
+    2,
+    3,
+    6,
+    20,
+    2,
+    0.0168732782369146,
+    0.0168732782369146,
+    true
+   ],
+   [
+    1,
+    2,
+    10,
+    10,
+    3,
+    0.0,
+    0.0,
+    true
+   ],
+   [
+    3,
+    1,
+    5,
+    40,
+    4,
+    0.0166358024691358,
+    0.0166358024691358,
+    true
+   ],
+   [
+    2,
+    2,
+    1,
+    9,
+    1,
+    0.05135802469135802,
+    0.05135802469135802,
+    true
+   ]
+  ]
+ },
+ {
+  "check": "V9 FPC factor (1-pi) between finite-frame and superpopulation posterior variance",
+  "passed": true
+ },
+ {
+  "check": "V10 alpha=1: E[1/pi] diverges like dens(0)*log(1/eps); alpha=1.5: converges to (al+be-1)/(al-1)",
+  "passed": true,
+  "alpha1_increments": [
+   27.630421190928484,
+   27.63102105593454
+  ],
+  "expected_increment": 27.63102111592855,
+  "alpha15": [
+   6.868758749737499,
+   6.9999999874533945,
+   6.9999999953121375
+  ],
+  "limit15": 7.0
+ }
+]

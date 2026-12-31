@@ -1,0 +1,1 @@
+Berger (2025) DOI 10.1111/insr.70001; Berger (2023) 10.1111/sjos.12590; Benhin-Rao-Scott (2005) 10.1093/biomet/92.2.435 taken from a prior remote note, not re-verified here. Novelty must not be claimed for unconditional/no-FPC logistic variance (ISS-009).

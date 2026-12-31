@@ -1,0 +1,8 @@
+H...
+         experiment           variant  ...  coverage_total  mcse_coverage_total
+0  H_realistic_mock         naive_raw  ...          0.0025             0.002497
+1  H_realistic_mock      design_hajek  ...          0.6975             0.022967
+2  H_realistic_mock  bright_cut_naive  ...          0.0000             0.000000
+
+[3 rows x 15 columns]
+total time 19.4 s

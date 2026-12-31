@@ -1,0 +1,149 @@
+{
+  "experiment_id": "T0-02_D-B_exact_coverage_proper_priors",
+  "random_numbers_used": false,
+  "rows": [
+    {
+      "N": 300,
+      "n": 60,
+      "theta": 0.5,
+      "f": 0.2,
+      "prior": [
+        "nb",
+        2.0,
+        150.0
+      ],
+      "nq": 24,
+      "theta_quadrature": "gauss",
+      "pthr": 1e-13,
+      "kept_mass": 0.9999999999846716,
+      "coverage": {
+        "cut": 0.9532783693581984,
+        "joint": 0.9549249987731231,
+        "naive": 0.9834596371619234,
+        "plug": 0.6372931132055045
+      },
+      "stored_key": "N300_n60_th0.5_nb_r2_m150",
+      "stored": {
+        "cut": 0.9532783693581991,
+        "joint": 0.9549249987731239,
+        "naive": 0.9834596371619236,
+        "plug": 0.6372931132055051
+      },
+      "abs_diff_vs_stored": {
+        "cut": 6.661338147750939e-16,
+        "joint": 7.771561172376096e-16,
+        "naive": 2.220446049250313e-16,
+        "plug": 5.551115123125783e-16
+      },
+      "wall_seconds": 120.05058741569519
+    },
+    {
+      "N": 300,
+      "n": 60,
+      "theta": 0.5,
+      "f": 0.2,
+      "prior": [
+        "nb",
+        2.0,
+        300.0
+      ],
+      "nq": 24,
+      "theta_quadrature": "gauss",
+      "pthr": 1e-13,
+      "kept_mass": 0.9999999999846716,
+      "coverage": {
+        "cut": 0.9534855187451974,
+        "joint": 0.9538340844658801,
+        "naive": 0.9870561185119572,
+        "plug": 0.6347869242984434
+      },
+      "stored_key": "N300_n60_th0.5_nb_r2_m300",
+      "stored": {
+        "cut": 0.9534855187451985,
+        "joint": 0.9538340844658812,
+        "naive": 0.9870561185119576,
+        "plug": 0.6347869242984446
+      },
+      "abs_diff_vs_stored": {
+        "cut": 1.1102230246251565e-15,
+        "joint": 1.1102230246251565e-15,
+        "naive": 4.440892098500626e-16,
+        "plug": 1.2212453270876722e-15
+      },
+      "wall_seconds": 1485.1416385173798
+    },
+    {
+      "N": 300,
+      "n": 60,
+      "theta": 0.5,
+      "f": 0.2,
+      "prior": [
+        "pois",
+        150.0
+      ],
+      "nq": 24,
+      "theta_quadrature": "gauss",
+      "pthr": 1e-13,
+      "kept_mass": 0.9999999999846716,
+      "coverage": {
+        "cut": 0.00028819311283399075,
+        "joint": 0.0,
+        "naive": 0.0,
+        "plug": 4.258657967833349e-05
+      },
+      "stored_key": "N300_n60_th0.5_pois150",
+      "stored": {
+        "cut": 0.0002881931128339855,
+        "joint": 0.0,
+        "naive": 0.0,
+        "plug": 4.258657967833241e-05
+      },
+      "abs_diff_vs_stored": {
+        "cut": 5.2583805365546965e-18,
+        "joint": 0.0,
+        "naive": 0.0,
+        "plug": 1.07742590890747e-18
+      },
+      "wall_seconds": 7.47815203666687
+    },
+    {
+      "N": 300,
+      "n": 60,
+      "theta": 0.5,
+      "f": 0.2,
+      "prior": [
+        "pois",
+        300.0
+      ],
+      "nq": 24,
+      "theta_quadrature": "gauss",
+      "pthr": 1e-13,
+      "kept_mass": 0.9999999999846716,
+      "coverage": {
+        "cut": 0.9681461384727442,
+        "joint": 0.9999825877205509,
+        "naive": 0.9999999842690147,
+        "plug": 0.7812125997145136
+      },
+      "stored_key": "N300_n60_th0.5_pois300",
+      "stored": {
+        "cut": 0.9681461384727447,
+        "joint": 0.9999825877205507,
+        "naive": 0.9999999842690155,
+        "plug": 0.7812125997145138
+      },
+      "abs_diff_vs_stored": {
+        "cut": 4.440892098500626e-16,
+        "joint": 2.220446049250313e-16,
+        "naive": 7.771561172376096e-16,
+        "plug": 2.220446049250313e-16
+      },
+      "wall_seconds": 24.301592111587524
+    }
+  ],
+  "notes": [
+    "Independent Gauss-Jacobi theta quadrature for cut; historical Gate 8 used an 81-point uniform grid on +-10 sd.",
+    "Grid upper N bound matches historical grid_hi; intervals checked by CDF-at-target identity.",
+    "Rows accumulate across invocations filtered by substring; anchor configuration reproduced for all four proper priors."
+  ]
+}

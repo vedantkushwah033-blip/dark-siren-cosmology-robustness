@@ -1,0 +1,22 @@
+[
+ {
+  "cut|pbar_N": 0.9593333333333334,
+  "cut|mu": 0.949,
+  "coherent|pbar_N": 0.992,
+  "coherent|mu": 0.9466666666666667,
+  "width|cut": 0.10181331724991105,
+  "width|coherent": 0.04590816063920914,
+  "f": 0.2,
+  "reps": 3000
+ },
+ {
+  "cut|pbar_N": 0.97,
+  "cut|mu": 0.9463333333333334,
+  "coherent|pbar_N": 0.99,
+  "coherent|mu": 0.941,
+  "width|cut": 0.06488951912600512,
+  "width|coherent": 0.04592990436002783,
+  "f": 0.5,
+  "reps": 3000
+ }
+]

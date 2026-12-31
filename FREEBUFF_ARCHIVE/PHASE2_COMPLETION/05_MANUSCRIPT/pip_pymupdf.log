@@ -1,0 +1,5 @@
+  WARNING: The script pymupdf.exe is installed in 'C:\Users\vedant\AppData\Local\Python\pythoncore-3.15-64\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: C:\Users\vedant\AppData\Local\Python\pythoncore-3.15-64\python.exe -m pip install --upgrade pip

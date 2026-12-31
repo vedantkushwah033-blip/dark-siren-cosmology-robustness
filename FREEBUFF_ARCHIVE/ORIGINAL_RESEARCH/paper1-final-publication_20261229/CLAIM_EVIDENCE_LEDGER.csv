@@ -1,0 +1,13 @@
+claim_id,claim,category,evidence_type,evidence_file,verified,reproducible,notes
+C1,Finite-catalogue variance persists as number of events grows (does not average out),simulation,Simulation Experiment A (R=600),results/A_fixed_catalogue.csv (exec pkg),Yes,Yes,Var(H*)~0.58 constant while event variance falls 13.2 to 0.36
+C2,Design-based diagonal HT correction works under independent Bernoulli sampling,simulation,Experiments A-C,results/C_completeness.csv,Yes,Yes,Coverage ~0.93-0.95 for pi>=0.2
+C3,Diagonal correction fails under clustered sampling (variance ratio 0.01-0.56),simulation,Experiment E + stage5,results/stage5_cluster_size_sensitivity.csv,Yes,Yes,5 cluster sizes tested; jackknife recovers calibration
+C4,Cluster jackknife approximately calibrated (var_ratio 0.73-1.09) across 5 sizes,simulation,stage5,results/stage5_cluster_size_sensitivity.csv,Yes,Yes,Worst case m=8 (0.728); MC noise at R=80
+C5,Whole-block method understates variance under clustering,simulation,stage5 + paper1 cluster recheck,results/paper1_cluster_precision_review.csv,Yes,Yes,Ratio 0.39-0.56 across all sizes
+C6,Fixed-quota bias dominated by deterministic allocation not nonlinearity,simulation+math,Experiment G + bias decomposition,results/paper1_np400_bias_decomposition.csv,Yes,Yes,Total -0.803 = -0.711 + -0.091
+C7,H0 ~ 171 is caused by catalogue-selection misspecification not coding error,real-data,Decomposition + event likelihood,results/h0_decomposition.json + h0_event_likelihood.json,Yes,Yes,Proper likelihood gives 171.6 (within 0.7 of heuristic 170.9)
+C8,H0 ~ 171 is not a valid H0 measurement,real-data,Diagnostic tests,results/h0_diagnostic_summary.json,Yes,Yes,PE self-pairing gives 65.7; host z 1.86x PE z
+C9,All five theorems are standard results applied to this setting,math,Independent verification,INDEPENDENT_MATHEMATICAL_VERIFICATION.md,Yes,Yes,No new theorem claimed
+C10,Cluster jackknife reliability limited to tested configurations,math+sim,Cluster validation report,CLUSTER_JACKKNIFE_VALIDATION_REPORT.md,Yes,Yes,Only one-stage SRS M=128 equal clusters tested
+C11,Real-data pilot is exploratory feasibility not validated measurement,real-data,Validation report,REAL_DATA_VALIDATION_REPORT.md,Yes,Yes,SDSS selection function not modelled
+C12,Novelty is application/translation (low),literature,Novelty assessment,FINAL_NOVELTY_AND_PRIOR_ART_ASSESSMENT.md,Yes,Yes,Suitable for astronomy methods journal not general statistics

@@ -1,0 +1,35 @@
+{
+  "old_files_unchanged": true,
+  "changed_old_files": [],
+  "git": {
+    "main": {
+      "head": "c0b2e83fdee072a5a26c56985d3b50d2c47e4069",
+      "expected_head": "c0b2e83fdee072a5a26c56985d3b50d2c47e4069",
+      "branch": "main",
+      "status": [],
+      "status_matches_preflight": true
+    },
+    "worktree61": {
+      "head": "61e97a54ff679d741fc32812eac2d9829d20ad76",
+      "expected_head": "61e97a54ff679d741fc32812eac2d9829d20ad76",
+      "branch": "HEAD",
+      "status": [
+        "?? programme_20261226/",
+        "?? research/project_completion/scripts/__pycache__/",
+        "?? src/dark_siren_robustness/__pycache__/"
+      ],
+      "status_matches_preflight": true
+    },
+    "modular": {
+      "head": "5afeaa0d8527a5cebccad83377ff09b6207f1428",
+      "expected_head": "5afeaa0d8527a5cebccad83377ff09b6207f1428",
+      "branch": "HEAD",
+      "status": [
+        "?? research/bayesian_modular_calibration/computational_audit_20261228/",
+        "?? research/bayesian_modular_calibration/tier0_exact_verification_20261228/"
+      ],
+      "status_matches_preflight": true
+    }
+  },
+  "note": "Old file/code hashes compared to preflight_env.json; manifest in results/MISSION_SHA256SUMS.json (manifest itself excluded)."
+}

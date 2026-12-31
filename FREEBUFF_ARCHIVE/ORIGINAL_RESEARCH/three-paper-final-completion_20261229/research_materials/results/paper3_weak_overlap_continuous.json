@@ -1,0 +1,22 @@
+{
+  "experiment": "Paper3 continuous power-law weak-overlap study",
+  "seed": 2026122934,
+  "R": 1000,
+  "K": 20,
+  "NV": 1600,
+  "NC": 1600,
+  "alphas": [
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0,
+    1.1,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "true_mu": 6.0,
+  "elapsed_s": 3.675699472427368,
+  "note": "Saturated bin plug-in weights; finite K=20; exact bin pi used for known weights."
+}

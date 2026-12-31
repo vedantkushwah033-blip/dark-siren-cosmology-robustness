@@ -1,0 +1,25 @@
+{
+  "experiment": "Paper1 higher-replicate cluster variance comparison",
+  "configs": [
+    {
+      "m": 4,
+      "R": 600,
+      "B": 50,
+      "seed": 2026122932
+    },
+    {
+      "m": 2,
+      "R": 300,
+      "B": 30,
+      "seed": 2026122942
+    },
+    {
+      "m": 8,
+      "R": 300,
+      "B": 30,
+      "seed": 2026122952
+    }
+  ],
+  "note": "Reuses Stage V implementation; precision replication only.",
+  "total_elapsed_s": 1293.7817361354828
+}

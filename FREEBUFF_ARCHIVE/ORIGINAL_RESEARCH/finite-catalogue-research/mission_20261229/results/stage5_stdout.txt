@@ -1,0 +1,32 @@
+  m=4 rep 20/200 n_ok=20
+  m=4 rep 40/200 n_ok=40
+  m=4 rep 60/200 n_ok=60
+  m=4 rep 80/200 n_ok=80
+  m=4 rep 100/200 n_ok=100
+  m=4 rep 120/200 n_ok=120
+  m=4 rep 140/200 n_ok=140
+  m=4 rep 160/200 n_ok=160
+  m=4 rep 180/200 n_ok=180
+  m=4 rep 200/200 n_ok=200
+  m=2 rep 20/80 n_ok=20
+  m=2 rep 40/80 n_ok=40
+  m=2 rep 60/80 n_ok=60
+  m=2 rep 80/80 n_ok=80
+done sensitivity m 2 elapsed 20.068273067474365
+  m=8 rep 20/80 n_ok=20
+  m=8 rep 40/80 n_ok=40
+  m=8 rep 60/80 n_ok=60
+  m=8 rep 80/80 n_ok=80
+done sensitivity m 8 elapsed 20.389607667922974
+  m=16 rep 20/80 n_ok=20
+  m=16 rep 40/80 n_ok=40
+  m=16 rep 60/80 n_ok=60
+  m=16 rep 80/80 n_ok=80
+done sensitivity m 16 elapsed 17.264771938323975
+  m=32 rep 20/80 n_ok=20
+  m=32 rep 40/80 n_ok=40
+  m=32 rep 60/80 n_ok=60
+  m=32 rep 80/80 n_ok=80
+done sensitivity m 32 elapsed 17.381449699401855
+STAGE5 DONE elapsed 147.21207404136658 main 72.10597085952759
+exit=0

@@ -1,0 +1,534 @@
+{
+  "experiment_id": "T0-05_9669_provenance_audit",
+  "target_value": 0.9669,
+  "random_numbers_used": false,
+  "literal_hits_workspace": [
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/00_COMPUTATIONAL_AUDIT_FILE_MAP_20261228.md",
+      "category": "prior_audit",
+      "line_count": 1,
+      "first_lines": [
+        45
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/35_COMPLETE_SIMULATION_RESEARCH_DESIGN.md",
+      "category": "prior_audit",
+      "line_count": 1,
+      "first_lines": [
+        152
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/38_FREQUENTIST_COVERAGE_EXPERIMENT_PROTOCOL.md",
+      "category": "prior_audit",
+      "line_count": 3,
+      "first_lines": [
+        115,
+        137,
+        140
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/42_THEOREM_TO_EXPERIMENT_TRACEABILITY.csv",
+      "category": "prior_audit",
+      "line_count": 1,
+      "first_lines": [
+        38
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/42_THEOREM_TO_EXPERIMENT_TRACEABILITY.md",
+      "category": "prior_audit",
+      "line_count": 1,
+      "first_lines": [
+        95
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/44_COMPUTATIONAL_RESEARCH_ASSESSMENT.md",
+      "category": "prior_audit",
+      "line_count": 9,
+      "first_lines": [
+        23,
+        46,
+        73,
+        77,
+        95,
+        140,
+        142,
+        185,
+        229
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/45_FREEBUFF_HANDOFF_20261228.md",
+      "category": "prior_audit",
+      "line_count": 6,
+      "first_lines": [
+        37,
+        55,
+        73,
+        74,
+        92,
+        117
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/audit_stored_outputs.json",
+      "category": "prior_audit",
+      "line_count": 2,
+      "first_lines": [
+        598,
+        603
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/audit_stored_outputs_stdout.txt",
+      "category": "prior_audit",
+      "line_count": 2,
+      "first_lines": [
+        336,
+        341
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/diagnose_coverage_discrepancy.json",
+      "category": "prior_audit",
+      "line_count": 2,
+      "first_lines": [
+        3,
+        138
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/manifest_summary.json",
+      "category": "prior_audit",
+      "line_count": 1,
+      "first_lines": [
+        60
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/scripts/audit_stored_outputs.py",
+      "category": "prior_audit",
+      "line_count": 2,
+      "first_lines": [
+        9,
+        164
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/scripts/build_tables.py",
+      "category": "prior_audit",
+      "line_count": 3,
+      "first_lines": [
+        464,
+        468,
+        469
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/scripts/diagnose_coverage_discrepancy.py",
+      "category": "prior_audit",
+      "line_count": 4,
+      "first_lines": [
+        2,
+        130,
+        164,
+        174
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/results/t0_9669_git_history.txt",
+      "category": "this_T0",
+      "line_count": 6,
+      "first_lines": [
+        1,
+        2,
+        4,
+        7,
+        41,
+        42
+      ]
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/scripts/t0_9669_audit.py",
+      "category": "this_T0",
+      "line_count": 7,
+      "first_lines": [
+        1,
+        17,
+        56,
+        60,
+        152,
+        153,
+        156
+      ]
+    }
+  ],
+  "literal_hits_historical_modular_outside_audits": [],
+  "numeric_window_09668_to_09670_workspace": [
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/00_COMPUTATIONAL_AUDIT_FILE_MAP_20261228.md",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/35_COMPLETE_SIMULATION_RESEARCH_DESIGN.md",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/38_FREQUENTIST_COVERAGE_EXPERIMENT_PROTOCOL.md",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/42_THEOREM_TO_EXPERIMENT_TRACEABILITY.csv",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/42_THEOREM_TO_EXPERIMENT_TRACEABILITY.md",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/44_COMPUTATIONAL_RESEARCH_ASSESSMENT.md",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/45_FREEBUFF_HANDOFF_20261228.md",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/audit_stored_outputs.json",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/audit_stored_outputs_stdout.txt",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/diagnose_coverage_discrepancy.json",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/manifest_summary.json",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/scripts/audit_stored_outputs.py",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/scripts/build_tables.py",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/scripts/diagnose_coverage_discrepancy.py",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/results/t0_9669_git_history.txt",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/scripts/t0_9669_audit.py",
+      "value": 0.9669,
+      "abs_diff": 0.0,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/results/t0_9669_git_history.txt",
+      "value": 0.9669249999999998,
+      "abs_diff": 2.4999999999830713e-05,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/scripts/t0_9669_audit.py",
+      "value": 0.966925,
+      "abs_diff": 2.5000000000052758e-05,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/scripts/t0_9669_audit.py",
+      "value": 0.9669704,
+      "abs_diff": 7.0400000000026e-05,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/results/t0_9669_git_history.txt",
+      "value": 0.9669704053468569,
+      "abs_diff": 7.040534685687216e-05,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/gate8/g8_ws_priors_coverage_results.json",
+      "value": 0.9668004098426797,
+      "abs_diff": 9.959015732030618e-05,
+      "category": "other"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/results/t0_coverage_db.json",
+      "value": 0.9668004069875875,
+      "abs_diff": 9.959301241246887e-05,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/audit_stored_outputs.json",
+      "value": 0.9668004069875873,
+      "abs_diff": 9.959301241269092e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/audit_stored_outputs_stdout.txt",
+      "value": 0.9668004069875873,
+      "abs_diff": 9.959301241269092e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/gate8/g8_ws_priors_coverage_results.json",
+      "value": 0.9668004069875873,
+      "abs_diff": 9.959301241269092e-05,
+      "category": "other"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/results/t0_coverage_db.json",
+      "value": 0.9668004069875873,
+      "abs_diff": 9.959301241269092e-05,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/scripts/t0_9669_audit.py",
+      "value": 0.9668004,
+      "abs_diff": 9.959999999997748e-05,
+      "category": "this_T0"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/38_FREQUENTIST_COVERAGE_EXPERIMENT_PROTOCOL.md",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/43_INDEPENDENT_COMPUTATIONAL_VALIDATION_PROTOCOL.md",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/44_COMPUTATIONAL_RESEARCH_ASSESSMENT.md",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/45_FREEBUFF_HANDOFF_20261228.md",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/audit_stored_outputs.json",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/audit_stored_outputs_stdout.txt",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/results/diagnose_coverage_discrepancy.json",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/scripts/audit_stored_outputs.py",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/computational_audit_20261228/scripts/diagnose_coverage_discrepancy.py",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "prior_audit"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/docs/18_GATE8_DERIVATIONS_AND_EXACT_VERIFICATION.md",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "other"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/docs/18_GATE8_DERIVATIONS_AND_EXACT_VERIFICATION.md",
+      "value": 0.967,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "other"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/gate8/g8_boundary_and_identifiability_results.json",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "other"
+    },
+    {
+      "file": "modular-calibration-worktree-5afeaa0d/research/bayesian_modular_calibration/tier0_exact_verification_20261228/results/t0_coverage_db.json",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "category": "this_T0"
+    }
+  ],
+  "nearest_numbers_in_modular_json": [
+    {
+      "json_path": "exact_coverage_K1.N100_n90_th0.5_nb_r2_m150.cover_improper_as_miss.cut",
+      "value": 0.9668004098426797,
+      "abs_diff": 9.959015732030618e-05,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N100_n90_th0.5_nb_r2_m150.cover_improper_as_cover.cut",
+      "value": 0.9668004098426797,
+      "abs_diff": 9.959015732030618e-05,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N100_n90_th0.5_flat.cover_improper_as_miss.cut",
+      "value": 0.9668004069875873,
+      "abs_diff": 9.959301241269092e-05,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N100_n90_th0.5_flat.cover_improper_as_cover.cut",
+      "value": 0.9668004069875873,
+      "abs_diff": 9.959301241269092e-05,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "boundary_exact_coverage[2].cut.coverage",
+      "value": 0.967,
+      "abs_diff": 9.999999999998899e-05,
+      "file": "gate8/g8_boundary_and_identifiability_results.json"
+    },
+    {
+      "json_path": "boundary_exact_coverage[3].cut.coverage",
+      "value": 0.9668,
+      "abs_diff": 9.999999999998899e-05,
+      "file": "gate8/g8_boundary_and_identifiability_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N100_n90_th0.5_nb_r2_m300.cover_improper_as_miss.cut",
+      "value": 0.966795597269805,
+      "abs_diff": 0.00010440273019496349,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N100_n90_th0.5_nb_r2_m300.cover_improper_as_cover.cut",
+      "value": 0.966795597269805,
+      "abs_diff": 0.00010440273019496349,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "[4].results.coherent.pbar.cov",
+      "value": 0.9675,
+      "abs_diff": 0.0006000000000000449,
+      "file": "gate7/posterior_coverage_SMOKE_mild_misspec_400reps.json"
+    },
+    {
+      "json_path": "V6_exact_coverage_target_realised_u[3].naive.coverage",
+      "value": 0.9657539507473867,
+      "abs_diff": 0.0011460492526133015,
+      "file": "gate8/g8_derivations_verification_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N300_n30_th0.5_flat.cover_improper_as_cover.naive",
+      "value": 0.9657535325501453,
+      "abs_diff": 0.0011464674498546934,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N300_n30_th0.5_flat.cover_improper_as_miss.naive",
+      "value": 0.9657535316192881,
+      "abs_diff": 0.0011464683807118625,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N300_n60_th0.5_pois300.cover_improper_as_miss.cut",
+      "value": 0.9681461384727447,
+      "abs_diff": 0.0012461384727446845,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    },
+    {
+      "json_path": "exact_coverage_K1.N300_n60_th0.5_pois300.cover_improper_as_cover.cut",
+      "value": 0.9681461384727447,
+      "abs_diff": 0.0012461384727446845,
+      "file": "gate8/g8_ws_priors_coverage_results.json"
+    }
+  ],
+  "exact_or_decimal_4dp_09669_in_modular_json": [],
+  "exact_candidate_values": {
+    "D-B_K1_flat_N100_n90_theta0.5": {
+      "cut": 0.9668004069875875,
+      "plug": 0.9564584017608668,
+      "cut_round_4dp": 0.9668,
+      "abs_diff_cut_minus_09669": -9.959301241246887e-05
+    },
+    "D-B_K1_flat_N300_n60_theta0.1_marginal": {
+      "cut": 0.9531267561692006,
+      "plug": 0.6316643429473299,
+      "cut_round_4dp": 0.9531,
+      "abs_diff_cut_minus_09669": -0.013773243830799364
+    },
+    "D-B_K1_flat_N300_n60_theta0.1_conditional_a_ge_3": {
+      "cut": 0.9670435862521594,
+      "joint": 0.9720341244091786,
+      "naive": 0.9945320403732261,
+      "plug_marginal": 0.6316643429473299,
+      "excluded_mass_a_lt_3": 0.05304508181599268,
+      "cut_round_4dp": 0.967,
+      "abs_diff_cut_minus_09669": 0.00014358625215937781
+    }
+  },
+  "git_history_file": "results/t0_9669_git_history.txt",
+  "git_history_has_fpc_hit_a436c7a3": true,
+  "git_history_has_0966925_fixE1_HC3_95": true,
+  "git_history_has_ratio_HC3_0966970": true,
+  "git_history_mentions_06745_same_rows": true,
+  "verdict": {
+    "status": "WITHDRAWN_UNSOURCED_FROM_MODULAR_CALIBRATION_CORPUS",
+    "reason": "No file in the modular-calibration corpus, and no commit on any reachable history path under research/bayesian_modular_calibration, contains 0.9669 as a cut-coverage value. No stored configuration gives cut 0.9669 together with plug-in 0.6745. The nearest exact D-B cut values are 0.9668004 (N=100,n=90,theta=0.5; plug-in 0.9565) and 0.9670436 (N=300,n=60,theta=0.1 conditional on a>=3; plug-in 0.6317 marginal). Historical whole-repo literal hits occur only in unrelated Paper 1/FPC archives (0.966925 in column fixE1_HC3_95; 0.9669704 in ratio_HC3), with no 0.6745 in those rows.",
+    "modular_history_hits": 0,
+    "action_required": "Claimant must supply the generating script/configuration, or the value stays withdrawn and must not be quoted as cut coverage."
+  }
+}

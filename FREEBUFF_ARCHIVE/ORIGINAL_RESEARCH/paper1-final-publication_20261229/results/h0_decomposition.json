@@ -1,0 +1,15 @@
+{
+  "pe_redshift_self_pairing_median_H0": 65.67972682886159,
+  "host_z_median": 0.0829439717600787,
+  "pe_z_median": 0.044610153,
+  "redshift_ratio": 1.8593070451939204,
+  "host_z_with_median_dL_H0": 122.11877881814578,
+  "pe_z_with_median_dL_H0": 65.67972682823302,
+  "raw_pairs_host_z_median_H0": 113.18694296948769,
+  "flat_prior_host_z_median_H0": 170.90756212793616,
+  "raw_pairs_uniform_weights_median_H0": 112.2094329730805,
+  "flat_prior_uniform_weights_median_H0": 169.78769313567784,
+  "jacobian_effect_raw_to_flat": 57.72061915844847,
+  "sky_weighting_effect_flat": 1.1198689922583185,
+  "redshift_mismatch_effect": 105.22783529907457
+}

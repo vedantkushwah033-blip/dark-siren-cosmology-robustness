@@ -1,0 +1,16 @@
+G...
+       experiment     N  ...  ratio_oracle_lin  mcse_ratio
+0  G_nonlinearity  1600  ...          1.043014    0.060702
+1  G_nonlinearity  1600  ...          1.003039    0.058291
+2  G_nonlinearity  1600  ...          0.967194    0.058064
+3  G_nonlinearity  3200  ...          1.032896    0.058108
+
+[4 rows x 10 columns]
+          experiment   n_e  ...  rms_linear_error  ratio_remainder_to_linear
+0  G_event_remainder   100  ...          3.561089                   0.155613
+1  G_event_remainder   300  ...          1.903732                   0.051686
+2  G_event_remainder  1000  ...          1.033659                   0.018533
+3  G_event_remainder  3000  ...          0.585607                   0.007767
+
+[4 rows x 6 columns]
+total time 109.4 s

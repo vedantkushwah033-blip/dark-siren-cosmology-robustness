@@ -1,0 +1,185 @@
+{
+  "experiment": "Paper2 exact count-model checks",
+  "random_numbers_used": false,
+  "validation_sample_size_scan": [
+    {
+      "N": 200,
+      "pi": 0.3,
+      "v": 5,
+      "umax": 1200,
+      "coverage_cut": 0.9856735704059225,
+      "coverage_plugin": 0.408415770568098,
+      "mean_posterior_var_cut": 25402.162018500007,
+      "mean_posterior_var_plugin": 457.06676530612253,
+      "P_cut_var_infinite": 0.1680700000000001
+    },
+    {
+      "N": 200,
+      "pi": 0.3,
+      "v": 10,
+      "umax": 1200,
+      "coverage_cut": 0.9778052594768902,
+      "coverage_plugin": 0.4637432834858554,
+      "mean_posterior_var_cut": 31091.396258636734,
+      "mean_posterior_var_plugin": 532.8550997353586,
+      "P_cut_var_infinite": 0.028247524900000015
+    },
+    {
+      "N": 200,
+      "pi": 0.3,
+      "v": 20,
+      "umax": 1200,
+      "coverage_cut": 0.9647742310825044,
+      "coverage_plugin": 0.5195027596117772,
+      "mean_posterior_var_cut": 15294.62619717583,
+      "mean_posterior_var_plugin": 542.4814579521462,
+      "P_cut_var_infinite": 0.0007979226629761176
+    },
+    {
+      "N": 200,
+      "pi": 0.3,
+      "v": 40,
+      "umax": 1200,
+      "coverage_cut": 0.9576801754293747,
+      "coverage_plugin": 0.6228330700848888,
+      "mean_posterior_var_cut": 4649.262138259607,
+      "mean_posterior_var_plugin": 515.6051381724595,
+      "P_cut_var_infinite": 6.366805760909029e-07
+    },
+    {
+      "N": 200,
+      "pi": 0.3,
+      "v": 80,
+      "umax": 1200,
+      "coverage_cut": 0.9539794730883697,
+      "coverage_plugin": 0.7282051247842085,
+      "mean_posterior_var_cut": 2060.084274722179,
+      "mean_posterior_var_plugin": 493.45547224306557,
+      "P_cut_var_infinite": 4.0536215597144025e-13
+    }
+  ],
+  "proper_prior_anchors": [
+    {
+      "a": 2,
+      "b": 3,
+      "s": 2.0,
+      "rho": 0.05,
+      "v": 10,
+      "cmax": 300,
+      "umax": 300,
+      "table_mass": 0.9999997377764724,
+      "coverage": {
+        "joint": 0.9594614890589291,
+        "cut": 0.9582248979067994,
+        "plugin": 0.7562197123139507
+      }
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "s": 2.0,
+      "rho": 0.05,
+      "v": 40,
+      "cmax": 300,
+      "umax": 300,
+      "table_mass": 0.9999997377764607,
+      "coverage": {
+        "joint": 0.9594697113727825,
+        "cut": 0.9590079947985601,
+        "plugin": 0.8770581014990324
+      }
+    }
+  ],
+  "gaussian_misspecification_cells": [
+    {
+      "nv": 30,
+      "ne": 30,
+      "mu_v": 0.4,
+      "mu_e": 1.2,
+      "a": 1.0,
+      "joint_pseudo_theta": 0.8,
+      "joint_pseudo_h": 0.3999999999999999,
+      "cut_pseudo_theta": 0.4,
+      "cut_pseudo_h": 0.7999999999999999,
+      "bias_joint_vs_truth": 0.3999999999999999,
+      "bias_cut_vs_truth": 0.7999999999999999,
+      "diff_joint_cut": -0.4,
+      "post_var_joint_h": 0.03333333333333333,
+      "post_var_cut_theta": 0.03333333333333333,
+      "post_var_cut_h_given_theta": 0.03333333333333333
+    },
+    {
+      "nv": 100,
+      "ne": 100,
+      "mu_v": 0.4,
+      "mu_e": 1.2,
+      "a": 1.0,
+      "joint_pseudo_theta": 0.8,
+      "joint_pseudo_h": 0.3999999999999999,
+      "cut_pseudo_theta": 0.4,
+      "cut_pseudo_h": 0.7999999999999999,
+      "bias_joint_vs_truth": 0.3999999999999999,
+      "bias_cut_vs_truth": 0.7999999999999999,
+      "diff_joint_cut": -0.4,
+      "post_var_joint_h": 0.01,
+      "post_var_cut_theta": 0.01,
+      "post_var_cut_h_given_theta": 0.01
+    },
+    {
+      "nv": 300,
+      "ne": 100,
+      "mu_v": 0.4,
+      "mu_e": 1.2,
+      "a": 1.0,
+      "joint_pseudo_theta": 0.6,
+      "joint_pseudo_h": 0.6,
+      "cut_pseudo_theta": 0.4,
+      "cut_pseudo_h": 0.7999999999999999,
+      "bias_joint_vs_truth": 0.6,
+      "bias_cut_vs_truth": 0.7999999999999999,
+      "diff_joint_cut": -0.19999999999999996,
+      "post_var_joint_h": 0.01,
+      "post_var_cut_theta": 0.0033333333333333335,
+      "post_var_cut_h_given_theta": 0.01
+    },
+    {
+      "nv": 300,
+      "ne": 300,
+      "mu_v": 0.4,
+      "mu_e": 1.2,
+      "a": 1.0,
+      "joint_pseudo_theta": 0.8,
+      "joint_pseudo_h": 0.3999999999999999,
+      "cut_pseudo_theta": 0.4,
+      "cut_pseudo_h": 0.7999999999999999,
+      "bias_joint_vs_truth": 0.3999999999999999,
+      "bias_cut_vs_truth": 0.7999999999999999,
+      "diff_joint_cut": -0.4,
+      "post_var_joint_h": 0.0033333333333333335,
+      "post_var_cut_theta": 0.0033333333333333335,
+      "post_var_cut_h_given_theta": 0.0033333333333333335
+    }
+  ],
+  "db_anchor_values_from_tier0": {
+    "N300_n60_theta0.5_flat": {
+      "cut": 0.9533467814659747,
+      "joint": 0.9480909496658877,
+      "naive": 0.982297479142316,
+      "plugin": 0.6381364243633626
+    },
+    "N300_n60_theta0.1_flat": {
+      "cut": 0.9531267561692006,
+      "joint": 0.935862462608815,
+      "naive": 0.9706336198975435,
+      "plugin": 0.6316643429473299
+    },
+    "proper_prior_nb_r2_m300": {
+      "cut": 0.9534855187,
+      "joint": 0.9538340845,
+      "naive": 0.9870561185,
+      "plugin": 0.6347869243
+    },
+    "source": "Tier 0 T0-02 exact recomputation; retained as cross-design anchor, not new."
+  },
+  "total_elapsed_s": 20.218612909317017
+}

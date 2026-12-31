@@ -1,0 +1,91 @@
+{
+  "experiment_id": "T0-04_likelihood_reconstruction",
+  "random_numbers_used": false,
+  "assumptions": {
+    "D-A": "c~Bin(N,pi), r~Bin(v,pi) independent; used in verification/fp_modular Track A (docs/02).",
+    "D-B": "Same frame SRSWOR S (size n) independent of retention R_i~Bern(theta); a=|S\u2229C|, b=|M-a|; used by Gate 7/8 (docs/15 V-a, docs/17-21).",
+    "D-C": "Disjoint SRSWOR validation split: validation S removed from analysis catalogue; used by src/dark_siren_robustness/validation_design.py (docs/06).",
+    "D-D": "Track B Bayesian inclusion pipeline (docs/11): independently seeded validation frame with same law; separate SRSWOR validation; not D-B and not D-C."
+  },
+  "tests": {
+    "A_independent_validation": {
+      "mechanism": "A_INDEPENDENT_VALIDATION_D-A",
+      "N": 6,
+      "v": 3,
+      "pi": "2/5",
+      "probability_space": "c ~ Bin(N,pi); r ~ Bin(v,pi), independent",
+      "checks": {
+        "total_probability_equals_1": true,
+        "marginal_c_equals_binomial": true,
+        "marginal_r_equals_binomial": true,
+        "joint_equals_product_of_marginals": true,
+        "cov_independence_zero": true,
+        "sum_c_equals_N_pi": true,
+        "sum_r_equals_v_pi": true,
+        "conditional_c_given_r_equals_binomial": true
+      },
+      "all_pass": true,
+      "note": "Cov(c,r)=0 and P(c,r)=P(c)P(r) are exact for all N,v,pi; exact enumeration shown for one case."
+    },
+    "B_disjoint_srswor": {
+      "mechanism": "B_DISJOINT_SRSWOR_VALIDATION_D-C",
+      "N": 5,
+      "n": 2,
+      "theta": "2/5",
+      "probability_space": "SRSWOR S size n removed from analysis frame; a~Bin(n,theta) and b~Bin(N-n,theta) independent given theta",
+      "keys_enumerated": 12,
+      "checks": {
+        "total_probability_equals_1": true,
+        "brute_force_equals_product_binomials": true,
+        "marginal_a_is_Bin_n_theta": true,
+        "marginal_b_is_Bin_Nminusn_theta": true,
+        "a_and_b_independent": true
+      },
+      "all_pass": true,
+      "max_abs_difference_fraction": "0",
+      "note": "No overlap between validation objects and analysis catalogue is possible by construction. Conditional on total retained M=a+b, a has the hypergeometric law, but the design is disjoint: the validation labels are not reused in the analysis catalogue."
+    },
+    "C_conditional_hypergeometric": {
+      "mechanism": "C_SAME_FRAME_SRSWOR_CONDITIONAL_HYPERGEOMETRIC_D-B",
+      "N": 5,
+      "n": 2,
+      "theta": "2/5",
+      "probability_space": "SRSWOR S size n independent of R; R_i~Bern(theta); C={i:R_i=1}; a=|S\u2229C|, b=|C\\S|, M=a+b",
+      "keys_enumerated": 12,
+      "checks": {
+        "total_probability_equals_1": true,
+        "brute_force_equals_product_formula": true,
+        "brute_force_equals_binomial_times_hypergeometric": true,
+        "conditional_a_given_M_is_hypergeometric": true,
+        "cov_a_M_equals_var_a": true,
+        "var_a_equals_n_theta_one_minus_theta": true,
+        "cov_a_M_equals_n_theta_one_minus_theta": true
+      },
+      "all_pass": true,
+      "max_abs_difference_fraction": "0",
+      "max_abs_difference_factorised_fraction": "0",
+      "cov_a_M": "12/25",
+      "var_a": "12/25"
+    },
+    "K_strata_likelihood": {
+      "mechanism": "K_STRATA_LIKELIHOOD_D_B",
+      "Ns": [
+        2,
+        2,
+        1
+      ],
+      "n": 3,
+      "theta": [
+        "2/5",
+        "3/5",
+        "1/2"
+      ],
+      "probability_space": "SRSWOR S from total frame; R_i~Bern(theta_k) in stratum k; observed n_k,a_k,b_k",
+      "data_keys_enumerated": 116,
+      "total_probability_equals_1": true,
+      "brute_force_equals_D_G1_G2": true,
+      "all_pass": true
+    }
+  },
+  "all_pass": true
+}

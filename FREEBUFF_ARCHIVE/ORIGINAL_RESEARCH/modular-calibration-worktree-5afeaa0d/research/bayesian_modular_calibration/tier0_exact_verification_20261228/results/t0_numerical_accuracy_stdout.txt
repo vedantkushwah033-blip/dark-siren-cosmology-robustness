@@ -1,0 +1,43 @@
+C:\Users\vedant\.config\freebuff-desktop\local-projects\26e914f2-a7a6-4da2-9bf5-1f81fe7160a8\modular-calibration-worktree-5afeaa0d\research\bayesian_modular_calibration\tier0_exact_verification_20261228\scripts\t0_coverage_db.py:187: RuntimeWarning: invalid value encountered in subtract
+  lC = lambda nn, kk: (gammaln(nn + 1.0) - gammaln(kk + 1.0) - gammaln(nn - kk + 1.0))
+{
+  "declared_tolerances": {
+    "normalisation_identity_quadrature_rel_error": 1e-12,
+    "k1_bnb_partial_sum_light_tail": 1e-12,
+    "prior_predictive_omitted_mass": 1e-05,
+    "tail_or_truncation_coverage_effect": 1e-08,
+    "quadrature_coverage_convergence": 1e-08,
+    "k2_theta_quadrature_coverage_convergence": 1e-06
+  },
+  "da_frequentist_max_coverage_diff_3000_vs_6000": 0.0,
+  "da_max_state_bnb_tail_above_3000": 0.030209380905986502,
+  "da_bayes_max_omitted_mass": 1.6506739760613343e-06,
+  "da_bayes_max_quadrature_coverage_diff_100_vs_400": 0.0,
+  "da_bayes_max_quadrature_coverage_diff_200_vs_400": 0.0,
+  "k1_gauss_z_max_integral_quadrature_rel_error": 1.0842376419901695e-15,
+  "k1_gauss_z_max_rel_diff_direct_sum_truncated_a_ge_2": 5.82561433905947e-06,
+  "k1_bnb_max_beta_identity_quadrature_rel_error": 9.287678594233181e-16,
+  "k1_bnb_max_partial_sum_residual_light_tail_a_ge_10": 1.3655743202889425e-14,
+  "k1_bnb_max_partial_sum_residual_all": 0.0012191180241026833,
+  "k1_flat_max_omitted_state_mass": 1.5328405211789686e-11,
+  "k1_flat_max_abs_diff_vs_stored": 2.3314683517128287e-15,
+  "k2_max_change_nq20_vs_nq32": 0.0,
+  "k2_max_diff_vs_stored_nq32": 0.0002440714462849103,
+  "db_prior_pois300_max_quadrature_diff_12_vs_24": 0.0,
+  "db_prior_max_grid_tail_fraction": 1.2712812301740935e-53,
+  "pass_fail": {
+    "da_freq_truncation_effect": true,
+    "da_bayes_omitted_mass": true,
+    "da_bayes_quadrature_effect_100_vs_400": true,
+    "da_bayes_quadrature_effect_200_vs_400": true,
+    "k1_gauss_z_identity_quadrature": true,
+    "k1_bnb_identity_quadrature": true,
+    "k1_bnb_partial_sum_light_tail": true,
+    "k2_quadrature_change": true,
+    "proper_prior_quadrature_change": true,
+    "proper_prior_grid_tail_fraction": true
+  },
+  "all_pass": true,
+  "wall_seconds": 168.37660026550293
+}
+exit=0

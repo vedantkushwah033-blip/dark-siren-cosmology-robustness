@@ -1,0 +1,6 @@
+correct 0.2 fixed {'cut': (np.float64(0.947), np.float64(0.951)), 'naive_joint': (np.float64(0.895), np.float64(0.999)), 'coherent': (np.float64(0.949), 1.0), 'plugin': (np.float64(0.0), np.float64(0.608))} pred 0.95
+correct 0.5 fixed {'cut': (np.float64(0.951), np.float64(0.96)), 'naive_joint': (np.float64(0.86), np.float64(0.984)), 'coherent': (np.float64(0.949), 1.0), 'plugin': (np.float64(0.0), np.float64(0.841))} pred 0.95
+misspec 0.2 fixed {'cut': (np.float64(0.959), np.float64(0.956)), 'naive_joint': (np.float64(0.973), np.float64(1.0)), 'coherent': (np.float64(0.99), 1.0), 'plugin': (np.float64(0.0), np.float64(0.626))} pred 0.96
+misspec 0.2 superpop {'cut': (np.float64(0.957), np.float64(0.947)), 'naive_joint': (np.float64(0.972), np.float64(0.999)), 'coherent': (np.float64(0.99), 1.0), 'plugin': (np.float64(0.001), np.float64(0.62))} pred 0.96
+misspec 0.5 fixed {'cut': (np.float64(0.97), np.float64(0.951)), 'naive_joint': (np.float64(0.943), np.float64(0.985)), 'coherent': (np.float64(0.988), 1.0), 'plugin': (np.float64(0.0), np.float64(0.839))} pred 0.974
+misspec 0.5 superpop {'cut': (np.float64(0.972), np.float64(0.946)), 'naive_joint': (np.float64(0.948), np.float64(0.984)), 'coherent': (np.float64(0.99), 1.0), 'plugin': (np.float64(0.0), np.float64(0.83))} pred 0.974

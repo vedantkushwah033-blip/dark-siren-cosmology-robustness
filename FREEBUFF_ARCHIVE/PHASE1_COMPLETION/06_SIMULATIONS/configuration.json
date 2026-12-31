@@ -1,0 +1,61 @@
+{
+  "package": "FREEBUFF_DARK_SIREN_COMPLETION",
+  "date": "2026-12-31",
+  "hardware_independent": true,
+  "software": {
+    "python": "3.15.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "matplotlib": "3.11.2",
+    "latex": "not installed"
+  },
+  "real_data": {
+    "pe_samples": 4186,
+    "sdss_spec_galaxies": 3154,
+    "sdss_photo_galaxies": 3691,
+    "speed_of_light_kms": 299792.458,
+    "h0_grid_edges": "np.arange(20, 242, 2)",
+    "sky_hist_bins_deg": 0.05,
+    "sky_smoothing_sigma_bins": 2.0,
+    "event_likelihood_z_bins": "60 bins on [0.005, 0.13]",
+    "event_likelihood_h0_grid": "221 points on [20, 240]",
+    "low_z_approximation": "H0 = c z / dL"
+  },
+  "simulations": {
+    "finite_catalogue": {
+      "H0": 70.0,
+      "K": 32,
+      "s_rel": 0.15,
+      "z_parent": "zmax * Beta(2,5), zmax=0.5, equal-probability bins",
+      "N": 1600,
+      "pi": 0.4,
+      "n_e": [100, 300, 1000, 3000],
+      "reps": 600
+    },
+    "clustered_stage5": {
+      "M_clusters": 128,
+      "m_selected": 64,
+      "pi": 0.5,
+      "n_e": 500,
+      "R_main": 200,
+      "B_main": 60,
+      "R_sensitivity": 80,
+      "B_sensitivity": 30,
+      "seed_main": 2026122905,
+      "seed_sensitivity": 2026122915,
+      "m_values": [2, 4, 8, 16, 32]
+    },
+    "partial_identification": {
+      "seed": 2026123102,
+      "R": 2000,
+      "K": 80,
+      "delta_max": 0.75,
+      "contaminations": ["point mass", "Dirichlet(0.3)", "uniform"]
+    }
+  },
+  "seeds": {
+    "power_tilt_regression": 2026123101,
+    "partial_identification": 2026123102
+  }
+}

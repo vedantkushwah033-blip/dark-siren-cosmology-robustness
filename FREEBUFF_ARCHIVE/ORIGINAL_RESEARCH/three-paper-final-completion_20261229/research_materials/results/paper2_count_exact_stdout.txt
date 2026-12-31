@@ -1,0 +1,10 @@
+C:\Users\vedant\.config\freebuff-desktop\local-projects\26e914f2-a7a6-4da2-9bf5-1f81fe7160a8\three-paper-completion_20261229\code\paper2_count_exact.py:26: RuntimeWarning: invalid value encountered in scalar subtract
+  return (gammaln(c + u) - gammaln(c) - gammaln(u + 1.0)
+v 5 {'N': 200, 'pi': 0.3, 'v': 5, 'umax': 1200, 'coverage_cut': np.float64(0.9856735704059225), 'coverage_plugin': np.float64(0.408415770568098), 'mean_posterior_var_cut': np.float64(25402.162018500007), 'mean_posterior_var_plugin': np.float64(457.06676530612253), 'P_cut_var_infinite': np.float64(0.1680700000000001)}
+v 10 {'N': 200, 'pi': 0.3, 'v': 10, 'umax': 1200, 'coverage_cut': np.float64(0.9778052594768902), 'coverage_plugin': np.float64(0.4637432834858554), 'mean_posterior_var_cut': np.float64(31091.396258636734), 'mean_posterior_var_plugin': np.float64(532.8550997353586), 'P_cut_var_infinite': np.float64(0.028247524900000015)}
+v 20 {'N': 200, 'pi': 0.3, 'v': 20, 'umax': 1200, 'coverage_cut': np.float64(0.9647742310825044), 'coverage_plugin': np.float64(0.5195027596117772), 'mean_posterior_var_cut': np.float64(15294.62619717583), 'mean_posterior_var_plugin': np.float64(542.4814579521462), 'P_cut_var_infinite': np.float64(0.0007979226629761176)}
+v 40 {'N': 200, 'pi': 0.3, 'v': 40, 'umax': 1200, 'coverage_cut': np.float64(0.9576801754293747), 'coverage_plugin': np.float64(0.6228330700848888), 'mean_posterior_var_cut': np.float64(4649.262138259607), 'mean_posterior_var_plugin': np.float64(515.6051381724595), 'P_cut_var_infinite': np.float64(6.366805760909029e-07)}
+v 80 {'N': 200, 'pi': 0.3, 'v': 80, 'umax': 1200, 'coverage_cut': np.float64(0.9539794730883697), 'coverage_plugin': np.float64(0.7282051247842085), 'mean_posterior_var_cut': np.float64(2060.084274722179), 'mean_posterior_var_plugin': np.float64(493.45547224306557), 'P_cut_var_infinite': np.float64(4.0536215597144025e-13)}
+bayes v 10 {'joint': 0.9594614890589291, 'cut': 0.9582248979067994, 'plugin': 0.7562197123139507} mass 0.9999997377764724
+bayes v 40 {'joint': 0.9594697113727825, 'cut': 0.9590079947985601, 'plugin': 0.8770581014990324} mass 0.9999997377764607
+DONE 20.220677375793457

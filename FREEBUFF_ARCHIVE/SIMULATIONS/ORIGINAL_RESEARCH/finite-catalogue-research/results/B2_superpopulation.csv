@@ -1,0 +1,2 @@
+experiment,N,n_e,pi,reps,emp_Var_Hhat,mean_V_event,mean_Vcat_FPC,mean_Vcat_noFPC,coverage_FPC,coverage_noFPC,mcse_coverage_FPC,mcse_coverage_noFPC
+B2_superpopulation_parent,1600,800,0.4,4000,2.427947593487924,1.3949884488461517,0.6366422844958738,1.0610704741597896,0.93425,0.9505,0.003918766945736885,0.0034296410161998

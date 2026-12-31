@@ -1,0 +1,43 @@
+# T0-05 git-history search for 0.9669 (run 2026-12-28, worktree detached 5afeaa0d)
+$ git log --all --oneline -S0.9669 -- research/bayesian_modular_calibration
+
+$ git log --all --oneline -S0.9669 -- research/fpc_replication_A
+a436c7a3 Replication A' results: two runs (seeds 20261221, 20261210), manifests, comparison, README (raw on separate branch)
+
+$ git log --all --oneline -S0.9669 -- research/paper1 research/paper2
+fadbd58b Permanently archive Paper 1 oracle calibration raw outputs
+b5e32efe Archive Paper 1 300-replicate paired IPW summaries and manifests
+2c2d9ae1 Archive extended Paper 1 conditional calibration raw outputs
+b1634f95 Permanently archive Paper 1 oracle calibration raw outputs
+8dfdeb04 Permanently archive Paper 1 oracle calibration raw outputs
+fd3c3e98 Permanently archive Paper 1 oracle calibration raw outputs
+f01726d2 Permanently archive Paper 1 oracle calibration raw outputs
+d4d788b5 Commit Paper 1 fixed-truth H0 sweep summary
+47e7c34f Add exact conditional SRSWOR MLE existence probabilities
+0256d0e5 Add sixth independent Paper 2 interval-sharp 360k simulation
+f0a85aa7 Add variance-sensitive Paper 2 Bernstein-Serfling certificate bounds
+b909f933 Archive Paper 1 raw oracle and paired IPW evidence [skip ci]
+09cbf865 Add Paper 2 conditional Serfling certificate probability bound
+d42702bb Add third independent Paper 2 sample-Hessian certificate precision run
+5af71731 Add Paper 2 sharp-constant fourth frame set results
+08c64709 Add Paper 2 interval-sharp certificate experiment results
+bc63b30f Add Paper 2 interval-sharp certificate experiment results
+05409e1f Add Paper 2 sample-Hessian certificate precision run
+5b4d862b Add second-seed Paper 2 sample-Hessian certificate results
+3a9d3964 Add Paper 2 sample-Hessian-whitened certificate experiment
+dbb10dd7 Add Paper 2 information-whitened certificate experiment
+b5234506 Add Paper 2 n=1350 high validation-fraction results
+e19d93b6 Add Paper 2 n=1200 high validation-fraction results
+ccfb2aff Add Paper 2 finite-frame MLE existence certificate diagnostics
+931000ce Add Paper 2 extended validation-fraction results
+1064b8e1 Add Paper 2 rare-event SRSWOR stress results
+f4e19c36 Add Paper 2 rare-event SRSWOR stress results
+94a4ca84 Add Paper 2 rare-event SRSWOR stress results
+af01e52b Add Paper 2 rare-event SRSWOR stress results
+19ec9a5a Add Paper 2 fixed-frame SRSWOR experiment outputs
+
+$ git show a436c7a3:research/fpc_replication_A/results_A2_seed20261210/cells.csv | parse hits
+NCOL 114 NROWS 36
+row 17 tag correct_g0_deg1_n100_f0.1_M1000 column fixE1_HC3_95 value 0.9669249999999998
+row 36 tag correct_g1_deg2_n300_f0.7_M429 column ratio_HC3 value 0.9669704053468569
+0.6745 in same rows: [('correct_g0_deg1_n100_f0.1_M1000', []), ('correct_g1_deg2_n300_f0.7_M429', [])]

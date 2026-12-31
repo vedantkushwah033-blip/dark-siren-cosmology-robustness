@@ -1,0 +1,7 @@
+E...
+            experiment  ...  mcse_coverage_correct
+0  E_dependent_designs  ...               0.009560
+1  E_dependent_designs  ...               0.009747
+
+[2 rows x 16 columns]
+total time 17.2 s

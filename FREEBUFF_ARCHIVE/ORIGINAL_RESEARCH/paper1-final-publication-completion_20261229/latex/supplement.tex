@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Supplementary Material: Finite Galaxy-Catalogue Uncertainty in Dark-Siren Cosmology}
+\author{[Authors]}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{S1. H0 pilot details}
+
+The exploratory pilot uses GW230529\_181500 PE samples (4,186) and SDSS DR18 spectroscopic galaxies (3,154) in a 99\% sky box. The $H_0$ posterior uses a low-redshift Euclidean approximation ($H_0 = c\,z/d_L$) and an approximate flat-$H_0$ prior correction. SDSS spectroscopic incompleteness is not corrected.
+
+Key results: flat-prior pair weighting $H_0$ median $= 170.9$ (90\% CI 116--217); raw-pair weighting $= 113.2$; PE redshift self-pairing $= 65.7$; host weighted median $z = 0.0829$; PE median $z = 0.0446$.
+
+This is an exploratory feasibility demonstration, not a validated $H_0$ measurement.
+
+\section{S2. Controlled diagnostic tests}
+
+\begin{tabular}{lrr}
+\hline
+Test & Change & $H_0$ median \\
+\hline
+A (baseline) & Flat-prior, all hosts & 170.9 \\
+B & 90\% sky region & 171.2 \\
+C & 50\% sky region & 170.5 \\
+D & Uniform weights & 169.8 \\
+E & PE redshift self-pairing & 65.7 \\
+H & Bright hosts ($r<17$) & 165.9 \\
+I & Faint hosts ($r\ge 17$) & 172.9 \\
+\hline
+\end{tabular}
+
+\section{S3. Numerical decomposition}
+
+\begin{tabular}{lrr}
+\hline
+Component & $H_0$ median & Delta \\
+\hline
+PE self-pairing (baseline) & 65.7 & --- \\
+Host $z$ with median $d_L$ (point) & 122.1 & +56.4 \\
+Raw pair weighting & 113.2 & $-8.9$ \\
+Flat-prior pair weighting & 170.9 & +57.7 \\
+Flat-prior uniform weights & 169.8 & $-1.1$ \\
+\hline
+\end{tabular}
+
+Total shift: $+105.2$.
+
+\section{S4. Event-level likelihood}
+
+Proper hierarchical likelihood $L(H_0) = \int p(d_L \mid \text{data})\, p(d_L \mid H_0)\, dd_L$ gives $H_0$ median $= 171.6$. Confirms the heuristic result is not a coding error.
+
+\section{S5. Cluster simulation details}
+
+Design: $M=128$ clusters, 64 selected ($\pi=0.5$), cluster sizes $m \in \{2,4,8,16,32\}$, $n_e=500$, $R=200$ ($m=4$) / $R=80$ (others), $B=60/30$ bootstrap. Seeds: 2026122905 (main), 2026122915 (sensitivity). Full results in \texttt{stage5\_*.csv}.
+
+\section{S6. Bias decomposition}
+
+Fixed-quota ($N=400$): total $-0.803 = -0.711$ (mean allocation) $+ (-0.091)$ (nonlinear). Multinomial: total $+0.230 = 0 + 0.230$.
+
+\section{S7. Reproducibility}
+
+All scripts in \texttt{code/}. Data preserved in \texttt{results/}. Seeds documented in \texttt{REPRODUCIBILITY\_README.md}. Hashes in \texttt{FINAL\_HASHES.txt}.
+
+\end{document}

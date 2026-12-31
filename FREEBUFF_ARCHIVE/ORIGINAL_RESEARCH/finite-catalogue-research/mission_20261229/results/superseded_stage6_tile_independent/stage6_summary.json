@@ -1,0 +1,60 @@
+{
+  "experiment": "Stage VI realistic synthetic stress tests",
+  "data_type": "SYNTHETIC ONLY - no observational catalogue was analysed",
+  "H0": 70.0,
+  "s_rel": 0.15,
+  "K": 32,
+  "T_tiles": 40,
+  "N_base": 1600,
+  "n_e_base": 500,
+  "N_validation": 20000,
+  "R": {
+    "A": 250,
+    "B": 250,
+    "C": 250,
+    "D": 200,
+    "E": 150
+  },
+  "root_tolerances": {
+    "xtol": 1e-10,
+    "score_tol": 1e-09
+  },
+  "failure_rule": "failed fit retained as failure; unconditional coverage counts fits as misses",
+  "seeds": {
+    "A": 2026122906,
+    "B": 2026122916,
+    "C": 2026122926,
+    "D": 2026122936,
+    "E": 2026122946
+  },
+  "meta": {
+    "A": {
+      "rows": 4,
+      "elapsed_s": 2.204991340637207,
+      "seed": 2026122906
+    },
+    "B": {
+      "elapsed_s": 1.8412439823150635,
+      "seed": 2026122916,
+      "validation": {
+        "n_val": 20000,
+        "global_selected_fraction": 0.4705,
+        "pihat_min": 0.22738662004299062,
+        "pihat_max": 0.562007837500243
+      }
+    },
+    "C": {
+      "elapsed_s": 2.424222469329834,
+      "seed": 2026122926
+    },
+    "D": {
+      "elapsed_s": 3.208664655685425,
+      "seed": 2026122936
+    },
+    "E": {
+      "elapsed_s": 5.468895196914673,
+      "seed": 2026122946
+    }
+  },
+  "total_elapsed_s": 15.14853024482727
+}

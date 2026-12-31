@@ -1,0 +1,213 @@
+{
+  "source": "https://skyserver.sdss.org/dr18/SkyServerWS/SearchTools/SqlSearch",
+  "box": "ra 0-6.3, dec -1.5 to 1.5",
+  "queries": {
+    "photo_counts_r": {
+      "rows": [
+        {
+          "rbin": 7,
+          "n": 1
+        },
+        {
+          "rbin": 7.5,
+          "n": 4
+        },
+        {
+          "rbin": 8,
+          "n": 4
+        },
+        {
+          "rbin": 8.5,
+          "n": 12
+        },
+        {
+          "rbin": 9,
+          "n": 24
+        },
+        {
+          "rbin": 9.5,
+          "n": 22
+        },
+        {
+          "rbin": 10,
+          "n": 30
+        },
+        {
+          "rbin": 10.5,
+          "n": 41
+        },
+        {
+          "rbin": 11,
+          "n": 52
+        },
+        {
+          "rbin": 11.5,
+          "n": 20
+        },
+        {
+          "rbin": 12,
+          "n": 10
+        },
+        {
+          "rbin": 12.5,
+          "n": 15
+        },
+        {
+          "rbin": 13,
+          "n": 14
+        },
+        {
+          "rbin": 13.5,
+          "n": 15
+        },
+        {
+          "rbin": 14,
+          "n": 27
+        },
+        {
+          "rbin": 14.5,
+          "n": 68
+        },
+        {
+          "rbin": 15,
+          "n": 124
+        },
+        {
+          "rbin": 15.5,
+          "n": 222
+        },
+        {
+          "rbin": 16,
+          "n": 446
+        },
+        {
+          "rbin": 16.5,
+          "n": 671
+        },
+        {
+          "rbin": 17,
+          "n": 1065
+        },
+        {
+          "rbin": 17.5,
+          "n": 1605
+        },
+        {
+          "rbin": 18,
+          "n": 2564
+        },
+        {
+          "rbin": 18.5,
+          "n": 4202
+        }
+      ],
+      "sql": "SELECT CAST(FLOOR(modelMag_r * 2) / 2 AS FLOAT) AS rbin, COUNT(*) AS n FROM PhotoPrimary WHERE ra BETWEEN 0.0 AND 6.3 AND dec BETWEEN -1.5 AND 1.5 AND modelMag_r < 19.0 AND type = 3 GROUP BY CAST(FLOOR(modelMag_r * 2) / 2 AS FLOAT) ORDER BY rbin"
+    },
+    "spec_counts_r": {
+      "rows": [
+        {
+          "rbin": 13,
+          "n": 2
+        },
+        {
+          "rbin": 13.5,
+          "n": 3
+        },
+        {
+          "rbin": 14,
+          "n": 9
+        },
+        {
+          "rbin": 14.5,
+          "n": 34
+        },
+        {
+          "rbin": 15,
+          "n": 78
+        },
+        {
+          "rbin": 15.5,
+          "n": 112
+        },
+        {
+          "rbin": 16,
+          "n": 257
+        },
+        {
+          "rbin": 16.5,
+          "n": 420
+        },
+        {
+          "rbin": 17,
+          "n": 813
+        },
+        {
+          "rbin": 17.5,
+          "n": 1093
+        },
+        {
+          "rbin": 18,
+          "n": 1196
+        },
+        {
+          "rbin": 18.5,
+          "n": 1510
+        }
+      ],
+      "sql": "SELECT CAST(FLOOR(p.modelMag_r * 2) / 2 AS FLOAT) AS rbin, COUNT(*) AS n FROM SpecObjAll s JOIN PhotoPrimary p ON s.bestObjID = p.objID WHERE s.ra BETWEEN 0.0 AND 6.3 AND s.dec BETWEEN -1.5 AND 1.5 AND p.modelMag_r < 19.0 AND s.class = 'GALAXY' AND s.zWarning = 0 GROUP BY CAST(FLOOR(p.modelMag_r * 2) / 2 AS FLOAT) ORDER BY rbin"
+    },
+    "spec_counts_r_z012": {
+      "rows": [
+        {
+          "rbin": 13,
+          "n": 2
+        },
+        {
+          "rbin": 13.5,
+          "n": 3
+        },
+        {
+          "rbin": 14,
+          "n": 9
+        },
+        {
+          "rbin": 14.5,
+          "n": 34
+        },
+        {
+          "rbin": 15,
+          "n": 78
+        },
+        {
+          "rbin": 15.5,
+          "n": 110
+        },
+        {
+          "rbin": 16,
+          "n": 239
+        },
+        {
+          "rbin": 16.5,
+          "n": 338
+        },
+        {
+          "rbin": 17,
+          "n": 535
+        },
+        {
+          "rbin": 17.5,
+          "n": 517
+        },
+        {
+          "rbin": 18,
+          "n": 466
+        },
+        {
+          "rbin": 18.5,
+          "n": 464
+        }
+      ],
+      "sql": "SELECT CAST(FLOOR(p.modelMag_r * 2) / 2 AS FLOAT) AS rbin, COUNT(*) AS n FROM SpecObjAll s JOIN PhotoPrimary p ON s.bestObjID = p.objID WHERE s.ra BETWEEN 0.0 AND 6.3 AND s.dec BETWEEN -1.5 AND 1.5 AND p.modelMag_r < 19.0 AND s.class = 'GALAXY' AND s.zWarning = 0 AND s.z BETWEEN 0.005 AND 0.12 GROUP BY CAST(FLOOR(p.modelMag_r * 2) / 2 AS FLOAT) ORDER BY rbin"
+    }
+  }
+}

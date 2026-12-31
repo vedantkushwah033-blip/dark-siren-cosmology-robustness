@@ -1,0 +1,22 @@
+{
+  "manifest_rows": 68,
+  "required_deliverables": 5,
+  "historical_hashes_verified_prior_manifest": 54,
+  "historical_hash_mismatches": [],
+  "worktree_status_porcelain": [
+    "?? research/bayesian_modular_calibration/computational_audit_20261228/",
+    "?? research/bayesian_modular_calibration/tier0_exact_verification_20261228/"
+  ],
+  "worktree_head": "5afeaa0d8527a5cebccad83377ff09b6207f1428",
+  "worktree_branch": "HEAD",
+  "main_clone": {
+    "path": "C:\\Users\\vedant\\.config\\freebuff-desktop\\local-projects\\26e914f2-a7a6-4da2-9bf5-1f81fe7160a8\\dark-siren-cosmology-robustness",
+    "exists": true,
+    "head": "c0b2e83fdee072a5a26c56985d3b50d2c47e4069",
+    "branch": "main",
+    "status_porcelain": [],
+    "status_clean": true
+  },
+  "errors": [],
+  "all_pass": true
+}

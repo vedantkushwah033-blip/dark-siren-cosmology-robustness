@@ -1,0 +1,106 @@
+{
+ "N6_n3": {
+  "EA": {
+   "exact": "67/120",
+   "closed": "67/120",
+   "equal": true
+  },
+  "EB": {
+   "exact": "67/120",
+   "closed": "67/120",
+   "equal": true
+  },
+  "VarA": {
+   "exact": "119/1600",
+   "closed": "119/1600",
+   "equal": true
+  },
+  "VarB": {
+   "exact": "451/14400",
+   "closed": "451/14400",
+   "equal": true
+  },
+  "CovAB": {
+   "exact": "451/14400",
+   "closed": "451/14400",
+   "equal": true
+  },
+  "VarAminusB": {
+   "exact": "31/720",
+   "closed": "31/720",
+   "equal": true
+  }
+ },
+ "N6_n2": {
+  "EA": {
+   "exact": "61/120",
+   "closed": "61/120",
+   "equal": true
+  },
+  "EB": {
+   "exact": "61/120",
+   "closed": "61/120",
+   "equal": true
+  },
+  "VarA": {
+   "exact": "8467/72000",
+   "closed": "8467/72000",
+   "equal": true
+  },
+  "VarB": {
+   "exact": "47/1600",
+   "closed": "47/1600",
+   "equal": true
+  },
+  "CovAB": {
+   "exact": "47/1600",
+   "closed": "47/1600",
+   "equal": true
+  },
+  "VarAminusB": {
+   "exact": "397/4500",
+   "closed": "397/4500",
+   "equal": true
+  }
+ },
+ "N5_n4": {
+  "EA": {
+   "exact": "27/50",
+   "closed": "27/50",
+   "equal": true
+  },
+  "EB": {
+   "exact": "27/50",
+   "closed": "27/50",
+   "equal": true
+  },
+  "VarA": {
+   "exact": "1023/20000",
+   "closed": "1023/20000",
+   "equal": true
+  },
+  "VarB": {
+   "exact": "19/500",
+   "closed": "19/500",
+   "equal": true
+  },
+  "CovAB": {
+   "exact": "19/500",
+   "closed": "19/500",
+   "equal": true
+  },
+  "VarAminusB": {
+   "exact": "263/20000",
+   "closed": "263/20000",
+   "equal": true
+  }
+ },
+ "stratified_N6_nk_1_2": {
+  "mean": "11/20",
+  "target": "11/20",
+  "var": "277/3600",
+  "closed": "277/3600",
+  "var_equal": true,
+  "unbiased": true
+ }
+}

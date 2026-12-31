@@ -1,0 +1,11 @@
+PASS PE self-pairing reproduces 65.68 within 0.05 65.6797
+PASS Flat-prior pair weighting reproduces 170.91 within 0.05 170.9076
+PASS Event-level likelihood reproduces 171.62 within 0.05 171.6239
+PASS KDE alternative agrees with histogram likelihood within 0.5 
+PASS Shapley values sum to total change 105.2278 vs 105.2278
+PASS Total change is 105.23 within 0.05 
+PASS Flat/raw weight ratio is not a pure power tilt 
+PASS Sharp bound simulation coverage is 1 
+PASS Bounds widen with completeness uncertainty 
+
+9/9 checks passed

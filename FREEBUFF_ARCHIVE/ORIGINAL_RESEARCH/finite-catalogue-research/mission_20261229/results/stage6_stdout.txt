@@ -1,0 +1,10 @@
+done E E_mag0_spatial0_photo0
+done E E_mag0_spatial0_photo1
+done E E_mag0_spatial1_photo0
+done E E_mag0_spatial1_photo1
+done E E_mag1_spatial0_photo0
+done E E_mag1_spatial0_photo1
+done E E_mag1_spatial1_photo0
+done E E_mag1_spatial1_photo1
+STAGE6 DONE elapsed 17.495458364486694
+exit=0

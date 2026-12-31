@@ -1,0 +1,14 @@
+{
+  "experiment": "Parent-bin allocation sensitivity",
+  "seed": 2026122935,
+  "R": 400,
+  "N_list": [
+    160,
+    240,
+    320,
+    400,
+    480,
+    600
+  ],
+  "elapsed_s": 181.2976222038269
+}

@@ -1,0 +1,43 @@
+{
+  "source": "https://skyserver.sdss.org/dr18/SkyServerWS/SearchTools/SqlSearch",
+  "survey": "SDSS DR18 SkyServer SQL",
+  "event": "GW230529_181500",
+  "box": {
+    "ra_min": 0.0,
+    "ra_max": 6.3,
+    "dec_min": -1.5,
+    "dec_max": 1.5
+  },
+  "queries": {
+    "sdss_gw230529_spec.csv": {
+      "sql": "SELECT s.specObjID, s.bestObjID, s.ra, s.dec, s.z, s.zErr, s.zWarning, p.modelMag_r, p.modelMag_g, p.type AS photoType, p.clean FROM SpecObjAll s JOIN PhotoPrimary p ON s.bestObjID = p.objID WHERE s.ra BETWEEN 0.0 AND 6.3 AND s.dec BETWEEN -1.5 AND 1.5 AND s.z BETWEEN 0.005 AND 0.12 AND s.class = 'GALAXY' AND s.zWarning = 0 ORDER BY s.ra, s.dec",
+      "n_rows": 3154,
+      "columns": [
+        "specObjID",
+        "bestObjID",
+        "ra",
+        "dec",
+        "z",
+        "zErr",
+        "zWarning",
+        "modelMag_r",
+        "modelMag_g",
+        "photoType",
+        "clean"
+      ]
+    },
+    "sdss_gw230529_photo.csv": {
+      "sql": "SELECT objID, ra, dec, modelMag_r, modelMag_g, type AS photoType, clean FROM PhotoPrimary WHERE ra BETWEEN 0.0 AND 6.3 AND dec BETWEEN -1.5 AND 1.5 AND modelMag_r < 17.77 AND type = 3 ORDER BY ra, dec",
+      "n_rows": 3691,
+      "columns": [
+        "objID",
+        "ra",
+        "dec",
+        "modelMag_r",
+        "modelMag_g",
+        "photoType",
+        "clean"
+      ]
+    }
+  }
+}

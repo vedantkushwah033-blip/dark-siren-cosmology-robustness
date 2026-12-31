@@ -1,0 +1,35 @@
+{
+  "experiment": "Stage V clustered-design estimator comparison",
+  "seed_main": 2026122905,
+  "seed_sensitivity": 2026122915,
+  "H0": 70.0,
+  "s_rel": 0.15,
+  "K": 32,
+  "M_clusters": 128,
+  "m_selected": 64,
+  "pi": 0.5,
+  "ne": 500,
+  "R_main": 200,
+  "B_main": 60,
+  "R_sens": 80,
+  "B_sens": 30,
+  "m_values": [
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "RNG": "numpy default_rng(PCG64)",
+  "root_tolerances": {
+    "xtol": 1e-10,
+    "score_tol": 1e-09
+  },
+  "failure_rule": "primary fit failure fails every method; any failed jackknife delete-one or bootstrap resample fails that method's variance and is an unconditional coverage miss. Failures are never discarded.",
+  "elapsed_main_s": 63.75645089149475,
+  "total_elapsed_s": 164.61126232147217,
+  "notes": [
+    "Whole-block and cluster methods depend on cluster-level q only; invariant to m at fixed cluster selection. Diagonal Bernoulli variance scales as 1/m relative to the block variance (clustering ignored).",
+    "coverage_unconditional counts failed fits as misses; coverage_conditional is also shown and must not be substituted for unconditional coverage."
+  ]
+}

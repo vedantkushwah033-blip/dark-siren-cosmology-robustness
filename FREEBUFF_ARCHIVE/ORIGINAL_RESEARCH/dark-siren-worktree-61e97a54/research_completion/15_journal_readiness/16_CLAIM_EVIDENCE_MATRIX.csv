@@ -1,0 +1,21 @@
+id,claim,classification,evidence
+C01,Var of sample mean (1-n/M)S²/n on a fixed frame,PROVED,exact identity + enumeration M=6
+C02,Nested covariance equals larger-sample variance,PROVED,identity + enumeration
+C03,"Regenerated-frame total variance σ²/n, FPC cancels",PROVED,identity + enumeration M=4
+C04,Two-phase FPC 1-n/N for parent targets,PROVED,"classical + enumeration N=6,7"
+C05,Closed-form Gaussian coverage under wrong FPC,PROVED,closed form (arithmetic recomputed)
+C06,Penalised MAP moments/bias/sandwich (Lemma 4),PROVED,"written proof, iid bounded design; not simulated"
+C07,"Fixed-frame linearisation and Var(ℓ|F) (Prop 5a,b)",PROVED,written proof
+C08,Variance-level convergence (Prop 5c),CONJECTURED,unproved
+C09,FPC on sandwich rather than inverse Hessian,PARTIALLY VALIDATED,algebra + Exp A (misspecification mild)
+C10,Hájek with fitted weights variance decomposition (Thm 7),PROVED,"proof, no simulation; relies on independence assumption"
+C11,Exp A: H1a/H1b supported,NUMERICALLY VALIDATED,"frozen results, not re-run here"
+C12,"Exp A: H2,H3a,H3b",UNSUPPORTED,not supported by frozen verdict
+C13,Gaussian heuristic explains n=100 deficit,PARTIALLY VALIDATED,"recomputed 0.920–0.925, heuristic only"
+C14,Design I (parent) coefficient FPC,CONJECTURED,untested
+C15,Penalised MAP under finite-frame sampling,ASSUMED,no simulation
+C16,Behaviour under extreme weights / rare inclusion,UNSUPPORTED,none
+C17,Applicability to observational H0/LVK data,UNSUPPORTED,explicitly out of scope; synthetic benchmark only
+C18,Novelty beyond classical results,UNSUPPORTED,see file 10
+C19,Earlier gaussian figure 0.899–0.911,CONTRADICTED,not reproducible
+C20,Estimated weights always inflate variance,CONTRADICTED,same-sample case can reduce variance (literature)

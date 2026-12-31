@@ -1,0 +1,409 @@
+{
+  "completeness_table": [
+    {
+      "rbin": 7.0,
+      "n_photo": 1,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 7.5,
+      "n_photo": 4,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 8.0,
+      "n_photo": 4,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 8.5,
+      "n_photo": 12,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 9.0,
+      "n_photo": 24,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 9.5,
+      "n_photo": 22,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 10.0,
+      "n_photo": 30,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 10.5,
+      "n_photo": 41,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 11.0,
+      "n_photo": 52,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 11.5,
+      "n_photo": 20,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 12.0,
+      "n_photo": 10,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 12.5,
+      "n_photo": 15,
+      "n_spec_all": 0,
+      "n_spec_z_005_012": 0,
+      "spec_to_photo": 0.0,
+      "spec_z012_to_photo": 0.0
+    },
+    {
+      "rbin": 13.0,
+      "n_photo": 14,
+      "n_spec_all": 2,
+      "n_spec_z_005_012": 2,
+      "spec_to_photo": 0.14285714285714285,
+      "spec_z012_to_photo": 0.14285714285714285
+    },
+    {
+      "rbin": 13.5,
+      "n_photo": 15,
+      "n_spec_all": 3,
+      "n_spec_z_005_012": 3,
+      "spec_to_photo": 0.2,
+      "spec_z012_to_photo": 0.2
+    },
+    {
+      "rbin": 14.0,
+      "n_photo": 27,
+      "n_spec_all": 9,
+      "n_spec_z_005_012": 9,
+      "spec_to_photo": 0.3333333333333333,
+      "spec_z012_to_photo": 0.3333333333333333
+    },
+    {
+      "rbin": 14.5,
+      "n_photo": 68,
+      "n_spec_all": 34,
+      "n_spec_z_005_012": 34,
+      "spec_to_photo": 0.5,
+      "spec_z012_to_photo": 0.5
+    },
+    {
+      "rbin": 15.0,
+      "n_photo": 124,
+      "n_spec_all": 78,
+      "n_spec_z_005_012": 78,
+      "spec_to_photo": 0.6290322580645161,
+      "spec_z012_to_photo": 0.6290322580645161
+    },
+    {
+      "rbin": 15.5,
+      "n_photo": 222,
+      "n_spec_all": 112,
+      "n_spec_z_005_012": 110,
+      "spec_to_photo": 0.5045045045045045,
+      "spec_z012_to_photo": 0.4954954954954955
+    },
+    {
+      "rbin": 16.0,
+      "n_photo": 446,
+      "n_spec_all": 257,
+      "n_spec_z_005_012": 239,
+      "spec_to_photo": 0.5762331838565022,
+      "spec_z012_to_photo": 0.5358744394618834
+    },
+    {
+      "rbin": 16.5,
+      "n_photo": 671,
+      "n_spec_all": 420,
+      "n_spec_z_005_012": 338,
+      "spec_to_photo": 0.6259314456035767,
+      "spec_z012_to_photo": 0.503725782414307
+    },
+    {
+      "rbin": 17.0,
+      "n_photo": 1065,
+      "n_spec_all": 813,
+      "n_spec_z_005_012": 535,
+      "spec_to_photo": 0.7633802816901408,
+      "spec_z012_to_photo": 0.5023474178403756
+    },
+    {
+      "rbin": 17.5,
+      "n_photo": 1605,
+      "n_spec_all": 1093,
+      "n_spec_z_005_012": 517,
+      "spec_to_photo": 0.6809968847352025,
+      "spec_z012_to_photo": 0.3221183800623053
+    },
+    {
+      "rbin": 18.0,
+      "n_photo": 2564,
+      "n_spec_all": 1196,
+      "n_spec_z_005_012": 466,
+      "spec_to_photo": 0.4664586583463339,
+      "spec_z012_to_photo": 0.18174726989079562
+    },
+    {
+      "rbin": 18.5,
+      "n_photo": 4202,
+      "n_spec_all": 1510,
+      "n_spec_z_005_012": 464,
+      "spec_to_photo": 0.35935268919562113,
+      "spec_z012_to_photo": 0.11042360780580676
+    }
+  ],
+  "spec_catalogue": {
+    "n": 3154,
+    "r_min": 13.2402,
+    "r_max": 24.83898,
+    "r_median": 17.707955,
+    "frac_r_gt_17_77": 0.47939124920735576,
+    "z_median_unweighted": 0.08064059500000001,
+    "z_median_sky": 0.0829439717600787
+  },
+  "median_dL": 203.62124,
+  "weight_bounds": {
+    "uniform": [
+      {
+        "delta_max": 0.0,
+        "z_low": 0.08063889,
+        "z_high": 0.08063889,
+        "H0_low": 118.72499668252496,
+        "H0_high": 118.72499668252496,
+        "width_z": 0.0
+      },
+      {
+        "delta_max": 0.05,
+        "z_low": 0.07882895,
+        "z_high": 0.08389603,
+        "H0_low": 116.06021396421659,
+        "H0_high": 123.52049840253275,
+        "width_z": 0.005067080000000002
+      },
+      {
+        "delta_max": 0.1,
+        "z_low": 0.07544184,
+        "z_high": 0.08473793,
+        "H0_low": 111.07335683469326,
+        "H0_high": 124.76003151995312,
+        "width_z": 0.009296090000000007
+      },
+      {
+        "delta_max": 0.2,
+        "z_low": 0.07048728,
+        "z_high": 0.0871339,
+        "H0_low": 103.77873609322013,
+        "H0_high": 128.28762881576694,
+        "width_z": 0.01664662
+      },
+      {
+        "delta_max": 0.3,
+        "z_low": 0.06457217,
+        "z_high": 0.09678793,
+        "H0_low": 95.06989331119807,
+        "H0_high": 142.50130015627022,
+        "width_z": 0.032215759999999996
+      },
+      {
+        "delta_max": 0.5,
+        "z_low": 0.00685822,
+        "z_high": 0.1192959,
+        "H0_low": 10.097387832942966,
+        "H0_high": 175.63988457354543,
+        "width_z": 0.11243768
+      }
+    ],
+    "sky": [
+      {
+        "delta_max": 0.0,
+        "z_low": 0.08294539,
+        "z_high": 0.08294539,
+        "H0_low": 122.1208668990947,
+        "H0_high": 122.1208668990947,
+        "width_z": 0.0
+      },
+      {
+        "delta_max": 0.05,
+        "z_low": 0.07986759,
+        "z_high": 0.08434039,
+        "H0_low": 117.58940825935555,
+        "H0_high": 124.17473160844428,
+        "width_z": 0.004472799999999999
+      },
+      {
+        "delta_max": 0.1,
+        "z_low": 0.07803342,
+        "z_high": 0.08503777,
+        "H0_low": 114.88895160419591,
+        "H0_high": 125.20148728658492,
+        "width_z": 0.0070043499999999925
+      },
+      {
+        "delta_max": 0.2,
+        "z_low": 0.07005583,
+        "z_high": 0.08778825,
+        "H0_low": 103.14351033777291,
+        "H0_high": 129.25103123337476,
+        "width_z": 0.01773242
+      },
+      {
+        "delta_max": 0.3,
+        "z_low": 0.06501682,
+        "z_high": 0.09495311,
+        "H0_low": 95.72455348540045,
+        "H0_high": 139.79988650321732,
+        "width_z": 0.02993628999999999
+      },
+      {
+        "delta_max": 0.5,
+        "z_low": 0.00685822,
+        "z_high": 0.1192959,
+        "H0_low": 10.097387832942966,
+        "H0_high": 175.63988457354543,
+        "width_z": 0.11243768
+      }
+    ],
+    "sky_times_flux": [
+      {
+        "delta_max": 0.0,
+        "z_low": 0.06903806,
+        "z_high": 0.06903806,
+        "H0_low": 101.64504303652939,
+        "H0_high": 101.64504303652939,
+        "width_z": 0.0
+      },
+      {
+        "delta_max": 0.05,
+        "z_low": 0.06805217,
+        "z_high": 0.07057215,
+        "H0_low": 100.19351280118842,
+        "H0_high": 103.90369057198895,
+        "width_z": 0.002519980000000005
+      },
+      {
+        "delta_max": 0.1,
+        "z_low": 0.06575463,
+        "z_high": 0.0722256,
+        "H0_low": 96.81083443250094,
+        "H0_high": 106.33807236673738,
+        "width_z": 0.0064709700000000064
+      },
+      {
+        "delta_max": 0.2,
+        "z_low": 0.0642336,
+        "z_high": 0.08042646,
+        "H0_low": 94.57141519317337,
+        "H0_high": 118.41223504796788,
+        "width_z": 0.016192860000000003
+      },
+      {
+        "delta_max": 0.3,
+        "z_low": 0.06253718,
+        "z_high": 0.08581316,
+        "H0_low": 92.07376847615915,
+        "H0_high": 126.34309743495953,
+        "width_z": 0.02327598
+      },
+      {
+        "delta_max": 0.5,
+        "z_low": 0.00685822,
+        "z_high": 0.1192959,
+        "H0_low": 10.097387832942966,
+        "H0_high": 175.63988457354543,
+        "width_z": 0.11243768
+      }
+    ],
+    "sky_times_flux2": [
+      {
+        "delta_max": 0.0,
+        "z_low": 0.06210911,
+        "z_high": 0.06210911,
+        "H0_low": 91.44351910975682,
+        "H0_high": 91.44351910975682,
+        "width_z": 0.0
+      },
+      {
+        "delta_max": 0.05,
+        "z_low": 0.06078,
+        "z_high": 0.06298404,
+        "H0_low": 89.48666454069328,
+        "H0_high": 92.73168244319857,
+        "width_z": 0.0022040400000000043
+      },
+      {
+        "delta_max": 0.1,
+        "z_low": 0.05815889,
+        "z_high": 0.06355133,
+        "H0_low": 85.6275926207483,
+        "H0_high": 93.56690603528955,
+        "width_z": 0.005392440000000005
+      },
+      {
+        "delta_max": 0.2,
+        "z_low": 0.0428736,
+        "z_high": 0.06447658,
+        "H0_low": 63.12299211668095,
+        "H0_high": 94.92915572871297,
+        "width_z": 0.021602980000000008
+      },
+      {
+        "delta_max": 0.3,
+        "z_low": 0.03937326,
+        "z_high": 0.06819184,
+        "H0_low": 57.96942595415429,
+        "H0_high": 100.39914956388009,
+        "width_z": 0.028818580000000003
+      },
+      {
+        "delta_max": 0.5,
+        "z_low": 0.00685822,
+        "z_high": 0.1192959,
+        "H0_low": 10.097387832942966,
+        "H0_high": 175.63988457354543,
+        "width_z": 0.11243768
+      }
+    ]
+  },
+  "note": "Counts are aggregate SDSS DR18 SkyServer queries in the same sky box. spec/photo is a raw count ratio, not a full selection function; it mixes redshift and magnitude selection and does not include fibre collisions or the full parent population."
+}

@@ -1,0 +1,1 @@
+Theorem 7 decomposition consistent in one synthetic design (ISS-006); V_cat alone undercovers (ISS-007). Coverage of intervals was not re-simulated; closed-form FPC coverage law (2Φ(1.96√(1−f))−1) from earlier work stands. Misspecification, extreme weights and separation not tested.

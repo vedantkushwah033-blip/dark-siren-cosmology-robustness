@@ -1,0 +1,91 @@
+{
+  "data": {
+    "n_galaxies": 3154,
+    "z_min": 0.00685822,
+    "z_max": 0.1192959,
+    "z_median_unweighted": 0.08063889,
+    "median_dL": 203.62124,
+    "note": "uniform galaxy weights used here; sky-weighted median is 0.08294"
+  },
+  "real_data_bounds": [
+    {
+      "delta_max": 0.0,
+      "z_med_low": 0.08063889,
+      "z_med_obs": 0.08063889,
+      "z_med_high": 0.08063889,
+      "H0_low_at_median_dL": 118.72499668252496,
+      "H0_high_at_median_dL": 118.72499668252496,
+      "interval_width_z": 0.0,
+      "interval_width_H0": 0.0
+    },
+    {
+      "delta_max": 0.05,
+      "z_med_low": 0.07880418,
+      "z_med_obs": null,
+      "z_med_high": 0.08389603,
+      "H0_low_at_median_dL": 116.02374498296169,
+      "H0_high_at_median_dL": 123.52049840253275,
+      "interval_width_z": 0.005091849999999995,
+      "interval_width_H0": 7.496753419571055
+    },
+    {
+      "delta_max": 0.1,
+      "z_med_low": 0.07542771555555557,
+      "z_med_obs": null,
+      "z_med_high": 0.0847327888888889,
+      "H0_low_at_median_dL": 111.05256135226776,
+      "H0_high_at_median_dL": 124.7524622391804,
+      "interval_width_z": 0.00930507333333333,
+      "interval_width_H0": 13.699900886912642
+    },
+    {
+      "delta_max": 0.2,
+      "z_med_low": 0.07046804499999999,
+      "z_med_obs": null,
+      "z_med_high": 0.08713066750000001,
+      "H0_low_at_median_dL": 103.75041631710232,
+      "H0_high_at_median_dL": 128.28286959162864,
+      "interval_width_z": 0.016662622500000016,
+      "interval_width_H0": 24.53245327452632
+    },
+    {
+      "delta_max": 0.3,
+      "z_med_low": 0.06457067857142856,
+      "z_med_obs": null,
+      "z_med_high": 0.09677566714285715,
+      "H0_low_at_median_dL": 95.06769747427379,
+      "H0_high_at_median_dL": 142.48324549711504,
+      "interval_width_z": 0.03220498857142859,
+      "interval_width_H0": 47.41554802284126
+    },
+    {
+      "delta_max": 0.5,
+      "z_med_low": 0.00685822,
+      "z_med_obs": null,
+      "z_med_high": 0.1192959,
+      "H0_low_at_median_dL": 10.097387832942966,
+      "H0_high_at_median_dL": 175.63988457354543,
+      "interval_width_z": 0.11243768,
+      "interval_width_H0": 165.54249674060247
+    },
+    {
+      "delta_max": 0.75,
+      "z_med_low": 0.00685822,
+      "z_med_obs": null,
+      "z_med_high": 0.1192959,
+      "H0_low_at_median_dL": 10.097387832942966,
+      "H0_high_at_median_dL": 175.63988457354543,
+      "interval_width_z": 0.11243768,
+      "interval_width_H0": 165.54249674060247
+    }
+  ],
+  "simulation": {
+    "R": 2000,
+    "delta_max": 0.75,
+    "coverage": 1.0,
+    "coverage_mcse": 0.0,
+    "mean_interval_width_z": 0.11243768,
+    "note": "Sharp bounds must cover every admissible contamination; coverage should be 1."
+  },
+  "model": "q = (1-delta) q_obs + delta r, 0 <= delta <= delta_max, r arbitrary on [z_min,z_max]"
+}

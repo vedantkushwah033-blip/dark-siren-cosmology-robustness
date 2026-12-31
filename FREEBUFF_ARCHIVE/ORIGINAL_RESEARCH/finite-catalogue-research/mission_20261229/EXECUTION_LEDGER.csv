@@ -1,0 +1,11 @@
+task_id,stage,description,status,script_or_artifact,seed,tolerance,notes
+M0,preflight,Record environment hashes and git state,complete,results/preflight_env.json,NA,NA,old dossier has no mission status/task list
+M1,I,Prior-art and originality audit,complete,01_PRIOR_ART_AND_ORIGINALITY_AUDIT.md;01_LITERATURE_MATRIX.csv,NA,NA,external full texts mostly NOT INSPECTED
+M2,II,Independent mathematical reconstruction,complete,02_INDEPENDENT_MATHEMATICAL_RECONSTRUCTION.md,NA,NA,identities vs approximations distinguished
+M3,III,Independent core implementation and direct comparison,complete,code/core.py;code/stage3_reproduction.py;results/stage3_reproduction.json,2026122903,xtol=1e-10 score_tol=1e-9,direct H diff 0.0; max phi diff 7.1e-15
+M4,IV,Expanded Np x ne experiment,complete,code/stage4_scaling.py;results/stage4_*;04_CATALOGUE_EVENT_SCALING_EXPERIMENT.md,main 2026122904;pi 2026122914;dist 2026122924,xtol=1e-10 score_tol=1e-9,R=300 main R=200 sensitivity;0 failures; var slope -0.989+/-0.034
+M5,V,Clustered-design estimator comparison,complete,code/stage5_clustered.py;results/stage5_*;05_CLUSTERED_DESIGN_ESTIMATOR_COMPARISON.md,main 2026122905;sens 2026122915,xtol=1e-10 score_tol=1e-9,R=200/B=60 main R=80/B=30 sensitivity;0 failures; no method validated
+M6,VI,Synthetic stress tests A-E,complete,code/stage6_stress.py;results/stage6_*;06_REALISTIC_SYNTHETIC_STRESS_TESTS.md,A 2026122906;B 2026122916;C 2026122926;D 2026122936;E 2026122946,xtol=1e-10 score_tol=1e-9,synthetic only;superseded first run preserved
+M7,VII,Six-question evaluation and decision,complete,07_FINAL_CONTRIBUTION_AND_GO_NO_GO_ASSESSMENT.md,NA,NA,DECISION: NO-GO
+M8,VIII,Manuscript and reproducibility package,not_started,NA,NA,NA,Stage VIII not justified by NO-GO; no manuscript produced
+M9,audit,Final preservation and hash audit,complete,code/final_audit.py;results/final_preservation_audit.json;results/MISSION_SHA256SUMS.json,NA,NA,old files unchanged; HEADs match preflight

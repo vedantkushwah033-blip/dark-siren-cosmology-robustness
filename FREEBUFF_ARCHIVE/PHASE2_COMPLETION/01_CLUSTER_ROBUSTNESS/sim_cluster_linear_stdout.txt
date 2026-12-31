@@ -1,0 +1,18 @@
+cell 10/240 m=2 rho=0.1 f=0.1 informative ratio diag=0.701 cl=1.009 jk=1.022 cov_cl=0.737
+cell 20/240 m=2 rho=0.3 f=0.25 informative ratio diag=0.524 cl=1.025 jk=1.146 cov_cl=0.833
+cell 30/240 m=2 rho=0.6 f=0.5 informative ratio diag=0.603 cl=0.960 jk=1.312 cov_cl=0.817
+cell 40/240 m=2 rho=1.0 f=0.8 informative ratio diag=0.455 cl=1.010 jk=1.660 cov_cl=0.865
+cell 50/240 m=4 rho=0.1 f=0.1 informative ratio diag=0.540 cl=0.924 jk=0.941 cov_cl=0.725
+cell 60/240 m=4 rho=0.3 f=0.25 informative ratio diag=0.367 cl=0.971 jk=1.059 cov_cl=0.747
+cell 70/240 m=4 rho=0.6 f=0.5 informative ratio diag=0.285 cl=0.946 jk=1.264 cov_cl=0.844
+cell 80/240 m=4 rho=1.0 f=0.8 informative ratio diag=0.249 cl=1.038 jk=2.249 cov_cl=0.925
+cell 90/240 m=8 rho=0.1 f=0.1 informative ratio diag=0.379 cl=0.989 jk=1.004 cov_cl=0.751
+cell 100/240 m=8 rho=0.3 f=0.25 informative ratio diag=0.207 cl=0.913 jk=1.029 cov_cl=0.773
+cell 110/240 m=8 rho=0.6 f=0.5 informative ratio diag=0.145 cl=0.917 jk=1.199 cov_cl=0.843
+cell 120/240 m=8 rho=1.0 f=0.8 informative ratio diag=0.129 cl=0.978 jk=1.612 cov_cl=0.809
+cell 130/240 m=16 rho=0.1 f=0.1 informative ratio diag=0.344 cl=1.028 jk=1.058 cov_cl=0.778
+cell 140/240 m=16 rho=0.3 f=0.25 informative ratio diag=0.134 cl=1.031 jk=1.175 cov_cl=0.781
+cell 150/240 m=16 rho=0.6 f=0.5 informative ratio diag=0.068 cl=1.062 jk=1.405 cov_cl=0.881
+cell 160/240 m=16 rho=1.0 f=0.8 informative ratio diag=0.061 cl=1.002 jk=1.517 cov_cl=0.867
+done 160 cells
+EXIT=0

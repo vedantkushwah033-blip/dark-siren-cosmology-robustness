@@ -1,0 +1,37 @@
+{
+  "shapley_recomputed": {
+    "Z": 48.67252671746206,
+    "D": 25.801552010245768,
+    "W": 30.753756571995286
+  },
+  "shapley_reported": {
+    "Z": 48.67252671746206,
+    "D": 25.801552010245768,
+    "W": 30.753756571995286
+  },
+  "shapley_max_abs_diff": 0.0,
+  "shapley_sum_check": 0.0,
+  "prop6": {
+    "random_cases_checked": 4000,
+    "violations": 0,
+    "grid_points": 60,
+    "K": 60
+  },
+  "reproduction": {
+    "pe": 65.67972682886159,
+    "raw": 113.18694296948769,
+    "flat": 170.90756212793616,
+    "event_hist": 171.62386440374354,
+    "event_kde": 171.60419796761295,
+    "n_pairs": 12201476,
+    "pe_samples": 4186,
+    "sdss_spec": 3154
+  },
+  "flat_ci_ordered": true,
+  "corr11_scaling": {
+    "naive_fixed_N_raw_coeff": 0.24,
+    "sample_normalised_raw_coeff": 1.4999999999999998,
+    "reported_coeff": 1.4999999999999998,
+    "note": "For the sample-size-normalised raw histogram qhat_k = count_k/Nsel, linearisation gives Var ~ (1-pi)/(pi N). This matches the reported coefficient; with a fixed N denominator it would be pi(1-pi)/N. The corollary is correct for the sample-normalised catalogue measure used in Experiment A."
+  }
+}

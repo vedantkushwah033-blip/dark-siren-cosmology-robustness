@@ -1,0 +1,7 @@
+old files unchanged: True changed: []
+mission files hashed: 46
+main HEAD c0b2e83fdee0 expected c0b2e83fdee0 branch main status []
+worktree61 HEAD 61e97a54ff67 expected 61e97a54ff67 branch HEAD status ['?? programme_20261226/', '?? research/project_completion/scripts/__pycache__/', '?? src/dark_siren_robustness/__pycache__/']
+modular HEAD 5afeaa0d8527 expected 5afeaa0d8527 branch HEAD status ['?? research/bayesian_modular_calibration/computational_audit_20261228/', '?? research/bayesian_modular_calibration/tier0_exact_verification_20261228/']
+audit written
+exit=0

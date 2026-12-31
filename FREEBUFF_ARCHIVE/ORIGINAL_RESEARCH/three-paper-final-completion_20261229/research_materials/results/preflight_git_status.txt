@@ -1,0 +1,15 @@
+--- git statuses ---
+=== dark-siren-cosmology-robustness ===
+## main...origin/main
+c0b2e83f Archive second independent 2,000-event Paper 1 oracle replication
+=== dark-siren-worktree-61e97a54 ===
+## HEAD (no branch)
+?? programme_20261226/
+?? research/project_completion/scripts/__pycache__/
+?? src/dark_siren_robustness/__pycache__/
+61e97a54 docs: add genealogy, compatibility matrix, decisions, readiness and next steps; log validation-design mismatch (BMC-014)
+=== modular-calibration-worktree-5afeaa0d ===
+## HEAD (no branch)
+?? research/bayesian_modular_calibration/computational_audit_20261228/
+?? research/bayesian_modular_calibration/tier0_exact_verification_20261228/
+5afeaa0d Gate 8 pre-simulation review: general-K derivations, prior/propriety/exact coverage, literature audit, partial software audit (docs/19-23); no simulations

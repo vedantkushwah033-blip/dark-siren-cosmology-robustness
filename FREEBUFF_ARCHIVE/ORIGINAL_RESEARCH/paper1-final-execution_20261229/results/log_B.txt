@@ -1,0 +1,11 @@
+B...
+              experiment     N  ...  mcse_coverage_event  mcse_coverage_design
+0  B_growing_populations  1000  ...             0.015644              0.010897
+1  B_growing_populations  1000  ...             0.021504              0.010897
+2  B_growing_populations  2000  ...             0.013565              0.010365
+3  B_growing_populations  2000  ...             0.017605              0.010897
+4  B_growing_populations  4000  ...             0.013756              0.012326
+5  B_growing_populations  4000  ...             0.015328              0.009499
+
+[6 rows x 15 columns]
+total time 60.0 s

@@ -1,0 +1,6 @@
+# External backup report — 2026-12-03
+**Status: PARTIAL.** A verified full copy exists, but only at `/root/external_backup_20261203` on the *same ephemeral cloud container disk* as the repo; it is outside the repository and its parent directory but is **not off-machine storage**. Storage that survives the container (or the user's own computer) is still required.
+- Repo root: `/home/claude/dark-siren-cosmology-robustness`; branch `research/four-state-cell-ledger-runner-integration-20261121`; HEAD `2b18bf95f79d236ec5b47f3e940c54b676215948`; pre-copy status in `git_status_before_backup.txt` (unchanged by this task; includes my new untracked `research_completion/`).
+- Copied: tracked, modified, untracked files and `.git` (tar stream, timestamps preserved). **809 files, 6,783,852 bytes**, structure identical; all 809 hashes match (SOURCE_ARCHIVE_HASH_AUDIT.csv).
+- Exclusions (regenerable): 335 files under `__pycache__`/`.pytest_cache`/`*.pyc`; and this directory `15_final_preservation/` itself (written after the copy; hashed in FINAL_SHA256SUMS.txt).
+- Earlier backups found in the container (not made by this task, not verified): `/home/claude/dark-siren-audit-2026-11-28/backup/` (tarball `repo_full_20261127T220442Z.tar.gz` etc.).

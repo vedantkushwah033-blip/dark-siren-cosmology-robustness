@@ -1,0 +1,16 @@
+PREFLIGHT_GIT_STATUS
+Date: 2026-12-29
+
+== dark-siren-cosmology-robustness ==
+HEAD: c0b2e83fdee072a5a26c56985d3b50d2c47e4069
+Branch: main
+Status: clean (nothing to commit, working tree clean)
+
+== finite-catalogue-research ==
+No git repository (research directory).
+
+== three-paper-final-execution_20261229 ==
+No git repository (research directory).
+
+Protected repositories: dark-siren-cosmology-robustness (main, clean).
+No branches switched, no commits, no modifications to original files.

@@ -1,0 +1,75 @@
+{
+  "experiment": "Independent high-resolution Paper 3 pseudo-target check",
+  "n_z": 4001,
+  "n_d": 1200,
+  "results": [
+    {
+      "scenario": "S0",
+      "independent_target": 69.99999470432432,
+      "independent_obj": 7.338582304991687,
+      "working_theta": [
+        -1.502960365614734e-17,
+        -3.9
+      ],
+      "pseudo_score_residual": 2.6882100529673263e-15,
+      "l1_density_distortion": 1.243755098911947e-17
+    },
+    {
+      "scenario": "S1",
+      "independent_target": 73.22929943602763,
+      "independent_obj": 7.342691039180584,
+      "working_theta": [
+        8.053900356112366e-06,
+        -3.889238235961233
+      ],
+      "pseudo_score_residual": 4.3194614551822497e-14,
+      "l1_density_distortion": 0.1666084006651623
+    },
+    {
+      "scenario": "S2",
+      "independent_target": 69.99999470432432,
+      "independent_obj": 7.338582304991687,
+      "working_theta": [
+        -0.15919505224993089,
+        -3.9,
+        1.0
+      ],
+      "pseudo_score_residual": 2.098242662116459e-14,
+      "l1_density_distortion": 6.836864407944172e-17
+    },
+    {
+      "scenario": "S3",
+      "independent_target": 72.61398771551559,
+      "independent_obj": 7.340331036258493,
+      "working_theta": [
+        0.5732177208573631,
+        -3.3185270631811328
+      ],
+      "pseudo_score_residual": 1.2947976024690888e-14,
+      "l1_density_distortion": 0.11971864653400566
+    },
+    {
+      "scenario": "S4",
+      "independent_target": 71.13599039240536,
+      "independent_obj": 7.338837864579618,
+      "working_theta": [
+        0.3589341449645931,
+        -3.762997905445234
+      ],
+      "pseudo_score_residual": 5.186823193170653e-14,
+      "l1_density_distortion": 0.048351179693891855
+    },
+    {
+      "scenario": "S5",
+      "independent_target": 71.33548403276656,
+      "independent_obj": 7.324791227514153,
+      "working_theta": [
+        -1.2781279213612713,
+        -0.23451072394459163,
+        1.2243570536323953
+      ],
+      "pseudo_score_residual": 2.002564780667626e-13,
+      "l1_density_distortion": 0.0960187680222778
+    }
+  ]
+}

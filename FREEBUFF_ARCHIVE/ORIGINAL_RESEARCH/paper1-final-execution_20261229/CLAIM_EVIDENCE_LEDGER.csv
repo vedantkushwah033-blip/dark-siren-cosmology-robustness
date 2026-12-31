@@ -1,0 +1,9 @@
+Claim_ID,Claim,Claim_type,Evidence_status,Supporting_evidence,Verification
+C1,"Fixed finite catalogue variance persists as n_e grows",Theorem,PROVED + VERIFIED,Theorem 1 + Corollary 1.1 + Experiment A,Simulation: Var(H*) ~0.58 constant while event variance falls
+C2,"Variance decomposes into catalogue + event terms",Theorem,PROVED + VERIFIED,Theorem 3 + Experiments A/B,Empirical variance matches decomposition
+C3,"Diagonal HT correction is unbiased under independent Bernoulli",Theorem,PROVED + VERIFIED,Theorem 4 + Experiment A,Coverage ~0.95 with correction
+C4,"Diagonal correction fails under clustering",Theorem + Sim,PROVED + VERIFIED,Proposition 5.1 + Experiment E,Var ratio 0.236-0.502; coverage 0.77-0.90
+C5,"Cluster jackknife is approximately calibrated",Empirical,PARTIALLY VERIFIED,3 configs only,Var ratios 0.892/0.969/1.092 within MC intervals
+C6,"Real-data pilot shows selection sensitivity",Empirical,VERIFIED (exploratory),H0 diagnostic,H0 171 vs PE 65.7
+C7,"No new theorem",Novelty,VERIFIED,Prior-art review,All results are standard survey sampling
+C8,"H0~171 is not a measurement",Scope,VERIFIED,Diagnostic tests,Catalogue-selection misspecification

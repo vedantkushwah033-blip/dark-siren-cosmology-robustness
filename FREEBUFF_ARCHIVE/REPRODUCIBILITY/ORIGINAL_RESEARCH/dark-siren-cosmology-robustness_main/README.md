@@ -1,0 +1,299 @@
+# Dark-Siren Cosmology Robustness
+
+
+- **Known-host calibration protocol:** [design, estimands, pairing, audit gates, and interpretation limits](docs/known_host_calibration_protocol.md).
+- **Known-host calibration analysis plan:** [prespecified cell summaries, paired comparisons, Monte Carlo uncertainty, and interpretation rules](docs/known_host_calibration_analysis_plan.md).
+
+A reproducible Bayesian simulation study of galaxy-catalogue incompleteness, host-population misspecification, and statistical calibration in dark-siren cosmology.
+
+**Research status (updated 2026-10-25):** several synthetic experiments and numerical audits have completed, including selection-conditioned SBC controls, fixed-truth coverage maps, prior-support and threshold sensitivity, a 21,600-row prior-threshold factorial, quadrature checks, and posterior-grid accuracy checks. These are validated only within their stated toy-model assumptions; they do not establish astrophysical realism or a real H0 measurement. See the linked experiment reports below. The most recent completed full repository test suite passed across Python 3.10, 3.11, and 3.12 on commit `01aad8cd2f7580164ba1743f1195c22f8b0f2692` in GitHub Actions run [40155206254](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/40155206254). The focused numerical-diagnostics workflow also passed on that commit in run [40155206412](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/40155206412). These results refer to that tested commit; the current README commit itself is documentation-only and has not yet had its own completed CI result verified. This test status does not mean the pending known-host calibration surface has run; no output from that experiment is claimed here.
+
+## Research question
+
+Under which controlled conditions do galaxy-catalogue incompleteness and incorrect host-population assumptions affect the bias, uncertainty, and calibration of Bayesian inference for the Hubble constant? When does explicitly modelling missing hosts help in the controlled simulations?
+
+## Scientific guardrails
+
+- Synthetic results will not be described as measurements from real gravitational-wave observations.
+- Galaxy-catalogue incompleteness and gravitational-wave detection selection are distinct effects and must not be conflated.
+- Posterior coverage, simulation-based calibration, bias, and precision are different quantities.
+- Working hypotheses are not findings; negative and inconclusive results will be reported.
+- Oracle controls that use hidden simulated galaxies are simulation-only benchmarks, not directly available corrections for real surveys.
+- No claim of novelty or publication readiness will be made without appropriate literature review and independent scrutiny.
+
+## Repository layout
+
+- `src/dark_siren_robustness/`: reusable numerical and statistical utilities.
+- `tests/`: unit and numerical-validation tests.
+- `scripts/`: reproducible simulation, artifact validation, and contrast-analysis scripts.
+- `docs/`: model assumptions, design audits, experiment protocols, and interpretation limits.
+- `.github/workflows/tests.yml`: automated test suite.
+- `.github/workflows/factorial-sensitivity.yml`: manually triggered factorial experiment and control analyses.
+
+## Setup
+
+Python 3.10 or newer is required.
+
+```bash
+python -m venv .venv
+```
+
+On Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+On macOS/Linux:
+
+```bash
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+## Current implementation
+
+The repository contains:
+- a low-redshift luminosity-distance approximation, (d_L \approx cz/H_0);
+- a numerical flat-ΛCDM luminosity-distance utility with independent quadrature tests;
+- calibration and repeated-sampling coverage utilities;
+- a nine-scenario catalogue-completeness/host-weighting experiment;
+- missing-host and full-population oracle control experiments;
+- bootstrap contrast analysis and artifact-integrity checks.
+
+These pieces are not a complete observational dark-siren inference pipeline. The toy completeness and host-population mechanisms are synthetic and are not calibrated to a real galaxy survey or gravitational-wave detection pipeline.
+
+## Running the main experiment
+
+Open the [factorial-sensitivity workflow](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/workflows/factorial-sensitivity.yml), select **Run workflow**, choose branch `main`, and initially use:
+
+- `replicates`: `500`
+- `seed`: `2026`
+
+The workflow runs nine primary scenarios, six missing-host control scenarios, and two full-population oracle scenarios. At 500 replicates per scenario, that is 8,500 per-run records across these experiments, before summary and contrast outputs. It may take several minutes.
+
+When it finishes, download the `factorial-sensitivity` artifact and preserve the raw per-run CSV files, summaries, configuration, and contrast analyses. Check that the run succeeded and inspect the outputs before writing conclusions. The 70% catalogue scenarios use fixed-size masks retaining exactly 350 of 500 galaxies; this conditions on the retained count rather than modelling uncertainty in the count of missing galaxies.
+
+See [the factorial experiment protocol](docs/factorial_sensitivity_protocol.md), [the design audit](docs/factorial_design_audit.md), and [the missing-host model audit](docs/missing_host_model_audit.md) for details and limitations.
+
+## Cosmological distance-model extension
+
+A flat-ΛCDM distance function and numerical tests have been added. The matched flat-ΛCDM versus low-redshift distance-model experiment has been implemented and run, and the joint distance-model × host-mixture experiment has completed with an independent artifact audit. See [cosmological-model robustness results](docs/cosmological_model_robustness_results_2026-10-24.md), [joint distance-model and host-mixture results](docs/joint_distance_model_host_mixture_results_2026-10-24.md), and [posterior-grid resolution audit](docs/joint_grid_resolution_audit_results_2026-10-24.md). These are synthetic diagnostics; they do not constitute an observational dark-siren analysis. The initial protocol fixes Ωm = 0.3; it does not marginalize over matter-density uncertainty. See [the cosmological-model robustness protocol](docs/cosmological_model_robustness_protocol.md). The separate [selection-normalization protocol](docs/selection_normalization_protocol.md) defines a toy detection-selection extension. The analytic implementation and numerical tests are in `src/dark_siren_robustness/selection.py`. The current repository also contains [selection-conditioned SBC results](docs/selection_sbc_audit_results.md), [paired fixed-truth results](docs/selection_paired_comparison_results.md), [prior sensitivity results](docs/selection_prior_sensitivity_results.md), [nonzero lower-threshold results](docs/nonzero_lower_threshold_results.md), and [lower-threshold sensitivity results](docs/lower_threshold_sensitivity_results.md), [fixed-truth coverage-map results](docs/fixed_truth_coverage_map_results.md), and [single-host SBC results](docs/single_host_selection_sbc_results.md). The fixed-truth coverage map and single-host selection-conditioned SBC control have now run; see [fixed-truth coverage-map results](docs/fixed_truth_coverage_map_results.md) and [single-host SBC results](docs/single_host_selection_sbc_results.md). The adaptive-quadrature normalization check is documented in [selection quadrature audit results](docs/selection_quadrature_audit_results.md). The multi-resolution comparison is implemented in [the grid-refinement script](scripts/run_selection_grid_refinement.py), with results emitted as a schema-checked CSV and tested in [the grid-refinement workflow](.github/workflows/selection-grid-refinement.yml). and automated by [the quadrature audit workflow](.github/workflows/selection-quadrature-audit.yml). These are controlled toy-model audits, not a complete observational dark-siren inference pipeline or a real detector model.
+
+
+## Prior-support × detection-threshold factorial experiment
+
+A separate paired experiment varies three prior intervals, four assumed detection thresholds, three fixed synthetic truths, and corrected versus uncorrected inference. Read the [prespecified protocol](docs/prior_threshold_factorial_protocol.md) before interpreting any output. The full protocol run uses 300 replicates per truth, a 4,001-point posterior grid, and seed 20261028; it is distinct from the older factorial-sensitivity workflow above.
+
+To launch the full factorial run, open the [full prior-threshold factorial workflow](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/workflows/full-prior-threshold-factorial.yml), choose **Run workflow**, and use the protocol settings. The workflow is manually dispatched; editing or committing code does not launch the full experiment. A successful run should generate 21,600 raw rows, 72 summary rows, and 396 paired-contrast rows, plus `experiment_manifest.json`. These are expected counts, not claims that a full run has already completed. Inspect the run conclusion and download the artifacts before reporting results.
+
+## Posterior-grid numerical sensitivity
+
+A reproducible grid-resolution audit now compares the same simulated observations at 2,001-, 4,001-, and 8,001-point (H_0) grids for all four distance/host-mixture arms. It reports posterior median and interval-endpoint differences relative to the 8,001-point reference grid. The workflow runs 30 replicates per design cell and archives the raw posterior summaries and comparison table. This tests numerical discretization sensitivity only; it does not add observational realism. See [the audit script](scripts/run_joint_grid_resolution_audit.py), [its tests](tests/test_joint_grid_resolution_audit.py), and [the automated workflow](.github/workflows/joint-grid-resolution-audit.yml). Results should be interpreted only after that workflow succeeds and its artifact is inspected.
+
+## Interpretation limits
+
+The current simulations use a simplified low-redshift relation in the original inference experiment, a Gaussian distance likelihood, a finite (H_0) grid, and a generated galaxy population. Redshift-dependent missingness is a designed stress test, not a calibrated survey selection function. A passing test suite establishes only the software properties actually covered by tests; it does not establish scientific realism or the truth of any hypothesis.
+
+The fixed-truth coverage map uses a bounded uniform prior (H_0\in[50,90]). When the true value is near either edge, posterior credible intervals are constrained by the prior support; pointwise frequentist coverage can therefore be poor even when the selection-conditioned likelihood is implemented correctly. This is a property of the bounded inferential setup that must be reported, not hidden by changing the data-generating process. The prior-predictive SBC audit and fixed-truth coverage map answer different questions and must not be treated as interchangeable validation tests. Coverage fractions are Monte Carlo estimates; consult their Wilson intervals before interpreting small differences between methods.
+
+The Wilson interval helper explicitly returns exact boundary values for zero successes and all successes. Independent adaptive quadrature checks are being added to compare posterior normalization from grid integration against a separate numerical integration route. Their status must be verified from the corresponding GitHub Actions run before claiming that check passed.
+
+## Citation
+
+There is no formal release or validated research result to cite yet. A citation file and formal release can be added once the authorship, version, and intended citation are settled.
+
+
+### Recent validation notes
+
+- [Validation status as of 2026-10-24](docs/validation_status_2026-10-24.md): distinguishes verified software checks from outstanding experiment and scientific-validation work.
+- [Project use and intended audience](docs/project_use_and_audience.md): explains appropriate use cases and explicitly states what the synthetic study cannot establish.
+- [Raw grid-refinement artifact reanalysis](docs/grid_refinement_artifact_reanalysis_2026-10-24.md): inspects the archived 21,600-fit artifact, quantifies paired discrepancies across grid sizes, and documents the extreme upper-95% tail case and targeted finer-grid follow-up.
+- [Factorial experiment interpretation plan](docs/factorial_experiment_interpretation_plan.md): predefines how bias, RMSE, interval coverage, widths, paired contrasts, and Monte Carlo uncertainty will be interpreted without overstating the synthetic results.
+
+The raw-artifact reanalysis finds that typical posterior-median discrepancies are small, but tail credible endpoints can be more grid-sensitive. In the worst identified case, the upper 95% endpoint changes by 0.13045 between 1,001 and 4,001 grid points; a targeted 64,001-point follow-up approaches approximately 60.710 for that specific synthetic observation. This is not a universal error bound. Do not describe the grid as uniformly converged until prespecified accuracy criteria have been assessed across relevant cases.
+
+### Posterior grid refinement
+
+The completed deterministic grid-refinement audit and its interpretation are documented in [grid-refinement results](docs/selection_grid_refinement_results.md). The workflow compared 1,001-, 4,001-, and 8,001-point posterior grids for three fixed toy observations; it should not be interpreted as a universal error guarantee.
+
+
+### Prior-support sensitivity
+
+A paired sensitivity experiment reuses the same detected synthetic observations across three prior intervals. See the [prior-support sensitivity protocol](docs/prior_support_sensitivity_protocol.md); numerical conclusions will be added only after the CI artifacts are inspected.
+
+
+### Prior-support sensitivity results
+
+The completed paired prior-support audit found substantial sensitivity near the hard prior boundaries. See [prior-support sensitivity results](docs/prior_support_sensitivity_results.md) for coverage with Wilson intervals, bias, RMSE, and limitations. These are synthetic-model results and do not establish an optimal prior.
+
+
+### Posterior interval-width sensitivity
+
+The companion audit quantifies changes in 68% and 95% posterior interval widths across prior supports, paired on identical observations. See the [interval-width sensitivity protocol](docs/prior_interval_width_sensitivity_protocol.md). Results are provisional until the corresponding CI artifacts are inspected.
+
+
+Validated interval-width results are documented in [prior interval-width sensitivity results](docs/prior_interval_width_sensitivity_results.md). The experiment and artifact checks passed on Python 3.10, 3.11, and 3.12; results remain specific to the synthetic model.
+
+
+The [joint prior-performance scorecard protocol](docs/joint_prior_scorecard_protocol.md) combines coverage, bias, RMSE, and credible-interval width across prior supports. Its results remain specific to the synthetic model.
+
+
+### Joint prior-performance scorecard results
+
+The completed joint scorecard compares bias, RMSE, fixed-truth coverage with Wilson intervals, and posterior interval widths across the tested prior supports and both inference methods. See [validated scorecard results](docs/joint_prior_scorecard_results.md). The scorecard workflow passed on Python 3.10, 3.11, and 3.12; these results are synthetic-model diagnostics, not observational H0 measurements.
+
+
+### Coverage-transition map
+
+A denser paired fixed-truth experiment tests nine true values from 52 to 88 and compares the original [50,90] prior with [40,100], reusing each generated observation across prior supports. It reports bias, RMSE, 68%/95% coverage with Wilson intervals, and interval widths. See [coverage-transition protocol](docs/coverage_transition_map_protocol.md) and [validated results](docs/coverage_transition_map_results.md). This remains a synthetic diagnostic, not an observational H0 analysis.
+
+
+### Paired method contrasts with bootstrap uncertainty
+
+The coverage-transition experiment now reports corrected-minus-uncorrected paired differences for posterior medians, absolute/squared errors, 68%/95% interval widths, and coverage indicators, with percentile-bootstrap 95% intervals. See the [paired contrast results](docs/paired_method_contrast_results.md). The workflow uploads `paired_method_contrasts.csv` with the per-run and summary artifacts. All findings are conditional on the synthetic model and should not be generalized directly to real LVK data.
+
+
+### Detection-threshold misspecification
+
+A new paired experiment generates detected observations under a 120 Mpc toy threshold and compares selection-corrected inference using the correct threshold against deliberately incorrect assumed thresholds (150, 180, and 210 Mpc). The [protocol](docs/threshold_misspecification_protocol.md) documents the design and paired bootstrap contrasts; CI uploads per-run, summary, and paired-contrast CSV artifacts. This remains a synthetic model, not a real detector-selection function.
+
+
+**Threshold misspecification results:** [recomputed performance summaries and paired-bootstrap contrasts](docs/threshold_misspecification_results.md). These are synthetic-model results, not real LVK measurements. The report is based on the successful per-run artifact; the workflow upload-path fix is being validated separately.
+
+
+### Prior-support × detection-threshold factorial audit
+
+The [factorial protocol](docs/prior_threshold_factorial_protocol.md) defines a paired experiment varying three prior intervals, four assumed detection thresholds, three true H0 values, and both corrected/uncorrected methods. It reports coverage Wilson intervals and paired bootstrap contrasts. The experiment is a synthetic toy-model sensitivity analysis, not a real detector model; results should be interpreted only after inspecting the generated artifacts and CI status.
+
+
+### Prior-support × detection-threshold factorial artifact review
+
+The compact CI artifacts have been downloaded and audited for row counts, expected configuration coverage, finite numeric values, and interpretation risks. The artifact review documents selected provisional results and limitations; the compact run is a smoke test, not the full 300-replicate analysis. See [artifact review and compact-run diagnostics](docs/prior_threshold_factorial_results.md). Do not present the compact CI results as final or observational H0 measurements.
+
+
+A follow-up [paired-contrast interpretation audit](docs/prior_threshold_factorial_contrast_interpretation.md) explains the uncorrected-threshold invariance, selected paired differences, zero-width bootstrap intervals, multiplicity caveats, and limitations of the compact run.
+
+
+### Paired-bootstrap runtime improvement
+
+The factorial experiment's percentile bootstrap now resamples paired differences in bounded vectorized batches of 256 draws. This preserves the paired-resampling definition while avoiding a Python-level loop for every bootstrap draw and limiting temporary array memory. The random-number stream and exact numerical bootstrap endpoints can differ from earlier script revisions because vectorized sampling consumes random draws differently; comparisons must therefore be tied to the script commit and seed, not assumed bitwise identical across revisions. The change does not alter the experiment's synthetic-model scope or increase the effective sample size.
+
+
+### Additional regression tests for the factorial audit
+
+The focused tests now verify that all uncorrected posterior summaries (median and 68%/95% interval endpoints) remain invariant across assumed-threshold labels, and exercise paired-bootstrap determinism on a small complete matched fixture. These checks complement the end-to-end compact experiment test and guard against accidental changes to the paired design.
+
+
+### Full-resolution factorial workflow
+
+A manually dispatched workflow is available at `.github/workflows/full-prior-threshold-factorial.yml`. From GitHub's **Actions** tab, select **Full prior-threshold factorial experiment** and choose 300 replicates, a 4,001-point grid, and seed `20261028` for the protocol-default run. The workflow runs focused regression tests, executes the factorial script, independently recomputes summary metrics/Wilson intervals and paired mean contrasts from the raw rows using `scripts/validate_prior_threshold_factorial.py`, checks expected CSV row counts and finite numeric values, and uploads all three CSV artifacts for 90 days. It is not automatically dispatched by this documentation commit; a user must explicitly start the workflow in GitHub Actions. The workflow's successful completion and its artifact contents must be verified before the full run is described as complete.
+
+
+### Full numerical grid-convergence workflow
+
+The manually dispatched workflow `.github/workflows/grid-refinement-full.yml` runs the matched-observation grid audit on 1,001-, 2,001-, and 4,001-point posterior grids. From **Actions → Grid refinement numerical convergence audit**, choose 200 replicates and seed `20261030` for the protocol default. It runs the focused test, checks expected row counts and finite numeric values, and uploads per-run and cell-summary CSVs for 90 days. This workflow is independent of the prior-threshold factorial workflow; passing one does not establish convergence in the other analysis.
+
+
+### Grid-refinement regression hardening
+
+The grid-refinement tests additionally check the ordering of posterior credible-interval endpoints, finiteness of all five reported posterior summaries, reuse of the exact same simulated distance observation across grid resolutions and weighting choices, and consistency of median/95th-percentile/maximum discrepancy summaries. These are structural integrity checks; they do not assert that the grid error is scientifically negligible. Numerical adequacy must be judged from the actual full-run discrepancy distributions against a prespecified tolerance.
+
+
+The completed 200-replicate grid-refinement run is documented in [the full convergence results and interpretation](docs/grid_refinement_full_results.md). Typical discrepancies were small, but one upper-95%-endpoint maximum was materially larger than the rest and requires case-level inspection before claiming uniform convergence.
+
+
+### Targeted upper-tail convergence diagnostic
+
+The worst upper-95% endpoint discrepancy from the archived grid audit can be reproduced independently with:
+
+```bash
+python scripts/run_targeted_grid_convergence.py --output results/targeted-grid-convergence.csv
+```
+
+This fixed synthetic observation is evaluated on 1,001 through 64,001 grid points, with posterior summaries written to a CSV. A focused regression test checks credible-interval ordering and the decrease in successive upper-endpoint changes. The test is a case-specific numerical diagnostic, not a universal convergence guarantee; the full design must still be evaluated against a tolerance specified before examining results. The script's output should be retained as an artifact before making numerical-accuracy claims.
+
+
+### Prospective grid-accuracy criteria
+
+The independent numerical acceptance protocol is documented in [`docs/prospective_grid_accuracy_protocol.md`](docs/prospective_grid_accuracy_protocol.md). It defines cell-level percentile limits, a per-case guardrail, targeted refinement requirements, and normalization checks. These criteria were written after the previous audit, so they must be applied to a new run and must not be described as preregistered for the earlier results.
+
+
+### Independent full-design grid-accuracy result
+
+The 200-replicate audit with seed 20261101 completed for 36 design cells and passed all 180 cell-level 95th-percentile checks for the five posterior summaries; no individual discrepancy exceeded the 0.05 refinement guardrail. See the artifact-backed [independent grid-accuracy assessment](docs/independent_grid_accuracy_assessment_seed20261101.md) and [GitHub Actions run](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/40091695141). The normalization-checked rerun also recomputed posterior area on the prior support for all 21,600 fits using the same trapezoidal rule as the inference routine (maximum absolute area error 4.44e-16; zero failures at 1e-8 tolerance). This is a consistency check, not independent-quadrature validation. These checks do not establish repeated-sampling coverage, prior robustness, or scientific/astrophysical realism.
+
+### Full prior-threshold factorial: audited results (2026-10-24)
+
+The full 300-replicate, 4,001-point prior-support × assumed-detection-threshold run completed successfully and its raw artifact was inspected. See [the artifact audit and quantitative results](docs/full_prior_threshold_factorial_results_2026-10-24.md) and [the successful Actions run](https://github.com/vedantkushwaha033-blip/dark-siren-cosmology-robustness/actions/runs/40098731627). The artifact contains 21,600 per-run rows, 72 summary rows, 396 paired contrasts, and a runtime manifest. Initial results show strong prior-boundary dependence and no uniform advantage for the selection-corrected method; the document reports reference-cell paired effects and caveats. These remain synthetic-model diagnostics, not observational H0 measurements or evidence that the toy model is astrophysically realistic.
+
+### Cross-experiment scientific synthesis
+
+The [cross-experiment synthesis of selection normalization and prior-boundary effects](docs/cross_experiment_selection_and_prior_synthesis_2026-10-24.md) reconciles the prior-predictive SBC controls with fixed-truth coverage and prior-support experiments, distinguishes supported toy-model conclusions from untested claims, and prioritizes the next validation experiments. This is a synthesis of existing results, not a new simulation or observational result.
+
+### Known-host calibration surface (workflow added; results pending)
+
+The [prespecified protocol](docs/known_host_calibration_surface_protocol.md), [known-host calibration script](scripts/run_known_host_calibration_surface.py), [independent raw-record auditor](scripts/audit_known_host_calibration_surface.py), and [focused tests](tests/test_known_host_calibration_surface.py) plus [auditor integration tests](tests/test_audit_known_host_calibration_surface.py) isolate a single supplied host and vary nine fixed H0 truths across four fractional distance-noise levels. The analysis reports fixed-truth coverage with Wilson intervals, posterior-median and posterior-mean errors, RMSE, interval widths, posterior pulls, and prior-edge diagnostics. The manually dispatchable [workflow](.github/workflows/known-host-calibration-surface.yml) checks out the simulator at a pinned commit, independently recomputes summaries from raw records, verifies paired noise draws and provenance, hashes the inputs, and uploads the audit report with the raw data. NumPy 2.0 or newer is required because the pinned simulator uses `numpy.trapezoid`. Default design: 300 replicates per truth/noise cell (10,800 raw rows; 36 summary cells). The truths at H0 = 50 and 90 lie exactly on the prior boundaries [50, 90], so boundary behavior must be interpreted separately from interior-truth calibration. This is a synthetic one-host diagnostic, not a real gravitational-wave measurement. **Do not cite numerical findings until the workflow has run and its artifact has been independently checked.**
+
+### Single-host fixed-truth selection control
+
+The [protocol](docs/single_host_fixed_truth_control_protocol.md), [implementation](scripts/run_single_host_fixed_truth_control.py), [focused tests](tests/test_single_host_fixed_truth_control.py), and [artifact-backed results](docs/single_host_fixed_truth_control_results_2026-10-24.md) are available. The workflow completed successfully; its 2,700 paired observations show severe edge undercoverage even in a one-host toy model and truth-dependent effects of selection correction. See the linked report for scope limits and uncertainty. The result does not isolate a unique cause or establish realistic detector behavior.
+
+### Numerical grid convergence audit
+
+The [numerical-grid diagnostic audit](docs/numerical_grid_diagnostic_audit_2026-10-24.md) records the successful cross-version numerical-diagnostics workflow and its artifact inspection. It distinguishes computational-grid stability from changing the prior itself, and notes that tail quantiles can converge more slowly than posterior medians in a targeted edge case.
+
+The [single-host fixed-truth control](scripts/run_single_host_fixed_truth_control.py) and [focused tests](tests/test_single_host_fixed_truth_control.py) implement the previously prespecified protocol in [the protocol document](docs/single_host_fixed_truth_control_protocol.md). The manually dispatchable [GitHub Actions workflow](.github/workflows/single-host-fixed-truth-control.yml) runs 300 observations at each of nine fixed truths, compares paired corrected and uncorrected inference, and emits raw rows, coverage summaries with Wilson intervals, paired absolute-error bootstrap intervals, and a runtime manifest. Results are not claimed until that workflow completes and its artifact is checked.
+
+
+The single-host fixed-truth control has completed successfully: [results and paired uncertainty analysis](docs/single_host_fixed_truth_control_results_2026-10-24.md), [workflow run](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/40099867069), and artifact digest recorded in the report. Results reinforce that selection correction is truth-dependent and that severe edge undercoverage persists in the one-host control; this does not establish a unique cause or realistic detector behavior.
+
+
+### Matched host-structure control
+
+The [matched host-structure protocol](docs/matched_host_structure_control_protocol.md) specifies a paired experiment in which detected distances are generated from a two-host mixture and the same observations are analysed using the two-host model and a collapsed weighted-mean-redshift model, with and without the toy selection normalization. The implementation, focused tests, and [GitHub Actions workflow](.github/workflows/matched-host-structure-control.yml) produce per-run observations, coverage summaries, and paired bootstrap uncertainty. Results should be cited only after the workflow completes and its uploaded artifact is inspected. This is a synthetic model-compression diagnostic, not an observational H0 measurement.
+
+
+### Next prespecified sensitivity experiment
+
+The [host-mixture and detection-threshold sensitivity protocol](docs/host_mixture_threshold_sensitivity_protocol.md) prespecifies a 108-cell factorial varying fixed truth, host-redshift separation, intrinsic host weights, and the upper detection threshold. It defines paired model contrasts, bootstrap uncertainty, analytic detected-host-fraction checks, raw-to-summary validation, and numerical-grid checks. **This is protocol-only at present:** implementation and results are not yet available, and no findings are claimed from this proposed experiment.
+
+
+### Host-mixture × detection-threshold sensitivity factorial (implementation added)
+
+The prespecified [protocol](docs/host_mixture_threshold_sensitivity_protocol.md) now has an implementation in [`scripts/run_host_mixture_threshold_sensitivity.py`](scripts/run_host_mixture_threshold_sensitivity.py), focused tests in [`tests/test_host_mixture_threshold_sensitivity.py`](tests/test_host_mixture_threshold_sensitivity.py), and a [GitHub Actions workflow](.github/workflows/host-mixture-threshold-sensitivity.yml). The design crosses four fixed truths, three host-redshift pairs, three intrinsic-weight pairs, and three upper detection thresholds (108 cells; 300 detected observations per cell). The [completed results report](docs/host_mixture_threshold_sensitivity_results_2026-10-24.md) records the independent audit, equal-cell summaries, paired contrasts, grid-sensitivity check, and limitations. The [factorial workflow](https://github.com/vedantkushwaha033-blip/dark-siren-cosmology-robustness/actions/runs/40101614384) and [Python 3.10/3.11/3.12 test suite](https://github.com/vedantkushwaha033-blip/dark-siren-cosmology-robustness/actions/runs/40101614170) both succeeded.
+
+
+## Cosmological distance-model robustness
+
+The first paired distance-model experiment is complete and its artifact has been independently audited. It generates synthetic one-host distances under flat \u039bCDM with fixed \u03a9m = 0.3 and compares matched flat-\u039bCDM inference against the deliberately mismatched low-redshift approximation. The design uses three fixed H0 truths, six redshifts, 200 paired replicates per truth/redshift cell, a fixed [40, 100] prior, and a documented Gaussian distance-noise rule. The experiment produced 7,200 posterior rows, 36 summary rows, and 18 paired contrasts; all summary metrics and all 5,000-draw bootstrap intervals were independently recomputed from the raw artifact and matched to floating-point precision.
+
+See the [prespecified protocol](docs/cosmological_model_robustness_protocol.md), [implementation](scripts/run_cosmological_model_robustness.py), [cosmology-aware inference primitives](src/dark_siren_robustness/cosmological_inference.py), and [artifact-backed results and independent audit](docs/cosmological_model_robustness_results_2026-10-24.md). The successful [Cosmological model robustness workflow](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/40115709336) uploaded the artifact with digest `sha256:0cb8c5fbfe234ce75d6752460e7708b73f8ae8708d5a29baccc5aa66299b8fde`.
+
+In this simulator, low-redshift inference increasingly underestimates H0 as redshift increases, and its interval coverage degrades severely at moderate/high redshift; matched flat-\u039bCDM inference remains substantially better calibrated across the tested range. These findings are specific to a simplified Gaussian-distance diagnostic, not a real gravitational-wave measurement or a complete hierarchical dark-siren analysis. The experiment does not include realistic detector selection, catalogue incompleteness, host-population uncertainty, or marginalization over \u03a9m. The full repository test workflows were still running at the last check; their status must be verified independently before claiming the entire test suite passes.
+
+
+### Next joint experiment: distance model × host-mixture structure
+
+The [joint distance-model × host-mixture protocol](docs/joint_distance_model_host_mixture_protocol.md) prespecifies a paired 27-cell, 8,100-observation synthetic experiment. It separates distance-relation mismatch from collapsing a two-host mixture to one effective redshift, and defines a difference-in-differences interaction contrast. **Protocol only:** implementation, execution, independent artifact audit, and results are not yet complete; no findings are claimed from this planned experiment.
+
+
+### Joint distance-model × host-mixture experiment
+
+The initial paired implementation, smoke tests, and CI workflow are committed. The planned design has 27 cells and 8,100 shared synthetic observations analyzed by four inference arms (32,400 posterior rows). It includes paired contrasts for distance-model mismatch and host-mixture collapse, plus a difference-in-differences interaction contrast. This is still a validation-in-progress stage: do not treat results as findings until the workflow succeeds and raw artifacts are independently audited. See the [protocol](docs/joint_distance_model_host_mixture_protocol.md), [runner](scripts/run_joint_distance_model_host_mixture.py), [tests](tests/test_joint_distance_model_host_mixture.py), and [workflow](.github/workflows/joint-distance-host-mixture.yml).
+
+
+## Completed factorial sensitivity experiment
+
+The nine-scenario factorial study and all three oracle controls completed successfully on 2026-10-24. The final artifact contains 4,500 main factorial records, 3,000 missing-host control records, 1,000 full-population oracle records, and 500 known-host oracle records plus paired bootstrap contrasts. Independent post-download checks reproduced core summary statistics to floating-point precision and verified exact event/posterior equality across the paired full-population masks. The main result is substantial overcoverage (nominal 68% intervals covered 93.2–95.6%; nominal 95% intervals covered 99.2–100%). In a paired 500-replicate comparison, known-host minus full-population 68% coverage was −19.4 percentage points (paired bootstrap 95% interval −23.4 to −15.4 points); 95% coverage was −1.4 points (−2.6 to −0.4). Mean 68% and 95% widths narrowed by 5.38 and 6.04 km s⁻¹ Mpc⁻¹, while mean absolute posterior-median error increased by 0.80 (0.45 to 1.16). This indicates candidate-host mixture ambiguity is a major source of overcoverage, while residual overcoverage remains even with the true host supplied. Treat these outputs as a calibration warning, not evidence of calibrated precision. See the [audited results report](docs/factorial_sensitivity_results_2026-10-24.md) and [successful workflow](https://github.com/vedantkushwah033-blip/dark-siren-cosmology-robustness/actions/runs/40142824335).
+
+The oracle runner's `median_bias` definition has since been standardized to match the main factorial's median-of-errors definition, with regression tests added. The historical artifact remains unchanged; rerun the workflow before using corrected oracle median-bias values. This is a synthetic model study, not an observational H0 measurement.
+
+## Latest validation milestone
+
+The full test suite passed on Python 3.10, 3.11, and 3.12. The joint distance-model × host-mixture experiment passed its independent output audit, and the posterior-grid resolution audit completed successfully. Read the [validation milestone report](docs/validation_milestone_2026-10-24.md) for run links, counts, numerical findings, and limitations. These results are synthetic diagnostics, not an observational H0 measurement.

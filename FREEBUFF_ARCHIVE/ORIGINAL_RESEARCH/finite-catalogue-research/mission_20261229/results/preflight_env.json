@@ -1,0 +1,82 @@
+{
+  "workspace_root": "C:\\Users\\vedant\\.config\\freebuff-desktop\\local-projects\\26e914f2-a7a6-4da2-9bf5-1f81fe7160a8",
+  "finite_catalogue_research_exists": true,
+  "finite_catalogue_is_git": false,
+  "old_files": {
+    "00_EXISTING_WORK_AUDIT.md": "03f40d8de2f12d70d6baa154679fc6bbddb9458859195cfe10d615d09b56c3bf",
+    "01_CLAIM_EVIDENCE_LEDGER.csv": "2b9046bb749c3afd2fdb8d27798063dc6fbc86ebaed28b4388d6e3e9d086ed7d",
+    "02_FORMAL_MODEL.md": "08fa1f568fa63311a6fc300fc38c33f297d68d5a0edb72bcd9699b062338dd7c",
+    "03_COMPLETE_PRIOR_ART_REVIEW.md": "f6c1fd0ab1e55c06ccda5e1340c50d8ca7efdcd14c7a2e399963ed9e7f975ca1",
+    "04_NOVELTY_COMPARISON_MATRIX.csv": "275ff9c1e76a1de92f335f9010503b6d4f68af8d20b74d2e9db0c0e1a7695c9f",
+    "05_THEOREM_STATEMENTS.md": "d62393457da9f9e9483f3584c6f6eadfa8cb2ce8726d11c7c6805a19f5ea93cb",
+    "06_COMPLETE_PROOFS.md": "09b1b9f8cddb36eea00ff060d2f0322a892a68935c59334ecd630bad7f0cf09d",
+    "07_COUNTEREXAMPLES_AND_LIMITATIONS.md": "ee098aba83b36ae0d1d99b77a44a82bee74009728152540268a4fea9776b7a18",
+    "08_NEW_INFERENCE_METHOD.md": "6460709be763e29e9e55513a69f181f8508c40dcd3eaef09bc6d636e4718d7bd",
+    "09_SIMULATION_PROTOCOL.md": "ab068e81802c83827b680a3e8c8c8fe11687cbb1d556d861f1c877fdbcdc7fe5",
+    "10_SIMULATION_RESULTS.md": "d6da2fd148fff53718b54a593a5be63a19204681a304ef12782a78426636ed32",
+    "11_REALISTIC_ASTRONOMICAL_VALIDATION.md": "6dbd304f1ccea94391fc857213f4f404d12bf62295ed1e140224b0abd7130b7b",
+    "12_REPRODUCIBILITY_AUDIT.md": "171a0cb1ccf916626e637796ff2d7550d6410c1d36d2e8a15ae0697a14510324",
+    "13_JOURNAL_READINESS_REPORT.md": "614e5afd7178de0a43ccd60483ffcb8bfd517ea743839572c62235f7ceca0d84",
+    "14_FINAL_GO_NO_GO_DECISION.md": "b3b7fdd5cabecc777221d7ba74c141832854906167732cef1d6aea402dbe6563"
+  },
+  "old_code_hashes": {
+    "check_core.py": "e09ee0e82ef70328cdc3d6a004d05f1b8d918be2ce64c22cb9bc8b97c5cf55ca",
+    "check_core2.py": "7d0ecab0207aa72084677e3369fa1a7c2f4ad62aa73b7b7860a1fe6c0c42e615",
+    "check_core3.py": "425dfa3d0feca970e7e4b430bd621b2d73468f357568a9391a182ed3a074c214",
+    "check_scaling.py": "c236118d8783d7008f5d3fec0ce6ba482c221d9b3a994ae3ea423fed6fae4ae8",
+    "diag_H.py": "b80fbc272f010fe4f15642a999cfc8b8df74654cb1fa2c9b4c65d0197a240069",
+    "run_experiments.py": "7e2547e8770ee5d6ed59b62e293ffb8c4c427b17e211adde53bbd30c021bf063",
+    "sim_core.py": "f547e6a4525b31c6bee982e30eca8e92f0fc1109f6cf0bf2ab9a6ba9af4def5d"
+  },
+  "main": {
+    "head": "c0b2e83fdee072a5a26c56985d3b50d2c47e4069",
+    "branch": "main",
+    "status": []
+  },
+  "worktree61": {
+    "head": "61e97a54ff679d741fc32812eac2d9829d20ad76",
+    "branch": "HEAD",
+    "status": [
+      "?? programme_20261226/",
+      "?? research/project_completion/scripts/__pycache__/",
+      "?? src/dark_siren_robustness/__pycache__/"
+    ]
+  },
+  "modular": {
+    "head": "5afeaa0d8527a5cebccad83377ff09b6207f1428",
+    "branch": "HEAD",
+    "status": [
+      "?? research/bayesian_modular_calibration/computational_audit_20261228/",
+      "?? research/bayesian_modular_calibration/tier0_exact_verification_20261228/"
+    ]
+  },
+  "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "executable": "C:\\Users\\vedant\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.1.0",
+  "matplotlib": "3.11.2",
+  "paper1_branch": {
+    "ref": "origin/research/paper1-independent-artifact-audit-20261205",
+    "tip": "fadbd58b1298e5148467de4af7ea20dee9d9b665",
+    "files": {
+      "research/paper1/PAPER1_CURRENT_STATUS_2026-12-05.md": "6f5d00d2a8f4d53d588e1e3dd8e9d87df5d82ceb",
+      "research/paper1/EXPERIMENT_LEDGER_2026-12-05.csv": "50c59b2c6760af49ab1ecc36bc52a41b99cdc49a",
+      "research/paper1/README.md": "1975bc54d275ca6fdda4b8142d651a684974d21a"
+    },
+    "titles_first_lines": {
+      "research/paper1/PAPER1_CURRENT_STATUS_2026-12-05.md": [
+        "# Paper 1 \u2014 Current Research Status",
+        "",
+        "**Date:** 2026-12-05  ",
+        "**Working title:** Robust Galaxy-Host Reconstruction for Dark-Siren Cosmology under Catalogue Incompleteness  "
+      ],
+      "research/paper1/README.md": [
+        "# Paper 1 \u2014 Robust Galaxy-Host Reconstruction for Dark-Siren Cosmology under Catalogue Incompleteness",
+        "",
+        "This directory is exclusively for Paper 1. Work on Paper 2 (finite-population validation uncertainty) and Paper 3 (Bayesian missing-population hierarchy) is outside this research branch.",
+        ""
+      ]
+    }
+  }
+}

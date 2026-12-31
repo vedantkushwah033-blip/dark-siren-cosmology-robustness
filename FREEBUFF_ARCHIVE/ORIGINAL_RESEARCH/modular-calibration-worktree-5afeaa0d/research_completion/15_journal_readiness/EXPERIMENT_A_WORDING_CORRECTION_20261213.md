@@ -1,0 +1,4 @@
+# Correction (2026-12-13), authorised by the researcher
+ISS-002: earlier files here described "Experiment A" as *frozen* and *numerically validated*. No raw replicate-level files or generator for the 360,000 fits exist in any ref (ISS-001), so Experiment A is **REPORTED, NOT REPRODUCED** and must not be cited as evidence.
+Edited on this branch only (the earlier branches and Git history are unchanged): 01_PROJECT_RECONSTRUCTION.md, 10_LITERATURE_AND_NOVELTY_AUDIT.md, 16_CLAIM_EVIDENCE_MATRIX.csv (C11, C12), 18_FINAL_RESEARCH_TRANSFORMATION_REPORT.md, 20_REPRODUCIBILITY_AND_PRESERVATION_REPORT.md. Use `git diff` against the parent commit for the exact changes.
+Not located in the tree: deliverables/02_MATHEMATICAL_STATISTICAL_AUDIT.md §D and 05_UNRESOLVED_ISSUES_FOR_AUTHOR.md item 7 (named in ISS-002); those files are not tracked in this repository, so they could not be corrected here.

@@ -1,0 +1,26 @@
+scenario {'m': 2, 'f': 0.25, 'mixed': False, 'seed': 20270104}
+ m=2 f=0.25 mixed=False rep 20/60
+ m=2 f=0.25 mixed=False rep 40/60
+ m=2 f=0.25 mixed=False rep 60/60
+scenario {'m': 4, 'f': 0.25, 'mixed': False, 'seed': 20270105}
+ m=4 f=0.25 mixed=False rep 20/60
+ m=4 f=0.25 mixed=False rep 40/60
+ m=4 f=0.25 mixed=False rep 60/60
+scenario {'m': 8, 'f': 0.25, 'mixed': False, 'seed': 20270106}
+ m=8 f=0.25 mixed=False rep 20/60
+ m=8 f=0.25 mixed=False rep 40/60
+ m=8 f=0.25 mixed=False rep 60/60
+scenario {'m': 16, 'f': 0.25, 'mixed': False, 'seed': 20270107}
+ m=16 f=0.25 mixed=False rep 20/60
+ m=16 f=0.25 mixed=False rep 40/60
+ m=16 f=0.25 mixed=False rep 60/60
+scenario {'m': 8, 'f': 0.5, 'mixed': False, 'seed': 20270108}
+ m=8 f=0.5 mixed=False rep 20/60
+ m=8 f=0.5 mixed=False rep 40/60
+ m=8 f=0.5 mixed=False rep 60/60
+scenario {'m': 8, 'f': 0.25, 'mixed': True, 'seed': 20270109}
+ m=8 f=0.25 mixed=True rep 20/60
+ m=8 f=0.25 mixed=True rep 40/60
+ m=8 f=0.25 mixed=True rep 60/60
+done elapsed 127.8345217704773
+EXIT=0

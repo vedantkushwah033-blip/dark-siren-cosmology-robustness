@@ -1,0 +1,6 @@
+component,H0_median
+PE redshift self-pairing (baseline),65.67972682886159
+Host z with median dL (point),122.11877881814578
+"Raw pair weighting (host z, no Jacobian)",113.18694296948769
+"Flat-prior pair weighting (host z, Jacobian)",170.90756212793616
+Flat-prior uniform weights,169.78769313567784

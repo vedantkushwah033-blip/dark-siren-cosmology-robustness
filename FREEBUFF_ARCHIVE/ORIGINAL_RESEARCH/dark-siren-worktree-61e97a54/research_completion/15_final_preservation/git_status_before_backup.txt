@@ -1,0 +1,23 @@
+ M scripts/audit_quadratic_five_arm_cell.py
+ M scripts/audit_quadratic_five_arm_replicates.py
+ M scripts/run_quadratic_five_arm_cell.py
+ M scripts/run_quadratic_five_arm_replicates.py
+ M src/dark_siren_robustness/cell_execution.py
+ M src/dark_siren_robustness/cell_ledger_store.py
+ M src/dark_siren_robustness/cell_scheduler.py
+ M src/dark_siren_robustness/lifecycle_ledger.py
+ A tests/cell_pipeline_helpers.py
+ A tests/conftest.py
+?? research/
+?? research_completion/
+?? tests/numerical_reference.py
+?? tests/test_cell_lifecycle_invariants.py
+?? tests/test_cell_pipeline_auditor_adversarial.py
+?? tests/test_cell_pipeline_crash_matrix.py
+?? tests/test_cell_pipeline_execution.py
+?? tests/test_cell_pipeline_fault_injection_safeguards.py
+?? tests/test_cell_pipeline_recovery.py
+?? tests/test_hash_contract_v1_characterization.py
+?? tests/test_numerical_reference_audit.py
+## research/four-state-cell-ledger-runner-integration-20261121...origin/research/four-state-cell-ledger-runner-integration-20261121 [ahead 6]
+2b18bf95f79d236ec5b47f3e940c54b676215948

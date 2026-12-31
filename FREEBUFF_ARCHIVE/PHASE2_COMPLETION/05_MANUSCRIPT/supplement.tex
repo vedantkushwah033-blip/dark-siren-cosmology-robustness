@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary11}{Corollary 1.1}
+\newtheorem*{corollary61}{Corollary 6.1}
+\newtheorem*{corollary62}{Corollary 6.2}
+\newtheorem*{proposition51}{Proposition 5.1}
+\newtheorem*{proposition6}{Proposition 6}
+\newcommand{\Htrue}{H_0}
+\newcommand{\Hhat}{\hat{H}}
+\newcommand{\qhat}{\hat{q}}
+
+\title{Supplementary Material: Proofs, Configurations and Additional Results}
+\author{Phase 2 companion to the dark-siren catalogue-uncertainty manuscript}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Assumptions}
+(S1) The parameter space is compact and the map $q\mapsto H^*(q)$ is locally identified around the truth.
+(S2) Score smoothness: $\psi(D;H,q)$ and its derivatives in $H$ and $q$ are $C^2$ near the truth with bounded derivatives.
+(S3) Regularity: the population score has a unique zero $H^*(q)$ near the truth with nonsingular derivative $J(q)$.
+(S4) Design regularity: the empirical catalogue measure satisfies $\|\qhat-q\|_1=O_p(N^{-1/2})$ (or an equivalent total-variation rate).
+(S5) Event data are i.i.d.\ conditionally on the catalogue, with finite score variance and compact support.
+
+\section{Proofs}
+
+\begin{theorem}[Fixed-catalogue convergence and event CLT]
+Fix $N$ and a realised catalogue $\qhat$. Under (S1)--(S5), any sequence of roots $\Hhat$ of $n_e^{-1}\sum_e\psi(D_e;H,\qhat)=0$ satisfies $\Hhat\to H^*(\qhat)$ almost surely, and
+\[
+\sqrt{n_e}\big(\Hhat-H^*(\qhat)\big)\to N\!\left(0,\tau_e^2(\qhat)\right),\qquad
+\tau_e^2(q)=\frac{\operatorname{Var}\{\psi(D;H^*(q),q)\}}{J(H^*(q),q)^2}.
+\]
+\end{theorem}
+\begin{proof}
+With the catalogue fixed, $D_e$ are i.i.d.\ with fixed score $\psi(D;H,\qhat)$. (S1)--(S3) give consistency of the Z-estimator (\citealt{vandervaart1998}, Theorem 5.7), and $J$ is nonsingular. A first-order Taylor expansion gives
+\[
+\sqrt{n_e}\big(\Hhat-H^*(\qhat)\big)=-J^{-1}n_e^{-1/2}\sum_{e=1}^{n_e}\psi(D_e;H^*(\qhat),\qhat)+o_p(1).
+\]
+The Lindeberg--Levy CLT applies to the i.i.d.\ summands under (S5).
+\end{proof}
+
+\begin{corollary11}[Persistence]
+Fix $N$ and a parent $P_N$, with independent Bernoulli inclusion of probability $\pi\in(0,1]$. Let $\phi$ be the centred influence of $H^*$ with respect to the $K$-bin catalogue measure. Then
+\[
+\mathbb E[H^*(\qhat)-\Htrue]=O(N^{-1}),\qquad
+\operatorname{Var}(H^*(\qhat))=\frac{1-\pi}{\pi N}\mathbb E_p[\phi^2]+O(N^{-2}).
+\]
+\end{corollary11}
+\begin{proof}
+For the sample-normalised raw bin histogram $\hat q_k=N^{-1}\sum_{i=1}^N R_i\,\mathbf 1\{W_i\in\text{bin }k\}$, the delta expansion is $H^*(\qhat)-\Htrue=\phi^\top(\qhat-q)+O_p(N^{-1})$. Since the $R_i$ are independent Bernoulli, $\operatorname{Var}(\hat q_k)=\pi(1-\pi)p_k/N$ and $\operatorname{Cov}(\hat q_k,\hat q_l)=0$ for $k\ne l$. Substituting gives the leading variance $(1-\pi)(\pi N)^{-1}\sum_k p_k\phi_k^2$. A fixed-denominator histogram would instead give the factor $\pi(1-\pi)/N$; the difference is the sample-share normalisation. If $\phi$ is constant, $\phi^\top(\qhat-q)=0$; if $\pi=1$, $\qhat=q$. The last assertion follows because the event term vanishes as $n_e\to\infty$ at fixed $N$ while the catalogue term stays positive.
+\end{proof}
+
+\begin{theorem}[Joint rates]
+Let $N,n_e\to\infty$ with $\sqrt N(H^*(\qhat)-\Htrue)\to N(0,\tau_c^2)$ and $\sqrt{n_e}(\Hhat-H^*(\qhat))\mid\qhat\to N(0,\tau_e^2)$ with uniform conditional characteristic-function convergence near zero. If $N/n_e\to\lambda\in(0,\infty)$, then
+\[
+\sqrt N(\Hhat-\Htrue)\to N(0,\tau_c^2+\lambda\tau_e^2).
+\]
+The limits $N/n_e\to0$ and $\infty$ give the catalogue-dominated and event-dominated cases.
+\end{theorem}
+\begin{proof}
+Write
+\[
+\sqrt N(\Hhat-\Htrue)=\sqrt N(H^*(\qhat)-\Htrue)+\sqrt{N/n_e}\,\sqrt{n_e}(\Hhat-H^*(\qhat)).
+\]
+The conditional CLT and uniform characteristic-function convergence give joint convergence of the two terms. The three limits follow from $\sqrt{N/n_e}\to\sqrt\lambda,0,\infty$; in the last regime multiply by $\sqrt{n_e/N}\to0$.
+\end{proof}
+
+\begin{theorem}[Variance decomposition, exact identity]
+Let $H^*=H^*(\qhat)$, $b=\mathbb E[\Hhat\mid\qhat]-H^*$, and $\varepsilon=\Hhat-H^*-b$. Then $\mathbb E[\varepsilon\mid\qhat]=0$ and
+\[
+\operatorname{Var}(\Hhat)=\operatorname{Var}(H^*)+\mathbb E[\operatorname{Var}(\Hhat\mid\qhat)]+\operatorname{Var}(b)+2\operatorname{Cov}(H^*,b).
+\]
+If $\Hhat$ is conditionally unbiased for $H^*$, the last two terms vanish.
+\end{theorem}
+\begin{proof}
+Add and subtract $H^*+b$:
+\[
+\Hhat-\mathbb E[\Hhat]=(H^*-\mathbb E[H^*])+(\Hhat-H^*-b)+(b-\mathbb E[b]).
+\]
+The middle term has conditional mean zero given $\qhat$, so it is orthogonal to every function of $\qhat$, including the first term and $b$. Taking variances leaves the variance of the first term, the variance of the middle term (equal to $\mathbb E[\operatorname{Var}(\Hhat\mid\qhat)]$), the variance of $b$, and twice the covariance of the first and third terms. Under (S1)--(S5), $b=O_p(n_e^{-1})$ and $\mathbb E[\operatorname{Var}(\Hhat\mid\qhat)]=\mathbb E[\tau_e^2(\qhat)]/n_e\,(1+o(1))$.
+\end{proof}
+
+\begin{theorem}[Design-based variance estimator]
+Fix the parent and let $R_i$ be independent Bernoulli with known $\pi_i\in(0,1]$, $y_i=\phi_i/N$. Put $\hat T=\sum_i R_i y_i/\pi_i$. Then
+\[
+\widehat V_{\rm HT}=\sum_i R_i\frac{1-\pi_i}{\pi_i^2}y_i^2,\qquad
+\mathbb E[\widehat V_{\rm HT}]=\operatorname{Var}(\hat T)=\sum_i\frac{1-\pi_i}{\pi_i}y_i^2.
+\]
+Under a general design with second-order probabilities $\pi_{ij}$ and $\Delta_{ij}=\pi_{ij}-\pi_i\pi_j$,
+\[
+V_{\rm cat}=\sum_{i,j}\frac{\Delta_{ij}}{\pi_i\pi_j}y_i y_j.
+\]
+\end{theorem}
+\begin{proof}
+$\operatorname{Var}(\sum_i R_i y_i/\pi_i)=\sum_i\operatorname{Var}(R_i)y_i^2/\pi_i^2=\sum_i(1-\pi_i)y_i^2/\pi_i$. Taking expectations of $\widehat V_{\rm HT}$ gives the same sum. The general identity is the Horvitz--Thompson variance formula; setting $\pi_{ij}=\pi_i\pi_j$ recovers the diagonal case.
+\end{proof}
+
+\begin{proposition51}[Diagonal failure under clustering]
+Under fixed-size simple random sampling of $n=\pi N$ units from $N$ with centred influences $\sum_i\phi_i=0$,
+\[
+\frac{\mathbb E[V_{\rm diag}]}{V_{\rm cat}}=\frac{N-1}{N}.
+\]
+Under one-stage equal-cluster sampling with $M$ clusters of size $m$, selected clusters of inclusion probability $\pi$, and intracluster correlation $\rho$ of the influence, the diagonal formula underestimates the catalogue variance by the design effect $1+(m-1)\rho$.
+\end{proposition51}
+\begin{proof}
+For fixed-size SRS, $\mathbb E[V_{\rm diag}]=(1-\pi)(\pi N^2)^{-1}\sum_i\phi_i^2$, while the without-replacement variance of the Horvitz--Thompson total is $V_{\rm cat}=N(1-\pi)S_y^2/\pi$ with $S_y^2=\sum_i\phi_i^2/[N^2(N-1)]$. The ratio is $(N-1)/N$. For equal clusters, the true variance contains the between-cluster term of the cluster totals $A_c=\sum_{j\in c}\phi_{cj}$; the diagonal estimator sums only unit-level squares $\sum_j\phi_{cj}^2$ and omits the cross terms. With constant influence within each cluster, $V_{\rm true}/V_{\rm diag}\approx m$; with general exchangeable intracluster correlation $\rho$, the variance inflation is $1+(m-1)\rho$.
+\end{proof}
+
+\begin{theorem}[Second-order remainder]
+Assume (S1)--(S5), $q\mapsto H^*(q)$ is $C^2$ with bounded second derivative near $q$, and $H\mapsto\psi(D;H,q)$ is $C^2$ with bounded second derivative. With $\|\qhat-q\|_1=O_p(N^{-1/2})$,
+\[
+H^*(\qhat)-\Htrue=\phi(q)^\top(\qhat-q)+R_c,\quad |R_c|\le C_1\|\qhat-q\|_1^2,
+\]
+\[
+\Hhat-H^*(\qhat)=-\frac{1}{n_e J(\qhat)}\sum_e\psi(D_e;H^*(\qhat),\qhat)+R_e,\quad R_e=O_p(n_e^{-1}),
+\]
+and
+\[
+\Hhat-\Htrue=\phi^\top(\qhat-q)-J^{-1}n_e^{-1}\sum_e\psi(D_e;\Htrue,q)+R,\quad R=O_p(N^{-1}+n_e^{-1}).
+\]
+\end{theorem}
+\begin{proof}
+Taylor's theorem to second order for $H^*(\qhat)$ about $q$ gives the first display. Expanding the empirical score about $H^*(\qhat)$ gives the second. For the third, expand $\psi(D_e;\Hhat,\qhat)$ about $(\Htrue,q)$; the cross term is bounded by $C\|\qhat-q\|\,\|\Hhat-H^*(\qhat)\|=O_p(N^{-1/2}n_e^{-1/2})=O_p(N^{-1}+n_e^{-1})$ by AM--GM, and the squared terms are $O_p(N^{-1})$ and $O_p(n_e^{-1})$.
+\end{proof}
+
+\begin{proposition6}[Sharp contamination bounds]
+Let $q_{\rm obs}$ be a distribution on $[a,b]$ with CDF $F_{\rm obs}$, and
+\[
+\mathcal Q=\left\{q=(1-\delta)q_{\rm obs}+\delta r:\ 0\le\delta\le\delta_{\max}<1,\ r\text{ any distribution on }[a,b]\right\}.
+\]
+For $\alpha\in(0,1)$ and $Q_q(\alpha)=\inf\{x:F_q(x)\ge\alpha\}$, set $a_{\rm lo}=\max(0,(\alpha-\delta_{\max})/(1-\delta_{\max}))$ and $a_{\rm hi}=\min(1,\alpha/(1-\delta_{\max}))$. The sharp identified set over $q\in\mathcal Q$ is
+\[
+\big[Q_{\rm obs}(a_{\rm lo}),\ Q_{\rm obs}(a_{\rm hi})\big].
+\]
+\end{proposition6}
+\begin{proof}
+For any $q\in\mathcal Q$ and any $x$, $(1-\delta)F_{\rm obs}(x)\le F_q(x)\le(1-\delta)F_{\rm obs}(x)+\delta$.
+
+\emph{Lower bound.} Let $L=Q_{\rm obs}(a_{\rm lo})$. If $\alpha\le\delta_{\max}$ then $L=a$ and any $x<a$ is below the support. If $\alpha>\delta_{\max}$, then for $x<L$, $F_{\rm obs}(x)<a_{\rm lo}=(\alpha-\delta_{\max})/(1-\delta_{\max})$, so
+\[
+F_q(x)\le(1-\delta_{\max})F_{\rm obs}(x)+\delta_{\max}<\alpha.
+\]
+Hence $Q_q(\alpha)\ge L$.
+
+\emph{Upper bound.} Let $U=Q_{\rm obs}(a_{\rm hi})$. If $a_{\rm hi}=1$, $U=b$ and the claim is trivial. Otherwise, for $x\ge U$, $F_{\rm obs}(x)\ge a_{\rm hi}=\alpha/(1-\delta_{\max})$, so $F_q(x)\ge(1-\delta_{\max})F_{\rm obs}(x)\ge\alpha$ and $Q_q(\alpha)\le U$.
+
+\emph{Sharpness.} Taking $\delta=\delta_{\max}$ and $r$ a point mass at $a$ attains $L$; taking $r$ a point mass at $b$ attains $U$ (with the support endpoints interpreted as in the proof). For an interior point, take $\delta=\delta_{\max}$ and $r_t=t\,\delta_a+(1-t)\,\delta_b$; $F_{q_t}(x)$ is continuous and monotone in $t$, so $Q_{q_t}(\alpha)$ traces the whole interval from $L$ to $U$.
+\end{proof}
+
+\begin{corollary61}[Implied $H_0$ bounds at fixed distance]
+If $H_0=cz/d$ at fixed $d>0$ and $\alpha=1/2$, then
+\[
+H_0\in\left[\frac{c}{d}Q_{\rm obs}(a_{\rm lo}),\ \frac{c}{d}Q_{\rm obs}(a_{\rm hi})\right],
+\]
+which is finite for bounded $[a,b]$.
+\end{corollary61}
+
+\begin{corollary62}[Likelihood bounds]
+If $L(H;q)=\int \ell_H(z)\,q(dz)$ is linear in $q$ with bounded kernel $\ell_H$, then
+\[
+(1-\delta)L(H;q_{\rm obs})\le L(H;q)\le(1-\delta)L(H;q_{\rm obs})+\delta\sup_{z\in[a,b]}\ell_H(z),
+\]
+and both endpoints are sharp (missing mass at a minimiser or maximiser of $\ell_H$).
+\end{corollary62}
+
+Proposition~6 is the standard Horowitz--Manski contamination bound \citep{horowitzmanski1995,manski2003}. No new general theorem is claimed; the contribution is its application to dark-siren host-redshift completeness.
+
+\section{Simulation configurations and additional results}
+\subsection{Phase 1 experiments}
+$H_0=70$, $K=32$ equal-probability bins, parent $z=0.5\,\mathrm{Beta}(2,5)$, $s_{\rm rel}=0.15$, Gaussian mixture score. Experiment A: $N=1600$, $\pi=0.4$, $n_e\in\{100,300,1000,3000\}$, $R=600$. Experiment E: $N=1600$, $n_e=800$, $R=500$, cluster SRS and stratified fixed-size. Stage V: $M=128$, $m_c=64$, $\pi=0.5$, $n_e=500$, $m\in\{2,4,8,16,32\}$, $R_{\rm main}=200$, $R_{\rm sens}=80$, seeds 2026122905 and 2026122915. Contamination simulation: $R=2000$, $K=80$, $\delta\sim U(0,0.75)$, $\delta_{\max}=0.75$, three missing-mass shapes, seed 2026123102.
+
+\subsection{Phase 2 cluster simulations}
+Linear: $M=400$, $R=1000$; $m\in\{2,4,8,16\}$; $\rho\in\{0,0.1,0.3,0.6,1.0\}$; $f\in\{0.1,0.25,0.5,0.8\}$; MCAR and informative cluster selection; 160 cells. Nonlinear: Phase 1 core, $H_0=70$, $K=16$, $M=256$, $n_e=300$, $R=60$, $B=15$; pure clusters with $m\in\{2,4,8,16\}$ at $f=0.25$, $m=8$ at $f=0.50$, and mixed clusters at $m=8$, $f=0.25$.
+
+\paragraph{Linear summary.} MCAR: mean ratio diagonal $0.549$, cluster HT $1.011$, jackknife $1.011$, bootstrap $0.977$; coverage $0.772$, $0.941$ (normal cluster), $0.951$ ($t$ cluster), $0.941$ (jackknife), $0.929$ (bootstrap). Informative selection: ratio diagonal $0.372$, cluster $0.999$, jackknife $1.289$, bootstrap $1.308$; coverage $0.643$, $0.804$, $0.808$ ($t$), $0.876$, $0.869$. Absolute bias is below $0.002$.
+
+\paragraph{Phase 2 nonlinear summary.} See Table~2 of the main text; bias in $\Hhat$ is between $-0.15$ and $+0.86$ km\,s$^{-1}$\,Mpc$^{-1}$, and the jackknife singular-failure rate is zero.
+
+\subsection{SDSS DR18 aggregate completeness}
+Queries use the DR18 SkyServer SQL endpoint. Photo sample: \texttt{PhotoPrimary} galaxies (type 3), $r<19$. Spec sample: \texttt{SpecObj} galaxies, \texttt{class=GALAXY}, \texttt{zWarning=0}, $r<19$, with and without $0.005<z<0.12$. The raw count ratio is a proxy, not a selection function. Selected ratios (all / $z$-restricted): $r=15$: $0.629/0.629$; $r=16$: $0.576/0.536$; $r=17$: $0.763/0.502$; $r=17.5$: $0.681/0.322$; $r=18$: $0.466/0.182$; $r=18.5$: $0.359/0.110$. Host weighting uses the preserved sky map times $1$, flux, or flux squared. At $\delta_{\max}=0$ the implied $H_0$ at median $d_L=203.62$ Mpc is $118.7$, $122.1$, $101.6$ and $91.4$ for uniform, sky, sky$\times$flux and sky$\times$flux$^2$; full intervals are in Table~4 of the main text.
+
+\section{Prior stress-test evidence}
+Phase 1 stage-VI stress tests are reported for completeness and were not rerun: spatial tile dependence coverage $0.808$ diagonal and $0.884$ tile-block; magnitude weight misspecification bias $+0.51$; photo-$z$ error coverage $0.724$ at $\sigma_z=0.04$; combined misspecification worst coverage $0.740$ and bias $+1.91$. Prior realistic mock: design-H\'ajek coverage $0.698$; naive bias $-24.7$; bright-cut bias $-46.7$. These are prior-package evidence only.
+
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "literal_hits_historical_modular_outside_audits": [],
+  "exact_candidate_values": {
+    "D-B_K1_flat_N100_n90_theta0.5": {
+      "cut": 0.9668004069875875,
+      "plug": 0.9564584017608668,
+      "cut_round_4dp": 0.9668,
+      "abs_diff_cut_minus_09669": -9.959301241246887e-05
+    },
+    "D-B_K1_flat_N300_n60_theta0.1_marginal": {
+      "cut": 0.9531267561692006,
+      "plug": 0.6316643429473299,
+      "cut_round_4dp": 0.9531,
+      "abs_diff_cut_minus_09669": -0.013773243830799364
+    },
+    "D-B_K1_flat_N300_n60_theta0.1_conditional_a_ge_3": {
+      "cut": 0.9670435862521594,
+      "joint": 0.9720341244091786,
+      "naive": 0.9945320403732261,
+      "plug_marginal": 0.6316643429473299,
+      "excluded_mass_a_lt_3": 0.05304508181599268,
+      "cut_round_4dp": 0.967,
+      "abs_diff_cut_minus_09669": 0.00014358625215937781
+    }
+  },
+  "verdict": {
+    "status": "WITHDRAWN_UNSOURCED_FROM_MODULAR_CALIBRATION_CORPUS",
+    "reason": "No file in the modular-calibration corpus, and no commit on any reachable history path under research/bayesian_modular_calibration, contains 0.9669 as a cut-coverage value. No stored configuration gives cut 0.9669 together with plug-in 0.6745. The nearest exact D-B cut values are 0.9668004 (N=100,n=90,theta=0.5; plug-in 0.9565) and 0.9670436 (N=300,n=60,theta=0.1 conditional on a>=3; plug-in 0.6317 marginal). Historical whole-repo literal hits occur only in unrelated Paper 1/FPC archives (0.966925 in column fixE1_HC3_95; 0.9669704 in ratio_HC3), with no 0.6745 in those rows.",
+    "modular_history_hits": 0,
+    "action_required": "Claimant must supply the generating script/configuration, or the value stays withdrawn and must not be quoted as cut coverage."
+  }
+}
+literal hits total 16 other 0
+nearest modular JSON [{'json_path': 'exact_coverage_K1.N100_n90_th0.5_nb_r2_m150.cover_improper_as_miss.cut', 'value': 0.9668004098426797, 'abs_diff': 9.959015732030618e-05, 'file': 'gate8/g8_ws_priors_coverage_results.json'}, {'json_path': 'exact_coverage_K1.N100_n90_th0.5_nb_r2_m150.cover_improper_as_cover.cut', 'value': 0.9668004098426797, 'abs_diff': 9.959015732030618e-05, 'file': 'gate8/g8_ws_priors_coverage_results.json'}, {'json_path': 'exact_coverage_K1.N100_n90_th0.5_flat.cover_improper_as_miss.cut', 'value': 0.9668004069875873, 'abs_diff': 9.959301241269092e-05, 'file': 'gate8/g8_ws_priors_coverage_results.json'}, {'json_path': 'exact_coverage_K1.N100_n90_th0.5_flat.cover_improper_as_cover.cut', 'value': 0.9668004069875873, 'abs_diff': 9.959301241269092e-05, 'file': 'gate8/g8_ws_priors_coverage_results.json'}, {'json_path': 'boundary_exact_coverage[2].cut.coverage', 'value': 0.967, 'abs_diff': 9.999999999998899e-05, 'file': 'gate8/g8_boundary_and_identifiability_results.json'}]

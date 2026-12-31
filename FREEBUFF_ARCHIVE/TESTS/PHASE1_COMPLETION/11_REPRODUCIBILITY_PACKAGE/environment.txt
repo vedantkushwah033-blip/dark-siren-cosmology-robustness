@@ -1,0 +1,7 @@
+python 3.15.2
+numpy 2.5.4
+scipy 1.18.1
+pandas 3.1.0
+matplotlib 3.11.2
+LaTeX: not installed (pdflatex not found)
+OS: Windows 11, Git Bash shell
